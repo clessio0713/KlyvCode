@@ -1335,8 +1335,25 @@ impl<'a> Gen<'a> {
         }
     }
 
+    fn nested_predeclare(&mut self, b: &[Stmt]) {
+        for v in super::gen_js::block_predecl(b, names_in) {
+            if self.declared.contains(&v) || self.is_global(&v) {
+                continue;
+            }
+            let t = self.local_ty(&v);
+            let jt = self.jty(&t, false, 0, &format!("la variabile «{v}»"));
+            let d = Self::default_val(&t);
+            let id = self.id(&v);
+            self.declared.insert(v);
+            self.line(format!("{jt} {id} = {d};"));
+        }
+    }
+
     fn block(&mut self, b: &[Stmt]) {
         self.ind += 1;
+        // in Java una variabile dichiarata in un blocco non si vede fuori: quelle che servono
+        // fuori dalla parte in cui sono assegnate si dichiarano qui (vedi `block_predecl`)
+        self.nested_predeclare(b);
         for s in b {
             self.stmt(s);
         }
@@ -1951,6 +1968,7 @@ impl<'a> Gen<'a> {
         }
         let params: Vec<String> = f.params.iter().map(|p| p.0.clone()).collect();
         self.predeclare(&f.body, &params);
+        self.nested_predeclare(&f.body);
         for s in &f.body {
             self.stmt(s);
         }
@@ -2135,6 +2153,7 @@ impl<'a> Gen<'a> {
             .cloned()
             .collect();
         self.predeclare(&top, &[]);
+        self.nested_predeclare(&top);
         for s in &m.body {
             if matches!(s.k, S::Def(_) | S::Class(_)) {
                 continue;

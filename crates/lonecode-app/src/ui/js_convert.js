@@ -96,9 +96,9 @@ function convReport(r, orig, nt, srcText) {
   const missing = errs.filter((d) => /libreria/.test(d.msg));
   row("Dipendenze mancanti", missing.length ? missing.map((d) => d.msg).join("; ") : "nessuna");
   const c = r.compile;
-  row("Compilazione / controllo", !c.done ? "non eseguito" + (c.output ? " — " + c.output : "") : (c.ok ? "superato (" + c.tool + ")" : "NON superato (" + c.tool + ")"));
+  row("Compilazione / controllo", !c.done ? "non eseguito" + (c.output ? " — " + c.output : "") : (c.ok ? "superato (" + c.tool + ")" + (/--check/.test(c.tool) ? " — controlla solo la sintassi: gli errori che si vedono eseguendo il programma no" : "") : "NON superato (" + c.tool + ")"));
   const cm = r.compare;
-  row("Verifica del comportamento", cm.done ? (cm.same ? "stesso output dei due programmi" : "DIVERSO: " + cm.note) : (cm.note || "non richiesta (opzioni avanzate)"));
+  row("Verifica del comportamento", cm.done ? (cm.same ? "stesso output dei due programmi" : "DIVERSO: " + cm.note) : (cm.note || "non richiesta: il programma convertito non è stato eseguito. Per esserne sicuro spunta «Verifica il comportamento» nelle opzioni avanzate"));
   const list = (t, items, cls) => { if (!items.length) return; kids.push(el("div", {className: "grp", textContent: t, style: "margin-top:8px"})); const b = el("div", {className: "plist"}); items.forEach((x) => b.appendChild(el("div", {className: cls || "", textContent: x}))); kids.push(b); };
   list("Errori (riga dell'originale)", errs.map((d) => (d.line ? "riga " + d.line + ": " : "") + d.msg));
   list("Da controllare a mano", warns.map((d) => (d.line ? "riga " + d.line + ": " : "") + d.msg));

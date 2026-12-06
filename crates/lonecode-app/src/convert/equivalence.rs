@@ -7,6 +7,11 @@ use std::path::Path;
 
 pub const PROGRAMS: &[(&str, &str, &str)] = &[
     (
+        "variabili assegnate dentro try, if e cicli e usate fuori (indovina il numero)",
+        "segreto = 6\ntentativi = 0\nwhile True:\n    risposta = input(\"Numero: \")\n    try:\n        numero = int(risposta)\n    except ValueError:\n        print(\"non valido\")\n        continue\n    tentativi += 1\n    if numero < segreto:\n        print(\"troppo piccolo\")\n    elif numero > segreto:\n        print(\"troppo grande\")\n    else:\n        print(\"indovinato in\", tentativi)\n        break\nprint(\"ultimo:\", numero)\ni = 0\nwhile i < 3:\n    if i == 0:\n        primo = \"a\"\n    else:\n        print(\"primo era\", primo)\n    i += 1\nk = 0\nwhile k < 2:\n    k += 1\n    if k == 1:\n        stato = \"pronto\"\n    else:\n        stato = stato + \"!\"\nprint(stato)\n",
+        "x\n3\n9\n6\n",
+    ),
+    (
         "variabili, tipi e operatori",
         "a = 7\nb = 2\nprint(a + b, a - b, a * b, a / b, a // b, a % b, a ** b)\nprint(-7 // 2, -7 % 2, 7 % -2, 7.5 // 2)\nx = 3.0\nprint(x, x * 2, 1 / 4, 10 / 5, 1e20, 0.00001, 2.5e-7)\nprint(True, False, None, True and False, not True)\nprint(1 < 2 < 3, 3 > 2 > 2, 1 == 1.0)\nc = 10\nc += 5\nc -= 1\nc *= 2\nc //= 3\nprint(c)\n",
         "",
@@ -225,7 +230,11 @@ fn show_file() {
     let src = std::fs::read_to_string(std::env::var("F").unwrap()).unwrap();
     let to = std::env::var("TO").unwrap_or("java".into());
     let c = convert(&src, "py", &to, &Options::default());
-    let body = c.code.split("// ---- funzioni di supporto").next().unwrap();
+    let body = if std::env::var("FULL").is_ok() {
+        c.code.as_str()
+    } else {
+        c.code.split("// ---- funzioni di supporto").next().unwrap()
+    };
     println!("{body}\nDIAG {:?}\nCHANGES {:?}", c.diags, c.changes);
 }
 

@@ -1155,6 +1155,7 @@ impl<'a> Gen<'a> {
 
     fn block(&mut self, b: &[Stmt]) {
         self.ind += 1;
+        self.nested_predeclare(b);
         let mut any = false;
         for s in b {
             self.stmt(s);
@@ -1627,6 +1628,7 @@ impl<'a> Gen<'a> {
             &f.body,
             &f.params.iter().map(|p| p.0.clone()).collect::<Vec<_>>(),
         );
+        self.nested_predeclare(&f.body);
         // costruttore di una classe derivata senza super().__init__
         if let (Some(c), "__init__") = (class, f.name.as_str()) {
             let base = self.info.classes.get(c).and_then(|ci| ci.base.clone());
@@ -1663,6 +1665,27 @@ impl<'a> Gen<'a> {
 
     /// variabili locali assegnate dentro blocchi (if, cicli, try) e usate fuori: in JavaScript
     /// vanno dichiarate prima, perché «let» vale solo nel blocco
+    /// dichiarazioni anticipate dentro un blocco annidato (vedi `block_predecl`)
+    fn nested_predeclare(&mut self, b: &[Stmt]) {
+        let glob: Vec<String> = self
+            .info
+            .globals_in
+            .get(&self.scope)
+            .cloned()
+            .unwrap_or_default();
+        let decl: Vec<String> = block_predecl(b, names_in)
+            .into_iter()
+            .filter(|v| !self.declared.contains(v) && !glob.contains(v))
+            .collect();
+        if !decl.is_empty() {
+            let ids: Vec<String> = decl.iter().map(|v| self.id(v)).collect();
+            for v in &decl {
+                self.declared.insert(v.clone());
+            }
+            self.line(format!("let {};", ids.join(", ")));
+        }
+    }
+
     fn predeclare(&mut self, body: &[Stmt], params: &[String]) {
         let mut inner = Vec::new();
         // variabili la cui prima comparsa è un'assegnazione semplice al primo livello
@@ -1789,6 +1812,96 @@ pub fn handler_vars(b: &[Stmt]) -> Vec<String> {
         }
     }
     v
+}
+
+/// Variabili da dichiarare all'inizio del blocco `b` (prima delle sue istruzioni): in Python
+/// una variabile vale in tutta la funzione, in JavaScript e in Java solo nel blocco `{…}` dove è
+/// dichiarata. Serve dichiararla prima quando è assegnata dentro un'istruzione composta (if,
+/// while, for, try) e usata fuori da quella parte: più avanti nel blocco, nella condizione del
+/// ciclo, in un altro ramo dell'if o nel resto del try. Esempio: `try: n = int(s)` seguito da
+/// `if n < 3:` nello stesso ciclo. Restano fuori le variabili dei `for` (le gestisce il ciclo),
+/// quelle delle eccezioni (`except E as e`) e quelle già assegnate prima al primo livello.
+fn first_assigned(b: &[Stmt], names_in: fn(&str) -> Vec<String>) -> Vec<String> {
+    let mut first_top: Vec<String> = Vec::new();
+    let mut seen: Vec<String> = Vec::new();
+    for s in b {
+        if let S::Assign(Target::Name(n), v, _) = &s.k {
+            if !seen.contains(n) && !names_in(&format!("{v:?}")).contains(n) {
+                first_top.push(n.clone());
+            }
+        }
+        seen.extend(names_in(&format!("{s:?}")));
+    }
+    first_top
+}
+
+pub fn block_predecl(b: &[Stmt], names_in: fn(&str) -> Vec<String>) -> Vec<String> {
+    let ctx = names_in(&format!("{b:?}"));
+    let first_top = first_assigned(b, names_in);
+    let count = |v: &str, l: &[String]| l.iter().filter(|n| *n == v).count();
+    let mut out: Vec<String> = Vec::new();
+    for s in b {
+        let parts: Vec<&[Stmt]> = match &s.k {
+            S::If(a, e) => a
+                .iter()
+                .map(|(_, x)| x.as_slice())
+                .chain(std::iter::once(e.as_slice()))
+                .collect(),
+            S::While(_, x) | S::For(_, _, x) => vec![x.as_slice()],
+            S::Try(x, h, f) => std::iter::once(x.as_slice())
+                .chain(h.iter().map(|y| y.body.as_slice()))
+                .chain(std::iter::once(f.as_slice()))
+                .collect(),
+            _ => continue,
+        };
+        let own_for: Vec<String> = match &s.k {
+            S::For(vs, _, _) => vs.clone(),
+            _ => Vec::new(),
+        };
+        let hv = handler_vars(std::slice::from_ref(s));
+        let inside = names_in(&format!("{s:?}"));
+        // cicli: una variabile che deve vivere da un giro all'altro (assegnata in un ramo e letta
+        // in un altro, o letta prima di essere assegnata nel giro) va dichiarata fuori dal ciclo,
+        // altrimenti a ogni giro ricomincia da capo
+        if let S::While(_, body) | S::For(_, _, body) = &s.k {
+            let ft = first_assigned(body, names_in);
+            let mut simple = Vec::new();
+            for st in body.iter() {
+                if let S::Assign(..) | S::AugAssign(..) = st.k {
+                    assigned_in(std::slice::from_ref(st), &mut simple);
+                }
+            }
+            simple.retain(|v| !ft.contains(v));
+            for v in block_predecl(body, names_in).into_iter().chain(simple) {
+                if !hv.contains(&v)
+                    && !own_for.contains(&v)
+                    && !first_top.contains(&v)
+                    && !out.contains(&v)
+                {
+                    out.push(v);
+                }
+            }
+        }
+        for p in parts {
+            let mut here = Vec::new();
+            assigned_in(p, &mut here);
+            let inp = names_in(&format!("{p:?}"));
+            for v in here {
+                if hv.contains(&v)
+                    || own_for.contains(&v)
+                    || first_top.contains(&v)
+                    || out.contains(&v)
+                {
+                    continue;
+                }
+                let (c, i, q) = (count(&v, &ctx), count(&v, &inside), count(&v, &inp));
+                if c > i || i > q {
+                    out.push(v);
+                }
+            }
+        }
+    }
+    out
 }
 
 pub fn assigned_in(b: &[Stmt], out: &mut Vec<String>) {
@@ -1920,6 +2033,7 @@ impl Gen<'_> {
         self.scope_names = names_in(&format!("{:?}", m.body));
         // variabili del programma assegnate dentro blocchi: dichiarate prima
         self.predeclare(&m.body, &[]);
+        self.nested_predeclare(&m.body);
         for s in &m.body {
             self.stmt(s);
         }
