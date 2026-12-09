@@ -133,7 +133,10 @@ fn open(p: &Params) -> Result<String, String> {
     let main = match p.get("entry").filter(|v| !v.is_empty()) {
         Some(e) => {
             let ep = Path::new(e.as_str());
-            if e.contains('\\') || e.contains(':') || ep.components().any(|c| !matches!(c, Component::Normal(_))) {
+            if e.contains('\\')
+                || e.contains(':')
+                || ep.components().any(|c| !matches!(c, Component::Normal(_)))
+            {
                 return Err("pagina dell'anteprima non valida".into());
             }
             e.clone()
@@ -145,7 +148,10 @@ fn open(p: &Params) -> Result<String, String> {
             .to_string(),
     };
     let id = crate::server::random_token()[..32].to_string();
-    let url = format!("/preview/{id}/{}", main.split('/').map(enc).collect::<Vec<_>>().join("/"));
+    let url = format!(
+        "/preview/{id}/{}",
+        main.split('/').map(enc).collect::<Vec<_>>().join("/")
+    );
     *PREV.lock().map_err(|_| "stato interno non disponibile")? = Some(Prev {
         id,
         root,
@@ -202,7 +208,10 @@ fn with_hook(ctype: &str, body: Vec<u8>) -> Vec<u8> {
     }
     let text = String::from_utf8_lossy(&body).into_owned();
     let low = text.to_ascii_lowercase();
-    let at = low.find("<head").and_then(|i| low[i..].find('>').map(|j| i + j + 1)).unwrap_or(0);
+    let at = low
+        .find("<head")
+        .and_then(|i| low[i..].find('>').map(|j| i + j + 1))
+        .unwrap_or(0);
     let mut out = String::with_capacity(text.len() + HOOK.len());
     out.push_str(&text[..at]);
     out.push_str(HOOK);
@@ -221,10 +230,19 @@ fn local_scripts_crossorigin(html: &str) -> String {
     let mut i = 0;
     while let Some(k) = low[i..].find("<script") {
         let st = i + k;
-        let Some(e) = low[st..].find('>').map(|e| st + e) else { break };
+        let Some(e) = low[st..].find('>').map(|e| st + e) else {
+            break;
+        };
         let tag = &low[st..e];
-        let src = tag.split("src=").nth(1).map(|v| v.trim_start_matches(['"', '\'']).to_string()).unwrap_or_default();
-        let external = src.starts_with("http:") || src.starts_with("https:") || src.starts_with("//") || src.starts_with("data:");
+        let src = tag
+            .split("src=")
+            .nth(1)
+            .map(|v| v.trim_start_matches(['"', '\'']).to_string())
+            .unwrap_or_default();
+        let external = src.starts_with("http:")
+            || src.starts_with("https:")
+            || src.starts_with("//")
+            || src.starts_with("data:");
         if !src.is_empty() && !external && !tag.contains("crossorigin") {
             out.push_str(&html[last..st + 7]);
             out.push_str(" crossorigin");
@@ -248,7 +266,12 @@ fn get_inner(rest: &str) -> (u16, &'static str, Vec<u8>, bool) {
 }
 
 fn get_raw(rest: &str) -> (u16, &'static str, Vec<u8>, bool) {
-    let not_found = (404, "text/plain; charset=utf-8", b"non trovato".to_vec(), false);
+    let not_found = (
+        404,
+        "text/plain; charset=utf-8",
+        b"non trovato".to_vec(),
+        false,
+    );
     let rest = rest.split(['?', '#']).next().unwrap_or("");
     let Some((id, rel)) = rest.split_once('/') else {
         return not_found;
@@ -258,7 +281,12 @@ fn get_raw(rest: &str) -> (u16, &'static str, Vec<u8>, bool) {
         Err(_) => return not_found,
     };
     let Some(pr) = g.as_ref().filter(|p| p.id.len() == id.len() && p.id == id) else {
-        return (403, "text/plain; charset=utf-8", b"anteprima chiusa".to_vec(), false);
+        return (
+            403,
+            "text/plain; charset=utf-8",
+            b"anteprima chiusa".to_vec(),
+            false,
+        );
     };
     let Some(rel) = dec(rel) else {
         return not_found;
@@ -269,9 +297,16 @@ fn get_raw(rest: &str) -> (u16, &'static str, Vec<u8>, bool) {
     if rel.contains('\\')
         || rel.contains(':')
         || rp.components().any(|c| !matches!(c, Component::Normal(_)))
-        || rp.components().any(|c| c.as_os_str().to_string_lossy().starts_with('.'))
+        || rp
+            .components()
+            .any(|c| c.as_os_str().to_string_lossy().starts_with('.'))
     {
-        return (403, "text/plain; charset=utf-8", b"percorso non consentito".to_vec(), pr.net);
+        return (
+            403,
+            "text/plain; charset=utf-8",
+            b"percorso non consentito".to_vec(),
+            pr.net,
+        );
     }
     let rel_slash = rel.trim_start_matches('/');
     if rel_slash == pr.main {
@@ -291,7 +326,12 @@ fn get_raw(rest: &str) -> (u16, &'static str, Vec<u8>, bool) {
     match std::fs::metadata(&canon) {
         Ok(m) if m.len() <= MAX_FILE => {}
         _ => {
-            return (413, "text/plain; charset=utf-8", b"file troppo grande per l'anteprima".to_vec(), pr.net)
+            return (
+                413,
+                "text/plain; charset=utf-8",
+                b"file troppo grande per l'anteprima".to_vec(),
+                pr.net,
+            )
         }
     }
     match std::fs::read(&canon) {
@@ -345,8 +385,13 @@ mod tests {
         let (st, ct, body) = get(rest);
         assert_eq!((st, ct), (200, "text/html; charset=utf-8"));
         // la pagina è quella dell'editor; davanti c'è solo lo script che riporta gli errori a LoneCode
-        assert!(body.ends_with(b"<h1>non salvata</h1>"), "si vede il testo dell'editor");
-        assert!(String::from_utf8_lossy(&body).starts_with("<script>(function(){var P=window.parent"));
+        assert!(
+            body.ends_with(b"<h1>non salvata</h1>"),
+            "si vede il testo dell'editor"
+        );
+        assert!(
+            String::from_utf8_lossy(&body).starts_with("<script>(function(){var P=window.parent")
+        );
         let (st, ct, _) = get(&format!("{id}/img/a.png?v=1"));
         assert_eq!((st, ct), (200, "image/png"));
         for bad in [

@@ -213,7 +213,8 @@ fn status_text(code: u16) -> &'static str {
 }
 
 fn write_resp(s: &mut TcpStream, r: &Resp) {
-    let head = format!(
+    let head =
+        format!(
         "HTTP/1.1 {} {}\r\nContent-Type: {}\r\nContent-Length: {}\r\nCache-Control: no-store\r\n\
          X-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n\
          Content-Security-Policy: {}\r\n{}\

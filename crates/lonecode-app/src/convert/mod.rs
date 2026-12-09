@@ -9,6 +9,7 @@
 
 use ir::Diag;
 
+pub mod gen_html;
 pub mod gen_java;
 pub mod gen_js;
 pub mod infer;
@@ -26,6 +27,8 @@ pub struct Options {
     pub adapt_names: bool,
     /// nome della classe principale (Java: deve essere uguale al nome del file)
     pub main_class: String,
+    /// titolo della pagina (HTML)
+    pub title: String,
 }
 
 impl Default for Options {
@@ -34,6 +37,7 @@ impl Default for Options {
             keep_comments: true,
             adapt_names: false,
             main_class: "Main".into(),
+            title: "Programma".into(),
         }
     }
 }
@@ -41,7 +45,7 @@ impl Default for Options {
 /// Coppie di linguaggi che il motore sa convertire davvero (estensione di partenza →
 /// estensioni di destinazione). Un linguaggio compare qui solo quando il suo modulo
 /// è completo e verificato dai test.
-pub const PAIRS: &[(&str, &[&str])] = &[("py", &["js", "java"])];
+pub const PAIRS: &[(&str, &[&str])] = &[("py", &["js", "ts", "html", "java"])];
 
 pub fn targets_for(ext: &str) -> &'static [&'static str] {
     let e = ext.to_ascii_lowercase();
@@ -145,6 +149,17 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
     }
     let (code, diags, changes, _helpers) = match to {
         "js" => gen_js::Gen::new(&info, opt).module(&m),
+        "ts" => {
+            let mut g = gen_js::Gen::new(&info, opt);
+            g.ts = true;
+            g.module(&m)
+        }
+        "html" => {
+            let (js, d, ch, h) = gen_js::Gen::new(&info, opt).module(&m);
+            let mut ch = ch;
+            ch.push("Il programma è diventato una pagina web: print scrive nel riquadro della pagina, input() chiede il valore con una finestra del browser".into());
+            (gen_html::page(&js, &opt.title), d, ch, h)
+        }
         "java" => gen_java::Gen::new(&info, opt, &opt.main_class).module(&m),
         _ => unreachable!(),
     };
@@ -157,9 +172,10 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
     out.changes = changes;
     for l in &info.libs {
         let to_lib = match (l.as_str(), to) {
-            ("math", "js") => "Math (incluso in JavaScript)",
-            ("random", "js") => "Math.random (incluso in JavaScript)",
-            ("sys", "js") => "process (incluso in Node.js)",
+            ("math", "js" | "ts" | "html") => "Math (incluso in JavaScript)",
+            ("random", "js" | "ts" | "html") => "Math.random (incluso in JavaScript)",
+            ("sys", "js" | "ts") => "process (incluso in Node.js)",
+            ("sys", "html") => "nessuna: nella pagina sys.exit ferma il programma",
             ("math", "java") => "java.lang.Math (incluso in Java)",
             ("random", "java") => "java.util.Random (incluso in Java)",
             ("sys", "java") => "System (incluso in Java)",
@@ -168,7 +184,12 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
         out.libs.push((l.clone(), to_lib.to_string()));
     }
     out.limits = match to {
-        "js" => vec![
+        "html" => vec![
+            "Il programma gira nel browser: input() usa una finestra di richiesta (una per ogni valore) e non può leggere file del computer.".into(),
+            "Numeri interi: JavaScript li rappresenta esatti fino a 2^53 (9.007.199.254.740.991); oltre perdono precisione, in Python no.".into(),
+            "Testo: lunghezza e indici contano le unità UTF-16, quindi un'emoji vale 2 caratteri (in Python 1).".into(),
+        ],
+        "js" | "ts" => vec![
             "Numeri interi: JavaScript li rappresenta esatti fino a 2^53 (9.007.199.254.740.991); oltre perdono precisione, in Python no.".into(),
             "Operazioni sui bit (&, |, ^, <<, >>): in JavaScript valgono su 32 bit.".into(),
             "Testo: lunghezza e indici contano le unità UTF-16, quindi un'emoji vale 2 caratteri (in Python 1).".into(),
@@ -230,7 +251,8 @@ pub fn api_targets(p: &crate::actions::Params) -> Result<crate::actions::Reply, 
         .filter_map(|t| crate::catalog::by_ext(t))
         .map(|l| {
             let tool = match l.ext {
-                "js" => "node",
+                "js" | "html" => "node",
+                "ts" => "tsc",
                 "java" => "javac",
                 _ => "",
             };
@@ -330,6 +352,11 @@ pub fn api_run(p: &crate::actions::Params) -> Result<crate::actions::Reply, Stri
         } else {
             class
         },
+        title: std::path::Path::new(&new_name)
+            .file_stem()
+            .and_then(|s| s.to_str())
+            .unwrap_or("Programma")
+            .to_string(),
     };
     let max_fix: usize = p
         .get("max_fix")
@@ -356,7 +383,9 @@ pub fn api_run(p: &crate::actions::Params) -> Result<crate::actions::Reply, Stri
             }
         }
         if check.ok && flag("compare", false) {
-            if src.contains("import random") || src.contains("from random") {
+            if to == "html" {
+                cmp.note = "la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando".into();
+            } else if src.contains("import random") || src.contains("from random") {
                 cmp.note = "il programma usa numeri casuali: i due output non possono coincidere, confronto non eseguito".into();
             } else {
                 cmp = verify::compare(
@@ -373,10 +402,10 @@ pub fn api_run(p: &crate::actions::Params) -> Result<crate::actions::Reply, Stri
     }
     // documentazione delle modifiche in testa al nuovo file
     if flag("doc_changes", false) && !c.code.is_empty() {
-        let pre = if to == "java" || to == "js" {
-            "// "
-        } else {
-            "# "
+        let pre = match to.as_str() {
+            "vb" => "' ",
+            "py" => "# ",
+            _ => "// ",
         };
         let mut h = vec![format!(
             "{pre}Convertito da LoneCode da «{src_name}» ({}) a {}.",
@@ -393,25 +422,36 @@ pub fn api_run(p: &crate::actions::Params) -> Result<crate::actions::Reply, Stri
             ));
         }
         let code = std::mem::take(&mut c.code);
-        let (first, rest) = if code.starts_with("\"use strict\";") {
+        if to == "html" {
+            let body: Vec<String> = h
+                .iter()
+                .map(|l| l.trim_start_matches("// ").replace("--", "-"))
+                .collect();
+            let rest = code.strip_prefix("<!DOCTYPE html>\n").unwrap_or(&code);
+            c.code = format!("<!DOCTYPE html>\n<!--\n{}\n-->\n{rest}", body.join("\n"));
+            h.clear();
+        }
+        let (first, rest) = if !h.is_empty() && code.starts_with("\"use strict\";") {
             code.split_at(13)
         } else {
             ("", code.as_str())
         };
-        c.code = format!(
-            "{first}{}{}
+        if !h.is_empty() {
+            c.code = format!(
+                "{first}{}{}
 {rest}",
-            if first.is_empty() {
-                ""
-            } else {
-                "
+                if first.is_empty() {
+                    ""
+                } else {
+                    "
 "
-            },
-            h.join(
-                "
+                },
+                h.join(
+                    "
 "
-            )
-        );
+                )
+            );
+        }
     }
     let errors = c.errors();
     let warnings = c.diags.len() - errors;

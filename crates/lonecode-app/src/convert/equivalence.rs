@@ -261,12 +261,25 @@ fn api_lists_targets_from_the_catalog_and_converts_verifies_and_compares() {
         .iter()
         .map(|x| x.get("name").unwrap().as_str().unwrap())
         .collect();
-    assert_eq!(names, ["JavaScript", "Java"]);
+    assert_eq!(names, ["JavaScript", "TypeScript", "HTML", "Java"]);
+    let file = |i: usize| {
+        t.get("targets")
+            .unwrap()
+            .idx(i)
+            .unwrap()
+            .get("file")
+            .unwrap()
+            .as_str()
+            .unwrap()
+            .to_string()
+    };
+    assert_eq!(file(1), "conti banca.ts");
+    assert_eq!(file(2), "conti banca.html");
     // Java: la classe deve avere lo stesso nome del file
     assert_eq!(
         t.get("targets")
             .unwrap()
-            .idx(1)
+            .idx(3)
             .unwrap()
             .get("file")
             .unwrap()
@@ -329,4 +342,117 @@ fn api_lists_targets_from_the_catalog_and_converts_verifies_and_compares() {
         ("to", "js")
     ]))
     .is_err());
+}
+
+#[test]
+fn python_to_typescript_programs_compile_and_behave_the_same() {
+    let (Some(py), Some(tsc), Some(node)) = (
+        lonecode_run::find_working("python3"),
+        lonecode_run::find_working("tsc"),
+        lonecode_run::find_working("node"),
+    ) else {
+        return;
+    };
+    let mut failures = Vec::new();
+    for (i, (name, src, input)) in PROGRAMS.iter().enumerate() {
+        let dir = std::env::temp_dir().join(format!("lc_conv_ts_{}_{i}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let c = convert(src, "py", "ts", &Options::default());
+        if c.errors() > 0 {
+            failures.push(format!("{name}: non convertito: {:?}", c.diags));
+            continue;
+        }
+        std::fs::write(dir.join("p.py"), src).unwrap();
+        std::fs::write(dir.join("p.ts"), &c.code).unwrap();
+        let args = super::verify::TSC_ARGS;
+        let mut a: Vec<&str> = args.to_vec();
+        a.push("p.ts");
+        let o = lonecode_run::run(
+            tsc.to_str().unwrap(),
+            &a,
+            &crate::runner::cfg(&dir, 120, None),
+        )
+        .unwrap();
+        if o.exit_code != Some(0) {
+            failures.push(format!(
+                "{name}: tsc:\n{}{}\n--- codice\n{}",
+                o.stdout,
+                o.stderr,
+                numbered(&c.code)
+            ));
+            let _ = std::fs::remove_dir_all(&dir);
+            continue;
+        }
+        let (po, pok) = run(py.to_str().unwrap(), &["p.py"], &dir, input);
+        let (jo, jok) = run(node.to_str().unwrap(), &["p.js"], &dir, input);
+        if po != jo || pok != jok {
+            failures.push(format!(
+                "{name}:\n--- Python ({pok})\n{po}\n--- TypeScript ({jok})\n{jo}"
+            ));
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n\n"));
+}
+
+/// esegue la pagina in Node.js con un documento finto: input() riceve le righe di `input`,
+/// l'output è il testo scritto nel riquadro (senza le risposte e senza gli errori)
+const PAGE_HARNESS: &str = r#"
+const fs = require("fs"), vm = require("vm");
+const page = fs.readFileSync(process.argv[2], "utf8");
+const lines = fs.readFileSync(process.argv[3], "utf8").split("\n");
+const code = page.slice(page.indexOf("<script>\n") + 9, page.lastIndexOf("</script>"));
+const spans = [];
+const out = { appendChild: (s) => spans.push(s) };
+const ctx = {
+  document: { getElementById: () => out, createElement: () => ({ className: "", textContent: "" }) },
+  window: { prompt: () => (lines.length > 1 || lines[0] !== "" ? lines.shift() : null) },
+};
+vm.runInNewContext(code, ctx);
+process.stdout.write(spans.filter((s) => !s.className).map((s) => s.textContent).join(""));
+if (spans.some((s) => s.className === "err")) process.exitCode = 1;
+"#;
+
+#[test]
+fn python_to_html_pages_behave_the_same() {
+    let (Some(py), Some(node)) = (
+        lonecode_run::find_working("python3"),
+        lonecode_run::find_working("node"),
+    ) else {
+        return;
+    };
+    let dir = std::env::temp_dir().join(format!("lc_conv_html_{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("h.js"), PAGE_HARNESS).unwrap();
+    let mut failures = Vec::new();
+    for (i, (name, src, input)) in PROGRAMS.iter().enumerate() {
+        let c = convert(src, "py", "html", &Options::default());
+        if c.errors() > 0 {
+            failures.push(format!("{name}: non convertito: {:?}", c.diags));
+            continue;
+        }
+        assert!(c.code.starts_with("<!DOCTYPE html>"), "{name}");
+        let chk = super::verify::compile(&c.code, "html", "p.html", &dir);
+        if !chk.ok {
+            failures.push(format!("{name}: sintassi: {}", chk.output));
+            continue;
+        }
+        std::fs::write(dir.join(format!("p{i}.py")), src).unwrap();
+        std::fs::write(dir.join(format!("p{i}.html")), &c.code).unwrap();
+        std::fs::write(dir.join(format!("in{i}.txt")), input).unwrap();
+        let (po, pok) = run(py.to_str().unwrap(), &[&format!("p{i}.py")], &dir, input);
+        let (jo, jok) = run(
+            node.to_str().unwrap(),
+            &["h.js", &format!("p{i}.html"), &format!("in{i}.txt")],
+            &dir,
+            "",
+        );
+        if po != jo || pok != jok {
+            failures.push(format!(
+                "{name}:\n--- Python ({pok})\n{po}\n--- pagina ({jok})\n{jo}"
+            ));
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(failures.is_empty(), "{}", failures.join("\n\n"));
 }

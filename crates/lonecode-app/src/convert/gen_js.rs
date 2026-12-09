@@ -85,6 +85,151 @@ pub struct Gen<'a> {
     scope_names: Vec<String>,
     /// nomi usati nel ciclo for che si sta generando
     loop_names: Vec<String>,
+    /// TypeScript: lo stesso programma con i tipi dichiarati
+    pub ts: bool,
+}
+
+/// tipo TypeScript di un tipo dedotto (any dove l'analisi non è sicura)
+pub fn ts_ty(t: &Ty) -> String {
+    match t {
+        Ty::Int | Ty::Float => "number".into(),
+        Ty::Str => "string".into(),
+        Ty::Bool => "boolean".into(),
+        Ty::List(e) => match ts_ty(e).as_str() {
+            "any" => "any[]".into(),
+            x => format!("{x}[]"),
+        },
+        Ty::Dict(k, v) => format!("Map<{}, {}>", ts_ty(k), ts_ty(v)),
+        Ty::Obj(c) => c.clone(),
+        _ => "any".into(),
+    }
+}
+
+/// TypeScript (anche in modalità strict): «catch (e)» e le funzioni freccia senza tipi
+/// ricevono «any»; non tocca il testo dentro le stringhe
+fn ts_untyped(s: &str) -> String {
+    let c: Vec<char> = s.chars().collect();
+    let mut out = String::with_capacity(s.len() + 64);
+    let mut i = 0;
+    let mut q: Option<char> = None;
+    while i < c.len() {
+        let ch = c[i];
+        if let Some(qc) = q {
+            out.push(ch);
+            if ch == '\\' && i + 1 < c.len() {
+                out.push(c[i + 1]);
+                i += 2;
+                continue;
+            }
+            if ch == qc {
+                q = None;
+            }
+            i += 1;
+            continue;
+        }
+        if ch == '/' && c.get(i + 1) == Some(&'/') {
+            // commento fino alla fine della riga
+            while i < c.len() && c[i] != '\n' {
+                out.push(c[i]);
+                i += 1;
+            }
+            continue;
+        }
+        if ch == '"' || ch == '\'' || ch == '`' {
+            q = Some(ch);
+            out.push(ch);
+            i += 1;
+            continue;
+        }
+        if ch == '(' {
+            // (a, b) => oppure catch (e)
+            if let Some(j) = c[i..].iter().position(|&x| x == ')').map(|p| p + i) {
+                let inner: String = c[i + 1..j].iter().collect();
+                let after: String = c[j + 1..c.len().min(j + 5)].iter().collect();
+                let before: String = out
+                    .chars()
+                    .rev()
+                    .take(6)
+                    .collect::<Vec<_>>()
+                    .into_iter()
+                    .rev()
+                    .collect();
+                let plain = !inner.trim().is_empty()
+                    && inner.split(',').all(|p| {
+                        let p = p.trim();
+                        !p.is_empty()
+                            && p.chars()
+                                .all(|x| x.is_alphanumeric() || x == '_' || x == '$')
+                            && !p.chars().next().unwrap().is_ascii_digit()
+                    });
+                if plain && (after.starts_with(" =>") || before.ends_with("catch ")) {
+                    let ps: Vec<String> = inner
+                        .split(',')
+                        .map(|p| format!("{}: any", p.trim()))
+                        .collect();
+                    out.push('(');
+                    out.push_str(&ps.join(", "));
+                    out.push(')');
+                    i = j + 1;
+                    continue;
+                }
+            }
+        }
+        out.push(ch);
+        i += 1;
+    }
+    out
+}
+
+/// funzioni di supporto in TypeScript: parametri senza tipo dichiarato → any
+fn ts_helper(code: &str) -> String {
+    let mut out = String::new();
+    for l in code.lines() {
+        let t = l.trim_start();
+        if let Some(rest) = t.strip_prefix("function ") {
+            if let (Some(a), Some(b)) = (rest.find('('), rest.find(')')) {
+                let ps: Vec<String> = rest[a + 1..b]
+                    .split(',')
+                    .map(str::trim)
+                    .filter(|x| !x.is_empty())
+                    .map(|x| match x.split_once('=') {
+                        Some((n, d)) => format!("{}: any = {}", n.trim(), d.trim()),
+                        None => format!("{x}?: any"),
+                    })
+                    .collect();
+                let ind = &l[..l.len() - t.len()];
+                out.push_str(&format!(
+                    "{ind}function {}({}): any{}\n",
+                    &rest[..a],
+                    ps.join(", "),
+                    &rest[b + 1..]
+                ));
+                continue;
+            }
+        }
+        if t.starts_with("class PyError extends Error {") {
+            out.push_str("class PyError extends Error {\n  pyType: string;\n  constructor(type: string, msg: any) { super(String(msg)); this.pyType = type; }\n}\n");
+            break;
+        }
+        let l = l
+            .replace("let __inbuf = \"\";", "let __inbuf: string = \"\";")
+            .replace("const r = [];", "const r: any[] = [];")
+            .replace("(e) =>", "(e: any) =>")
+            .replace("(x, y) =>", "(x: any, y: any) =>")
+            .replace("([k, v]) =>", "([k, v]: any) =>")
+            .replace("([a, b]) =>", "([a, b]: any) =>")
+            .replace("(v) =>", "(v: any) =>")
+            .replace("(y) =>", "(y: any) =>")
+            .replace("(x, i) =>", "(x: any, i: number) =>")
+            .replace("(m, a, b) =>", "(m: any, a: any, b: any) =>")
+            .replace("catch (e)", "catch (e: any)")
+            .replace("globalThis[name]", "(globalThis as any)[name]")
+            .replace("__PARENT[t]", "(__PARENT as any)[t]")
+            .replace(".exec(spec);", ".exec(spec)!;");
+        out.push_str(&l);
+        out.push('\n');
+    }
+    out.trim_end().to_string()
 }
 
 fn camel(s: &str) -> String {
@@ -165,6 +310,7 @@ impl<'a> Gen<'a> {
             cur_exc: None,
             scope_names: Vec::new(),
             loop_names: Vec::new(),
+            ts: false,
         }
     }
     fn line(&mut self, s: impl AsRef<str>) {
@@ -356,7 +502,12 @@ impl<'a> Gen<'a> {
                     .iter()
                     .map(|(a, b)| format!("[{}, {}]", self.expr(a, 0), self.expr(b, 0)))
                     .collect();
-                format!("new Map([{}])", items.join(", "))
+                let targs = match (&e.ty, self.ts) {
+                    (Ty::Dict(k, v), true) => format!("<{}, {}>", ts_ty(k), ts_ty(v)),
+                    (_, true) => "<any, any>".into(),
+                    _ => String::new(),
+                };
+                format!("new Map{targs}([{}])", items.join(", "))
             }
             E::Bin(op, a, b) => self.bin(*op, a, b, line, &e.ty),
             E::Cmp(a, v) => self.cmp(a, v),
@@ -908,6 +1059,7 @@ impl<'a> Gen<'a> {
                     format!("[...{src}]")
                 }
             }
+            "dict" if self.ts => "new Map<any, any>()".into(),
             "dict" => "new Map()".into(),
             "ord" => format!("{}.codePointAt(0)", self.paren(&args[0], a0, 17)),
             "chr" => format!("String.fromCodePoint({a0})"),
@@ -1594,9 +1746,15 @@ impl<'a> Gen<'a> {
         }
         let skip = if class.is_some() { 1 } else { 0 };
         let mut ps = Vec::new();
-        for (p, d, _) in f.params.iter().skip(skip) {
+        for (pi, (p, d, _)) in f.params.iter().enumerate().skip(skip) {
             self.declared.insert(p.clone());
             let id = self.id(p);
+            let id = if self.ts {
+                let t = f.ptys.get(pi).map(ts_ty).unwrap_or_else(|| "any".into());
+                format!("{id}: {t}")
+            } else {
+                id
+            };
             match d {
                 Some(d) => {
                     if matches!(d.k, E::List(_) | E::Dict(_)) {
@@ -1622,7 +1780,16 @@ impl<'a> Gen<'a> {
             None => self.id(&f.name),
         };
         let kw = if class.is_some() { "" } else { "function " };
-        self.line(format!("{kw}{name}({}) {{", ps.join(", ")));
+        let ret = if self.ts && name != "constructor" {
+            match &f.ret {
+                Ty::None => ": void".to_string(),
+                Ty::Unknown | Ty::Mixed => ": any".to_string(),
+                t => format!(": {}", ts_ty(t)),
+            }
+        } else {
+            String::new()
+        };
+        self.line(format!("{kw}{name}({}){ret} {{", ps.join(", ")));
         self.ind += 1;
         self.predeclare(
             &f.body,
@@ -1772,6 +1939,31 @@ impl<'a> Gen<'a> {
         }
         self.ind += 1;
         let prev = self.class.replace(c.name.clone());
+        if self.ts {
+            // TypeScript vuole gli attributi dichiarati nella classe (quelli ereditati no)
+            let mut inherited: Vec<String> = Vec::new();
+            let mut b = c.base.clone();
+            while let Some(x) = b {
+                if let Some(ci) = self.info.classes.get(&x) {
+                    inherited.extend(ci.fields.iter().map(|f| f.0.clone()));
+                    b = ci.base.clone();
+                } else {
+                    break;
+                }
+            }
+            let fields = self
+                .info
+                .classes
+                .get(&c.name)
+                .map(|ci| ci.fields.clone())
+                .unwrap_or_else(|| c.fields.clone());
+            for (f, t) in fields {
+                if !inherited.contains(&f) {
+                    let id = self.id(&f);
+                    self.line(format!("{id}: {};", ts_ty(&t)));
+                }
+            }
+        }
         if c.methods.iter().all(|m| m.name != "__init__")
             && c.base.as_deref().is_some_and(|b| EXC.contains(&b))
         {
@@ -2062,17 +2254,33 @@ impl Gen<'_> {
             add(h, &mut need);
         }
         let mut out = vec!["\"use strict\";".to_string()];
+        if self.ts {
+            // senza i tipi di Node.js installati: le poche cose di Node usate dal programma
+            out.push("declare const require: any, process: any, Buffer: any, module: any;".into());
+        }
         out.extend(self.out.drain(..));
         if !need.is_empty() {
             out.push(String::new());
             out.push("// ---- funzioni di supporto aggiunte da LoneCode: riproducono il comportamento di Python ----".into());
             for n in &need {
-                out.push(helper_code(n).0.to_string());
+                if self.ts {
+                    out.push(ts_helper(helper_code(n).0));
+                } else {
+                    out.push(helper_code(n).0.to_string());
+                }
             }
             out.push("// ---- fine delle funzioni di supporto ----".into());
             out.push(String::new());
         }
-        out.extend(body);
+        if self.ts {
+            let b = ts_untyped(&body.join("\n"));
+            out.extend(b.lines().map(String::from));
+            // anche la parte prima del programma (dichiarazioni, funzioni)
+            let head = ts_untyped(&out[..1].join("\n"));
+            out[0] = head;
+        } else {
+            out.extend(body);
+        }
         let mut text = out.join("\n");
         text.push('\n');
         (text, self.diags, self.changes, need)

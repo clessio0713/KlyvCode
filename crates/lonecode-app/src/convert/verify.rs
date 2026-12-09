@@ -29,10 +29,28 @@ pub fn work_dir() -> Result<PathBuf, String> {
     Ok(d)
 }
 
+/// opzioni di tsc: niente file di configurazione del progetto, JavaScript moderno per Node.js
+pub const TSC_ARGS: &[&str] = &[
+    "--target",
+    "es2022",
+    "--module",
+    "commonjs",
+    "--noEmitOnError",
+    "--pretty",
+    "false",
+];
+
 /// Controlla il codice: sintassi per JavaScript (node --check), compilazione vera per Java (javac).
 pub fn compile(code: &str, to: &str, file_name: &str, dir: &Path) -> Check {
+    // la pagina: si controlla la sintassi del suo programma JavaScript
+    let (code, file_name) = if to == "html" {
+        (super::gen_html::script_of(code), "pagina-script.js")
+    } else {
+        (code.to_string(), file_name)
+    };
+    let to = if to == "html" { "js" } else { to };
     let f = dir.join(file_name);
-    if let Err(e) = std::fs::write(&f, code) {
+    if let Err(e) = std::fs::write(&f, &code) {
         return Check {
             done: false,
             ok: false,
@@ -42,6 +60,14 @@ pub fn compile(code: &str, to: &str, file_name: &str, dir: &Path) -> Check {
     }
     let (prog, args): (&str, Vec<String>) = match to {
         "js" => ("node", vec!["--check".into(), file_name.into()]),
+        "ts" => (
+            "tsc",
+            TSC_ARGS
+                .iter()
+                .map(|x| x.to_string())
+                .chain([file_name.to_string()])
+                .collect(),
+        ),
         "java" => (
             "javac",
             vec![

@@ -538,7 +538,10 @@ impl Procs {
         }
         let path = arg(p, "path")?;
         let file = std::fs::canonicalize(path).map_err(|e| format!("{path}: {e}"))?;
-        let work = p.get("cwd").filter(|v| !v.is_empty()).and_then(|w| std::fs::canonicalize(w).ok());
+        let work = p
+            .get("cwd")
+            .filter(|v| !v.is_empty())
+            .and_then(|w| std::fs::canonicalize(w).ok());
         let d = crate::webrun::detect(&file, work.as_deref());
         let mode = p.get("mode").map(String::as_str).unwrap_or("");
         let port = crate::webrun::free_port()?;
@@ -546,19 +549,30 @@ impl Procs {
         cfg.env.push(("BROWSER".into(), "none".into()));
         let npm = if cfg!(windows) { "npm.cmd" } else { "npm" };
         let root = d.root.to_string_lossy().into_owned();
-        let (label, program, args, url): (String, &str, Vec<String>, String) = match (d.kind, mode) {
+        let (label, program, args, url): (String, &str, Vec<String>, String) = match (d.kind, mode)
+        {
             ("php", _) => {
                 if !d.tool_ok {
                     return Err(d.message);
                 }
                 let addr = format!("127.0.0.1:{port}");
-                (format!("php -S {addr}"), "php", vec!["-S".into(), addr.clone(), "-t".into(), root], format!("http://{addr}/{}", d.entry))
+                (
+                    format!("php -S {addr}"),
+                    "php",
+                    vec!["-S".into(), addr.clone(), "-t".into(), root],
+                    format!("http://{addr}/{}", d.entry),
+                )
             }
             ("npm", "install") => {
                 if !d.tool_ok {
                     return Err(d.message);
                 }
-                ("npm install".into(), npm, vec!["install".into()], String::new())
+                (
+                    "npm install".into(),
+                    npm,
+                    vec!["install".into()],
+                    String::new(),
+                )
             }
             ("npm", _) => {
                 if d.status != "ok" {
@@ -567,31 +581,60 @@ impl Procs {
                 let mut a = vec!["run".to_string(), d.script.clone()];
                 let fw = |n: &str| d.frameworks.iter().any(|f| f.starts_with(n));
                 if fw("Vite") || fw("Svelte") || fw("Angular") || fw("Vue CLI") {
-                    a.extend(["--".into(), "--port".into(), port.to_string(), "--host".into(), "127.0.0.1".into()]);
+                    a.extend([
+                        "--".into(),
+                        "--port".into(),
+                        port.to_string(),
+                        "--host".into(),
+                        "127.0.0.1".into(),
+                    ]);
                     if fw("Vite") || fw("Svelte") {
                         a.push("--strictPort".into());
                     }
                 } else if fw("Next.js") {
-                    a.extend(["--".into(), "-p".into(), port.to_string(), "-H".into(), "127.0.0.1".into()]);
+                    a.extend([
+                        "--".into(),
+                        "-p".into(),
+                        port.to_string(),
+                        "-H".into(),
+                        "127.0.0.1".into(),
+                    ]);
                 }
                 cfg.env.push(("PORT".into(), port.to_string()));
                 cfg.env.push(("HOST".into(), "127.0.0.1".into()));
-                (format!("npm run {}", d.script), npm, a, format!("http://127.0.0.1:{port}/"))
+                (
+                    format!("npm run {}", d.script),
+                    npm,
+                    a,
+                    format!("http://127.0.0.1:{port}/"),
+                )
             }
-            _ => return Err(if d.message.is_empty() { "questo file non si avvia con un server web: usa Esegui come per gli altri programmi".into() } else { d.message }),
+            _ => {
+                return Err(if d.message.is_empty() {
+                    "questo file non si avvia con un server web: usa Esegui come per gli altri programmi".into()
+                } else {
+                    d.message
+                })
+            }
         };
         let args_ref: Vec<&str> = args.iter().map(String::as_str).collect();
         let r = self.start(label, "run", program, &args_ref, &cfg, None)?;
         if d.kind == "php" {
             // l'anteprima si apre solo quando «php -S» accetta connessioni (al massimo 5 secondi)
             let t0 = std::time::Instant::now();
-            while t0.elapsed().as_secs() < 5 && std::net::TcpStream::connect(("127.0.0.1", port)).is_err() {
+            while t0.elapsed().as_secs() < 5
+                && std::net::TcpStream::connect(("127.0.0.1", port)).is_err()
+            {
                 std::thread::sleep(std::time::Duration::from_millis(100));
             }
         }
         let base = r.text.trim_end().trim_end_matches('}');
         Ok(Reply {
-            text: format!("{base},\"url\":{},\"port\":{port},\"web\":{}}}", json_str(&url), crate::webrun::to_json(&d)),
+            text: format!(
+                "{base},\"url\":{},\"port\":{port},\"web\":{}}}",
+                json_str(&url),
+                crate::webrun::to_json(&d)
+            ),
         })
     }
 
@@ -1984,7 +2027,8 @@ mod tests {
         let rest = url.strip_prefix("http://")?;
         let (host, path) = rest.split_once('/').unwrap_or((rest, ""));
         let mut c = std::net::TcpStream::connect(host).ok()?;
-        c.set_read_timeout(Some(std::time::Duration::from_secs(5))).ok()?;
+        c.set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .ok()?;
         write!(c, "GET /{path} HTTP/1.0\r\nHost: {host}\r\n\r\n").ok()?;
         let mut out = String::new();
         c.read_to_string(&mut out).ok()?;
@@ -1998,7 +2042,10 @@ mod tests {
                     return b;
                 }
             }
-            assert!(t0.elapsed().as_secs() < 30, "il server non risponde su {url}");
+            assert!(
+                t0.elapsed().as_secs() < 30,
+                "il server non risponde su {url}"
+            );
             std::thread::sleep(std::time::Duration::from_millis(200));
         }
     }
@@ -2009,12 +2056,27 @@ mod tests {
         let pr = Procs::default();
         let d = temp("web");
         let page = d.join("index.php");
-        fs::write(&page, "<html><body><?php echo 'ciao ' . (2 + 3); ?></body></html>\n").unwrap();
-        assert!(call(&pr, "web_start", &[("path", page.to_str().unwrap())]).is_err(), "serve la conferma");
+        fs::write(
+            &page,
+            "<html><body><?php echo 'ciao ' . (2 + 3); ?></body></html>\n",
+        )
+        .unwrap();
+        assert!(
+            call(&pr, "web_start", &[("path", page.to_str().unwrap())]).is_err(),
+            "serve la conferma"
+        );
         if crate::webrun::detect(&page, None).tool_ok {
-            let j = call(&pr, "web_start", &[("path", page.to_str().unwrap()), ("confirm", "1")]).unwrap();
+            let j = call(
+                &pr,
+                "web_start",
+                &[("path", page.to_str().unwrap()), ("confirm", "1")],
+            )
+            .unwrap();
             let url = j.get("url").unwrap().as_str().unwrap().to_string();
-            assert!(url.starts_with("http://127.0.0.1:") && url.ends_with("/index.php"), "{url}");
+            assert!(
+                url.starts_with("http://127.0.0.1:") && url.ends_with("/index.php"),
+                "{url}"
+            );
             let body = wait_http(&url);
             assert!(body.contains("ciao 5"), "{body}");
             call(&pr, "proc_stop", &[("id", &num(&j, "id").to_string())]).unwrap();
@@ -2024,7 +2086,11 @@ mod tests {
         // progetto Node.js senza dipendenze: npm run start con PORT e HOST
         let n = d.join("nodeapp");
         fs::create_dir_all(&n).unwrap();
-        fs::write(n.join("package.json"), r#"{"name":"prova","scripts":{"start":"node server.js"}}"#).unwrap();
+        fs::write(
+            n.join("package.json"),
+            r#"{"name":"prova","scripts":{"start":"node server.js"}}"#,
+        )
+        .unwrap();
         fs::write(
             n.join("server.js"),
             "require('http').createServer((q,r)=>r.end('node ok')).listen(+process.env.PORT, process.env.HOST, () => console.log('http://' + process.env.HOST + ':' + process.env.PORT + '/'));\n",
@@ -2032,13 +2098,30 @@ mod tests {
         .unwrap();
         let sj = n.join("server.js");
         let det = crate::webrun::detect(&sj, Some(&n));
-        assert_eq!((det.kind, det.status), ("npm", if det.tool_ok { "ok" } else { "no_tool" }));
+        assert_eq!(
+            (det.kind, det.status),
+            ("npm", if det.tool_ok { "ok" } else { "no_tool" })
+        );
         if det.tool_ok {
-            let j = call(&pr, "web_start", &[("path", sj.to_str().unwrap()), ("cwd", n.to_str().unwrap()), ("confirm", "1")]).unwrap();
+            let j = call(
+                &pr,
+                "web_start",
+                &[
+                    ("path", sj.to_str().unwrap()),
+                    ("cwd", n.to_str().unwrap()),
+                    ("confirm", "1"),
+                ],
+            )
+            .unwrap();
             let url = j.get("url").unwrap().as_str().unwrap().to_string();
             let body = wait_http(&url);
             assert!(body.ends_with("node ok"), "{body}");
-            assert_eq!(j.get("web").and_then(|w| w.get("script")).and_then(|s| s.as_str()), Some("start"));
+            assert_eq!(
+                j.get("web")
+                    .and_then(|w| w.get("script"))
+                    .and_then(|s| s.as_str()),
+                Some("start")
+            );
             call(&pr, "proc_stop", &[("id", &num(&j, "id").to_string())]).unwrap();
         }
         let _ = fs::remove_dir_all(&d);
