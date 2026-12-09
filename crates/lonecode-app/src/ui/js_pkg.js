@@ -25,7 +25,7 @@ async function packageDialog() {
   const load = async () => {
     info.textContent = ""; go.disabled = true; c = null;
     try { c = await callJ("pkg_check", {path: t.path, target: target()}); }
-    catch (e) { info.appendChild(el("pre", {textContent: e.message, style: "white-space:pre-wrap;color:var(--err2)"})); where.textContent = ""; return; }
+    catch (e) { info.appendChild(el("pre", {className: "lcmsg", textContent: e.message, style: "white-space:pre-wrap;color:var(--err2)"})); where.textContent = ""; return; }
     if (!name.value) name.value = c.name;
     info.appendChild(el("p", {}, [el("b", {textContent: "Linguaggio: "}), document.createTextNode(c.lang + "   ·   Progetto: " + c.root)]));
     info.appendChild(el("div", {className: "grp", textContent: "Strumenti necessari", style: "margin-top:6px"}));
@@ -60,11 +60,11 @@ async function packageDialog() {
     go.disabled = !c || !c.ready;
     if (s.ok === true) {
       result.appendChild(el("p", {}, [el("b", {textContent: "Programma pronto. "}), document.createTextNode(s.out)]));
-      result.appendChild(el("pre", {textContent: s.report, style: "white-space:pre-wrap"}));
+      result.appendChild(el("pre", {className: "lcmsg", textContent: s.report, style: "white-space:pre-wrap"}));
       result.appendChild(el("button", {className: "btn sm", textContent: "Apri la cartella", onclick: async () => { try { await call("pkg_open"); } catch (e) { showMsg(e.message); } }}));
       toast("Programma creato: " + s.out);
     } else if (s.ok === false) {
-      result.appendChild(el("pre", {textContent: s.error, style: "white-space:pre-wrap;color:var(--err2)"}));
+      result.appendChild(el("pre", {className: "lcmsg", textContent: s.error, style: "white-space:pre-wrap;color:var(--err2)"}));
     }
   };
   const poll = () => { clearTimeout(timer); timer = setTimeout(async () => { if (!alive) return; try { const s = await callJ("pkg_status"); show(s); if (s.running) poll(); } catch (e) { poll(); } }, 700); };

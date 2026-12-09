@@ -336,7 +336,7 @@ async function scSysInfo() {
     a ? "Cartella personale: " + a.home : "",
     d && d.port ? "Server locale: porta " + d.port : ""
   ].filter(Boolean);
-  await dialog("Informazioni sul sistema", [el("pre", {textContent: lines.join("\n")}),
+  await dialog("Informazioni sul sistema", [el("pre", {className: "lcmsg", textContent: lines.join("\n")}),
     el("p", {className: "note", textContent: "Le impostazioni stanno nella cartella di LoneCode (%APPDATA%\\LoneCode su Windows). Nessun dato esce dal computer."})],
     [{label: "Chiudi", cls: "primary", value: true}], {wide: true});
 }

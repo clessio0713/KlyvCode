@@ -25,8 +25,9 @@
   };
   PAIRS["en-US"] = PAIRS.en;
   /* dove si traduce: la cornice e le finestre; mai l'editor, il terminale, l'output, i simboli del codice */
-  const ROOTS = "header,#side,#find,#welcome,#tbar,#rtabs,#ttabs,footer,#tin,#splitbar,#hint,#colbadge,#modal,#toast";
-  const SKIP = "pre,code,textarea,.mono,#code,#tout,#out,.diffv,.crd";
+  /* tutta la finestra; restano fuori solo il codice, il terminale, l'output dei programmi e i testi dei file
+     (classe «nt» = non tradurre, per i contenuti dell'utente) */
+  const SKIP = "pre:not(.lcmsg),code,textarea,script,style,.mono,#code,#tout,#out,.diffv,.crd,.nt,[contenteditable]";
   const EL = (id) => document.getElementById(id);
   const packs = {};   // codice → {exact: Map, pre: [[it, tr]]}
   function pack(code) {
@@ -43,7 +44,16 @@
       exact.set(it, tr);
     }
     pre.sort((a, b) => b[0].length - a[0].length);
-    return (packs[code] = {exact, pre});
+    /* pezzi di frase (almeno due parole): servono per i messaggi composti, per esempio
+       «Il file » + nome + « è stato salvato.»; si sostituiscono dentro il testo, dal più lungo */
+    const frag = [...exact.keys()].filter((k) => /[A-Za-zÀ-ÿ]{2,}[^A-Za-zÀ-ÿ]+[A-Za-zÀ-ÿ]{2,}/.test(k) && k.length >= 6).sort((a, b) => b.length - a.length);
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    /* confine di parola solo dove il pezzo comincia o finisce con una lettera
+       (un pezzo come «): la cartella…» deve valere anche dopo «react») */
+    const L = /^[A-Za-zÀ-ÿ]/, R = /[A-Za-zÀ-ÿ]$/;
+    const alt = frag.map((k) => (L.test(k) ? "(?<![A-Za-zÀ-ÿ])" : "") + esc(k) + (R.test(k) ? "(?![A-Za-zÀ-ÿ])" : ""));
+    const re = frag.length ? new RegExp("(?:" + alt.join("|") + ")", "g") : null;
+    return (packs[code] = {exact, pre, re});
   }
   let cur = "it";
   /* traduzione di un testo italiano dell'interfaccia (uguale se non c'è nel pacchetto) */
@@ -55,6 +65,8 @@
     if (p.exact.has(t)) out = s.replace(t, p.exact.get(t));
     else {
       for (const [a, b] of p.pre) if (t.startsWith(a)) { out = s.replace(a, b); break; }
+      const base = out == null ? s : out;
+      if (p.re && /[A-Za-zÀ-ÿ]/.test(base)) { const r2 = base.replace(p.re, (m) => p.exact.get(m)); if (r2 !== base) out = r2; }
     }
     let r = out == null ? s : out;
     for (const [a, b] of PAIRS[lang] || []) if (r.includes(a)) r = r.split(a).join(b);
@@ -84,7 +96,7 @@
       }
     }
   }
-  function applyAll() { for (const r of document.querySelectorAll(ROOTS)) apply(r); }
+  function applyAll() { apply(document.body); }
   function save(lang) {
     try { localStorage.setItem("lcLang", lang); } catch (e) { }
     try { if (typeof setSetting === "function" && typeof SET === "function" && SET().lang !== lang) setSetting("lang", lang); } catch (e) { }
@@ -120,13 +132,16 @@
     pick(start, true);
     window.LC_LANG.sync();
     /* pannelli, finestre e terminale vengono ridisegnati spesso: si traducono anche i nodi nuovi */
-    let timer = 0;
+    /* si traducono solo le parti cambiate (il terminale e l'editor cambiano spesso e non si toccano) */
+    let timer = 0; const dirty = new Set();
     new MutationObserver((recs) => {
       if (cur === "it") return;
       for (const r of recs) {
         const n = r.target.nodeType === 1 ? r.target : r.target.parentElement;
-        if (n && n.closest && n.closest(ROOTS)) { clearTimeout(timer); timer = setTimeout(applyAll, 30); return; }
+        if (!n || !n.closest || n.closest(SKIP)) continue;
+        dirty.add(n);
       }
+      if (dirty.size && !timer) timer = setTimeout(() => { timer = 0; const l = [...dirty]; dirty.clear(); for (const e of l) if (e.isConnected) apply(e); }, 30);
     }).observe(document.body, {childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["title", "placeholder"]});
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

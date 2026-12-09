@@ -107,7 +107,7 @@ function rProb(b) {
   b.appendChild(el("div", {className: "note", textContent: "Raccoglie: Correttore di LoneCode (mentre scrivi), controllo del compilatore/interprete reale, server dei linguaggi (LSP), errori dell'ultima esecuzione (Esegui) e test falliti. Niente viene modificato da solo."}));
   { const [ci, cl] = chk("Correttore mentre scrivi"); ci.checked = smartOn(); ci.onchange = smartToggle; const ct = curTab(), safe = smartItems(ct).filter((p) => p.fix && p.fix.safe).length;
     b.appendChild(el("div", {className: "row"}, [cl].concat(safe ? [el("button", {className: "btn sm", textContent: "Correggi tutto (" + safe + " sicure)…", title: "Applica insieme le correzioni sicure del Correttore, con anteprima", onclick: smartFixAll})] : []))); }
-  if (PROB.note) b.appendChild(el("pre", {textContent: PROB.note, style: "white-space:pre-wrap;color:var(--muted);font-size:12px"}));
+  if (PROB.note) b.appendChild(el("pre", {className: "lcmsg", textContent: PROB.note, style: "white-space:pre-wrap;color:var(--muted);font-size:12px"}));
   const all = PROB.list.concat(PROB.extra);
   const lvl = (p) => (p.level === "error" ? "error" : p.level === "warning" ? "warning" : "info");
   const srcs = [...new Set(all.map((p) => p.src || "Diagnostica"))];

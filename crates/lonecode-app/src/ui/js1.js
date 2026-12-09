@@ -310,7 +310,7 @@ async function openFile(path, line, opts) {
   if (o.enc === "Latin-1") toast("Il file non è UTF-8: l'ho letto come Latin-1 e lo salvo allo stesso modo.");
   return t;
 }
-function showMsg(msg) { setMsg(msg.split("\n")[0]); return dialog("Messaggio", [el("pre", {textContent: msg})], [{label: "OK", cls: "primary", value: true}], {wide: true}); }
+function showMsg(msg) { setMsg(msg.split("\n")[0]); return dialog("Messaggio", [el("pre", {className: "lcmsg", textContent: msg})], [{label: "OK", cls: "primary", value: true}], {wide: true}); }
 
 function activate(i) {
   const old = curTab();
