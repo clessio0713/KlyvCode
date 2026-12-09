@@ -21,6 +21,35 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 const PAGE: &str = concat!(
     include_str!("ui/head.html"),
+    // pacchetti di lingua dell'interfaccia (testo italiano<TAB>traduzione), letti da js_i18n.js
+    "<script type=\"text/plain\" id=\"lcpack-en\">",
+    include_str!("ui/lang/en.tsv"),
+    "</script>\n",
+    "<script type=\"text/plain\" id=\"lcpack-en-US\">",
+    include_str!("ui/lang/en-US.tsv"),
+    "</script>\n",
+    "<script type=\"text/plain\" id=\"lcpack-es\">",
+    include_str!("ui/lang/es.tsv"),
+    "</script>\n",
+    "<script type=\"text/plain\" id=\"lcpack-fr\">",
+    include_str!("ui/lang/fr.tsv"),
+    "</script>\n",
+    "<script type=\"text/plain\" id=\"lcpack-de\">",
+    include_str!("ui/lang/de.tsv"),
+    "</script>\n",
+    "<script type=\"text/plain\" id=\"lcpack-pt\">",
+    include_str!("ui/lang/pt.tsv"),
+    "</script>\n",
+    "<script type=\"text/plain\" id=\"lcpack-ru\">",
+    include_str!("ui/lang/ru.tsv"),
+    "</script>\n",
+    "<script type=\"text/plain\" id=\"lcpack-zh\">",
+    include_str!("ui/lang/zh.tsv"),
+    "</script>\n",
+    "<script type=\"text/plain\" id=\"lcpack-ja\">",
+    include_str!("ui/lang/ja.tsv"),
+    "</script>\n",
+    "<script>\n",
     include_str!("ui/js1.js"),
     include_str!("ui/js2.js"),
     include_str!("ui/js4.js"),
@@ -746,9 +775,19 @@ mod page_tests {
     /// chiuderebbe a metà e fermerebbe tutta l'interfaccia (va scritto «<\/script>»).
     #[test]
     fn javascript_never_closes_the_script_tag_early() {
-        assert_eq!(PAGE.matches("</script>").count(), 1);
-        let open = PAGE.find("<script").unwrap();
-        let close = PAGE.find("</script>").unwrap();
+        // prima i 9 pacchetti di lingua (<script type="text/plain">), poi l'unico script vero
+        assert_eq!(
+            PAGE.matches("<script type=\"text/plain\" id=\"lcpack-")
+                .count(),
+            9
+        );
+        assert_eq!(PAGE.matches("</script>").count(), 10);
+        let open = PAGE.find("<script>\n").unwrap();
+        assert!(
+            !PAGE[..open].contains("<script>"),
+            "un solo script eseguibile"
+        );
+        let close = open + PAGE[open..].find("</script>").unwrap();
         assert!(
             PAGE.len() - close < 40,
             "</script> deve essere solo alla fine"
@@ -817,6 +856,67 @@ mod page_tests {
         missing.sort();
         missing.dedup();
         assert!(missing.is_empty(), "id mancanti nella pagina: {missing:?}");
+    }
+
+    #[test]
+    fn language_packs_are_complete_and_aligned() {
+        let packs = [
+            ("en", include_str!("ui/lang/en.tsv")),
+            ("en-US", include_str!("ui/lang/en-US.tsv")),
+            ("es", include_str!("ui/lang/es.tsv")),
+            ("fr", include_str!("ui/lang/fr.tsv")),
+            ("de", include_str!("ui/lang/de.tsv")),
+            ("pt", include_str!("ui/lang/pt.tsv")),
+            ("ru", include_str!("ui/lang/ru.tsv")),
+            ("zh", include_str!("ui/lang/zh.tsv")),
+            ("ja", include_str!("ui/lang/ja.tsv")),
+        ];
+        let keys = |t: &str| -> Vec<String> {
+            t.lines()
+                .filter(|l| !l.starts_with('#') && !l.is_empty())
+                .map(|l| l.split('\t').next().unwrap().to_string())
+                .collect()
+        };
+        let base = keys(packs[0].1);
+        assert!(base.len() >= 500);
+        for (code, t) in packs {
+            assert_eq!(
+                keys(t),
+                base,
+                "{code}: stesse righe italiane, nello stesso ordine"
+            );
+            for l in t.lines().filter(|l| !l.starts_with('#') && !l.is_empty()) {
+                let parts: Vec<&str> = l.split('\t').collect();
+                assert_eq!(parts.len(), 2, "{code}: «{l}»");
+                assert!(
+                    !parts[1].trim().is_empty(),
+                    "{code}: traduzione vuota per «{}»",
+                    parts[0]
+                );
+                assert!(!l.contains("</"), "{code}: niente «</» nei pacchetti");
+            }
+            assert!(
+                PAGE.contains(&format!("id=\"lcpack-{code}\"")),
+                "{code} nella pagina"
+            );
+            assert!(
+                include_str!("ui/js_i18n.js").contains(&format!("[\"{code}\", ")),
+                "{code} nell'elenco delle lingue"
+            );
+        }
+        // l'etichetta «Language» e l'elenco non scrivibile stanno prima dei pulsanti della barra
+        let head = include_str!("ui/head.html");
+        let lang = head.find("<select id=\"lang\"").unwrap();
+        assert!(head.contains("<label class=\"langlbl\" for=\"lang\">Language</label>"));
+        for b in [
+            "id=\"pal\"",
+            "id=\"rtog\"",
+            "id=\"run\"",
+            "id=\"save\"",
+            "id=\"quit\"",
+        ] {
+            assert!(lang < head.find(b).unwrap(), "Language prima di {b}");
+        }
     }
 
     #[test]

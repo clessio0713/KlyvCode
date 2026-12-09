@@ -1,0 +1,521 @@
+# LoneCode language pack: Français (fr)
+# riga: testo italiano<TAB>traduzione; «^» davanti = vale anche come inizio di un testo più lungo
+Comandi	Commandes
+Pannello	Panneau
+▶ Esegui	▶ Exécuter
+Salva	Enregistrer
+Esci	Quitter
+Tutti i comandi	Toutes les commandes
+Apri un file	Ouvrir un fichier
+Esegui	Exécuter
+Vai	Aller
++ Nuovo file	+ Nouveau fichier
++ Cartella	+ Dossier
+Rinomina	Renommer
+Pulisci codice	Effacer le code
+Apri file…	Ouvrir un fichier…
+Cerca	Rechercher
+Sostituisci con	Remplacer par
+Sostituisci	Remplacer
+Sostituisci tutto	Tout remplacer
+Maiuscole	Respecter la casse
+Parola intera	Mot entier
+Invia	Envoyer
+Scrivi qui e premi Invio: il testo va al programma in esecuzione	Tapez ici et appuyez sur Entrée : le texte va au programme en cours d'exécution
+Nessun file aperto.	Aucun fichier ouvert.
+Cartella di lavoro	Dossier de travail
+Workspace (altre cartelle)	Espace de travail (autres dossiers)
+File aperti	Fichiers ouverts
+Nessun file	Aucun fichier
+File recenti	Fichiers récents
+Cartelle recenti	Dossiers récents
+connesso	connecté
+Sicurezza	Sécurité
+Confronta	Comparer
+Catalogo	Catalogue
+Funzioni	Fonctions
+Cronologia	Historique
+Problemi	Problèmes
+Attività	Activité
+Anteprima	Aperçu
+Laboratorio	Laboratoire
+Flusso	Flux
+Estensioni	Extensions
+Pulisci output	Effacer la sortie
+Nascondi	Masquer
++ Terminale	+ Terminal
+↻ Riesegui	↻ Relancer
+Fine input (Ctrl+D)	Fin de l'entrée (Ctrl+D)
+Modifica a colonna — Esc per uscire	Édition en colonne — Échap pour quitter
+Vista divisa:	Vue partagée :
+Scegli uno strumento e premi il pulsante.	Choisissez un outil et appuyez sur le bouton.
+Tutti i comandi (Ctrl+Maiusc+P)	Toutes les commandes (Ctrl+Maj+P)
+Pannello laterale: funzioni, cronologia, test, attività, debug	Panneau latéral : fonctions, historique, tests, activité, débogage
+Salva ed esegue il file aperto (F5)	Enregistre et exécute le fichier ouvert (F5)
+Modalità di utilizzo: clic per cambiare	Mode d'utilisation : cliquez pour changer
+Versione installata	Version installée
+Apre questa cartella come cartella di lavoro	Ouvre ce dossier comme dossier de travail
+Crea un nuovo file scegliendo il linguaggio	Crée un nouveau fichier en choisissant le langage
+Crea una nuova cartella	Crée un nouveau dossier
+Cambia il nome del file aperto	Change le nom du fichier ouvert
+Svuota il contenuto dell'editor (si può annullare)	Vide le contenu de l'éditeur (annulable)
+Scegli un file da aprire (Ctrl+O)	Choisissez un fichier à ouvrir (Ctrl+O)
+Codifica con cui verrà salvato il file	Encodage utilisé pour enregistrer le fichier
+Fine riga con cui verrà salvato il file	Fin de ligne utilisée pour enregistrer le fichier
+Ramo Git: apri CodeFlow	Branche Git : ouvrir CodeFlow
+File: Salva	Fichier : Enregistrer
+File: Salva con nome…	Fichier : Enregistrer sous…
+File: Salva tutto	Fichier : Tout enregistrer
+File: Apri…	Fichier : Ouvrir…
+File: Nuovo file…	Fichier : Nouveau fichier…
+File: Nuova cartella…	Fichier : Nouveau dossier…
+File: Rinomina	Fichier : Renommer
+File: Pulisci codice (svuota l'editor)	Fichier : Effacer le code (vider l'éditeur)
+File: Chiudi scheda	Fichier : Fermer l'onglet
+Esegui il file aperto	Exécuter le fichier ouvert
+Esegui di nuovo l'ultimo file	Réexécuter le dernier fichier
+Esegui: configurazione (argomenti, cartella, variabili)…	Exécuter : configuration (arguments, dossier, variables)…
+Esegui: cronologia delle esecuzioni	Exécuter : historique des exécutions
+Linguaggio: cambia per questa scheda…	Langage : changer pour cet onglet…
+Terminale: nuovo	Terminal : nouveau
+Terminale: mostra/nascondi	Terminal : afficher/masquer
+Ferma il programma in esecuzione	Arrêter le programme en cours d'exécution
+Modifica: Cerca	Édition : Rechercher
+Modifica: Sostituisci	Édition : Remplacer
+Modifica: Trova successivo	Édition : Rechercher le suivant
+Modifica: Trova precedente	Édition : Rechercher le précédent
+Vai alla riga…	Aller à la ligne…
+Modifica: Commenta/decommenta righe	Édition : Commenter/décommenter les lignes
+Modifica: Duplica riga	Édition : Dupliquer la ligne
+Modifica: Elimina riga	Édition : Supprimer la ligne
+Modifica: Sposta riga su	Édition : Déplacer la ligne vers le haut
+Modifica: Sposta riga giù	Édition : Déplacer la ligne vers le bas
+Modifica: Inserisci in colonna…	Édition : Insérer en colonne…
+Modifica: Aumenta rientro	Édition : Augmenter le retrait
+Modifica: Riduci rientro	Édition : Diminuer le retrait
+Modifica: Suggerimenti	Édition : Suggestions
+Debug: breakpoint sulla riga corrente	Débogage : point d'arrêt sur la ligne courante
+Debug: condizione del breakpoint sulla riga corrente…	Débogage : condition du point d'arrêt sur la ligne courante…
+Debug: avvia (Python, JavaScript, C, C++, Rust)	Débogage : démarrer (Python, JavaScript, C, C++, Rust)
+Vista: pannello laterale	Affichage : panneau latéral
+Vista: elenco funzioni	Affichage : liste des fonctions
+Vista: cronologia del file	Affichage : historique du fichier
+Vista: attività	Affichage : activité
+Vista: estensioni	Affichage : extensions
+Strumenti: Sicurezza	Outils : Sécurité
+Strumenti: Cerca nei file	Outils : Rechercher dans les fichiers
+Strumenti: Confronta	Outils : Comparer
+Strumenti: CodeFlow (codice, versioni, Git e repository)	Outils : CodeFlow (code, versions, Git et dépôts)
+CodeFlow: versioni del file aperto (confronta, ripristina)	CodeFlow : versions du fichier ouvert (comparer, restaurer)
+CodeFlow: attività del progetto	CodeFlow : activité du projet
+CodeFlow: modifiche messe da parte (stash)	CodeFlow : modifications mises de côté (stash)
+Strumenti: Snapshot	Outils : Snapshot
+Strumenti: Catalogo linguaggi	Outils : Catalogue des langages
+Aggiornamenti di LoneCode…	Mises à jour de LoneCode…
+Esegui: compila (Debug) — C, C++, Rust, Go	Exécuter : compiler (Debug) — C, C++, Rust, Go
+Esegui: compila (Release) — C, C++, Rust, Go	Exécuter : compiler (Release) — C, C++, Rust, Go
+Vista: anteprima HTML (si aggiorna mentre scrivi)	Affichage : aperçu HTML (se met à jour pendant la saisie)
+Debug: aggiungi espressione da osservare (Watch)…	Débogage : ajouter une expression à surveiller (Watch)…
+Vai al problema successivo nel file	Aller au problème suivant du fichier
+Vai al problema precedente nel file	Aller au problème précédent du fichier
+Modifica: selezione multipla — aggiungi la prossima occorrenza	Édition : sélection multiple — ajouter l'occurrence suivante
+Modifica: selezione multipla — tutte le occorrenze	Édition : sélection multiple — toutes les occurrences
+Modifica: annulla	Édition : annuler
+Modifica: ripeti	Édition : rétablir
+Modalità di utilizzo (Developer / Education / Beginner)…	Mode d'utilisation (Developer / Education / Beginner)…
+Aiuto: Primi passi (guida per chi inizia)	Aide : Premiers pas (guide pour débutants)
+Aiuto: esempi commentati…	Aide : exemples commentés…
+Laboratorio: esercizi con verifica automatica	Laboratoire : exercices avec vérification automatique
+Laboratorio: apri raccolta di esercizi…	Laboratoire : ouvrir une collection d'exercices…
+Laboratorio: nuova raccolta (docente)…	Laboratoire : nouvelle collection (enseignant)…
+Strumenti per sviluppatori…	Outils pour développeurs…
+Strumenti: calcolatrice	Outils : calculatrice
+Strumenti: convertitore di unità	Outils : convertisseur d'unités
+Strumenti: JSON (controlla, formatta, CSV)	Outils : JSON (vérifier, formater, CSV)
+Strumenti: XML (controlla, formatta)	Outils : XML (vérifier, formater)
+Strumenti: SQL (formatta)	Outils : SQL (formater)
+Strumenti: Base64, URL, HTML, hash, UUID, maiuscole/minuscole	Outils : Base64, URL, HTML, hash, UUID, majuscules/minuscules
+Strumenti: generatore di classi/strutture	Outils : générateur de classes/structures
+Aiuto: riferimenti rapidi (Python, JS, C, Rust, Git, SQL, regex)	Aide : références rapides (Python, JS, C, Rust, Git, SQL, regex)
+Progetto: dipendenze (elenco, installa, aggiorna, aggiungi)…	Projet : dépendances (liste, installer, mettre à jour, ajouter)…
+Esegui con il profiler (Python, cProfile)…	Exécuter avec le profileur (Python, cProfile)…
+Vai al file… (per nome, nel progetto)	Aller au fichier… (par nom, dans le projet)
+Vai al simbolo nel file…	Aller au symbole dans le fichier…
+Vai al simbolo nei file aperti…	Aller au symbole dans les fichiers ouverts…
+Cerca: sostituisci nei file trovati…	Rechercher : remplacer dans les fichiers trouvés…
+Righe: ordina A→Z (selezione o tutto il file)	Lignes : trier A→Z (sélection ou tout le fichier)
+Righe: ordina Z→A	Lignes : trier Z→A
+Righe: rimuovi le righe doppie	Lignes : supprimer les lignes en double
+Righe: rimuovi le righe vuote	Lignes : supprimer les lignes vides
+Righe: togli gli spazi a fine riga	Lignes : supprimer les espaces en fin de ligne
+Righe: unisci le righe selezionate	Lignes : joindre les lignes sélectionnées
+Testo: MAIUSCOLE	Texte : MAJUSCULES
+Testo: minuscole	Texte : minuscules
+Testo: Iniziali Maiuscole	Texte : Initiales En Majuscule
+Segnalibro: metti/togli sulla riga	Signet : poser/retirer sur la ligne
+Segnalibro: successivo	Signet : suivant
+Segnalibro: precedente	Signet : précédent
+Segnalibro: elenco…	Signet : liste…
+Segnalibro: togli tutti	Signet : tout retirer
+Modifica: mostra i parametri della funzione (cursore dentro le parentesi)	Édition : afficher les paramètres de la fonction (curseur entre les parenthèses)
+Esegui: crea programma da distribuire (Release)…	Exécuter : créer un programme à distribuer (Release)…
+Progetto: nuovo…	Projet : nouveau…
+Vista: ingrandisci testo (Ctrl++ o Ctrl+rotellina)	Affichage : agrandir le texte (Ctrl++ ou Ctrl+molette)
+Vista: riduci testo (Ctrl+-)	Affichage : réduire le texte (Ctrl+-)
+Vista: dimensione testo predefinita (Ctrl+0)	Affichage : taille de texte par défaut (Ctrl+0)
+Vista: mostra/nascondi spazi, tabulazioni e a capo	Affichage : afficher/masquer espaces, tabulations et retours à la ligne
+Modifica: formatta documento	Édition : formater le document
+File: fine riga (LF / CRLF / CR)…	Fichier : fin de ligne (LF / CRLF / CR)…
+File: codifica (UTF-8, UTF-16, Latin-1…)…	Fichier : encodage (UTF-8, UTF-16, Latin-1…)…
+Aiuto: diagnostica interna di LoneCode	Aide : diagnostic interne de LoneCode
+CodeFlow: Converti codice…	CodeFlow : Convertir le code…
+CodeFlow: Clona repository…	CodeFlow : Cloner un dépôt…
+CodeFlow: Repository recenti…	CodeFlow : Dépôts récents…
+CodeFlow: Apri repository locale…	CodeFlow : Ouvrir un dépôt local…
+Compilatori e interpreti (rileva / installa)	Compilateurs et interpréteurs (détecter / installer)
+Installa compilatori… (scegli i linguaggi)	Installer des compilateurs… (choisissez les langages)
+Vista: cambia tema…	Affichage : changer de thème…
+Vista: pannello Debug	Affichage : panneau Débogage
+Catalogo linguaggi: scheda del linguaggio del file aperto	Catalogue des langages : fiche du langage du fichier ouvert
+Workspace: salva lo stato ora	Espace de travail : enregistrer l'état maintenant
+Centro Impostazioni…	Centre des paramètres…
+Palette dei comandi	Palette de commandes
+Codice: ripiega il blocco	Code : replier le bloc
+Codice: espandi il blocco	Code : déplier le bloc
+Codice: ripiega tutto	Code : tout replier
+Codice: espandi tutto	Code : tout déplier
+Vista: dividi/chiudi la vista divisa	Affichage : partager/fermer la vue partagée
+Vista: apri nell'editor principale il file della vista divisa	Affichage : ouvrir dans l'éditeur principal le fichier de la vue partagée
+Vista: mostra/nascondi la minimappa	Affichage : afficher/masquer la minicarte
+Modifica: incolla dalla cronologia degli appunti…	Édition : coller depuis l'historique du presse-papiers…
+Formatta la selezione (server dei linguaggi)	Formater la sélection (serveur de langage)
+Macro: registra	Macro : enregistrer
+Macro: ferma la registrazione	Macro : arrêter l'enregistrement
+Macro: riproduci l'ultima	Macro : rejouer la dernière
+Macro: gestisci/salvate…	Macro : gérer/enregistrées…
+Modifica: modalità colonna (Alt+Maiusc+frecce, Alt+trascina)	Édition : mode colonne (Alt+Maj+flèches, Alt+glisser)
+Vai alla definizione	Aller à la définition
+Vai all'implementazione	Aller à l'implémentation
+Cerca simbolo nel progetto…	Rechercher un symbole dans le projet…
+Gerarchia del tipo (classi base e derivate)	Hiérarchie des types (classes de base et dérivées)
+Gerarchia delle chiamate (server dei linguaggi)	Hiérarchie des appels (serveur de langage)
+Vista: mostra/nascondi il percorso nel codice (breadcrumbs)	Affichage : afficher/masquer le chemin dans le code (fil d'Ariane)
+Inserisci modello di codice…	Insérer un modèle de code…
+Modelli di codice (live templates)…	Modèles de code (live templates)…
+Formatta al salvataggio: accendi/spegni	Formater à l'enregistrement : activer/désactiver
+Debug: cambia il valore di una variabile…	Débogage : changer la valeur d'une variable…
+Vai alla dichiarazione	Aller à la déclaration
+Vai: posizione precedente	Aller : position précédente
+Vai: posizione successiva	Aller : position suivante
+Informazioni sul simbolo (server dei linguaggi)	Informations sur le symbole (serveur de langage)
+Server dei linguaggi: ferma tutti	Serveurs de langage : tout arrêter
+Trova tutti i riferimenti	Rechercher toutes les références
+Rinomina simbolo…	Renommer le symbole…
+Correzioni rapide…	Corrections rapides…
+Azioni del server dei linguaggi (LSP)…	Actions du serveur de langage (LSP)…
+Organizza gli import con il server dei linguaggi (LSP)	Organiser les imports avec le serveur de langage (LSP)
+Server dei linguaggi (LSP): elenco, stato e installazione…	Serveurs de langage (LSP) : liste, état et installation…
+Correttore: controlla il file aperto	Correcteur : vérifier le fichier ouvert
+Correttore: correggi tutto (correzioni sicure)…	Correcteur : tout corriger (corrections sûres)…
+Correttore mentre scrivi: accendi/spegni	Correcteur pendant la saisie : activer/désactiver
+Debugger visuale: passo passo avanti e indietro (Python)…	Débogueur visuel : pas à pas en avant et en arrière (Python)…
+Diagramma di flusso del file	Organigramme du fichier
+Controlla il file (diagnostica)	Vérifier le fichier (diagnostic)
+Vista: problemi	Affichage : problèmes
+Vista: Test Explorer	Affichage : Test Explorer
+Test: cerca ed esegui	Tests : rechercher et exécuter
+Workspace: aggiungi cartella…	Espace de travail : ajouter un dossier…
+Workspace: togli cartella…	Espace de travail : retirer un dossier…
+Progetto: impostazioni…	Projet : paramètres…
+Profilo: nuovo da modello…	Profil : nouveau à partir d'un modèle…
+Schede: riapri l'ultima chiusa	Onglets : rouvrir le dernier fermé
+Schede: chiudi tutte	Onglets : tout fermer
+Schede: chiudi le altre	Onglets : fermer les autres
+Aiuto: scorciatoie e limiti noti	Aide : raccourcis et limites connues
+Aiuto: manuale di LoneCode	Aide : manuel de LoneCode
+Documentazione: documenta la funzione sotto il cursore	Documentation : documenter la fonction sous le curseur
+Documentazione: genera la documentazione del progetto…	Documentation : générer la documentation du projet…
+Documentazione: crea README.md del progetto	Documentation : créer le README.md du projet
+Chiudi	Fermer
+Annulla	Annuler
+OK	OK
+Applica	Appliquer
+Crea	Créer
+Non salvare	Ne pas enregistrer
+Sovrascrivi	Écraser
+Apri	Ouvrir
+Aggiungi	Ajouter
+Ho capito	J'ai compris
+Rimuovi	Retirer
+Salva ed esegui	Enregistrer et exécuter
+Avvia un'altra istanza	Lancer une autre instance
+Ferma e riavvia	Arrêter et redémarrer
+Avvia	Lancer
+Ripristina	Restaurer
+Elimina	Supprimer
+Cambia	Changer
+Togli	Retirer
+Più tardi	Plus tard
+Recupera	Récupérer
+Scarta	Abandonner
+Svuota	Vider
+Vai alla riga	Aller à la ligne
+Mostra le differenze	Afficher les différences
+Conferma ed esegui	Confirmer et exécuter
+Snapshot	Snapshot
+Sì	Oui
+No	Non
+Scrivi un comando…	Tapez une commande…
+Salvare prima di eseguire?	Enregistrer avant d'exécuter ?
+Eseguire il file?	Exécuter le fichier ?
+Già in esecuzione	Déjà en cours d'exécution
+Converti il tuo codice	Convertissez votre code
+Maiusc	Maj
+AREA 1 · Editor centrale	ZONE 1 · Éditeur central
+La grande area dove scrivi il codice	La grande zone où vous écrivez le code
+AREA 2 · Pannello inferiore	ZONE 2 · Panneau inférieur
+Sicurezza, Cerca, Confronta, CodeFlow, Snapshot, Catalogo	Sécurité, Rechercher, Comparer, CodeFlow, Snapshot, Catalogue
+AREA 3 · Sidebar sinistra	ZONE 3 · Barre latérale gauche
+Cartella, file nuovi, file aperti, cartelle recenti	Dossier, nouveaux fichiers, fichiers ouverts, dossiers récents
+AREA 4 · Pannello destro	ZONE 4 · Panneau droit
+Funzioni, Cronologia, Problemi, Test, Debug…	Fonctions, Historique, Problèmes, Tests, Débogage…
+Predefinito (Cascadia Code / Consolas)	Par défaut (Cascadia Code / Consolas)
+^Scegli il colore di	Choisissez la couleur de
+^Codice HEX di	Code HEX de
+Torna al colore originale di questa area	Revenir à la couleur d'origine de cette zone
+RIPRISTINA TUTTI I COLORI	RESTAURER TOUTES LES COULEURS
+Cambia colori — le quattro aree	Changer les couleurs — les quatre zones
+«Annulla» riporta l'interfaccia ai colori di prima.	« Annuler » remet l'interface aux couleurs précédentes.
+Colori delle quattro aree applicati e salvati.	Couleurs des quatre zones appliquées et enregistrées.
+Cerca un comando o una combinazione…	Rechercher une commande ou une combinaison…
+Ripristina la scorciatoia originale	Restaurer le raccourci d'origine
+^La combinazione originale «	La combinaison d'origine «
+Nessun comando trovato.	Aucune commande trouvée.
+Ripristina tutte le predefinite	Tout restaurer par défaut
+Ripristinare le scorciatoie?	Restaurer les raccourcis ?
+^Tutte le combinazioni del profilo «	Toutes les combinaisons du profil «
+Scorciatoie ripristinate.	Raccourcis restaurés.
+Cerca e cambia	Rechercher et modifier
+Ripristino	Restauration
+^Vale per il profilo attivo: «	S'applique au profil actif : «
+Controllo in corso: contatto la repository GitHub ufficiale…	Vérification : contact avec le dépôt GitHub officiel…
+^Controllo non riuscito:	Échec de la vérification :
+^Nuova versione disponibile: v.	Nouvelle version disponible : v.
+Aggiornamento disponibile	Mise à jour disponible
+^Versione installata:	Version installée :
+^Nuova versione:	Nouvelle version :
+Sì, aggiorna	Oui, mettre à jour
+^LoneCode è aggiornato (v.	LoneCode est à jour (v.
+Nessun aggiornamento	Aucune mise à jour
+Questa è già l'ultima versione pubblicata nella repository ufficiale.	C'est déjà la dernière version publiée dans le dépôt officiel.
+^Stato del controllo:	État de la vérification :
+Controllo non riuscito	Échec de la vérification
+Non riesco a contattare la repository.	Impossible de contacter le dépôt.
+Il controllo usa la repository GitHub configurata. Puoi impostarla in «Repository e opzioni».	La vérification utilise le dépôt GitHub configuré. Vous pouvez le définir dans « Dépôt et options ».
+Apri le opzioni di aggiornamento…	Ouvrir les options de mise à jour…
+Nessuna bozza di recupero: non ci sono modifiche non salvate in sospeso.	Aucun brouillon de récupération : aucune modification non enregistrée en attente.
+Bozze di recupero	Brouillons de récupération
+Elimina tutte le bozze	Supprimer tous les brouillons
+Eliminare le bozze?	Supprimer les brouillons ?
+Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati.	Les modifications non enregistrées en attente seront perdues. Les fichiers sur le disque ne sont pas touchés.
+Bozze eliminate.	Brouillons supprimés.
+Impostazioni esportate in «lonecode-impostazioni.json».	Paramètres exportés dans « lonecode-impostazioni.json ».
+Il file non contiene impostazioni di LoneCode.	Le fichier ne contient pas de paramètres LoneCode.
+Impostazioni importate dal file.	Paramètres importés depuis le fichier.
+^Importazione non riuscita:	Échec de l'importation :
+Ripristinare tutte le impostazioni?	Restaurer tous les paramètres ?
+Impostazioni predefinite ripristinate. I tuoi file non sono stati toccati.	Paramètres par défaut restaurés. Vos fichiers n'ont pas été touchés.
+^Versione del programma:	Version du programme :
+^Sistema:	Système :
+^Browser:	Navigateur :
+^Account:	Compte :
+Account: non rilevabile	Compte : non détectable
+^Cartella personale:	Dossier personnel :
+^Server locale: porta	Serveur local : port
+Informazioni sul sistema	Informations système
+Cerca un'impostazione (colori, font, lingua…)	Rechercher un paramètre (couleurs, police, langue…)
+Cerca un'impostazione	Rechercher un paramètre
+Generali	Général
+Avvio, sessione, salvataggio automatico e modalità di utilizzo	Démarrage, session, enregistrement automatique et mode d'utilisation
+Profilo e modalità	Profil et mode
+Profilo attivo	Profil actif
+Ogni profilo ha impostazioni e scorciatoie separate	Chaque profil a ses propres paramètres et raccourcis
+Profilo	Profil
+Nuovo	Nouveau
+Nuovo profilo	Nouveau profil
+Nome	Nom
+Da modello…	À partir d'un modèle…
+Il profilo raccoglie tutte le preferenze	Le profil regroupe toutes les préférences
+Modalità di utilizzo	Mode d'utilisation
+Developer: tutto · Education: più spiegazioni · Beginner: interfaccia semplice	Developer : tout · Education : plus d'explications · Beginner : interface simple
+Avvio e sessione	Démarrage et session
+Riapri le schede della sessione precedente	Rouvrir les onglets de la session précédente
+All'avvio tornano i file che avevi aperto	Au démarrage, les fichiers ouverts reviennent
+Riapri l'ultima cartella di lavoro	Rouvrir le dernier dossier de travail
+All'avvio torna la cartella usata l'ultima volta	Au démarrage, le dossier utilisé la dernière fois revient
+Mostra la schermata iniziale	Afficher l'écran d'accueil
+Quando non c'è nessun file aperto, mostra il logo e le scorciatoie	Quand aucun fichier n'est ouvert, affiche le logo et les raccourcis
+Cartella di lavoro predefinita	Dossier de travail par défaut
+Vuoto = cartella personale	Vide = dossier personnel
+Salvataggio automatico	Enregistrement automatique
+Spento (si salva con Ctrl+S)	Désactivé (enregistrer avec Ctrl+S)
+Dopo alcuni secondi senza modifiche	Après quelques secondes sans modification
+Quando passi a un'altra finestra	Quand vous passez à une autre fenêtre
+Non sovrascrive mai un file cambiato da un altro programma	N'écrase jamais un fichier modifié par un autre programme
+Secondi senza modifiche	Secondes sans modification
+Attesa prima del salvataggio automatico	Attente avant l'enregistrement automatique
+Salva una copia delle modifiche non ancora salvate, per recuperarle dopo una chiusura imprevista	Garde une copie des modifications non enregistrées, pour les récupérer après une fermeture inattendue
+Chiusura dei file	Fermeture des fichiers
+Chiedi conferma prima di chiudere un file non salvato	Demander confirmation avant de fermer un fichier non enregistré
+Se spento, il file viene salvato automaticamente prima di chiudersi	Si désactivé, le fichier est enregistré automatiquement avant de se fermer
+Lingua	Langue
+Lingua dell'interfaccia, mantenuta dopo ogni riavvio	Langue de l'interface, conservée après chaque redémarrage
+^Lingua dell'interfaccia:	Langue de l'interface :
+Lingua dell'interfaccia	Langue de l'interface
+La scelta si applica subito e resta salvata dopo la chiusura	Le choix s'applique immédiatement et reste enregistré après la fermeture
+Lingue disponibili	Langues disponibles
+Le traduzioni già presenti sono mantenute	Les traductions existantes sont conservées
+Aspetto e colori	Apparence et couleurs
+Tema, colori delle quattro aree e densità dell'interfaccia	Thème, couleurs des quatre zones et densité de l'interface
+Colori delle quattro aree	Couleurs des quatre zones
+Colori dell'interfaccia	Couleurs de l'interface
+CAMBIA COLORI	CHANGER LES COULEURS
+Colori attuali	Couleurs actuelles
+Colore dell'accento	Couleur d'accent
+Tema e accento	Thème et accent
+Tema	Thème
+Varianti dello stesso design; i colori delle aree restano quelli scelti	Variantes du même design ; les couleurs des zones restent celles choisies
+Predefinito	Par défaut
+Pulsanti principali, schede attive, cursore	Boutons principaux, onglets actifs, curseur
+Dimensione delle icone	Taille des icônes
+Normale	Normale
+Piccole	Petites
+Grandi	Grandes
+Icone di barra e pulsanti	Icônes de barre et de boutons
+Densità dell'interfaccia	Densité de l'interface
+Compatta	Compacte
+Comoda	Confortable
+Spaziature di sidebar, pannelli e strumenti	Espacements de la barre latérale, des panneaux et des outils
+Animazioni	Animations
+Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento	Transitions et ouvertures animées ; désactivées, l'interface reste identique mais sans mouvement
+Editor	Éditeur
+Testo, righe, minimappa, rientro, sintassi e salvataggio	Texte, lignes, minicarte, retrait, syntaxe et enregistrement
+Testo	Texte
+Dimensione del carattere	Taille de la police
+In pixel, da 8 a 32	En pixels, de 8 à 32
+Tipo di carattere	Police
+Carattere a spaziatura fissa dell'editor e della vista divisa	Police à chasse fixe de l'éditeur et de la vue partagée
+Dimensione dei tab	Taille des tabulations
+Numero di spazi di una tabulazione	Nombre d'espaces d'une tabulation
+Visualizzazione	Affichage
+Numeri di riga	Numéros de ligne
+Evidenzia la riga corrente	Surligner la ligne courante
+Minimappa	Minicarte
+La forma del file a destra dell'editor	La forme du fichier à droite de l'éditeur
+Mostra spazi, tabulazioni e a capo	Afficher espaces, tabulations et retours à la ligne
+Spazi (·), tabulazioni (→), a capo (↵)	Espaces (·), tabulations (→), retours à la ligne (↵)
+Evidenziazione della sintassi	Coloration syntaxique
+Colori per parole chiave, stringhe, numeri, funzioni	Couleurs pour mots-clés, chaînes, nombres, fonctions
+Percorso nel codice	Chemin dans le code
+Progetto › file › classe › metodo sopra l'editor	Projet › fichier › classe › méthode au-dessus de l'éditeur
+Scrittura	Saisie
+Rientro automatico	Retrait automatique
+Chiudi da solo parentesi e virgolette	Fermer automatiquement parenthèses et guillemets
+Suggerimenti mentre scrivi	Suggestions pendant la saisie
+Ctrl+Spazio per richiamarli	Ctrl+Espace pour les afficher
+Evidenzia le altre occorrenze della parola	Surligner les autres occurrences du mot
+Evidenzia la parentesi corrispondente	Surligner la parenthèse correspondante
+Modelli di codice	Modèles de code
+Abbreviazione + Tab	Abréviation + Tab
+Formatta al salvataggio	Formater à l'enregistrement
+Usa il formatter reale del linguaggio, se installato	Utilise le vrai formateur du langage, s'il est installé
+Solo questi tipi di file	Seulement ces types de fichiers
+Vuoto = tutti quelli con un formatter	Vide = tous ceux qui ont un formateur
+Apri l'elenco…	Ouvrir la liste…
+Esecuzione e linguaggi	Exécution et langages
+Timeout, linguaggio predefinito, compilatori e configurazioni di avvio	Délai, langage par défaut, compilateurs et configurations de lancement
+C++	C++
+Esecuzione	Exécution
+Tempo massimo di esecuzione	Durée maximale d'exécution
+Secondi per «Esegui» e i test; 0 = nessun limite	Secondes pour « Exécuter » et les tests ; 0 = aucune limite
+Linguaggio predefinito	Langage par défaut
+Usato quando crei un nuovo file	Utilisé quand vous créez un nouveau fichier
+Configurazione del file aperto	Configuration du fichier ouvert
+Argomenti, cartella e variabili…	Arguments, dossier et variables…
+Resta salvata nel progetto	Reste enregistrée dans le projet
+Cronologia delle esecuzioni	Historique des exécutions
+Apri…	Ouvrir…
+Compilatori e interpreti	Compilateurs et interpréteurs
+Rilevati sul computer	Détectés sur l'ordinateur
+Compilatori e interpreti…	Compilateurs et interpréteurs…
+Installa…	Installer…
+LoneCode non installa nulla da solo: chiede sempre conferma	LoneCode n'installe jamais rien tout seul : il demande toujours confirmation
+Catalogo linguaggi	Catalogue des langages
+Apri il Catalogo	Ouvrir le Catalogue
+Quali strumenti sono presenti e come si esegue ogni linguaggio	Quels outils sont présents et comment chaque langage est exécuté
+Terminale	Terminal
+Aspetto dell'output e pulizia	Aspect de la sortie et nettoyage
+Output del terminale svuotato.	Sortie du terminal vidée.
+Aspetto	Aspect
+Carattere del terminale	Police du terminal
+Stesso elenco dell'editor oppure predefinito	Même liste que l'éditeur, ou par défaut
+Dimensione del testo	Taille du texte
+In pixel	En pixels
+Uso	Utilisation
+Svuota l'output adesso	Vider la sortie maintenant
+Non ferma il programma in esecuzione	N'arrête pas le programme en cours d'exécution
+Backup e sicurezza	Sauvegarde et sécurité
+Bozze di recupero, versioni precedenti e conferme	Brouillons de récupération, versions précédentes et confirmations
+Protezione del lavoro	Protection du travail
+Bozze di recupero automatiche	Brouillons de récupération automatiques
+Le modifiche non salvate restano in una bozza: dopo una chiusura imprevista vengono proposte al riavvio	Les modifications non enregistrées restent dans un brouillon : après une fermeture inattendue, elles sont proposées au redémarrage
+Recupera le bozze adesso	Récupérer les brouillons maintenant
+Recupera…	Récupérer…
+Apre le modifiche in sospeso come file non salvati	Ouvre les modifications en attente comme fichiers non enregistrés
+Elenco e pulizia delle bozze	Liste et nettoyage des brouillons
+Versioni precedenti del file	Versions précédentes du fichier
+Apri la cronologia	Ouvrir l'historique
+Ogni salvataggio conserva la versione precedente sul disco	Chaque enregistrement conserve la version précédente sur le disque
+Conferma prima di chiudere un file non salvato	Confirmer avant de fermer un fichier non enregistré
+Scorciatoie da tastiera	Raccourcis clavier
+Vedi e cambia le combinazioni, senza conflitti	Voir et changer les combinaisons, sans conflits
+Funzioni AI: stato reale nell'architettura attuale	Fonctions d'IA : état réel dans l'architecture actuelle
+Intelligenza artificiale	Intelligence artificielle
+Stato	État
+Non disponibile in questa versione	Non disponible dans cette version
+LoneCode non contiene funzioni AI	LoneCode ne contient aucune fonction d'IA
+Estensioni installate e stato del sistema di plugin	Extensions installées et état du système de plugins
+Installate	Installées
+Nessuna estensione installata	Aucune extension installée
+La cartella delle estensioni è vuota	Le dossier des extensions est vide
+Aggiornamenti	Mises à jour
+Controllo della repository GitHub ufficiale	Vérification du dépôt GitHub officiel
+Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale.	Appuyez sur « Rechercher des mises à jour » : LoneCode compare la version installée avec la dernière version officielle.
+CONTROLLA AGGIORNAMENTI	RECHERCHER DES MISES À JOUR
+Aggiornamenti di LoneCode	Mises à jour de LoneCode
+Controllo	Vérification
+Contatta GitHub solo quando lo premi	Contacte GitHub uniquement quand vous appuyez
+Repository e opzioni	Dépôt et options
+Apri le opzioni…	Ouvrir les options…
+Repository ufficiale, controllo all'avvio, stato del download	Dépôt officiel, vérification au démarrage, état du téléchargement
+Avanzate	Avancé
+Diagnostica, informazioni, importazione ed esportazione	Diagnostic, informations, importation et exportation
+Diagnostica e informazioni	Diagnostic et informations
+Diagnostica interna	Diagnostic interne
+Registro, errori dell'interfaccia e stato dei processi	Journal, erreurs de l'interface et état des processus
+Mostra…	Afficher…
+Versione, sistema, account e cartella dei dati	Version, système, compte et dossier des données
+Cartella dei dati	Dossier des données
+Impostazioni, bozze e cronologia	Paramètres, brouillons et historique
+Impostazioni	Paramètres
+Esporta	Exporter
+Esporta tutte le impostazioni…	Exporter tous les paramètres…
+Un file JSON con profili, scorciatoie, colori e lingua	Un fichier JSON avec profils, raccourcis, couleurs et langue
+Importa	Importer
+Importa da un file…	Importer depuis un fichier…
+Sostituisce i profili del computer con quelli del file	Remplace les profils de l'ordinateur par ceux du fichier
+Ripristino completo	Réinitialisation complète
+RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	RESTAURER TOUS LES PARAMÈTRES PAR DÉFAUT
+Chiede conferma; non tocca progetti, file, codice o repository Git	Demande confirmation ; ne touche ni projets, ni fichiers, ni code, ni dépôts Git
+^Nessuna impostazione contiene «	Aucun paramètre ne contient «
+Centro Impostazioni	Centre des paramètres

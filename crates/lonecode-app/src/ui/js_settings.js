@@ -15,7 +15,7 @@ const SC_AREAS = [
 ];
 const SC_MONO_DEF = '"Cascadia Code","Cascadia Mono",Consolas,"JetBrains Mono",monospace';
 const SC_FONTS = [["", "Predefinito (Cascadia Code / Consolas)"], ["Consolas", "Consolas"], ["Cascadia Code", "Cascadia Code"], ["Cascadia Mono", "Cascadia Mono"], ["Courier New", "Courier New"], ["Lucida Console", "Lucida Console"]];
-const SC_LANGS = [["it", "Italiano"], ["en", "English"], ["es", "Español"], ["fr", "Français"]];
+const SC_LANGS = window.LC_LANG ? LC_LANG.list() : [["it", "Italiano"]];
 
 function scHex(v) {
   if (typeof v !== "string") return "";
@@ -419,7 +419,7 @@ function settingsDialog() {
     };
     p.appendChild(scSec("Lingua dell'interfaccia", [
       scRow("Lingua", sel, "La scelta si applica subito e resta salvata dopo la chiusura"),
-      scRow("Lingue disponibili", el("span", {className: "note", textContent: "Italiano, English, Español, Français"}), "Le traduzioni già presenti sono mantenute"),
+      scRow("Lingue disponibili", el("span", {className: "note", textContent: SC_LANGS.map((x) => x[1]).join(", ")}), "Le traduzioni già presenti sono mantenute"),
       el("div", {className: "scnote", textContent: "Il codice nell'editor, l'output dei programmi e il testo dei file non vengono tradotti: cambia solo l'interfaccia di LoneCode."})
     ]));
   });

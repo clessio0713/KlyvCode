@@ -158,6 +158,7 @@ async function loadProfiles() {
 }
 function applySettings() {
   const s = SET();
+  if (window.LC_LANG) LC_LANG.sync();
   if (typeof crumbsSchedule === "function") crumbsSchedule();
   document.documentElement.style.setProperty("--fs", s.fontSize + "px");
   let st = $("dyn"); if (!st) { st = el("style", {id: "dyn"}); document.head.appendChild(st); }

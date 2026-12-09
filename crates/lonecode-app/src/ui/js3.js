@@ -232,9 +232,10 @@ async function paletteOpen() {
   let items = [], sel = 0;
   const draw = () => {
     const n = q.value.trim().toLowerCase();
-    items = CMDS.filter((c) => !n || c[1].toLowerCase().includes(n) || n.split(/\s+/).every((w) => c[1].toLowerCase().includes(w)));
+    const nm = (c) => (window.LC_T ? LC_T(c[1]) : c[1]), hay = (c) => (c[1] + "\n" + nm(c)).toLowerCase();
+    items = CMDS.filter((c) => !n || hay(c).includes(n) || n.split(/\s+/).every((w) => hay(c).includes(w)));
     sel = Math.min(sel, Math.max(0, items.length - 1)); list.textContent = "";
-    items.forEach((c, i) => list.appendChild(el("div", {className: i === sel ? "on" : "", onclick: () => closeModal && closeModal(c)}, [el("span", {textContent: c[1]}), el("small", {textContent: keyOf(c)})])));
+    items.forEach((c, i) => list.appendChild(el("div", {className: i === sel ? "on" : "", onclick: () => closeModal && closeModal(c)}, [el("span", {textContent: nm(c)}), el("small", {textContent: keyOf(c)})])));
     const on = list.querySelector(".on"); if (on) on.scrollIntoView({block: "nearest"});
   };
   q.oninput = () => { sel = 0; draw(); };

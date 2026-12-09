@@ -76,11 +76,11 @@ header .name{
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 header .ver{
-  color:var(--muted);font-size:13.5px;letter-spacing:.08em;padding:2px 7px;border-radius:99px;
+  color:var(--silver);font-size:16.2px;letter-spacing:.08em;padding:2px 7px;border-radius:99px;
   border:1px solid var(--line);background:rgba(255,255,255,.025);line-height:1.3;
 }
 header .modeb{
-  margin-left:4px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  margin-left:4px;font-size:14.2px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
   padding:4px 9px;border:1px solid var(--acc-line);border-radius:99px;
   background:rgba(253,130,1,.1);color:#ffcf95;cursor:pointer;white-space:nowrap;
   transition:background .16s var(--ease),color .16s,border-color .16s,box-shadow .2s;
@@ -93,6 +93,16 @@ header .modeb:hover{background:rgba(253,130,1,.18);color:#fff;border-color:var(-
 }
 #msg::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 9px var(--acc)}
 header .sp{flex:1}
+/* selettore della lingua dell'interfaccia: etichetta fissa «Language» + elenco non scrivibile */
+header .langbox{display:inline-flex;align-items:center;gap:7px;flex:none}
+header .langlbl{color:var(--silver);font-size:13px;letter-spacing:.06em;font-weight:600}
+header .langsel{
+  appearance:none;-webkit-appearance:none;cursor:pointer;font:inherit;font-size:13px;color:var(--fg);
+  padding:5px 28px 5px 10px;border:1px solid var(--line);border-radius:8px;min-width:132px;
+  background:rgba(255,255,255,.03) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23fd8201'/%3E%3C/svg%3E") no-repeat right 10px center;
+}
+header .langsel:hover,header .langsel:focus{border-color:var(--acc-line);outline:none}
+header .langsel option{background:#15151b;color:#f1f1f4}
 /* ingranaggio del Centro Impostazioni */
 #setbtn{width:34px;height:32px;padding:0;font-size:17px;line-height:1;color:#cfd6e4}
 #setbtn:hover{color:#fff;border-color:var(--acc);box-shadow:0 0 0 3px rgba(253,130,1,.12)}
@@ -702,6 +712,7 @@ body.bottom-light #out .row2 .path:hover{color:#0a3d6b}
     <span id="modeb" class="modeb" role="button" tabindex="0" title="Modalità di utilizzo: clic per cambiare">Developer</span>
     <span id="msg">Ciao</span>
     <span class="sp"></span>
+    <span class="langbox"><label class="langlbl" for="lang">Language</label><select id="lang" class="langsel" title="Language — lingua dell'interfaccia" aria-label="Language"></select></span>
     <button class="btn" id="setbtn" title="Centro Impostazioni (Ctrl+,)" aria-label="Centro Impostazioni"><span class="gear">&#9881;</span></button>
     <button class="btn" id="pal" title="Tutti i comandi (Ctrl+Maiusc+P)">Comandi</button>
     <button class="btn" id="rtog" title="Pannello laterale: funzioni, cronologia, test, attività, debug">Pannello</button>
@@ -756,4 +767,3 @@ body.bottom-light #out .row2 .path:hover{color:#0a3d6b}
 </div>
 <div id="modal" hidden></div>
 <div id="toast" hidden></div>
-<script>

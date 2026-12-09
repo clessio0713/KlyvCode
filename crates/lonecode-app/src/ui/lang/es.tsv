@@ -1,0 +1,521 @@
+# LoneCode language pack: Español (es)
+# riga: testo italiano<TAB>traduzione; «^» davanti = vale anche come inizio di un testo più lungo
+Comandi	Comandos
+Pannello	Panel
+▶ Esegui	▶ Ejecutar
+Salva	Guardar
+Esci	Salir
+Tutti i comandi	Todos los comandos
+Apri un file	Abrir un archivo
+Esegui	Ejecutar
+Vai	Ir
++ Nuovo file	+ Nuevo archivo
++ Cartella	+ Carpeta
+Rinomina	Renombrar
+Pulisci codice	Limpiar código
+Apri file…	Abrir archivo…
+Cerca	Buscar
+Sostituisci con	Reemplazar con
+Sostituisci	Reemplazar
+Sostituisci tutto	Reemplazar todo
+Maiuscole	Mayúsculas/minúsculas
+Parola intera	Palabra completa
+Invia	Enviar
+Scrivi qui e premi Invio: il testo va al programma in esecuzione	Escribe aquí y pulsa Intro: el texto va al programa en ejecución
+Nessun file aperto.	Ningún archivo abierto.
+Cartella di lavoro	Carpeta de trabajo
+Workspace (altre cartelle)	Espacio de trabajo (otras carpetas)
+File aperti	Archivos abiertos
+Nessun file	Ningún archivo
+File recenti	Archivos recientes
+Cartelle recenti	Carpetas recientes
+connesso	conectado
+Sicurezza	Seguridad
+Confronta	Comparar
+Catalogo	Catálogo
+Funzioni	Funciones
+Cronologia	Historial
+Problemi	Problemas
+Attività	Actividad
+Anteprima	Vista previa
+Laboratorio	Laboratorio
+Flusso	Flujo
+Estensioni	Extensiones
+Pulisci output	Limpiar salida
+Nascondi	Ocultar
++ Terminale	+ Terminal
+↻ Riesegui	↻ Volver a ejecutar
+Fine input (Ctrl+D)	Fin de la entrada (Ctrl+D)
+Modifica a colonna — Esc per uscire	Edición en columna — Esc para salir
+Vista divisa:	Vista dividida:
+Scegli uno strumento e premi il pulsante.	Elige una herramienta y pulsa el botón.
+Tutti i comandi (Ctrl+Maiusc+P)	Todos los comandos (Ctrl+Mayús+P)
+Pannello laterale: funzioni, cronologia, test, attività, debug	Panel lateral: funciones, historial, pruebas, actividad, depuración
+Salva ed esegue il file aperto (F5)	Guarda y ejecuta el archivo abierto (F5)
+Modalità di utilizzo: clic per cambiare	Modo de uso: haz clic para cambiar
+Versione installata	Versión instalada
+Apre questa cartella come cartella di lavoro	Abre esta carpeta como carpeta de trabajo
+Crea un nuovo file scegliendo il linguaggio	Crea un archivo nuevo eligiendo el lenguaje
+Crea una nuova cartella	Crea una carpeta nueva
+Cambia il nome del file aperto	Cambia el nombre del archivo abierto
+Svuota il contenuto dell'editor (si può annullare)	Vacía el contenido del editor (se puede deshacer)
+Scegli un file da aprire (Ctrl+O)	Elige un archivo para abrir (Ctrl+O)
+Codifica con cui verrà salvato il file	Codificación con la que se guardará el archivo
+Fine riga con cui verrà salvato il file	Fin de línea con el que se guardará el archivo
+Ramo Git: apri CodeFlow	Rama de Git: abrir CodeFlow
+File: Salva	Archivo: Guardar
+File: Salva con nome…	Archivo: Guardar como…
+File: Salva tutto	Archivo: Guardar todo
+File: Apri…	Archivo: Abrir…
+File: Nuovo file…	Archivo: Nuevo archivo…
+File: Nuova cartella…	Archivo: Nueva carpeta…
+File: Rinomina	Archivo: Renombrar
+File: Pulisci codice (svuota l'editor)	Archivo: Limpiar código (vaciar el editor)
+File: Chiudi scheda	Archivo: Cerrar pestaña
+Esegui il file aperto	Ejecutar el archivo abierto
+Esegui di nuovo l'ultimo file	Volver a ejecutar el último archivo
+Esegui: configurazione (argomenti, cartella, variabili)…	Ejecutar: configuración (argumentos, carpeta, variables)…
+Esegui: cronologia delle esecuzioni	Ejecutar: historial de ejecuciones
+Linguaggio: cambia per questa scheda…	Lenguaje: cambiar para esta pestaña…
+Terminale: nuovo	Terminal: nuevo
+Terminale: mostra/nascondi	Terminal: mostrar/ocultar
+Ferma il programma in esecuzione	Detener el programa en ejecución
+Modifica: Cerca	Editar: Buscar
+Modifica: Sostituisci	Editar: Reemplazar
+Modifica: Trova successivo	Editar: Buscar siguiente
+Modifica: Trova precedente	Editar: Buscar anterior
+Vai alla riga…	Ir a la línea…
+Modifica: Commenta/decommenta righe	Editar: Comentar/descomentar líneas
+Modifica: Duplica riga	Editar: Duplicar línea
+Modifica: Elimina riga	Editar: Eliminar línea
+Modifica: Sposta riga su	Editar: Mover línea arriba
+Modifica: Sposta riga giù	Editar: Mover línea abajo
+Modifica: Inserisci in colonna…	Editar: Insertar en columna…
+Modifica: Aumenta rientro	Editar: Aumentar sangría
+Modifica: Riduci rientro	Editar: Reducir sangría
+Modifica: Suggerimenti	Editar: Sugerencias
+Debug: breakpoint sulla riga corrente	Depurar: punto de interrupción en la línea actual
+Debug: condizione del breakpoint sulla riga corrente…	Depurar: condición del punto de interrupción en la línea actual…
+Debug: avvia (Python, JavaScript, C, C++, Rust)	Depurar: iniciar (Python, JavaScript, C, C++, Rust)
+Vista: pannello laterale	Ver: panel lateral
+Vista: elenco funzioni	Ver: lista de funciones
+Vista: cronologia del file	Ver: historial del archivo
+Vista: attività	Ver: actividad
+Vista: estensioni	Ver: extensiones
+Strumenti: Sicurezza	Herramientas: Seguridad
+Strumenti: Cerca nei file	Herramientas: Buscar en archivos
+Strumenti: Confronta	Herramientas: Comparar
+Strumenti: CodeFlow (codice, versioni, Git e repository)	Herramientas: CodeFlow (código, versiones, Git y repositorios)
+CodeFlow: versioni del file aperto (confronta, ripristina)	CodeFlow: versiones del archivo abierto (comparar, restaurar)
+CodeFlow: attività del progetto	CodeFlow: actividad del proyecto
+CodeFlow: modifiche messe da parte (stash)	CodeFlow: cambios guardados aparte (stash)
+Strumenti: Snapshot	Herramientas: Snapshot
+Strumenti: Catalogo linguaggi	Herramientas: Catálogo de lenguajes
+Aggiornamenti di LoneCode…	Actualizaciones de LoneCode…
+Esegui: compila (Debug) — C, C++, Rust, Go	Ejecutar: compilar (Debug) — C, C++, Rust, Go
+Esegui: compila (Release) — C, C++, Rust, Go	Ejecutar: compilar (Release) — C, C++, Rust, Go
+Vista: anteprima HTML (si aggiorna mentre scrivi)	Ver: vista previa HTML (se actualiza mientras escribes)
+Debug: aggiungi espressione da osservare (Watch)…	Depurar: añadir una expresión para observar (Watch)…
+Vai al problema successivo nel file	Ir al problema siguiente del archivo
+Vai al problema precedente nel file	Ir al problema anterior del archivo
+Modifica: selezione multipla — aggiungi la prossima occorrenza	Editar: selección múltiple — añadir la siguiente coincidencia
+Modifica: selezione multipla — tutte le occorrenze	Editar: selección múltiple — todas las coincidencias
+Modifica: annulla	Editar: deshacer
+Modifica: ripeti	Editar: rehacer
+Modalità di utilizzo (Developer / Education / Beginner)…	Modo de uso (Developer / Education / Beginner)…
+Aiuto: Primi passi (guida per chi inizia)	Ayuda: Primeros pasos (guía para principiantes)
+Aiuto: esempi commentati…	Ayuda: ejemplos comentados…
+Laboratorio: esercizi con verifica automatica	Laboratorio: ejercicios con corrección automática
+Laboratorio: apri raccolta di esercizi…	Laboratorio: abrir una colección de ejercicios…
+Laboratorio: nuova raccolta (docente)…	Laboratorio: nueva colección (docente)…
+Strumenti per sviluppatori…	Herramientas para desarrolladores…
+Strumenti: calcolatrice	Herramientas: calculadora
+Strumenti: convertitore di unità	Herramientas: conversor de unidades
+Strumenti: JSON (controlla, formatta, CSV)	Herramientas: JSON (comprobar, formatear, CSV)
+Strumenti: XML (controlla, formatta)	Herramientas: XML (comprobar, formatear)
+Strumenti: SQL (formatta)	Herramientas: SQL (formatear)
+Strumenti: Base64, URL, HTML, hash, UUID, maiuscole/minuscole	Herramientas: Base64, URL, HTML, hash, UUID, mayúsculas/minúsculas
+Strumenti: generatore di classi/strutture	Herramientas: generador de clases/estructuras
+Aiuto: riferimenti rapidi (Python, JS, C, Rust, Git, SQL, regex)	Ayuda: referencias rápidas (Python, JS, C, Rust, Git, SQL, regex)
+Progetto: dipendenze (elenco, installa, aggiorna, aggiungi)…	Proyecto: dependencias (lista, instalar, actualizar, añadir)…
+Esegui con il profiler (Python, cProfile)…	Ejecutar con el profiler (Python, cProfile)…
+Vai al file… (per nome, nel progetto)	Ir al archivo… (por nombre, en el proyecto)
+Vai al simbolo nel file…	Ir al símbolo del archivo…
+Vai al simbolo nei file aperti…	Ir al símbolo en los archivos abiertos…
+Cerca: sostituisci nei file trovati…	Buscar: reemplazar en los archivos encontrados…
+Righe: ordina A→Z (selezione o tutto il file)	Líneas: ordenar A→Z (selección o todo el archivo)
+Righe: ordina Z→A	Líneas: ordenar Z→A
+Righe: rimuovi le righe doppie	Líneas: quitar las líneas duplicadas
+Righe: rimuovi le righe vuote	Líneas: quitar las líneas vacías
+Righe: togli gli spazi a fine riga	Líneas: quitar los espacios al final de la línea
+Righe: unisci le righe selezionate	Líneas: unir las líneas seleccionadas
+Testo: MAIUSCOLE	Texto: MAYÚSCULAS
+Testo: minuscole	Texto: minúsculas
+Testo: Iniziali Maiuscole	Texto: Iniciales En Mayúscula
+Segnalibro: metti/togli sulla riga	Marcador: poner/quitar en la línea
+Segnalibro: successivo	Marcador: siguiente
+Segnalibro: precedente	Marcador: anterior
+Segnalibro: elenco…	Marcador: lista…
+Segnalibro: togli tutti	Marcador: quitar todos
+Modifica: mostra i parametri della funzione (cursore dentro le parentesi)	Editar: mostrar los parámetros de la función (cursor dentro de los paréntesis)
+Esegui: crea programma da distribuire (Release)…	Ejecutar: crear un programa para distribuir (Release)…
+Progetto: nuovo…	Proyecto: nuevo…
+Vista: ingrandisci testo (Ctrl++ o Ctrl+rotellina)	Ver: ampliar el texto (Ctrl++ o Ctrl+rueda)
+Vista: riduci testo (Ctrl+-)	Ver: reducir el texto (Ctrl+-)
+Vista: dimensione testo predefinita (Ctrl+0)	Ver: tamaño de texto predeterminado (Ctrl+0)
+Vista: mostra/nascondi spazi, tabulazioni e a capo	Ver: mostrar/ocultar espacios, tabulaciones y saltos de línea
+Modifica: formatta documento	Editar: formatear documento
+File: fine riga (LF / CRLF / CR)…	Archivo: fin de línea (LF / CRLF / CR)…
+File: codifica (UTF-8, UTF-16, Latin-1…)…	Archivo: codificación (UTF-8, UTF-16, Latin-1…)…
+Aiuto: diagnostica interna di LoneCode	Ayuda: diagnóstico interno de LoneCode
+CodeFlow: Converti codice…	CodeFlow: Convertir código…
+CodeFlow: Clona repository…	CodeFlow: Clonar repositorio…
+CodeFlow: Repository recenti…	CodeFlow: Repositorios recientes…
+CodeFlow: Apri repository locale…	CodeFlow: Abrir repositorio local…
+Compilatori e interpreti (rileva / installa)	Compiladores e intérpretes (detectar / instalar)
+Installa compilatori… (scegli i linguaggi)	Instalar compiladores… (elige los lenguajes)
+Vista: cambia tema…	Ver: cambiar tema…
+Vista: pannello Debug	Ver: panel de depuración
+Catalogo linguaggi: scheda del linguaggio del file aperto	Catálogo de lenguajes: ficha del lenguaje del archivo abierto
+Workspace: salva lo stato ora	Espacio de trabajo: guardar el estado ahora
+Centro Impostazioni…	Centro de configuración…
+Palette dei comandi	Paleta de comandos
+Codice: ripiega il blocco	Código: plegar el bloque
+Codice: espandi il blocco	Código: desplegar el bloque
+Codice: ripiega tutto	Código: plegar todo
+Codice: espandi tutto	Código: desplegar todo
+Vista: dividi/chiudi la vista divisa	Ver: dividir/cerrar la vista dividida
+Vista: apri nell'editor principale il file della vista divisa	Ver: abrir en el editor principal el archivo de la vista dividida
+Vista: mostra/nascondi la minimappa	Ver: mostrar/ocultar el minimapa
+Modifica: incolla dalla cronologia degli appunti…	Editar: pegar desde el historial del portapapeles…
+Formatta la selezione (server dei linguaggi)	Formatear la selección (servidor de lenguajes)
+Macro: registra	Macro: grabar
+Macro: ferma la registrazione	Macro: detener la grabación
+Macro: riproduci l'ultima	Macro: reproducir la última
+Macro: gestisci/salvate…	Macro: gestionar/guardadas…
+Modifica: modalità colonna (Alt+Maiusc+frecce, Alt+trascina)	Editar: modo columna (Alt+Mayús+flechas, Alt+arrastrar)
+Vai alla definizione	Ir a la definición
+Vai all'implementazione	Ir a la implementación
+Cerca simbolo nel progetto…	Buscar símbolo en el proyecto…
+Gerarchia del tipo (classi base e derivate)	Jerarquía de tipos (clases base y derivadas)
+Gerarchia delle chiamate (server dei linguaggi)	Jerarquía de llamadas (servidor de lenguajes)
+Vista: mostra/nascondi il percorso nel codice (breadcrumbs)	Ver: mostrar/ocultar la ruta en el código (breadcrumbs)
+Inserisci modello di codice…	Insertar plantilla de código…
+Modelli di codice (live templates)…	Plantillas de código (live templates)…
+Formatta al salvataggio: accendi/spegni	Formatear al guardar: activar/desactivar
+Debug: cambia il valore di una variabile…	Depurar: cambiar el valor de una variable…
+Vai alla dichiarazione	Ir a la declaración
+Vai: posizione precedente	Ir: posición anterior
+Vai: posizione successiva	Ir: posición siguiente
+Informazioni sul simbolo (server dei linguaggi)	Información del símbolo (servidor de lenguajes)
+Server dei linguaggi: ferma tutti	Servidores de lenguajes: detener todos
+Trova tutti i riferimenti	Buscar todas las referencias
+Rinomina simbolo…	Renombrar símbolo…
+Correzioni rapide…	Correcciones rápidas…
+Azioni del server dei linguaggi (LSP)…	Acciones del servidor de lenguajes (LSP)…
+Organizza gli import con il server dei linguaggi (LSP)	Organizar las importaciones con el servidor de lenguajes (LSP)
+Server dei linguaggi (LSP): elenco, stato e installazione…	Servidores de lenguajes (LSP): lista, estado e instalación…
+Correttore: controlla il file aperto	Corrector: revisar el archivo abierto
+Correttore: correggi tutto (correzioni sicure)…	Corrector: corregir todo (correcciones seguras)…
+Correttore mentre scrivi: accendi/spegni	Corrector mientras escribes: activar/desactivar
+Debugger visuale: passo passo avanti e indietro (Python)…	Depurador visual: paso a paso hacia delante y hacia atrás (Python)…
+Diagramma di flusso del file	Diagrama de flujo del archivo
+Controlla il file (diagnostica)	Revisar el archivo (diagnóstico)
+Vista: problemi	Ver: problemas
+Vista: Test Explorer	Ver: Test Explorer
+Test: cerca ed esegui	Pruebas: buscar y ejecutar
+Workspace: aggiungi cartella…	Espacio de trabajo: añadir carpeta…
+Workspace: togli cartella…	Espacio de trabajo: quitar carpeta…
+Progetto: impostazioni…	Proyecto: configuración…
+Profilo: nuovo da modello…	Perfil: nuevo a partir de una plantilla…
+Schede: riapri l'ultima chiusa	Pestañas: reabrir la última cerrada
+Schede: chiudi tutte	Pestañas: cerrar todas
+Schede: chiudi le altre	Pestañas: cerrar las demás
+Aiuto: scorciatoie e limiti noti	Ayuda: atajos y límites conocidos
+Aiuto: manuale di LoneCode	Ayuda: manual de LoneCode
+Documentazione: documenta la funzione sotto il cursore	Documentación: documentar la función bajo el cursor
+Documentazione: genera la documentazione del progetto…	Documentación: generar la documentación del proyecto…
+Documentazione: crea README.md del progetto	Documentación: crear el README.md del proyecto
+Chiudi	Cerrar
+Annulla	Cancelar
+OK	Aceptar
+Applica	Aplicar
+Crea	Crear
+Non salvare	No guardar
+Sovrascrivi	Sobrescribir
+Apri	Abrir
+Aggiungi	Añadir
+Ho capito	Entendido
+Rimuovi	Quitar
+Salva ed esegui	Guardar y ejecutar
+Avvia un'altra istanza	Iniciar otra instancia
+Ferma e riavvia	Detener y reiniciar
+Avvia	Iniciar
+Ripristina	Restaurar
+Elimina	Eliminar
+Cambia	Cambiar
+Togli	Quitar
+Più tardi	Más tarde
+Recupera	Recuperar
+Scarta	Descartar
+Svuota	Vaciar
+Vai alla riga	Ir a la línea
+Mostra le differenze	Mostrar las diferencias
+Conferma ed esegui	Confirmar y ejecutar
+Snapshot	Snapshot
+Sì	Sí
+No	No
+Scrivi un comando…	Escribe un comando…
+Salvare prima di eseguire?	¿Guardar antes de ejecutar?
+Eseguire il file?	¿Ejecutar el archivo?
+Già in esecuzione	Ya en ejecución
+Converti il tuo codice	Convierte tu código
+Maiusc	Mayús
+AREA 1 · Editor centrale	ÁREA 1 · Editor central
+La grande area dove scrivi il codice	El área grande donde escribes el código
+AREA 2 · Pannello inferiore	ÁREA 2 · Panel inferior
+Sicurezza, Cerca, Confronta, CodeFlow, Snapshot, Catalogo	Seguridad, Buscar, Comparar, CodeFlow, Snapshot, Catálogo
+AREA 3 · Sidebar sinistra	ÁREA 3 · Barra lateral izquierda
+Cartella, file nuovi, file aperti, cartelle recenti	Carpeta, archivos nuevos, archivos abiertos, carpetas recientes
+AREA 4 · Pannello destro	ÁREA 4 · Panel derecho
+Funzioni, Cronologia, Problemi, Test, Debug…	Funciones, Historial, Problemas, Pruebas, Depuración…
+Predefinito (Cascadia Code / Consolas)	Predeterminado (Cascadia Code / Consolas)
+^Scegli il colore di	Elige el color de
+^Codice HEX di	Código HEX de
+Torna al colore originale di questa area	Volver al color original de esta área
+RIPRISTINA TUTTI I COLORI	RESTAURAR TODOS LOS COLORES
+Cambia colori — le quattro aree	Cambiar colores — las cuatro áreas
+«Annulla» riporta l'interfaccia ai colori di prima.	«Cancelar» devuelve la interfaz a los colores anteriores.
+Colori delle quattro aree applicati e salvati.	Colores de las cuatro áreas aplicados y guardados.
+Cerca un comando o una combinazione…	Busca un comando o una combinación…
+Ripristina la scorciatoia originale	Restaurar el atajo original
+^La combinazione originale «	La combinación original «
+Nessun comando trovato.	No se encontró ningún comando.
+Ripristina tutte le predefinite	Restaurar todos los predeterminados
+Ripristinare le scorciatoie?	¿Restaurar los atajos?
+^Tutte le combinazioni del profilo «	Todas las combinaciones del perfil «
+Scorciatoie ripristinate.	Atajos restaurados.
+Cerca e cambia	Buscar y cambiar
+Ripristino	Restauración
+^Vale per il profilo attivo: «	Se aplica al perfil activo: «
+Controllo in corso: contatto la repository GitHub ufficiale…	Comprobando: contactando con el repositorio oficial de GitHub…
+^Controllo non riuscito:	Comprobación fallida:
+^Nuova versione disponibile: v.	Nueva versión disponible: v.
+Aggiornamento disponibile	Actualización disponible
+^Versione installata:	Versión instalada:
+^Nuova versione:	Nueva versión:
+Sì, aggiorna	Sí, actualizar
+^LoneCode è aggiornato (v.	LoneCode está actualizado (v.
+Nessun aggiornamento	No hay actualizaciones
+Questa è già l'ultima versione pubblicata nella repository ufficiale.	Esta ya es la última versión publicada en el repositorio oficial.
+^Stato del controllo:	Estado de la comprobación:
+Controllo non riuscito	Comprobación fallida
+Non riesco a contattare la repository.	No consigo contactar con el repositorio.
+Il controllo usa la repository GitHub configurata. Puoi impostarla in «Repository e opzioni».	La comprobación usa el repositorio de GitHub configurado. Puedes establecerlo en «Repositorio y opciones».
+Apri le opzioni di aggiornamento…	Abrir las opciones de actualización…
+Nessuna bozza di recupero: non ci sono modifiche non salvate in sospeso.	No hay borradores de recuperación: no hay cambios sin guardar pendientes.
+Bozze di recupero	Borradores de recuperación
+Elimina tutte le bozze	Eliminar todos los borradores
+Eliminare le bozze?	¿Eliminar los borradores?
+Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati.	Los cambios sin guardar pendientes se perderán. Los archivos del disco no se tocan.
+Bozze eliminate.	Borradores eliminados.
+Impostazioni esportate in «lonecode-impostazioni.json».	Configuración exportada a «lonecode-impostazioni.json».
+Il file non contiene impostazioni di LoneCode.	El archivo no contiene configuración de LoneCode.
+Impostazioni importate dal file.	Configuración importada del archivo.
+^Importazione non riuscita:	Importación fallida:
+Ripristinare tutte le impostazioni?	¿Restaurar toda la configuración?
+Impostazioni predefinite ripristinate. I tuoi file non sono stati toccati.	Configuración predeterminada restaurada. Tus archivos no se han tocado.
+^Versione del programma:	Versión del programa:
+^Sistema:	Sistema:
+^Browser:	Navegador:
+^Account:	Cuenta:
+Account: non rilevabile	Cuenta: no detectable
+^Cartella personale:	Carpeta personal:
+^Server locale: porta	Servidor local: puerto
+Informazioni sul sistema	Información del sistema
+Cerca un'impostazione (colori, font, lingua…)	Busca un ajuste (colores, fuente, idioma…)
+Cerca un'impostazione	Busca un ajuste
+Generali	General
+Avvio, sessione, salvataggio automatico e modalità di utilizzo	Inicio, sesión, guardado automático y modo de uso
+Profilo e modalità	Perfil y modo
+Profilo attivo	Perfil activo
+Ogni profilo ha impostazioni e scorciatoie separate	Cada perfil tiene su propia configuración y sus atajos
+Profilo	Perfil
+Nuovo	Nuevo
+Nuovo profilo	Nuevo perfil
+Nome	Nombre
+Da modello…	A partir de una plantilla…
+Il profilo raccoglie tutte le preferenze	El perfil reúne todas las preferencias
+Modalità di utilizzo	Modo de uso
+Developer: tutto · Education: più spiegazioni · Beginner: interfaccia semplice	Developer: todo · Education: más explicaciones · Beginner: interfaz sencilla
+Avvio e sessione	Inicio y sesión
+Riapri le schede della sessione precedente	Reabrir las pestañas de la sesión anterior
+All'avvio tornano i file che avevi aperto	Al iniciar vuelven los archivos que tenías abiertos
+Riapri l'ultima cartella di lavoro	Reabrir la última carpeta de trabajo
+All'avvio torna la cartella usata l'ultima volta	Al iniciar vuelve la carpeta usada la última vez
+Mostra la schermata iniziale	Mostrar la pantalla de inicio
+Quando non c'è nessun file aperto, mostra il logo e le scorciatoie	Cuando no hay ningún archivo abierto, muestra el logotipo y los atajos
+Cartella di lavoro predefinita	Carpeta de trabajo predeterminada
+Vuoto = cartella personale	Vacío = carpeta personal
+Salvataggio automatico	Guardado automático
+Spento (si salva con Ctrl+S)	Desactivado (se guarda con Ctrl+S)
+Dopo alcuni secondi senza modifiche	Tras unos segundos sin cambios
+Quando passi a un'altra finestra	Al cambiar a otra ventana
+Non sovrascrive mai un file cambiato da un altro programma	Nunca sobrescribe un archivo cambiado por otro programa
+Secondi senza modifiche	Segundos sin cambios
+Attesa prima del salvataggio automatico	Espera antes del guardado automático
+Salva una copia delle modifiche non ancora salvate, per recuperarle dopo una chiusura imprevista	Guarda una copia de los cambios sin guardar, para recuperarlos tras un cierre inesperado
+Chiusura dei file	Cierre de archivos
+Chiedi conferma prima di chiudere un file non salvato	Pedir confirmación antes de cerrar un archivo sin guardar
+Se spento, il file viene salvato automaticamente prima di chiudersi	Si está desactivado, el archivo se guarda automáticamente antes de cerrarse
+Lingua	Idioma
+Lingua dell'interfaccia, mantenuta dopo ogni riavvio	Idioma de la interfaz, se mantiene tras cada reinicio
+^Lingua dell'interfaccia:	Idioma de la interfaz:
+Lingua dell'interfaccia	Idioma de la interfaz
+La scelta si applica subito e resta salvata dopo la chiusura	La elección se aplica al instante y queda guardada al cerrar
+Lingue disponibili	Idiomas disponibles
+Le traduzioni già presenti sono mantenute	Las traducciones existentes se conservan
+Aspetto e colori	Apariencia y colores
+Tema, colori delle quattro aree e densità dell'interfaccia	Tema, colores de las cuatro áreas y densidad de la interfaz
+Colori delle quattro aree	Colores de las cuatro áreas
+Colori dell'interfaccia	Colores de la interfaz
+CAMBIA COLORI	CAMBIAR COLORES
+Colori attuali	Colores actuales
+Colore dell'accento	Color de acento
+Tema e accento	Tema y acento
+Tema	Tema
+Varianti dello stesso design; i colori delle aree restano quelli scelti	Variantes del mismo diseño; los colores de las áreas siguen siendo los elegidos
+Predefinito	Predeterminado
+Pulsanti principali, schede attive, cursore	Botones principales, pestañas activas, cursor
+Dimensione delle icone	Tamaño de los iconos
+Normale	Normal
+Piccole	Pequeños
+Grandi	Grandes
+Icone di barra e pulsanti	Iconos de barra y botones
+Densità dell'interfaccia	Densidad de la interfaz
+Compatta	Compacta
+Comoda	Cómoda
+Spaziature di sidebar, pannelli e strumenti	Espaciado de barra lateral, paneles y herramientas
+Animazioni	Animaciones
+Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento	Transiciones y aperturas animadas; al desactivarlas la interfaz queda igual pero sin movimiento
+Editor	Editor
+Testo, righe, minimappa, rientro, sintassi e salvataggio	Texto, líneas, minimapa, sangría, sintaxis y guardado
+Testo	Texto
+Dimensione del carattere	Tamaño de la fuente
+In pixel, da 8 a 32	En píxeles, de 8 a 32
+Tipo di carattere	Tipo de letra
+Carattere a spaziatura fissa dell'editor e della vista divisa	Fuente monoespaciada del editor y de la vista dividida
+Dimensione dei tab	Tamaño de la tabulación
+Numero di spazi di una tabulazione	Número de espacios de una tabulación
+Visualizzazione	Visualización
+Numeri di riga	Números de línea
+Evidenzia la riga corrente	Resaltar la línea actual
+Minimappa	Minimapa
+La forma del file a destra dell'editor	La forma del archivo a la derecha del editor
+Mostra spazi, tabulazioni e a capo	Mostrar espacios, tabulaciones y saltos de línea
+Spazi (·), tabulazioni (→), a capo (↵)	Espacios (·), tabulaciones (→), saltos de línea (↵)
+Evidenziazione della sintassi	Resaltado de sintaxis
+Colori per parole chiave, stringhe, numeri, funzioni	Colores para palabras clave, cadenas, números, funciones
+Percorso nel codice	Ruta en el código
+Progetto › file › classe › metodo sopra l'editor	Proyecto › archivo › clase › método encima del editor
+Scrittura	Escritura
+Rientro automatico	Sangría automática
+Chiudi da solo parentesi e virgolette	Cerrar automáticamente paréntesis y comillas
+Suggerimenti mentre scrivi	Sugerencias mientras escribes
+Ctrl+Spazio per richiamarli	Ctrl+Espacio para mostrarlas
+Evidenzia le altre occorrenze della parola	Resaltar las demás apariciones de la palabra
+Evidenzia la parentesi corrispondente	Resaltar el paréntesis correspondiente
+Modelli di codice	Plantillas de código
+Abbreviazione + Tab	Abreviatura + Tab
+Formatta al salvataggio	Formatear al guardar
+Usa il formatter reale del linguaggio, se installato	Usa el formateador real del lenguaje, si está instalado
+Solo questi tipi di file	Solo estos tipos de archivo
+Vuoto = tutti quelli con un formatter	Vacío = todos los que tienen un formateador
+Apri l'elenco…	Abrir la lista…
+Esecuzione e linguaggi	Ejecución y lenguajes
+Timeout, linguaggio predefinito, compilatori e configurazioni di avvio	Tiempo límite, lenguaje predeterminado, compiladores y configuraciones de inicio
+C++	C++
+Esecuzione	Ejecución
+Tempo massimo di esecuzione	Tiempo máximo de ejecución
+Secondi per «Esegui» e i test; 0 = nessun limite	Segundos para «Ejecutar» y las pruebas; 0 = sin límite
+Linguaggio predefinito	Lenguaje predeterminado
+Usato quando crei un nuovo file	Se usa al crear un archivo nuevo
+Configurazione del file aperto	Configuración del archivo abierto
+Argomenti, cartella e variabili…	Argumentos, carpeta y variables…
+Resta salvata nel progetto	Queda guardada en el proyecto
+Cronologia delle esecuzioni	Historial de ejecuciones
+Apri…	Abrir…
+Compilatori e interpreti	Compiladores e intérpretes
+Rilevati sul computer	Detectados en el equipo
+Compilatori e interpreti…	Compiladores e intérpretes…
+Installa…	Instalar…
+LoneCode non installa nulla da solo: chiede sempre conferma	LoneCode nunca instala nada por sí solo: siempre pide confirmación
+Catalogo linguaggi	Catálogo de lenguajes
+Apri il Catalogo	Abrir el Catálogo
+Quali strumenti sono presenti e come si esegue ogni linguaggio	Qué herramientas hay y cómo se ejecuta cada lenguaje
+Terminale	Terminal
+Aspetto dell'output e pulizia	Aspecto de la salida y limpieza
+Output del terminale svuotato.	Salida del terminal vaciada.
+Aspetto	Aspecto
+Carattere del terminale	Fuente del terminal
+Stesso elenco dell'editor oppure predefinito	La misma lista del editor o la predeterminada
+Dimensione del testo	Tamaño del texto
+In pixel	En píxeles
+Uso	Uso
+Svuota l'output adesso	Vaciar la salida ahora
+Non ferma il programma in esecuzione	No detiene el programa en ejecución
+Backup e sicurezza	Copias de seguridad y seguridad
+Bozze di recupero, versioni precedenti e conferme	Borradores de recuperación, versiones anteriores y confirmaciones
+Protezione del lavoro	Protección del trabajo
+Bozze di recupero automatiche	Borradores de recuperación automáticos
+Le modifiche non salvate restano in una bozza: dopo una chiusura imprevista vengono proposte al riavvio	Los cambios sin guardar quedan en un borrador: tras un cierre inesperado se ofrecen al reiniciar
+Recupera le bozze adesso	Recuperar los borradores ahora
+Recupera…	Recuperar…
+Apre le modifiche in sospeso come file non salvati	Abre los cambios pendientes como archivos sin guardar
+Elenco e pulizia delle bozze	Lista y limpieza de borradores
+Versioni precedenti del file	Versiones anteriores del archivo
+Apri la cronologia	Abrir el historial
+Ogni salvataggio conserva la versione precedente sul disco	Cada guardado conserva la versión anterior en el disco
+Conferma prima di chiudere un file non salvato	Confirmar antes de cerrar un archivo sin guardar
+Scorciatoie da tastiera	Atajos de teclado
+Vedi e cambia le combinazioni, senza conflitti	Ver y cambiar las combinaciones, sin conflictos
+Funzioni AI: stato reale nell'architettura attuale	Funciones de IA: estado real en la arquitectura actual
+Intelligenza artificiale	Inteligencia artificial
+Stato	Estado
+Non disponibile in questa versione	No disponible en esta versión
+LoneCode non contiene funzioni AI	LoneCode no contiene funciones de IA
+Estensioni installate e stato del sistema di plugin	Extensiones instaladas y estado del sistema de plugins
+Installate	Instaladas
+Nessuna estensione installata	No hay extensiones instaladas
+La cartella delle estensioni è vuota	La carpeta de extensiones está vacía
+Aggiornamenti	Actualizaciones
+Controllo della repository GitHub ufficiale	Comprobación del repositorio oficial de GitHub
+Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale.	Pulsa «Buscar actualizaciones»: LoneCode compara la versión instalada con la última versión oficial.
+CONTROLLA AGGIORNAMENTI	BUSCAR ACTUALIZACIONES
+Aggiornamenti di LoneCode	Actualizaciones de LoneCode
+Controllo	Comprobación
+Contatta GitHub solo quando lo premi	Solo contacta con GitHub cuando lo pulsas
+Repository e opzioni	Repositorio y opciones
+Apri le opzioni…	Abrir las opciones…
+Repository ufficiale, controllo all'avvio, stato del download	Repositorio oficial, comprobación al iniciar, estado de la descarga
+Avanzate	Avanzado
+Diagnostica, informazioni, importazione ed esportazione	Diagnóstico, información, importación y exportación
+Diagnostica e informazioni	Diagnóstico e información
+Diagnostica interna	Diagnóstico interno
+Registro, errori dell'interfaccia e stato dei processi	Registro, errores de la interfaz y estado de los procesos
+Mostra…	Mostrar…
+Versione, sistema, account e cartella dei dati	Versión, sistema, cuenta y carpeta de datos
+Cartella dei dati	Carpeta de datos
+Impostazioni, bozze e cronologia	Configuración, borradores e historial
+Impostazioni	Configuración
+Esporta	Exportar
+Esporta tutte le impostazioni…	Exportar toda la configuración…
+Un file JSON con profili, scorciatoie, colori e lingua	Un archivo JSON con perfiles, atajos, colores e idioma
+Importa	Importar
+Importa da un file…	Importar desde un archivo…
+Sostituisce i profili del computer con quelli del file	Sustituye los perfiles del equipo por los del archivo
+Ripristino completo	Restablecimiento completo
+RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	RESTAURAR TODA LA CONFIGURACIÓN PREDETERMINADA
+Chiede conferma; non tocca progetti, file, codice o repository Git	Pide confirmación; no toca proyectos, archivos, código ni repositorios Git
+^Nessuna impostazione contiene «	Ningún ajuste contiene «
+Centro Impostazioni	Centro de configuración

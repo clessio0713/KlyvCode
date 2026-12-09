@@ -1,0 +1,521 @@
+# LoneCode language pack: English (US) (en-US)
+# riga: testo italiano<TAB>traduzione; «^» davanti = vale anche come inizio di un testo più lungo
+Comandi	Commands
+Pannello	Panel
+▶ Esegui	▶ Run
+Salva	Save
+Esci	Exit
+Tutti i comandi	All commands
+Apri un file	Open a file
+Esegui	Run
+Vai	Go
++ Nuovo file	+ New file
++ Cartella	+ Folder
+Rinomina	Rename
+Pulisci codice	Clear code
+Apri file…	Open file…
+Cerca	Search
+Sostituisci con	Replace with
+Sostituisci	Replace
+Sostituisci tutto	Replace all
+Maiuscole	Match case
+Parola intera	Whole word
+Invia	Send
+Scrivi qui e premi Invio: il testo va al programma in esecuzione	Type here and press Enter: the text goes to the running program
+Nessun file aperto.	No file open.
+Cartella di lavoro	Working folder
+Workspace (altre cartelle)	Workspace (other folders)
+File aperti	Open files
+Nessun file	No file
+File recenti	Recent files
+Cartelle recenti	Recent folders
+connesso	connected
+Sicurezza	Security
+Confronta	Compare
+Catalogo	Catalog
+Funzioni	Functions
+Cronologia	History
+Problemi	Problems
+Attività	Activity
+Anteprima	Preview
+Laboratorio	Lab
+Flusso	Flow
+Estensioni	Extensions
+Pulisci output	Clear output
+Nascondi	Hide
++ Terminale	+ Terminal
+↻ Riesegui	↻ Run again
+Fine input (Ctrl+D)	End input (Ctrl+D)
+Modifica a colonna — Esc per uscire	Column editing — Esc to exit
+Vista divisa:	Split view:
+Scegli uno strumento e premi il pulsante.	Choose a tool and press the button.
+Tutti i comandi (Ctrl+Maiusc+P)	All commands (Ctrl+Shift+P)
+Pannello laterale: funzioni, cronologia, test, attività, debug	Side panel: functions, history, tests, activity, debug
+Salva ed esegue il file aperto (F5)	Save and run the open file (F5)
+Modalità di utilizzo: clic per cambiare	Usage mode: click to change
+Versione installata	Installed version
+Apre questa cartella come cartella di lavoro	Open this folder as the working folder
+Crea un nuovo file scegliendo il linguaggio	Create a new file by choosing the language
+Crea una nuova cartella	Create a new folder
+Cambia il nome del file aperto	Rename the open file
+Svuota il contenuto dell'editor (si può annullare)	Clear the editor content (can be undone)
+Scegli un file da aprire (Ctrl+O)	Choose a file to open (Ctrl+O)
+Codifica con cui verrà salvato il file	Encoding used to save the file
+Fine riga con cui verrà salvato il file	Line ending used to save the file
+Ramo Git: apri CodeFlow	Git branch: open CodeFlow
+File: Salva	File: Save
+File: Salva con nome…	File: Save as…
+File: Salva tutto	File: Save all
+File: Apri…	File: Open…
+File: Nuovo file…	File: New file…
+File: Nuova cartella…	File: New folder…
+File: Rinomina	File: Rename
+File: Pulisci codice (svuota l'editor)	File: Clear code (empty the editor)
+File: Chiudi scheda	File: Close tab
+Esegui il file aperto	Run the open file
+Esegui di nuovo l'ultimo file	Run the last file again
+Esegui: configurazione (argomenti, cartella, variabili)…	Run: configuration (arguments, folder, variables)…
+Esegui: cronologia delle esecuzioni	Run: run history
+Linguaggio: cambia per questa scheda…	Language: change for this tab…
+Terminale: nuovo	Terminal: new
+Terminale: mostra/nascondi	Terminal: show/hide
+Ferma il programma in esecuzione	Stop the running program
+Modifica: Cerca	Edit: Find
+Modifica: Sostituisci	Edit: Replace
+Modifica: Trova successivo	Edit: Find next
+Modifica: Trova precedente	Edit: Find previous
+Vai alla riga…	Go to line…
+Modifica: Commenta/decommenta righe	Edit: Comment/uncomment lines
+Modifica: Duplica riga	Edit: Duplicate line
+Modifica: Elimina riga	Edit: Delete line
+Modifica: Sposta riga su	Edit: Move line up
+Modifica: Sposta riga giù	Edit: Move line down
+Modifica: Inserisci in colonna…	Edit: Insert in column…
+Modifica: Aumenta rientro	Edit: Increase indent
+Modifica: Riduci rientro	Edit: Decrease indent
+Modifica: Suggerimenti	Edit: Suggestions
+Debug: breakpoint sulla riga corrente	Debug: breakpoint on the current line
+Debug: condizione del breakpoint sulla riga corrente…	Debug: condition of the breakpoint on the current line…
+Debug: avvia (Python, JavaScript, C, C++, Rust)	Debug: start (Python, JavaScript, C, C++, Rust)
+Vista: pannello laterale	View: side panel
+Vista: elenco funzioni	View: function list
+Vista: cronologia del file	View: file history
+Vista: attività	View: activity
+Vista: estensioni	View: extensions
+Strumenti: Sicurezza	Tools: Security
+Strumenti: Cerca nei file	Tools: Search in files
+Strumenti: Confronta	Tools: Compare
+Strumenti: CodeFlow (codice, versioni, Git e repository)	Tools: CodeFlow (code, versions, Git and repositories)
+CodeFlow: versioni del file aperto (confronta, ripristina)	CodeFlow: versions of the open file (compare, restore)
+CodeFlow: attività del progetto	CodeFlow: project activity
+CodeFlow: modifiche messe da parte (stash)	CodeFlow: changes set aside (stash)
+Strumenti: Snapshot	Tools: Snapshot
+Strumenti: Catalogo linguaggi	Tools: Language catalog
+Aggiornamenti di LoneCode…	LoneCode updates…
+Esegui: compila (Debug) — C, C++, Rust, Go	Run: build (Debug) — C, C++, Rust, Go
+Esegui: compila (Release) — C, C++, Rust, Go	Run: build (Release) — C, C++, Rust, Go
+Vista: anteprima HTML (si aggiorna mentre scrivi)	View: HTML preview (updates as you type)
+Debug: aggiungi espressione da osservare (Watch)…	Debug: add an expression to watch (Watch)…
+Vai al problema successivo nel file	Go to the next problem in the file
+Vai al problema precedente nel file	Go to the previous problem in the file
+Modifica: selezione multipla — aggiungi la prossima occorrenza	Edit: multiple selection — add the next occurrence
+Modifica: selezione multipla — tutte le occorrenze	Edit: multiple selection — all occurrences
+Modifica: annulla	Edit: undo
+Modifica: ripeti	Edit: redo
+Modalità di utilizzo (Developer / Education / Beginner)…	Usage mode (Developer / Education / Beginner)…
+Aiuto: Primi passi (guida per chi inizia)	Help: Getting started (guide for beginners)
+Aiuto: esempi commentati…	Help: annotated examples…
+Laboratorio: esercizi con verifica automatica	Lab: exercises with automatic checking
+Laboratorio: apri raccolta di esercizi…	Lab: open an exercise collection…
+Laboratorio: nuova raccolta (docente)…	Lab: new collection (teacher)…
+Strumenti per sviluppatori…	Developer tools…
+Strumenti: calcolatrice	Tools: calculator
+Strumenti: convertitore di unità	Tools: unit converter
+Strumenti: JSON (controlla, formatta, CSV)	Tools: JSON (check, format, CSV)
+Strumenti: XML (controlla, formatta)	Tools: XML (check, format)
+Strumenti: SQL (formatta)	Tools: SQL (format)
+Strumenti: Base64, URL, HTML, hash, UUID, maiuscole/minuscole	Tools: Base64, URL, HTML, hash, UUID, upper/lower case
+Strumenti: generatore di classi/strutture	Tools: class/structure generator
+Aiuto: riferimenti rapidi (Python, JS, C, Rust, Git, SQL, regex)	Help: quick references (Python, JS, C, Rust, Git, SQL, regex)
+Progetto: dipendenze (elenco, installa, aggiorna, aggiungi)…	Project: dependencies (list, install, update, add)…
+Esegui con il profiler (Python, cProfile)…	Run with the profiler (Python, cProfile)…
+Vai al file… (per nome, nel progetto)	Go to file… (by name, in the project)
+Vai al simbolo nel file…	Go to symbol in the file…
+Vai al simbolo nei file aperti…	Go to symbol in open files…
+Cerca: sostituisci nei file trovati…	Search: replace in the files found…
+Righe: ordina A→Z (selezione o tutto il file)	Lines: sort A→Z (selection or whole file)
+Righe: ordina Z→A	Lines: sort Z→A
+Righe: rimuovi le righe doppie	Lines: remove duplicate lines
+Righe: rimuovi le righe vuote	Lines: remove empty lines
+Righe: togli gli spazi a fine riga	Lines: trim trailing spaces
+Righe: unisci le righe selezionate	Lines: join the selected lines
+Testo: MAIUSCOLE	Text: UPPER CASE
+Testo: minuscole	Text: lower case
+Testo: Iniziali Maiuscole	Text: Title Case
+Segnalibro: metti/togli sulla riga	Bookmark: set/remove on the line
+Segnalibro: successivo	Bookmark: next
+Segnalibro: precedente	Bookmark: previous
+Segnalibro: elenco…	Bookmark: list…
+Segnalibro: togli tutti	Bookmark: remove all
+Modifica: mostra i parametri della funzione (cursore dentro le parentesi)	Edit: show the function parameters (cursor inside the brackets)
+Esegui: crea programma da distribuire (Release)…	Run: build a program to distribute (Release)…
+Progetto: nuovo…	Project: new…
+Vista: ingrandisci testo (Ctrl++ o Ctrl+rotellina)	View: enlarge text (Ctrl++ or Ctrl+wheel)
+Vista: riduci testo (Ctrl+-)	View: reduce text (Ctrl+-)
+Vista: dimensione testo predefinita (Ctrl+0)	View: default text size (Ctrl+0)
+Vista: mostra/nascondi spazi, tabulazioni e a capo	View: show/hide spaces, tabs and line breaks
+Modifica: formatta documento	Edit: format document
+File: fine riga (LF / CRLF / CR)…	File: line ending (LF / CRLF / CR)…
+File: codifica (UTF-8, UTF-16, Latin-1…)…	File: encoding (UTF-8, UTF-16, Latin-1…)…
+Aiuto: diagnostica interna di LoneCode	Help: LoneCode internal diagnostics
+CodeFlow: Converti codice…	CodeFlow: Convert code…
+CodeFlow: Clona repository…	CodeFlow: Clone repository…
+CodeFlow: Repository recenti…	CodeFlow: Recent repositories…
+CodeFlow: Apri repository locale…	CodeFlow: Open local repository…
+Compilatori e interpreti (rileva / installa)	Compilers and interpreters (detect / install)
+Installa compilatori… (scegli i linguaggi)	Install compilers… (choose the languages)
+Vista: cambia tema…	View: change theme…
+Vista: pannello Debug	View: Debug panel
+Catalogo linguaggi: scheda del linguaggio del file aperto	Language catalog: page for the language of the open file
+Workspace: salva lo stato ora	Workspace: save the state now
+Centro Impostazioni…	Settings Center…
+Palette dei comandi	Command palette
+Codice: ripiega il blocco	Code: fold the block
+Codice: espandi il blocco	Code: unfold the block
+Codice: ripiega tutto	Code: fold all
+Codice: espandi tutto	Code: unfold all
+Vista: dividi/chiudi la vista divisa	View: split/close the split view
+Vista: apri nell'editor principale il file della vista divisa	View: open the split-view file in the main editor
+Vista: mostra/nascondi la minimappa	View: show/hide the minimap
+Modifica: incolla dalla cronologia degli appunti…	Edit: paste from the clipboard history…
+Formatta la selezione (server dei linguaggi)	Format the selection (language server)
+Macro: registra	Macro: record
+Macro: ferma la registrazione	Macro: stop recording
+Macro: riproduci l'ultima	Macro: play the last one
+Macro: gestisci/salvate…	Macro: manage/saved…
+Modifica: modalità colonna (Alt+Maiusc+frecce, Alt+trascina)	Edit: column mode (Alt+Shift+arrows, Alt+drag)
+Vai alla definizione	Go to definition
+Vai all'implementazione	Go to implementation
+Cerca simbolo nel progetto…	Search symbol in the project…
+Gerarchia del tipo (classi base e derivate)	Type hierarchy (base and derived classes)
+Gerarchia delle chiamate (server dei linguaggi)	Call hierarchy (language server)
+Vista: mostra/nascondi il percorso nel codice (breadcrumbs)	View: show/hide the code path (breadcrumbs)
+Inserisci modello di codice…	Insert code template…
+Modelli di codice (live templates)…	Code templates (live templates)…
+Formatta al salvataggio: accendi/spegni	Format on save: on/off
+Debug: cambia il valore di una variabile…	Debug: change the value of a variable…
+Vai alla dichiarazione	Go to declaration
+Vai: posizione precedente	Go: previous position
+Vai: posizione successiva	Go: next position
+Informazioni sul simbolo (server dei linguaggi)	Symbol information (language server)
+Server dei linguaggi: ferma tutti	Language servers: stop all
+Trova tutti i riferimenti	Find all references
+Rinomina simbolo…	Rename symbol…
+Correzioni rapide…	Quick fixes…
+Azioni del server dei linguaggi (LSP)…	Language server actions (LSP)…
+Organizza gli import con il server dei linguaggi (LSP)	Organize imports with the language server (LSP)
+Server dei linguaggi (LSP): elenco, stato e installazione…	Language servers (LSP): list, status and installation…
+Correttore: controlla il file aperto	Checker: check the open file
+Correttore: correggi tutto (correzioni sicure)…	Checker: fix everything (safe fixes)…
+Correttore mentre scrivi: accendi/spegni	Checker while typing: on/off
+Debugger visuale: passo passo avanti e indietro (Python)…	Visual debugger: step forwards and backwards (Python)…
+Diagramma di flusso del file	Flowchart of the file
+Controlla il file (diagnostica)	Check the file (diagnostics)
+Vista: problemi	View: problems
+Vista: Test Explorer	View: Test Explorer
+Test: cerca ed esegui	Tests: find and run
+Workspace: aggiungi cartella…	Workspace: add folder…
+Workspace: togli cartella…	Workspace: remove folder…
+Progetto: impostazioni…	Project: settings…
+Profilo: nuovo da modello…	Profile: new from template…
+Schede: riapri l'ultima chiusa	Tabs: reopen the last closed
+Schede: chiudi tutte	Tabs: close all
+Schede: chiudi le altre	Tabs: close the others
+Aiuto: scorciatoie e limiti noti	Help: shortcuts and known limits
+Aiuto: manuale di LoneCode	Help: LoneCode manual
+Documentazione: documenta la funzione sotto il cursore	Documentation: document the function under the cursor
+Documentazione: genera la documentazione del progetto…	Documentation: generate the project documentation…
+Documentazione: crea README.md del progetto	Documentation: create the project README.md
+Chiudi	Close
+Annulla	Cancel
+OK	OK
+Applica	Apply
+Crea	Create
+Non salvare	Don't save
+Sovrascrivi	Overwrite
+Apri	Open
+Aggiungi	Add
+Ho capito	Got it
+Rimuovi	Remove
+Salva ed esegui	Save and run
+Avvia un'altra istanza	Start another instance
+Ferma e riavvia	Stop and restart
+Avvia	Start
+Ripristina	Restore
+Elimina	Delete
+Cambia	Change
+Togli	Remove
+Più tardi	Later
+Recupera	Recover
+Scarta	Discard
+Svuota	Empty
+Vai alla riga	Go to line
+Mostra le differenze	Show the differences
+Conferma ed esegui	Confirm and run
+Snapshot	Snapshot
+Sì	Yes
+No	No
+Scrivi un comando…	Type a command…
+Salvare prima di eseguire?	Save before running?
+Eseguire il file?	Run the file?
+Già in esecuzione	Already running
+Converti il tuo codice	Convert your code
+Maiusc	Shift
+AREA 1 · Editor centrale	AREA 1 · Central editor
+La grande area dove scrivi il codice	The large area where you write code
+AREA 2 · Pannello inferiore	AREA 2 · Bottom panel
+Sicurezza, Cerca, Confronta, CodeFlow, Snapshot, Catalogo	Security, Search, Compare, CodeFlow, Snapshot, Catalog
+AREA 3 · Sidebar sinistra	AREA 3 · Left sidebar
+Cartella, file nuovi, file aperti, cartelle recenti	Folder, new files, open files, recent folders
+AREA 4 · Pannello destro	AREA 4 · Right panel
+Funzioni, Cronologia, Problemi, Test, Debug…	Functions, History, Problems, Tests, Debug…
+Predefinito (Cascadia Code / Consolas)	Default (Cascadia Code / Consolas)
+^Scegli il colore di	Choose the color of
+^Codice HEX di	HEX code of
+Torna al colore originale di questa area	Back to the original color of this area
+RIPRISTINA TUTTI I COLORI	RESTORE ALL COLORS
+Cambia colori — le quattro aree	Change colors — the four areas
+«Annulla» riporta l'interfaccia ai colori di prima.	"Cancel" returns the interface to the previous colors.
+Colori delle quattro aree applicati e salvati.	Colors of the four areas applied and saved.
+Cerca un comando o una combinazione…	Search for a command or a key combination…
+Ripristina la scorciatoia originale	Restore the original shortcut
+^La combinazione originale «	The original combination «
+Nessun comando trovato.	No command found.
+Ripristina tutte le predefinite	Restore all defaults
+Ripristinare le scorciatoie?	Restore the shortcuts?
+^Tutte le combinazioni del profilo «	All the combinations of the profile «
+Scorciatoie ripristinate.	Shortcuts restored.
+Cerca e cambia	Search and change
+Ripristino	Restore
+^Vale per il profilo attivo: «	Applies to the active profile: «
+Controllo in corso: contatto la repository GitHub ufficiale…	Checking: contacting the official GitHub repository…
+^Controllo non riuscito:	Check failed:
+^Nuova versione disponibile: v.	New version available: v.
+Aggiornamento disponibile	Update available
+^Versione installata:	Installed version:
+^Nuova versione:	New version:
+Sì, aggiorna	Yes, update
+^LoneCode è aggiornato (v.	LoneCode is up to date (v.
+Nessun aggiornamento	No updates
+Questa è già l'ultima versione pubblicata nella repository ufficiale.	This is already the latest version published in the official repository.
+^Stato del controllo:	Check status:
+Controllo non riuscito	Check failed
+Non riesco a contattare la repository.	I can't reach the repository.
+Il controllo usa la repository GitHub configurata. Puoi impostarla in «Repository e opzioni».	The check uses the configured GitHub repository. You can set it in «Repository and options».
+Apri le opzioni di aggiornamento…	Open the update options…
+Nessuna bozza di recupero: non ci sono modifiche non salvate in sospeso.	No recovery drafts: there are no pending unsaved changes.
+Bozze di recupero	Recovery drafts
+Elimina tutte le bozze	Delete all drafts
+Eliminare le bozze?	Delete the drafts?
+Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati.	Pending unsaved changes will be lost. The files on disk are not touched.
+Bozze eliminate.	Drafts deleted.
+Impostazioni esportate in «lonecode-impostazioni.json».	Settings exported to «lonecode-impostazioni.json».
+Il file non contiene impostazioni di LoneCode.	The file does not contain LoneCode settings.
+Impostazioni importate dal file.	Settings imported from the file.
+^Importazione non riuscita:	Import failed:
+Ripristinare tutte le impostazioni?	Restore all settings?
+Impostazioni predefinite ripristinate. I tuoi file non sono stati toccati.	Default settings restored. Your files have not been touched.
+^Versione del programma:	Program version:
+^Sistema:	System:
+^Browser:	Browser:
+^Account:	Account:
+Account: non rilevabile	Account: not detectable
+^Cartella personale:	Home folder:
+^Server locale: porta	Local server: port
+Informazioni sul sistema	System information
+Cerca un'impostazione (colori, font, lingua…)	Search for a setting (colors, font, language…)
+Cerca un'impostazione	Search for a setting
+Generali	General
+Avvio, sessione, salvataggio automatico e modalità di utilizzo	Startup, session, autosave and usage mode
+Profilo e modalità	Profile and mode
+Profilo attivo	Active profile
+Ogni profilo ha impostazioni e scorciatoie separate	Each profile has its own settings and shortcuts
+Profilo	Profile
+Nuovo	New
+Nuovo profilo	New profile
+Nome	Name
+Da modello…	From template…
+Il profilo raccoglie tutte le preferenze	The profile holds all the preferences
+Modalità di utilizzo	Usage mode
+Developer: tutto · Education: più spiegazioni · Beginner: interfaccia semplice	Developer: everything · Education: more explanations · Beginner: simple interface
+Avvio e sessione	Startup and session
+Riapri le schede della sessione precedente	Reopen the tabs of the previous session
+All'avvio tornano i file che avevi aperto	At startup the files you had open come back
+Riapri l'ultima cartella di lavoro	Reopen the last working folder
+All'avvio torna la cartella usata l'ultima volta	At startup the folder used last time comes back
+Mostra la schermata iniziale	Show the start screen
+Quando non c'è nessun file aperto, mostra il logo e le scorciatoie	When no file is open, shows the logo and the shortcuts
+Cartella di lavoro predefinita	Default working folder
+Vuoto = cartella personale	Empty = home folder
+Salvataggio automatico	Autosave
+Spento (si salva con Ctrl+S)	Off (save with Ctrl+S)
+Dopo alcuni secondi senza modifiche	After a few seconds without changes
+Quando passi a un'altra finestra	When you switch to another window
+Non sovrascrive mai un file cambiato da un altro programma	Never overwrites a file changed by another program
+Secondi senza modifiche	Seconds without changes
+Attesa prima del salvataggio automatico	Wait before autosaving
+Salva una copia delle modifiche non ancora salvate, per recuperarle dopo una chiusura imprevista	Keeps a copy of unsaved changes, to recover them after an unexpected shutdown
+Chiusura dei file	Closing files
+Chiedi conferma prima di chiudere un file non salvato	Ask for confirmation before closing an unsaved file
+Se spento, il file viene salvato automaticamente prima di chiudersi	If off, the file is saved automatically before closing
+Lingua	Language
+Lingua dell'interfaccia, mantenuta dopo ogni riavvio	Interface language, kept after every restart
+^Lingua dell'interfaccia:	Interface language:
+Lingua dell'interfaccia	Interface language
+La scelta si applica subito e resta salvata dopo la chiusura	The choice applies immediately and stays saved after closing
+Lingue disponibili	Available languages
+Le traduzioni già presenti sono mantenute	Existing translations are kept
+Aspetto e colori	Appearance and colors
+Tema, colori delle quattro aree e densità dell'interfaccia	Theme, colors of the four areas and interface density
+Colori delle quattro aree	Colors of the four areas
+Colori dell'interfaccia	Interface colors
+CAMBIA COLORI	CHANGE COLORS
+Colori attuali	Current colors
+Colore dell'accento	Accent color
+Tema e accento	Theme and accent
+Tema	Theme
+Varianti dello stesso design; i colori delle aree restano quelli scelti	Variants of the same design; the area colors stay as chosen
+Predefinito	Default
+Pulsanti principali, schede attive, cursore	Main buttons, active tabs, cursor
+Dimensione delle icone	Icon size
+Normale	Normal
+Piccole	Small
+Grandi	Large
+Icone di barra e pulsanti	Bar and button icons
+Densità dell'interfaccia	Interface density
+Compatta	Compact
+Comoda	Comfortable
+Spaziature di sidebar, pannelli e strumenti	Spacing of sidebar, panels and tools
+Animazioni	Animations
+Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento	Animated transitions and openings; turning them off keeps the interface identical but without movement
+Editor	Editor
+Testo, righe, minimappa, rientro, sintassi e salvataggio	Text, lines, minimap, indentation, syntax and saving
+Testo	Text
+Dimensione del carattere	Font size
+In pixel, da 8 a 32	In pixels, from 8 to 32
+Tipo di carattere	Font
+Carattere a spaziatura fissa dell'editor e della vista divisa	Monospaced font of the editor and of the split view
+Dimensione dei tab	Tab size
+Numero di spazi di una tabulazione	Number of spaces in a tab
+Visualizzazione	Display
+Numeri di riga	Line numbers
+Evidenzia la riga corrente	Highlight the current line
+Minimappa	Minimap
+La forma del file a destra dell'editor	The shape of the file to the right of the editor
+Mostra spazi, tabulazioni e a capo	Show spaces, tabs and line breaks
+Spazi (·), tabulazioni (→), a capo (↵)	Spaces (·), tabs (→), line breaks (↵)
+Evidenziazione della sintassi	Syntax highlighting
+Colori per parole chiave, stringhe, numeri, funzioni	Colors for keywords, strings, numbers, functions
+Percorso nel codice	Code path
+Progetto › file › classe › metodo sopra l'editor	Project › file › class › method above the editor
+Scrittura	Typing
+Rientro automatico	Auto-indent
+Chiudi da solo parentesi e virgolette	Close brackets and quotes automatically
+Suggerimenti mentre scrivi	Suggestions while typing
+Ctrl+Spazio per richiamarli	Ctrl+Space to bring them up
+Evidenzia le altre occorrenze della parola	Highlight the other occurrences of the word
+Evidenzia la parentesi corrispondente	Highlight the matching bracket
+Modelli di codice	Code templates
+Abbreviazione + Tab	Abbreviation + Tab
+Formatta al salvataggio	Format on save
+Usa il formatter reale del linguaggio, se installato	Uses the language's real formatter, if installed
+Solo questi tipi di file	Only these file types
+Vuoto = tutti quelli con un formatter	Empty = all those with a formatter
+Apri l'elenco…	Open the list…
+Esecuzione e linguaggi	Running and languages
+Timeout, linguaggio predefinito, compilatori e configurazioni di avvio	Timeout, default language, compilers and launch configurations
+C++	C++
+Esecuzione	Running
+Tempo massimo di esecuzione	Maximum running time
+Secondi per «Esegui» e i test; 0 = nessun limite	Seconds for «Run» and tests; 0 = no limit
+Linguaggio predefinito	Default language
+Usato quando crei un nuovo file	Used when you create a new file
+Configurazione del file aperto	Configuration of the open file
+Argomenti, cartella e variabili…	Arguments, folder and variables…
+Resta salvata nel progetto	Stays saved in the project
+Cronologia delle esecuzioni	Run history
+Apri…	Open…
+Compilatori e interpreti	Compilers and interpreters
+Rilevati sul computer	Detected on the computer
+Compilatori e interpreti…	Compilers and interpreters…
+Installa…	Install…
+LoneCode non installa nulla da solo: chiede sempre conferma	LoneCode never installs anything by itself: it always asks for confirmation
+Catalogo linguaggi	Language catalog
+Apri il Catalogo	Open the Catalog
+Quali strumenti sono presenti e come si esegue ogni linguaggio	Which tools are present and how each language is run
+Terminale	Terminal
+Aspetto dell'output e pulizia	Output appearance and clearing
+Output del terminale svuotato.	Terminal output cleared.
+Aspetto	Appearance
+Carattere del terminale	Terminal font
+Stesso elenco dell'editor oppure predefinito	Same list as the editor, or default
+Dimensione del testo	Text size
+In pixel	In pixels
+Uso	Use
+Svuota l'output adesso	Clear the output now
+Non ferma il programma in esecuzione	Does not stop the running program
+Backup e sicurezza	Backup and security
+Bozze di recupero, versioni precedenti e conferme	Recovery drafts, previous versions and confirmations
+Protezione del lavoro	Work protection
+Bozze di recupero automatiche	Automatic recovery drafts
+Le modifiche non salvate restano in una bozza: dopo una chiusura imprevista vengono proposte al riavvio	Unsaved changes stay in a draft: after an unexpected shutdown they are offered at the next start
+Recupera le bozze adesso	Recover the drafts now
+Recupera…	Recover…
+Apre le modifiche in sospeso come file non salvati	Opens the pending changes as unsaved files
+Elenco e pulizia delle bozze	List and clean-up of drafts
+Versioni precedenti del file	Previous versions of the file
+Apri la cronologia	Open the history
+Ogni salvataggio conserva la versione precedente sul disco	Each save keeps the previous version on disk
+Conferma prima di chiudere un file non salvato	Confirm before closing an unsaved file
+Scorciatoie da tastiera	Keyboard shortcuts
+Vedi e cambia le combinazioni, senza conflitti	See and change the key combinations, without conflicts
+Funzioni AI: stato reale nell'architettura attuale	AI features: actual status in the current architecture
+Intelligenza artificiale	Artificial intelligence
+Stato	Status
+Non disponibile in questa versione	Not available in this version
+LoneCode non contiene funzioni AI	LoneCode contains no AI features
+Estensioni installate e stato del sistema di plugin	Installed extensions and status of the plugin system
+Installate	Installed
+Nessuna estensione installata	No extensions installed
+La cartella delle estensioni è vuota	The extensions folder is empty
+Aggiornamenti	Updates
+Controllo della repository GitHub ufficiale	Check of the official GitHub repository
+Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale.	Press «Check for updates»: LoneCode compares the installed version with the latest official release.
+CONTROLLA AGGIORNAMENTI	CHECK FOR UPDATES
+Aggiornamenti di LoneCode	LoneCode updates
+Controllo	Check
+Contatta GitHub solo quando lo premi	Contacts GitHub only when you press it
+Repository e opzioni	Repository and options
+Apri le opzioni…	Open the options…
+Repository ufficiale, controllo all'avvio, stato del download	Official repository, check at startup, download status
+Avanzate	Advanced
+Diagnostica, informazioni, importazione ed esportazione	Diagnostics, information, import and export
+Diagnostica e informazioni	Diagnostics and information
+Diagnostica interna	Internal diagnostics
+Registro, errori dell'interfaccia e stato dei processi	Log, interface errors and process status
+Mostra…	Show…
+Versione, sistema, account e cartella dei dati	Version, system, account and data folder
+Cartella dei dati	Data folder
+Impostazioni, bozze e cronologia	Settings, drafts and history
+Impostazioni	Settings
+Esporta	Export
+Esporta tutte le impostazioni…	Export all settings…
+Un file JSON con profili, scorciatoie, colori e lingua	A JSON file with profiles, shortcuts, colors and language
+Importa	Import
+Importa da un file…	Import from a file…
+Sostituisce i profili del computer con quelli del file	Replaces the computer's profiles with those in the file
+Ripristino completo	Full reset
+RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	RESTORE ALL DEFAULT SETTINGS
+Chiede conferma; non tocca progetti, file, codice o repository Git	Asks for confirmation; does not touch projects, files, code or Git repositories
+^Nessuna impostazione contiene «	No setting contains «
+Centro Impostazioni	Settings Center

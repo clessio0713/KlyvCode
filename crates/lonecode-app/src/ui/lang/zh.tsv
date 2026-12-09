@@ -1,0 +1,521 @@
+# LoneCode language pack: 中文（简体） (zh)
+# riga: testo italiano<TAB>traduzione; «^» davanti = vale anche come inizio di un testo più lungo
+Comandi	命令
+Pannello	面板
+▶ Esegui	▶ 运行
+Salva	保存
+Esci	退出
+Tutti i comandi	所有命令
+Apri un file	打开文件
+Esegui	运行
+Vai	转到
++ Nuovo file	+ 新建文件
++ Cartella	+ 文件夹
+Rinomina	重命名
+Pulisci codice	清空代码
+Apri file…	打开文件…
+Cerca	搜索
+Sostituisci con	替换为
+Sostituisci	替换
+Sostituisci tutto	全部替换
+Maiuscole	区分大小写
+Parola intera	全字匹配
+Invia	发送
+Scrivi qui e premi Invio: il testo va al programma in esecuzione	在此输入并按 Enter：文本将发送给正在运行的程序
+Nessun file aperto.	未打开文件。
+Cartella di lavoro	工作文件夹
+Workspace (altre cartelle)	工作区（其他文件夹）
+File aperti	已打开的文件
+Nessun file	无文件
+File recenti	最近的文件
+Cartelle recenti	最近的文件夹
+connesso	已连接
+Sicurezza	安全
+Confronta	比较
+Catalogo	目录
+Funzioni	函数
+Cronologia	历史
+Problemi	问题
+Attività	活动
+Anteprima	预览
+Laboratorio	实验室
+Flusso	流程
+Estensioni	扩展
+Pulisci output	清空输出
+Nascondi	隐藏
++ Terminale	+ 终端
+↻ Riesegui	↻ 重新运行
+Fine input (Ctrl+D)	结束输入 (Ctrl+D)
+Modifica a colonna — Esc per uscire	列编辑 — 按 Esc 退出
+Vista divisa:	分屏视图：
+Scegli uno strumento e premi il pulsante.	选择一个工具并按下按钮。
+Tutti i comandi (Ctrl+Maiusc+P)	所有命令 (Ctrl+Shift+P)
+Pannello laterale: funzioni, cronologia, test, attività, debug	侧边面板：函数、历史、测试、活动、调试
+Salva ed esegue il file aperto (F5)	保存并运行打开的文件 (F5)
+Modalità di utilizzo: clic per cambiare	使用模式：点击切换
+Versione installata	已安装版本
+Apre questa cartella come cartella di lavoro	将此文件夹作为工作文件夹打开
+Crea un nuovo file scegliendo il linguaggio	选择语言并新建文件
+Crea una nuova cartella	新建文件夹
+Cambia il nome del file aperto	更改打开文件的名称
+Svuota il contenuto dell'editor (si può annullare)	清空编辑器内容（可撤销）
+Scegli un file da aprire (Ctrl+O)	选择要打开的文件 (Ctrl+O)
+Codifica con cui verrà salvato il file	保存文件时使用的编码
+Fine riga con cui verrà salvato il file	保存文件时使用的行尾
+Ramo Git: apri CodeFlow	Git 分支：打开 CodeFlow
+File: Salva	文件：保存
+File: Salva con nome…	文件：另存为…
+File: Salva tutto	文件：全部保存
+File: Apri…	文件：打开…
+File: Nuovo file…	文件：新建文件…
+File: Nuova cartella…	文件：新建文件夹…
+File: Rinomina	文件：重命名
+File: Pulisci codice (svuota l'editor)	文件：清空代码（清空编辑器）
+File: Chiudi scheda	文件：关闭标签页
+Esegui il file aperto	运行打开的文件
+Esegui di nuovo l'ultimo file	再次运行上一个文件
+Esegui: configurazione (argomenti, cartella, variabili)…	运行：配置（参数、文件夹、变量）…
+Esegui: cronologia delle esecuzioni	运行：运行历史
+Linguaggio: cambia per questa scheda…	语言：为此标签页更改…
+Terminale: nuovo	终端：新建
+Terminale: mostra/nascondi	终端：显示/隐藏
+Ferma il programma in esecuzione	停止正在运行的程序
+Modifica: Cerca	编辑：查找
+Modifica: Sostituisci	编辑：替换
+Modifica: Trova successivo	编辑：查找下一个
+Modifica: Trova precedente	编辑：查找上一个
+Vai alla riga…	转到行…
+Modifica: Commenta/decommenta righe	编辑：注释/取消注释行
+Modifica: Duplica riga	编辑：复制行
+Modifica: Elimina riga	编辑：删除行
+Modifica: Sposta riga su	编辑：上移行
+Modifica: Sposta riga giù	编辑：下移行
+Modifica: Inserisci in colonna…	编辑：按列插入…
+Modifica: Aumenta rientro	编辑：增加缩进
+Modifica: Riduci rientro	编辑：减少缩进
+Modifica: Suggerimenti	编辑：建议
+Debug: breakpoint sulla riga corrente	调试：在当前行设置断点
+Debug: condizione del breakpoint sulla riga corrente…	调试：当前行断点的条件…
+Debug: avvia (Python, JavaScript, C, C++, Rust)	调试：启动（Python、JavaScript、C、C++、Rust）
+Vista: pannello laterale	视图：侧边面板
+Vista: elenco funzioni	视图：函数列表
+Vista: cronologia del file	视图：文件历史
+Vista: attività	视图：活动
+Vista: estensioni	视图：扩展
+Strumenti: Sicurezza	工具：安全
+Strumenti: Cerca nei file	工具：在文件中搜索
+Strumenti: Confronta	工具：比较
+Strumenti: CodeFlow (codice, versioni, Git e repository)	工具：CodeFlow（代码、版本、Git 和仓库）
+CodeFlow: versioni del file aperto (confronta, ripristina)	CodeFlow：打开文件的版本（比较、恢复）
+CodeFlow: attività del progetto	CodeFlow：项目活动
+CodeFlow: modifiche messe da parte (stash)	CodeFlow：暂存的更改 (stash)
+Strumenti: Snapshot	工具：快照
+Strumenti: Catalogo linguaggi	工具：语言目录
+Aggiornamenti di LoneCode…	LoneCode 更新…
+Esegui: compila (Debug) — C, C++, Rust, Go	运行：编译 (Debug) — C、C++、Rust、Go
+Esegui: compila (Release) — C, C++, Rust, Go	运行：编译 (Release) — C、C++、Rust、Go
+Vista: anteprima HTML (si aggiorna mentre scrivi)	视图：HTML 预览（输入时更新）
+Debug: aggiungi espressione da osservare (Watch)…	调试：添加监视表达式 (Watch)…
+Vai al problema successivo nel file	转到文件中的下一个问题
+Vai al problema precedente nel file	转到文件中的上一个问题
+Modifica: selezione multipla — aggiungi la prossima occorrenza	编辑：多重选择 — 添加下一个匹配项
+Modifica: selezione multipla — tutte le occorrenze	编辑：多重选择 — 所有匹配项
+Modifica: annulla	编辑：撤销
+Modifica: ripeti	编辑：重做
+Modalità di utilizzo (Developer / Education / Beginner)…	使用模式（Developer / Education / Beginner）…
+Aiuto: Primi passi (guida per chi inizia)	帮助：入门（初学者指南）
+Aiuto: esempi commentati…	帮助：带注释的示例…
+Laboratorio: esercizi con verifica automatica	实验室：自动检查的练习
+Laboratorio: apri raccolta di esercizi…	实验室：打开练习集…
+Laboratorio: nuova raccolta (docente)…	实验室：新建练习集（教师）…
+Strumenti per sviluppatori…	开发者工具…
+Strumenti: calcolatrice	工具：计算器
+Strumenti: convertitore di unità	工具：单位换算
+Strumenti: JSON (controlla, formatta, CSV)	工具：JSON（检查、格式化、CSV）
+Strumenti: XML (controlla, formatta)	工具：XML（检查、格式化）
+Strumenti: SQL (formatta)	工具：SQL（格式化）
+Strumenti: Base64, URL, HTML, hash, UUID, maiuscole/minuscole	工具：Base64、URL、HTML、哈希、UUID、大小写
+Strumenti: generatore di classi/strutture	工具：类/结构生成器
+Aiuto: riferimenti rapidi (Python, JS, C, Rust, Git, SQL, regex)	帮助：快速参考（Python、JS、C、Rust、Git、SQL、正则表达式）
+Progetto: dipendenze (elenco, installa, aggiorna, aggiungi)…	项目：依赖项（列表、安装、更新、添加）…
+Esegui con il profiler (Python, cProfile)…	使用性能分析器运行（Python、cProfile）…
+Vai al file… (per nome, nel progetto)	转到文件…（按名称，在项目中）
+Vai al simbolo nel file…	转到文件中的符号…
+Vai al simbolo nei file aperti…	转到已打开文件中的符号…
+Cerca: sostituisci nei file trovati…	搜索：在找到的文件中替换…
+Righe: ordina A→Z (selezione o tutto il file)	行：排序 A→Z（选区或整个文件）
+Righe: ordina Z→A	行：排序 Z→A
+Righe: rimuovi le righe doppie	行：删除重复行
+Righe: rimuovi le righe vuote	行：删除空行
+Righe: togli gli spazi a fine riga	行：删除行尾空格
+Righe: unisci le righe selezionate	行：合并选中的行
+Testo: MAIUSCOLE	文本：大写
+Testo: minuscole	文本：小写
+Testo: Iniziali Maiuscole	文本：首字母大写
+Segnalibro: metti/togli sulla riga	书签：在该行设置/取消
+Segnalibro: successivo	书签：下一个
+Segnalibro: precedente	书签：上一个
+Segnalibro: elenco…	书签：列表…
+Segnalibro: togli tutti	书签：全部取消
+Modifica: mostra i parametri della funzione (cursore dentro le parentesi)	编辑：显示函数参数（光标在括号内）
+Esegui: crea programma da distribuire (Release)…	运行：创建可分发的程序 (Release)…
+Progetto: nuovo…	项目：新建…
+Vista: ingrandisci testo (Ctrl++ o Ctrl+rotellina)	视图：放大文本（Ctrl++ 或 Ctrl+滚轮）
+Vista: riduci testo (Ctrl+-)	视图：缩小文本 (Ctrl+-)
+Vista: dimensione testo predefinita (Ctrl+0)	视图：默认文本大小 (Ctrl+0)
+Vista: mostra/nascondi spazi, tabulazioni e a capo	视图：显示/隐藏空格、制表符和换行
+Modifica: formatta documento	编辑：格式化文档
+File: fine riga (LF / CRLF / CR)…	文件：行尾（LF / CRLF / CR）…
+File: codifica (UTF-8, UTF-16, Latin-1…)…	文件：编码（UTF-8、UTF-16、Latin-1…）…
+Aiuto: diagnostica interna di LoneCode	帮助：LoneCode 内部诊断
+CodeFlow: Converti codice…	CodeFlow：转换代码…
+CodeFlow: Clona repository…	CodeFlow：克隆仓库…
+CodeFlow: Repository recenti…	CodeFlow：最近的仓库…
+CodeFlow: Apri repository locale…	CodeFlow：打开本地仓库…
+Compilatori e interpreti (rileva / installa)	编译器和解释器（检测 / 安装）
+Installa compilatori… (scegli i linguaggi)	安装编译器…（选择语言）
+Vista: cambia tema…	视图：更换主题…
+Vista: pannello Debug	视图：调试面板
+Catalogo linguaggi: scheda del linguaggio del file aperto	语言目录：打开文件所用语言的说明页
+Workspace: salva lo stato ora	工作区：立即保存状态
+Centro Impostazioni…	设置中心…
+Palette dei comandi	命令面板
+Codice: ripiega il blocco	代码：折叠代码块
+Codice: espandi il blocco	代码：展开代码块
+Codice: ripiega tutto	代码：全部折叠
+Codice: espandi tutto	代码：全部展开
+Vista: dividi/chiudi la vista divisa	视图：拆分/关闭分屏视图
+Vista: apri nell'editor principale il file della vista divisa	视图：在主编辑器中打开分屏视图的文件
+Vista: mostra/nascondi la minimappa	视图：显示/隐藏缩略图
+Modifica: incolla dalla cronologia degli appunti…	编辑：从剪贴板历史粘贴…
+Formatta la selezione (server dei linguaggi)	格式化选区（语言服务器）
+Macro: registra	宏：录制
+Macro: ferma la registrazione	宏：停止录制
+Macro: riproduci l'ultima	宏：播放上一个
+Macro: gestisci/salvate…	宏：管理/已保存…
+Modifica: modalità colonna (Alt+Maiusc+frecce, Alt+trascina)	编辑：列模式（Alt+Shift+方向键、Alt+拖动）
+Vai alla definizione	转到定义
+Vai all'implementazione	转到实现
+Cerca simbolo nel progetto…	在项目中搜索符号…
+Gerarchia del tipo (classi base e derivate)	类型层次结构（基类和派生类）
+Gerarchia delle chiamate (server dei linguaggi)	调用层次结构（语言服务器）
+Vista: mostra/nascondi il percorso nel codice (breadcrumbs)	视图：显示/隐藏代码路径（面包屑）
+Inserisci modello di codice…	插入代码模板…
+Modelli di codice (live templates)…	代码模板 (live templates)…
+Formatta al salvataggio: accendi/spegni	保存时格式化：开启/关闭
+Debug: cambia il valore di una variabile…	调试：更改变量的值…
+Vai alla dichiarazione	转到声明
+Vai: posizione precedente	转到：上一个位置
+Vai: posizione successiva	转到：下一个位置
+Informazioni sul simbolo (server dei linguaggi)	符号信息（语言服务器）
+Server dei linguaggi: ferma tutti	语言服务器：全部停止
+Trova tutti i riferimenti	查找所有引用
+Rinomina simbolo…	重命名符号…
+Correzioni rapide…	快速修复…
+Azioni del server dei linguaggi (LSP)…	语言服务器操作 (LSP)…
+Organizza gli import con il server dei linguaggi (LSP)	使用语言服务器整理导入 (LSP)
+Server dei linguaggi (LSP): elenco, stato e installazione…	语言服务器 (LSP)：列表、状态和安装…
+Correttore: controlla il file aperto	检查器：检查打开的文件
+Correttore: correggi tutto (correzioni sicure)…	检查器：全部修复（安全修复）…
+Correttore mentre scrivi: accendi/spegni	输入时检查：开启/关闭
+Debugger visuale: passo passo avanti e indietro (Python)…	可视化调试器：向前和向后单步执行 (Python)…
+Diagramma di flusso del file	文件的流程图
+Controlla il file (diagnostica)	检查文件（诊断）
+Vista: problemi	视图：问题
+Vista: Test Explorer	视图：Test Explorer
+Test: cerca ed esegui	测试：查找并运行
+Workspace: aggiungi cartella…	工作区：添加文件夹…
+Workspace: togli cartella…	工作区：移除文件夹…
+Progetto: impostazioni…	项目：设置…
+Profilo: nuovo da modello…	配置文件：从模板新建…
+Schede: riapri l'ultima chiusa	标签页：重新打开最后关闭的
+Schede: chiudi tutte	标签页：全部关闭
+Schede: chiudi le altre	标签页：关闭其他
+Aiuto: scorciatoie e limiti noti	帮助：快捷键和已知限制
+Aiuto: manuale di LoneCode	帮助：LoneCode 手册
+Documentazione: documenta la funzione sotto il cursore	文档：为光标处的函数编写文档
+Documentazione: genera la documentazione del progetto…	文档：生成项目文档…
+Documentazione: crea README.md del progetto	文档：创建项目的 README.md
+Chiudi	关闭
+Annulla	取消
+OK	确定
+Applica	应用
+Crea	创建
+Non salvare	不保存
+Sovrascrivi	覆盖
+Apri	打开
+Aggiungi	添加
+Ho capito	知道了
+Rimuovi	移除
+Salva ed esegui	保存并运行
+Avvia un'altra istanza	启动另一个实例
+Ferma e riavvia	停止并重新启动
+Avvia	启动
+Ripristina	恢复
+Elimina	删除
+Cambia	更改
+Togli	移除
+Più tardi	稍后
+Recupera	恢复
+Scarta	放弃
+Svuota	清空
+Vai alla riga	转到行
+Mostra le differenze	显示差异
+Conferma ed esegui	确认并运行
+Snapshot	快照
+Sì	是
+No	否
+Scrivi un comando…	输入命令…
+Salvare prima di eseguire?	运行前保存？
+Eseguire il file?	运行该文件？
+Già in esecuzione	已在运行
+Converti il tuo codice	转换你的代码
+Maiusc	Shift
+AREA 1 · Editor centrale	区域 1 · 中央编辑器
+La grande area dove scrivi il codice	编写代码的大区域
+AREA 2 · Pannello inferiore	区域 2 · 底部面板
+Sicurezza, Cerca, Confronta, CodeFlow, Snapshot, Catalogo	安全、搜索、比较、CodeFlow、快照、目录
+AREA 3 · Sidebar sinistra	区域 3 · 左侧边栏
+Cartella, file nuovi, file aperti, cartelle recenti	文件夹、新文件、已打开的文件、最近的文件夹
+AREA 4 · Pannello destro	区域 4 · 右侧面板
+Funzioni, Cronologia, Problemi, Test, Debug…	函数、历史、问题、测试、调试…
+Predefinito (Cascadia Code / Consolas)	默认（Cascadia Code / Consolas）
+^Scegli il colore di	选择颜色：
+^Codice HEX di	HEX 代码：
+Torna al colore originale di questa area	恢复此区域的原始颜色
+RIPRISTINA TUTTI I COLORI	恢复所有颜色
+Cambia colori — le quattro aree	更改颜色 — 四个区域
+«Annulla» riporta l'interfaccia ai colori di prima.	“取消”会将界面恢复为之前的颜色。
+Colori delle quattro aree applicati e salvati.	四个区域的颜色已应用并保存。
+Cerca un comando o una combinazione…	搜索命令或快捷键…
+Ripristina la scorciatoia originale	恢复原始快捷键
+^La combinazione originale «	原始组合键 «
+Nessun comando trovato.	未找到命令。
+Ripristina tutte le predefinite	全部恢复默认
+Ripristinare le scorciatoie?	恢复快捷键？
+^Tutte le combinazioni del profilo «	配置文件的所有组合键 «
+Scorciatoie ripristinate.	快捷键已恢复。
+Cerca e cambia	搜索和更改
+Ripristino	恢复
+^Vale per il profilo attivo: «	适用于当前配置文件：«
+Controllo in corso: contatto la repository GitHub ufficiale…	正在检查：正在连接官方 GitHub 仓库…
+^Controllo non riuscito:	检查失败：
+^Nuova versione disponibile: v.	有新版本可用：v.
+Aggiornamento disponibile	有可用更新
+^Versione installata:	已安装版本：
+^Nuova versione:	新版本：
+Sì, aggiorna	是，更新
+^LoneCode è aggiornato (v.	LoneCode 已是最新版本 (v.
+Nessun aggiornamento	没有更新
+Questa è già l'ultima versione pubblicata nella repository ufficiale.	这已经是官方仓库中发布的最新版本。
+^Stato del controllo:	检查状态：
+Controllo non riuscito	检查失败
+Non riesco a contattare la repository.	无法连接到仓库。
+Il controllo usa la repository GitHub configurata. Puoi impostarla in «Repository e opzioni».	检查使用已配置的 GitHub 仓库。可在「仓库和选项」中设置。
+Apri le opzioni di aggiornamento…	打开更新选项…
+Nessuna bozza di recupero: non ci sono modifiche non salvate in sospeso.	没有恢复草稿：没有待处理的未保存更改。
+Bozze di recupero	恢复草稿
+Elimina tutte le bozze	删除所有草稿
+Eliminare le bozze?	删除草稿？
+Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati.	待处理的未保存更改将丢失。磁盘上的文件不受影响。
+Bozze eliminate.	草稿已删除。
+Impostazioni esportate in «lonecode-impostazioni.json».	设置已导出到 «lonecode-impostazioni.json»。
+Il file non contiene impostazioni di LoneCode.	该文件不包含 LoneCode 设置。
+Impostazioni importate dal file.	已从文件导入设置。
+^Importazione non riuscita:	导入失败：
+Ripristinare tutte le impostazioni?	恢复所有设置？
+Impostazioni predefinite ripristinate. I tuoi file non sono stati toccati.	已恢复默认设置。你的文件未受影响。
+^Versione del programma:	程序版本：
+^Sistema:	系统：
+^Browser:	浏览器：
+^Account:	账户：
+Account: non rilevabile	账户：无法检测
+^Cartella personale:	个人文件夹：
+^Server locale: porta	本地服务器：端口
+Informazioni sul sistema	系统信息
+Cerca un'impostazione (colori, font, lingua…)	搜索设置（颜色、字体、语言…）
+Cerca un'impostazione	搜索设置
+Generali	常规
+Avvio, sessione, salvataggio automatico e modalità di utilizzo	启动、会话、自动保存和使用模式
+Profilo e modalità	配置文件和模式
+Profilo attivo	当前配置文件
+Ogni profilo ha impostazioni e scorciatoie separate	每个配置文件都有独立的设置和快捷键
+Profilo	配置文件
+Nuovo	新建
+Nuovo profilo	新建配置文件
+Nome	名称
+Da modello…	从模板…
+Il profilo raccoglie tutte le preferenze	配置文件包含所有偏好设置
+Modalità di utilizzo	使用模式
+Developer: tutto · Education: più spiegazioni · Beginner: interfaccia semplice	Developer：全部功能 · Education：更多说明 · Beginner：简洁界面
+Avvio e sessione	启动和会话
+Riapri le schede della sessione precedente	重新打开上次会话的标签页
+All'avvio tornano i file che avevi aperto	启动时恢复之前打开的文件
+Riapri l'ultima cartella di lavoro	重新打开上次的工作文件夹
+All'avvio torna la cartella usata l'ultima volta	启动时恢复上次使用的文件夹
+Mostra la schermata iniziale	显示启动画面
+Quando non c'è nessun file aperto, mostra il logo e le scorciatoie	未打开文件时显示徽标和快捷键
+Cartella di lavoro predefinita	默认工作文件夹
+Vuoto = cartella personale	留空 = 个人文件夹
+Salvataggio automatico	自动保存
+Spento (si salva con Ctrl+S)	关闭（使用 Ctrl+S 保存）
+Dopo alcuni secondi senza modifiche	无修改几秒后
+Quando passi a un'altra finestra	切换到其他窗口时
+Non sovrascrive mai un file cambiato da un altro programma	绝不覆盖被其他程序修改的文件
+Secondi senza modifiche	无修改的秒数
+Attesa prima del salvataggio automatico	自动保存前的等待时间
+Salva una copia delle modifiche non ancora salvate, per recuperarle dopo una chiusura imprevista	保存未保存更改的副本，以便意外关闭后恢复
+Chiusura dei file	关闭文件
+Chiedi conferma prima di chiudere un file non salvato	关闭未保存的文件前请求确认
+Se spento, il file viene salvato automaticamente prima di chiudersi	如果关闭此项，文件会在关闭前自动保存
+Lingua	语言
+Lingua dell'interfaccia, mantenuta dopo ogni riavvio	界面语言，每次重启后保持
+^Lingua dell'interfaccia:	界面语言：
+Lingua dell'interfaccia	界面语言
+La scelta si applica subito e resta salvata dopo la chiusura	选择立即生效，关闭后仍会保存
+Lingue disponibili	可用语言
+Le traduzioni già presenti sono mantenute	保留现有的翻译
+Aspetto e colori	外观和颜色
+Tema, colori delle quattro aree e densità dell'interfaccia	主题、四个区域的颜色和界面密度
+Colori delle quattro aree	四个区域的颜色
+Colori dell'interfaccia	界面颜色
+CAMBIA COLORI	更改颜色
+Colori attuali	当前颜色
+Colore dell'accento	强调色
+Tema e accento	主题和强调色
+Tema	主题
+Varianti dello stesso design; i colori delle aree restano quelli scelti	同一设计的不同变体；区域颜色保持你的选择
+Predefinito	默认
+Pulsanti principali, schede attive, cursore	主要按钮、活动标签页、光标
+Dimensione delle icone	图标大小
+Normale	正常
+Piccole	小
+Grandi	大
+Icone di barra e pulsanti	工具栏和按钮图标
+Densità dell'interfaccia	界面密度
+Compatta	紧凑
+Comoda	宽松
+Spaziature di sidebar, pannelli e strumenti	侧边栏、面板和工具的间距
+Animazioni	动画
+Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento	动画过渡和打开效果；关闭后界面不变，只是没有动画
+Editor	编辑器
+Testo, righe, minimappa, rientro, sintassi e salvataggio	文本、行、缩略图、缩进、语法和保存
+Testo	文本
+Dimensione del carattere	字体大小
+In pixel, da 8 a 32	像素，8 到 32
+Tipo di carattere	字体
+Carattere a spaziatura fissa dell'editor e della vista divisa	编辑器和分屏视图的等宽字体
+Dimensione dei tab	制表符大小
+Numero di spazi di una tabulazione	一个制表符的空格数
+Visualizzazione	显示
+Numeri di riga	行号
+Evidenzia la riga corrente	高亮当前行
+Minimappa	缩略图
+La forma del file a destra dell'editor	编辑器右侧的文件轮廓
+Mostra spazi, tabulazioni e a capo	显示空格、制表符和换行
+Spazi (·), tabulazioni (→), a capo (↵)	空格 (·)、制表符 (→)、换行 (↵)
+Evidenziazione della sintassi	语法高亮
+Colori per parole chiave, stringhe, numeri, funzioni	关键字、字符串、数字、函数的颜色
+Percorso nel codice	代码路径
+Progetto › file › classe › metodo sopra l'editor	编辑器上方显示 项目 › 文件 › 类 › 方法
+Scrittura	输入
+Rientro automatico	自动缩进
+Chiudi da solo parentesi e virgolette	自动闭合括号和引号
+Suggerimenti mentre scrivi	输入时提示
+Ctrl+Spazio per richiamarli	按 Ctrl+空格 调出
+Evidenzia le altre occorrenze della parola	高亮该词的其他出现位置
+Evidenzia la parentesi corrispondente	高亮匹配的括号
+Modelli di codice	代码模板
+Abbreviazione + Tab	缩写 + Tab
+Formatta al salvataggio	保存时格式化
+Usa il formatter reale del linguaggio, se installato	使用该语言的真实格式化工具（如已安装）
+Solo questi tipi di file	仅这些文件类型
+Vuoto = tutti quelli con un formatter	留空 = 所有有格式化工具的类型
+Apri l'elenco…	打开列表…
+Esecuzione e linguaggi	运行和语言
+Timeout, linguaggio predefinito, compilatori e configurazioni di avvio	超时、默认语言、编译器和启动配置
+C++	C++
+Esecuzione	运行
+Tempo massimo di esecuzione	最长运行时间
+Secondi per «Esegui» e i test; 0 = nessun limite	「运行」和测试的秒数；0 = 不限制
+Linguaggio predefinito	默认语言
+Usato quando crei un nuovo file	新建文件时使用
+Configurazione del file aperto	打开文件的配置
+Argomenti, cartella e variabili…	参数、文件夹和变量…
+Resta salvata nel progetto	保存在项目中
+Cronologia delle esecuzioni	运行历史
+Apri…	打开…
+Compilatori e interpreti	编译器和解释器
+Rilevati sul computer	在本机上检测到
+Compilatori e interpreti…	编译器和解释器…
+Installa…	安装…
+LoneCode non installa nulla da solo: chiede sempre conferma	LoneCode 从不自行安装任何东西：总会请求确认
+Catalogo linguaggi	语言目录
+Apri il Catalogo	打开目录
+Quali strumenti sono presenti e come si esegue ogni linguaggio	有哪些工具以及每种语言如何运行
+Terminale	终端
+Aspetto dell'output e pulizia	输出外观和清理
+Output del terminale svuotato.	终端输出已清空。
+Aspetto	外观
+Carattere del terminale	终端字体
+Stesso elenco dell'editor oppure predefinito	与编辑器相同的列表或默认
+Dimensione del testo	文本大小
+In pixel	像素
+Uso	用途
+Svuota l'output adesso	立即清空输出
+Non ferma il programma in esecuzione	不会停止正在运行的程序
+Backup e sicurezza	备份和安全
+Bozze di recupero, versioni precedenti e conferme	恢复草稿、以前的版本和确认
+Protezione del lavoro	工作保护
+Bozze di recupero automatiche	自动恢复草稿
+Le modifiche non salvate restano in una bozza: dopo una chiusura imprevista vengono proposte al riavvio	未保存的更改保留在草稿中：意外关闭后，重启时会提供恢复
+Recupera le bozze adesso	立即恢复草稿
+Recupera…	恢复…
+Apre le modifiche in sospeso come file non salvati	将待处理的更改作为未保存的文件打开
+Elenco e pulizia delle bozze	草稿列表和清理
+Versioni precedenti del file	文件的以前版本
+Apri la cronologia	打开历史
+Ogni salvataggio conserva la versione precedente sul disco	每次保存都会在磁盘上保留上一个版本
+Conferma prima di chiudere un file non salvato	关闭未保存的文件前确认
+Scorciatoie da tastiera	键盘快捷键
+Vedi e cambia le combinazioni, senza conflitti	查看和更改组合键，无冲突
+Funzioni AI: stato reale nell'architettura attuale	AI 功能：当前架构中的实际状态
+Intelligenza artificiale	人工智能
+Stato	状态
+Non disponibile in questa versione	此版本不可用
+LoneCode non contiene funzioni AI	LoneCode 不包含 AI 功能
+Estensioni installate e stato del sistema di plugin	已安装的扩展和插件系统状态
+Installate	已安装
+Nessuna estensione installata	未安装扩展
+La cartella delle estensioni è vuota	扩展文件夹为空
+Aggiornamenti	更新
+Controllo della repository GitHub ufficiale	检查官方 GitHub 仓库
+Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale.	点击「检查更新」：LoneCode 会将已安装版本与最新的官方发布版本进行比较。
+CONTROLLA AGGIORNAMENTI	检查更新
+Aggiornamenti di LoneCode	LoneCode 更新
+Controllo	检查
+Contatta GitHub solo quando lo premi	仅在你点击时连接 GitHub
+Repository e opzioni	仓库和选项
+Apri le opzioni…	打开选项…
+Repository ufficiale, controllo all'avvio, stato del download	官方仓库、启动时检查、下载状态
+Avanzate	高级
+Diagnostica, informazioni, importazione ed esportazione	诊断、信息、导入和导出
+Diagnostica e informazioni	诊断和信息
+Diagnostica interna	内部诊断
+Registro, errori dell'interfaccia e stato dei processi	日志、界面错误和进程状态
+Mostra…	显示…
+Versione, sistema, account e cartella dei dati	版本、系统、账户和数据文件夹
+Cartella dei dati	数据文件夹
+Impostazioni, bozze e cronologia	设置、草稿和历史
+Impostazioni	设置
+Esporta	导出
+Esporta tutte le impostazioni…	导出所有设置…
+Un file JSON con profili, scorciatoie, colori e lingua	包含配置文件、快捷键、颜色和语言的 JSON 文件
+Importa	导入
+Importa da un file…	从文件导入…
+Sostituisce i profili del computer con quelli del file	用文件中的配置文件替换本机的配置文件
+Ripristino completo	完全重置
+RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	恢复所有默认设置
+Chiede conferma; non tocca progetti, file, codice o repository Git	会请求确认；不会改动项目、文件、代码或 Git 仓库
+^Nessuna impostazione contiene «	没有设置包含 «
+Centro Impostazioni	设置中心

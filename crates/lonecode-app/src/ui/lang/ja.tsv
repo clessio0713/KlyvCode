@@ -1,0 +1,521 @@
+# LoneCode language pack: 日本語 (ja)
+# riga: testo italiano<TAB>traduzione; «^» davanti = vale anche come inizio di un testo più lungo
+Comandi	コマンド
+Pannello	パネル
+▶ Esegui	▶ 実行
+Salva	保存
+Esci	終了
+Tutti i comandi	すべてのコマンド
+Apri un file	ファイルを開く
+Esegui	実行
+Vai	移動
++ Nuovo file	+ 新規ファイル
++ Cartella	+ フォルダー
+Rinomina	名前の変更
+Pulisci codice	コードをクリア
+Apri file…	ファイルを開く…
+Cerca	検索
+Sostituisci con	置換後の文字列
+Sostituisci	置換
+Sostituisci tutto	すべて置換
+Maiuscole	大文字と小文字を区別
+Parola intera	単語単位
+Invia	送信
+Scrivi qui e premi Invio: il testo va al programma in esecuzione	ここに入力して Enter を押すと、テキストが実行中のプログラムに送られます
+Nessun file aperto.	ファイルが開かれていません。
+Cartella di lavoro	作業フォルダー
+Workspace (altre cartelle)	ワークスペース（ほかのフォルダー）
+File aperti	開いているファイル
+Nessun file	ファイルなし
+File recenti	最近使ったファイル
+Cartelle recenti	最近使ったフォルダー
+connesso	接続済み
+Sicurezza	セキュリティ
+Confronta	比較
+Catalogo	カタログ
+Funzioni	関数
+Cronologia	履歴
+Problemi	問題
+Attività	アクティビティ
+Anteprima	プレビュー
+Laboratorio	ラボ
+Flusso	フロー
+Estensioni	拡張機能
+Pulisci output	出力をクリア
+Nascondi	隠す
++ Terminale	+ ターミナル
+↻ Riesegui	↻ 再実行
+Fine input (Ctrl+D)	入力の終了 (Ctrl+D)
+Modifica a colonna — Esc per uscire	列編集 — Esc で終了
+Vista divisa:	分割表示:
+Scegli uno strumento e premi il pulsante.	ツールを選んでボタンを押してください。
+Tutti i comandi (Ctrl+Maiusc+P)	すべてのコマンド (Ctrl+Shift+P)
+Pannello laterale: funzioni, cronologia, test, attività, debug	サイドパネル: 関数、履歴、テスト、アクティビティ、デバッグ
+Salva ed esegue il file aperto (F5)	開いているファイルを保存して実行 (F5)
+Modalità di utilizzo: clic per cambiare	使用モード: クリックで切り替え
+Versione installata	インストール済みのバージョン
+Apre questa cartella come cartella di lavoro	このフォルダーを作業フォルダーとして開く
+Crea un nuovo file scegliendo il linguaggio	言語を選んで新しいファイルを作成
+Crea una nuova cartella	新しいフォルダーを作成
+Cambia il nome del file aperto	開いているファイルの名前を変更
+Svuota il contenuto dell'editor (si può annullare)	エディターの内容を消去（元に戻せます）
+Scegli un file da aprire (Ctrl+O)	開くファイルを選択 (Ctrl+O)
+Codifica con cui verrà salvato il file	ファイルの保存に使う文字コード
+Fine riga con cui verrà salvato il file	ファイルの保存に使う改行コード
+Ramo Git: apri CodeFlow	Git ブランチ: CodeFlow を開く
+File: Salva	ファイル: 保存
+File: Salva con nome…	ファイル: 名前を付けて保存…
+File: Salva tutto	ファイル: すべて保存
+File: Apri…	ファイル: 開く…
+File: Nuovo file…	ファイル: 新規ファイル…
+File: Nuova cartella…	ファイル: 新規フォルダー…
+File: Rinomina	ファイル: 名前の変更
+File: Pulisci codice (svuota l'editor)	ファイル: コードをクリア（エディターを空にする）
+File: Chiudi scheda	ファイル: タブを閉じる
+Esegui il file aperto	開いているファイルを実行
+Esegui di nuovo l'ultimo file	最後のファイルを再実行
+Esegui: configurazione (argomenti, cartella, variabili)…	実行: 構成（引数、フォルダー、変数）…
+Esegui: cronologia delle esecuzioni	実行: 実行履歴
+Linguaggio: cambia per questa scheda…	言語: このタブの言語を変更…
+Terminale: nuovo	ターミナル: 新規
+Terminale: mostra/nascondi	ターミナル: 表示/非表示
+Ferma il programma in esecuzione	実行中のプログラムを停止
+Modifica: Cerca	編集: 検索
+Modifica: Sostituisci	編集: 置換
+Modifica: Trova successivo	編集: 次を検索
+Modifica: Trova precedente	編集: 前を検索
+Vai alla riga…	指定行へ移動…
+Modifica: Commenta/decommenta righe	編集: 行のコメント/コメント解除
+Modifica: Duplica riga	編集: 行を複製
+Modifica: Elimina riga	編集: 行を削除
+Modifica: Sposta riga su	編集: 行を上へ移動
+Modifica: Sposta riga giù	編集: 行を下へ移動
+Modifica: Inserisci in colonna…	編集: 列に挿入…
+Modifica: Aumenta rientro	編集: インデントを増やす
+Modifica: Riduci rientro	編集: インデントを減らす
+Modifica: Suggerimenti	編集: 候補
+Debug: breakpoint sulla riga corrente	デバッグ: 現在の行にブレークポイント
+Debug: condizione del breakpoint sulla riga corrente…	デバッグ: 現在の行のブレークポイントの条件…
+Debug: avvia (Python, JavaScript, C, C++, Rust)	デバッグ: 開始（Python、JavaScript、C、C++、Rust）
+Vista: pannello laterale	表示: サイドパネル
+Vista: elenco funzioni	表示: 関数一覧
+Vista: cronologia del file	表示: ファイルの履歴
+Vista: attività	表示: アクティビティ
+Vista: estensioni	表示: 拡張機能
+Strumenti: Sicurezza	ツール: セキュリティ
+Strumenti: Cerca nei file	ツール: ファイル内を検索
+Strumenti: Confronta	ツール: 比較
+Strumenti: CodeFlow (codice, versioni, Git e repository)	ツール: CodeFlow（コード、バージョン、Git、リポジトリ）
+CodeFlow: versioni del file aperto (confronta, ripristina)	CodeFlow: 開いているファイルのバージョン（比較、復元）
+CodeFlow: attività del progetto	CodeFlow: プロジェクトのアクティビティ
+CodeFlow: modifiche messe da parte (stash)	CodeFlow: 退避した変更 (stash)
+Strumenti: Snapshot	ツール: スナップショット
+Strumenti: Catalogo linguaggi	ツール: 言語カタログ
+Aggiornamenti di LoneCode…	LoneCode の更新…
+Esegui: compila (Debug) — C, C++, Rust, Go	実行: ビルド (Debug) — C、C++、Rust、Go
+Esegui: compila (Release) — C, C++, Rust, Go	実行: ビルド (Release) — C、C++、Rust、Go
+Vista: anteprima HTML (si aggiorna mentre scrivi)	表示: HTML プレビュー（入力中に更新）
+Debug: aggiungi espressione da osservare (Watch)…	デバッグ: 監視する式を追加 (Watch)…
+Vai al problema successivo nel file	ファイル内の次の問題へ移動
+Vai al problema precedente nel file	ファイル内の前の問題へ移動
+Modifica: selezione multipla — aggiungi la prossima occorrenza	編集: 複数選択 — 次の一致を追加
+Modifica: selezione multipla — tutte le occorrenze	編集: 複数選択 — すべての一致
+Modifica: annulla	編集: 元に戻す
+Modifica: ripeti	編集: やり直し
+Modalità di utilizzo (Developer / Education / Beginner)…	使用モード（Developer / Education / Beginner）…
+Aiuto: Primi passi (guida per chi inizia)	ヘルプ: はじめに（初心者向けガイド）
+Aiuto: esempi commentati…	ヘルプ: コメント付きの例…
+Laboratorio: esercizi con verifica automatica	ラボ: 自動採点つきの演習
+Laboratorio: apri raccolta di esercizi…	ラボ: 演習集を開く…
+Laboratorio: nuova raccolta (docente)…	ラボ: 新しい演習集（教師）…
+Strumenti per sviluppatori…	開発者向けツール…
+Strumenti: calcolatrice	ツール: 電卓
+Strumenti: convertitore di unità	ツール: 単位変換
+Strumenti: JSON (controlla, formatta, CSV)	ツール: JSON（チェック、整形、CSV）
+Strumenti: XML (controlla, formatta)	ツール: XML（チェック、整形）
+Strumenti: SQL (formatta)	ツール: SQL（整形）
+Strumenti: Base64, URL, HTML, hash, UUID, maiuscole/minuscole	ツール: Base64、URL、HTML、ハッシュ、UUID、大文字/小文字
+Strumenti: generatore di classi/strutture	ツール: クラス/構造体ジェネレーター
+Aiuto: riferimenti rapidi (Python, JS, C, Rust, Git, SQL, regex)	ヘルプ: クイックリファレンス（Python、JS、C、Rust、Git、SQL、正規表現）
+Progetto: dipendenze (elenco, installa, aggiorna, aggiungi)…	プロジェクト: 依存関係（一覧、インストール、更新、追加）…
+Esegui con il profiler (Python, cProfile)…	プロファイラーで実行（Python、cProfile）…
+Vai al file… (per nome, nel progetto)	ファイルへ移動…（名前で、プロジェクト内）
+Vai al simbolo nel file…	ファイル内のシンボルへ移動…
+Vai al simbolo nei file aperti…	開いているファイルのシンボルへ移動…
+Cerca: sostituisci nei file trovati…	検索: 見つかったファイル内で置換…
+Righe: ordina A→Z (selezione o tutto il file)	行: A→Z で並べ替え（選択範囲またはファイル全体）
+Righe: ordina Z→A	行: Z→A で並べ替え
+Righe: rimuovi le righe doppie	行: 重複行を削除
+Righe: rimuovi le righe vuote	行: 空行を削除
+Righe: togli gli spazi a fine riga	行: 行末の空白を削除
+Righe: unisci le righe selezionate	行: 選択した行を結合
+Testo: MAIUSCOLE	テキスト: 大文字
+Testo: minuscole	テキスト: 小文字
+Testo: Iniziali Maiuscole	テキスト: 先頭を大文字
+Segnalibro: metti/togli sulla riga	ブックマーク: 行に設定/解除
+Segnalibro: successivo	ブックマーク: 次へ
+Segnalibro: precedente	ブックマーク: 前へ
+Segnalibro: elenco…	ブックマーク: 一覧…
+Segnalibro: togli tutti	ブックマーク: すべて解除
+Modifica: mostra i parametri della funzione (cursore dentro le parentesi)	編集: 関数の引数を表示（カーソルを括弧内に置く）
+Esegui: crea programma da distribuire (Release)…	実行: 配布用プログラムを作成 (Release)…
+Progetto: nuovo…	プロジェクト: 新規…
+Vista: ingrandisci testo (Ctrl++ o Ctrl+rotellina)	表示: 文字を拡大（Ctrl++ または Ctrl+ホイール）
+Vista: riduci testo (Ctrl+-)	表示: 文字を縮小 (Ctrl+-)
+Vista: dimensione testo predefinita (Ctrl+0)	表示: 既定の文字サイズ (Ctrl+0)
+Vista: mostra/nascondi spazi, tabulazioni e a capo	表示: 空白、タブ、改行の表示/非表示
+Modifica: formatta documento	編集: ドキュメントを整形
+File: fine riga (LF / CRLF / CR)…	ファイル: 改行コード（LF / CRLF / CR）…
+File: codifica (UTF-8, UTF-16, Latin-1…)…	ファイル: 文字コード（UTF-8、UTF-16、Latin-1…）…
+Aiuto: diagnostica interna di LoneCode	ヘルプ: LoneCode の内部診断
+CodeFlow: Converti codice…	CodeFlow: コードを変換…
+CodeFlow: Clona repository…	CodeFlow: リポジトリをクローン…
+CodeFlow: Repository recenti…	CodeFlow: 最近使ったリポジトリ…
+CodeFlow: Apri repository locale…	CodeFlow: ローカルリポジトリを開く…
+Compilatori e interpreti (rileva / installa)	コンパイラーとインタープリター（検出 / インストール）
+Installa compilatori… (scegli i linguaggi)	コンパイラーをインストール…（言語を選択）
+Vista: cambia tema…	表示: テーマを変更…
+Vista: pannello Debug	表示: デバッグパネル
+Catalogo linguaggi: scheda del linguaggio del file aperto	言語カタログ: 開いているファイルの言語のページ
+Workspace: salva lo stato ora	ワークスペース: 状態を今すぐ保存
+Centro Impostazioni…	設定センター…
+Palette dei comandi	コマンドパレット
+Codice: ripiega il blocco	コード: ブロックを折りたたむ
+Codice: espandi il blocco	コード: ブロックを展開
+Codice: ripiega tutto	コード: すべて折りたたむ
+Codice: espandi tutto	コード: すべて展開
+Vista: dividi/chiudi la vista divisa	表示: 分割表示の分割/終了
+Vista: apri nell'editor principale il file della vista divisa	表示: 分割表示のファイルをメインエディターで開く
+Vista: mostra/nascondi la minimappa	表示: ミニマップの表示/非表示
+Modifica: incolla dalla cronologia degli appunti…	編集: クリップボード履歴から貼り付け…
+Formatta la selezione (server dei linguaggi)	選択範囲を整形（言語サーバー）
+Macro: registra	マクロ: 記録
+Macro: ferma la registrazione	マクロ: 記録を停止
+Macro: riproduci l'ultima	マクロ: 最後のマクロを再生
+Macro: gestisci/salvate…	マクロ: 管理/保存済み…
+Modifica: modalità colonna (Alt+Maiusc+frecce, Alt+trascina)	編集: 列モード（Alt+Shift+矢印、Alt+ドラッグ）
+Vai alla definizione	定義へ移動
+Vai all'implementazione	実装へ移動
+Cerca simbolo nel progetto…	プロジェクト内のシンボルを検索…
+Gerarchia del tipo (classi base e derivate)	型の階層（基底クラスと派生クラス）
+Gerarchia delle chiamate (server dei linguaggi)	呼び出し階層（言語サーバー）
+Vista: mostra/nascondi il percorso nel codice (breadcrumbs)	表示: コードのパス（パンくずリスト）の表示/非表示
+Inserisci modello di codice…	コードテンプレートを挿入…
+Modelli di codice (live templates)…	コードテンプレート (live templates)…
+Formatta al salvataggio: accendi/spegni	保存時に整形: オン/オフ
+Debug: cambia il valore di una variabile…	デバッグ: 変数の値を変更…
+Vai alla dichiarazione	宣言へ移動
+Vai: posizione precedente	移動: 前の位置
+Vai: posizione successiva	移動: 次の位置
+Informazioni sul simbolo (server dei linguaggi)	シンボルの情報（言語サーバー）
+Server dei linguaggi: ferma tutti	言語サーバー: すべて停止
+Trova tutti i riferimenti	すべての参照を検索
+Rinomina simbolo…	シンボルの名前を変更…
+Correzioni rapide…	クイック修正…
+Azioni del server dei linguaggi (LSP)…	言語サーバーのアクション (LSP)…
+Organizza gli import con il server dei linguaggi (LSP)	言語サーバーで import を整理 (LSP)
+Server dei linguaggi (LSP): elenco, stato e installazione…	言語サーバー (LSP): 一覧、状態、インストール…
+Correttore: controlla il file aperto	チェッカー: 開いているファイルをチェック
+Correttore: correggi tutto (correzioni sicure)…	チェッカー: すべて修正（安全な修正）…
+Correttore mentre scrivi: accendi/spegni	入力中のチェック: オン/オフ
+Debugger visuale: passo passo avanti e indietro (Python)…	ビジュアルデバッガー: 前後にステップ実行 (Python)…
+Diagramma di flusso del file	ファイルのフローチャート
+Controlla il file (diagnostica)	ファイルをチェック（診断）
+Vista: problemi	表示: 問題
+Vista: Test Explorer	表示: Test Explorer
+Test: cerca ed esegui	テスト: 検索して実行
+Workspace: aggiungi cartella…	ワークスペース: フォルダーを追加…
+Workspace: togli cartella…	ワークスペース: フォルダーを削除…
+Progetto: impostazioni…	プロジェクト: 設定…
+Profilo: nuovo da modello…	プロファイル: テンプレートから新規作成…
+Schede: riapri l'ultima chiusa	タブ: 最後に閉じたタブを開き直す
+Schede: chiudi tutte	タブ: すべて閉じる
+Schede: chiudi le altre	タブ: ほかのタブを閉じる
+Aiuto: scorciatoie e limiti noti	ヘルプ: ショートカットと既知の制限
+Aiuto: manuale di LoneCode	ヘルプ: LoneCode マニュアル
+Documentazione: documenta la funzione sotto il cursore	ドキュメント: カーソル位置の関数をドキュメント化
+Documentazione: genera la documentazione del progetto…	ドキュメント: プロジェクトのドキュメントを生成…
+Documentazione: crea README.md del progetto	ドキュメント: プロジェクトの README.md を作成
+Chiudi	閉じる
+Annulla	キャンセル
+OK	OK
+Applica	適用
+Crea	作成
+Non salvare	保存しない
+Sovrascrivi	上書き
+Apri	開く
+Aggiungi	追加
+Ho capito	了解
+Rimuovi	削除
+Salva ed esegui	保存して実行
+Avvia un'altra istanza	別のインスタンスを起動
+Ferma e riavvia	停止して再起動
+Avvia	起動
+Ripristina	復元
+Elimina	削除
+Cambia	変更
+Togli	外す
+Più tardi	後で
+Recupera	回復
+Scarta	破棄
+Svuota	空にする
+Vai alla riga	指定行へ移動
+Mostra le differenze	差分を表示
+Conferma ed esegui	確認して実行
+Snapshot	スナップショット
+Sì	はい
+No	いいえ
+Scrivi un comando…	コマンドを入力…
+Salvare prima di eseguire?	実行前に保存しますか？
+Eseguire il file?	ファイルを実行しますか？
+Già in esecuzione	すでに実行中
+Converti il tuo codice	コードを変換
+Maiusc	Shift
+AREA 1 · Editor centrale	エリア 1 · 中央エディター
+La grande area dove scrivi il codice	コードを書く大きな領域
+AREA 2 · Pannello inferiore	エリア 2 · 下部パネル
+Sicurezza, Cerca, Confronta, CodeFlow, Snapshot, Catalogo	セキュリティ、検索、比較、CodeFlow、スナップショット、カタログ
+AREA 3 · Sidebar sinistra	エリア 3 · 左サイドバー
+Cartella, file nuovi, file aperti, cartelle recenti	フォルダー、新規ファイル、開いているファイル、最近使ったフォルダー
+AREA 4 · Pannello destro	エリア 4 · 右パネル
+Funzioni, Cronologia, Problemi, Test, Debug…	関数、履歴、問題、テスト、デバッグ…
+Predefinito (Cascadia Code / Consolas)	既定（Cascadia Code / Consolas）
+^Scegli il colore di	色を選択:
+^Codice HEX di	HEX コード:
+Torna al colore originale di questa area	このエリアの元の色に戻す
+RIPRISTINA TUTTI I COLORI	すべての色を元に戻す
+Cambia colori — le quattro aree	色の変更 — 4 つのエリア
+«Annulla» riporta l'interfaccia ai colori di prima.	「キャンセル」でインターフェースが以前の色に戻ります。
+Colori delle quattro aree applicati e salvati.	4 つのエリアの色を適用して保存しました。
+Cerca un comando o una combinazione…	コマンドまたはキーの組み合わせを検索…
+Ripristina la scorciatoia originale	元のショートカットに戻す
+^La combinazione originale «	元の組み合わせ «
+Nessun comando trovato.	コマンドが見つかりません。
+Ripristina tutte le predefinite	すべて既定値に戻す
+Ripristinare le scorciatoie?	ショートカットを元に戻しますか？
+^Tutte le combinazioni del profilo «	プロファイルのすべての組み合わせ «
+Scorciatoie ripristinate.	ショートカットを元に戻しました。
+Cerca e cambia	検索と変更
+Ripristino	復元
+^Vale per il profilo attivo: «	適用先のプロファイル: «
+Controllo in corso: contatto la repository GitHub ufficiale…	確認中: 公式 GitHub リポジトリに接続しています…
+^Controllo non riuscito:	確認に失敗しました:
+^Nuova versione disponibile: v.	新しいバージョンがあります: v.
+Aggiornamento disponibile	更新があります
+^Versione installata:	インストール済みのバージョン:
+^Nuova versione:	新しいバージョン:
+Sì, aggiorna	はい、更新する
+^LoneCode è aggiornato (v.	LoneCode は最新です (v.
+Nessun aggiornamento	更新はありません
+Questa è già l'ultima versione pubblicata nella repository ufficiale.	これはすでに公式リポジトリで公開されている最新バージョンです。
+^Stato del controllo:	確認の状態:
+Controllo non riuscito	確認に失敗しました
+Non riesco a contattare la repository.	リポジトリに接続できません。
+Il controllo usa la repository GitHub configurata. Puoi impostarla in «Repository e opzioni».	確認には設定済みの GitHub リポジトリを使います。「リポジトリとオプション」で設定できます。
+Apri le opzioni di aggiornamento…	更新のオプションを開く…
+Nessuna bozza di recupero: non ci sono modifiche non salvate in sospeso.	回復用の下書きはありません: 保存されていない変更はありません。
+Bozze di recupero	回復用の下書き
+Elimina tutte le bozze	すべての下書きを削除
+Eliminare le bozze?	下書きを削除しますか？
+Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati.	保存されていない変更は失われます。ディスク上のファイルには触れません。
+Bozze eliminate.	下書きを削除しました。
+Impostazioni esportate in «lonecode-impostazioni.json».	設定を «lonecode-impostazioni.json» にエクスポートしました。
+Il file non contiene impostazioni di LoneCode.	このファイルには LoneCode の設定が含まれていません。
+Impostazioni importate dal file.	ファイルから設定をインポートしました。
+^Importazione non riuscita:	インポートに失敗しました:
+Ripristinare tutte le impostazioni?	すべての設定を元に戻しますか？
+Impostazioni predefinite ripristinate. I tuoi file non sono stati toccati.	既定の設定に戻しました。ファイルには触れていません。
+^Versione del programma:	プログラムのバージョン:
+^Sistema:	システム:
+^Browser:	ブラウザー:
+^Account:	アカウント:
+Account: non rilevabile	アカウント: 検出できません
+^Cartella personale:	個人フォルダー:
+^Server locale: porta	ローカルサーバー: ポート
+Informazioni sul sistema	システム情報
+Cerca un'impostazione (colori, font, lingua…)	設定を検索（色、フォント、言語…）
+Cerca un'impostazione	設定を検索
+Generali	全般
+Avvio, sessione, salvataggio automatico e modalità di utilizzo	起動、セッション、自動保存、使用モード
+Profilo e modalità	プロファイルとモード
+Profilo attivo	現在のプロファイル
+Ogni profilo ha impostazioni e scorciatoie separate	プロファイルごとに設定とショートカットが分かれています
+Profilo	プロファイル
+Nuovo	新規
+Nuovo profilo	新しいプロファイル
+Nome	名前
+Da modello…	テンプレートから…
+Il profilo raccoglie tutte le preferenze	プロファイルにはすべての設定が含まれます
+Modalità di utilizzo	使用モード
+Developer: tutto · Education: più spiegazioni · Beginner: interfaccia semplice	Developer: すべて · Education: 説明を多く · Beginner: シンプルな画面
+Avvio e sessione	起動とセッション
+Riapri le schede della sessione precedente	前回のセッションのタブを開き直す
+All'avvio tornano i file che avevi aperto	起動時に前回開いていたファイルが戻ります
+Riapri l'ultima cartella di lavoro	最後の作業フォルダーを開き直す
+All'avvio torna la cartella usata l'ultima volta	起動時に前回使ったフォルダーが戻ります
+Mostra la schermata iniziale	スタート画面を表示
+Quando non c'è nessun file aperto, mostra il logo e le scorciatoie	ファイルが開かれていないとき、ロゴとショートカットを表示します
+Cartella di lavoro predefinita	既定の作業フォルダー
+Vuoto = cartella personale	空 = 個人フォルダー
+Salvataggio automatico	自動保存
+Spento (si salva con Ctrl+S)	オフ（Ctrl+S で保存）
+Dopo alcuni secondi senza modifiche	変更がないまま数秒たったら
+Quando passi a un'altra finestra	別のウィンドウに切り替えたとき
+Non sovrascrive mai un file cambiato da un altro programma	ほかのプログラムが変更したファイルは決して上書きしません
+Secondi senza modifiche	変更がない秒数
+Attesa prima del salvataggio automatico	自動保存までの待ち時間
+Salva una copia delle modifiche non ancora salvate, per recuperarle dopo una chiusura imprevista	保存されていない変更のコピーを残し、予期しない終了の後に回復できるようにします
+Chiusura dei file	ファイルを閉じるとき
+Chiedi conferma prima di chiudere un file non salvato	未保存のファイルを閉じる前に確認する
+Se spento, il file viene salvato automaticamente prima di chiudersi	オフの場合、ファイルは閉じる前に自動で保存されます
+Lingua	言語
+Lingua dell'interfaccia, mantenuta dopo ogni riavvio	インターフェースの言語（再起動後も保持）
+^Lingua dell'interfaccia:	インターフェースの言語:
+Lingua dell'interfaccia	インターフェースの言語
+La scelta si applica subito e resta salvata dopo la chiusura	選択はすぐに反映され、終了後も保存されます
+Lingue disponibili	利用できる言語
+Le traduzioni già presenti sono mantenute	既存の翻訳は保持されます
+Aspetto e colori	外観と色
+Tema, colori delle quattro aree e densità dell'interfaccia	テーマ、4 つのエリアの色、インターフェースの密度
+Colori delle quattro aree	4 つのエリアの色
+Colori dell'interfaccia	インターフェースの色
+CAMBIA COLORI	色を変更
+Colori attuali	現在の色
+Colore dell'accento	アクセントカラー
+Tema e accento	テーマとアクセント
+Tema	テーマ
+Varianti dello stesso design; i colori delle aree restano quelli scelti	同じデザインのバリエーション。エリアの色は選んだままです
+Predefinito	既定
+Pulsanti principali, schede attive, cursore	主要なボタン、アクティブなタブ、カーソル
+Dimensione delle icone	アイコンのサイズ
+Normale	標準
+Piccole	小
+Grandi	大
+Icone di barra e pulsanti	バーとボタンのアイコン
+Densità dell'interfaccia	インターフェースの密度
+Compatta	コンパクト
+Comoda	ゆったり
+Spaziature di sidebar, pannelli e strumenti	サイドバー、パネル、ツールの間隔
+Animazioni	アニメーション
+Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento	アニメーションによる切り替えと表示。オフにしても見た目は同じで、動きだけがなくなります
+Editor	エディター
+Testo, righe, minimappa, rientro, sintassi e salvataggio	テキスト、行、ミニマップ、インデント、構文、保存
+Testo	テキスト
+Dimensione del carattere	フォントサイズ
+In pixel, da 8 a 32	ピクセル単位、8〜32
+Tipo di carattere	フォント
+Carattere a spaziatura fissa dell'editor e della vista divisa	エディターと分割表示の等幅フォント
+Dimensione dei tab	タブのサイズ
+Numero di spazi di una tabulazione	タブ 1 つ分のスペース数
+Visualizzazione	表示
+Numeri di riga	行番号
+Evidenzia la riga corrente	現在の行を強調表示
+Minimappa	ミニマップ
+La forma del file a destra dell'editor	エディターの右側に表示されるファイルの全体像
+Mostra spazi, tabulazioni e a capo	空白、タブ、改行を表示
+Spazi (·), tabulazioni (→), a capo (↵)	空白 (·)、タブ (→)、改行 (↵)
+Evidenziazione della sintassi	構文の強調表示
+Colori per parole chiave, stringhe, numeri, funzioni	キーワード、文字列、数値、関数の色
+Percorso nel codice	コードのパス
+Progetto › file › classe › metodo sopra l'editor	エディターの上に プロジェクト › ファイル › クラス › メソッド を表示
+Scrittura	入力
+Rientro automatico	自動インデント
+Chiudi da solo parentesi e virgolette	括弧と引用符を自動で閉じる
+Suggerimenti mentre scrivi	入力中の候補
+Ctrl+Spazio per richiamarli	Ctrl+Space で呼び出し
+Evidenzia le altre occorrenze della parola	単語のほかの出現箇所を強調表示
+Evidenzia la parentesi corrispondente	対応する括弧を強調表示
+Modelli di codice	コードテンプレート
+Abbreviazione + Tab	略語 + Tab
+Formatta al salvataggio	保存時に整形
+Usa il formatter reale del linguaggio, se installato	インストールされていれば、その言語の本物のフォーマッターを使います
+Solo questi tipi di file	次の種類のファイルのみ
+Vuoto = tutti quelli con un formatter	空 = フォーマッターがあるすべての種類
+Apri l'elenco…	一覧を開く…
+Esecuzione e linguaggi	実行と言語
+Timeout, linguaggio predefinito, compilatori e configurazioni di avvio	タイムアウト、既定の言語、コンパイラー、起動構成
+C++	C++
+Esecuzione	実行
+Tempo massimo di esecuzione	最大実行時間
+Secondi per «Esegui» e i test; 0 = nessun limite	「実行」とテストの秒数。0 = 制限なし
+Linguaggio predefinito	既定の言語
+Usato quando crei un nuovo file	新しいファイルを作成するときに使います
+Configurazione del file aperto	開いているファイルの構成
+Argomenti, cartella e variabili…	引数、フォルダー、変数…
+Resta salvata nel progetto	プロジェクトに保存されます
+Cronologia delle esecuzioni	実行履歴
+Apri…	開く…
+Compilatori e interpreti	コンパイラーとインタープリター
+Rilevati sul computer	このコンピューターで検出
+Compilatori e interpreti…	コンパイラーとインタープリター…
+Installa…	インストール…
+LoneCode non installa nulla da solo: chiede sempre conferma	LoneCode が自分で何かをインストールすることはありません。必ず確認します
+Catalogo linguaggi	言語カタログ
+Apri il Catalogo	カタログを開く
+Quali strumenti sono presenti e come si esegue ogni linguaggio	どのツールがあり、各言語がどう実行されるか
+Terminale	ターミナル
+Aspetto dell'output e pulizia	出力の見た目と消去
+Output del terminale svuotato.	ターミナルの出力を消去しました。
+Aspetto	外観
+Carattere del terminale	ターミナルのフォント
+Stesso elenco dell'editor oppure predefinito	エディターと同じ一覧、または既定
+Dimensione del testo	文字サイズ
+In pixel	ピクセル単位
+Uso	用途
+Svuota l'output adesso	今すぐ出力を消去
+Non ferma il programma in esecuzione	実行中のプログラムは停止しません
+Backup e sicurezza	バックアップとセキュリティ
+Bozze di recupero, versioni precedenti e conferme	回復用の下書き、以前のバージョン、確認
+Protezione del lavoro	作業の保護
+Bozze di recupero automatiche	自動回復用の下書き
+Le modifiche non salvate restano in una bozza: dopo una chiusura imprevista vengono proposte al riavvio	保存されていない変更は下書きに残ります。予期しない終了の後、次の起動時に提示されます
+Recupera le bozze adesso	今すぐ下書きを回復
+Recupera…	回復…
+Apre le modifiche in sospeso come file non salvati	保留中の変更を未保存のファイルとして開きます
+Elenco e pulizia delle bozze	下書きの一覧と整理
+Versioni precedenti del file	ファイルの以前のバージョン
+Apri la cronologia	履歴を開く
+Ogni salvataggio conserva la versione precedente sul disco	保存するたびに以前のバージョンがディスクに残ります
+Conferma prima di chiudere un file non salvato	未保存のファイルを閉じる前に確認
+Scorciatoie da tastiera	キーボードショートカット
+Vedi e cambia le combinazioni, senza conflitti	キーの組み合わせを確認・変更（競合なし）
+Funzioni AI: stato reale nell'architettura attuale	AI 機能: 現在のアーキテクチャでの実際の状態
+Intelligenza artificiale	人工知能
+Stato	状態
+Non disponibile in questa versione	このバージョンでは利用できません
+LoneCode non contiene funzioni AI	LoneCode には AI 機能はありません
+Estensioni installate e stato del sistema di plugin	インストール済みの拡張機能とプラグインシステムの状態
+Installate	インストール済み
+Nessuna estensione installata	拡張機能はインストールされていません
+La cartella delle estensioni è vuota	拡張機能フォルダーは空です
+Aggiornamenti	更新
+Controllo della repository GitHub ufficiale	公式 GitHub リポジトリの確認
+Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale.	「更新を確認」を押すと、LoneCode がインストール済みのバージョンと最新の公式リリースを比較します。
+CONTROLLA AGGIORNAMENTI	更新を確認
+Aggiornamenti di LoneCode	LoneCode の更新
+Controllo	確認
+Contatta GitHub solo quando lo premi	押したときだけ GitHub に接続します
+Repository e opzioni	リポジトリとオプション
+Apri le opzioni…	オプションを開く…
+Repository ufficiale, controllo all'avvio, stato del download	公式リポジトリ、起動時の確認、ダウンロードの状態
+Avanzate	詳細設定
+Diagnostica, informazioni, importazione ed esportazione	診断、情報、インポートとエクスポート
+Diagnostica e informazioni	診断と情報
+Diagnostica interna	内部診断
+Registro, errori dell'interfaccia e stato dei processi	ログ、インターフェースのエラー、プロセスの状態
+Mostra…	表示…
+Versione, sistema, account e cartella dei dati	バージョン、システム、アカウント、データフォルダー
+Cartella dei dati	データフォルダー
+Impostazioni, bozze e cronologia	設定、下書き、履歴
+Impostazioni	設定
+Esporta	エクスポート
+Esporta tutte le impostazioni…	すべての設定をエクスポート…
+Un file JSON con profili, scorciatoie, colori e lingua	プロファイル、ショートカット、色、言語を含む JSON ファイル
+Importa	インポート
+Importa da un file…	ファイルからインポート…
+Sostituisce i profili del computer con quelli del file	このコンピューターのプロファイルをファイルのものに置き換えます
+Ripristino completo	完全リセット
+RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	すべての設定を既定に戻す
+Chiede conferma; non tocca progetti, file, codice o repository Git	確認します。プロジェクト、ファイル、コード、Git リポジトリには触れません
+^Nessuna impostazione contiene «	この文字を含む設定はありません «
+Centro Impostazioni	設定センター

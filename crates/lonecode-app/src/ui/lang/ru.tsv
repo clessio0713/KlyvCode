@@ -1,0 +1,521 @@
+# LoneCode language pack: Русский (ru)
+# riga: testo italiano<TAB>traduzione; «^» davanti = vale anche come inizio di un testo più lungo
+Comandi	Команды
+Pannello	Панель
+▶ Esegui	▶ Запустить
+Salva	Сохранить
+Esci	Выход
+Tutti i comandi	Все команды
+Apri un file	Открыть файл
+Esegui	Запустить
+Vai	Перейти
++ Nuovo file	+ Новый файл
++ Cartella	+ Папка
+Rinomina	Переименовать
+Pulisci codice	Очистить код
+Apri file…	Открыть файл…
+Cerca	Найти
+Sostituisci con	Заменить на
+Sostituisci	Заменить
+Sostituisci tutto	Заменить все
+Maiuscole	Учитывать регистр
+Parola intera	Слово целиком
+Invia	Отправить
+Scrivi qui e premi Invio: il testo va al programma in esecuzione	Введите здесь и нажмите Enter: текст передаётся запущенной программе
+Nessun file aperto.	Нет открытых файлов.
+Cartella di lavoro	Рабочая папка
+Workspace (altre cartelle)	Рабочее пространство (другие папки)
+File aperti	Открытые файлы
+Nessun file	Нет файла
+File recenti	Недавние файлы
+Cartelle recenti	Недавние папки
+connesso	подключено
+Sicurezza	Безопасность
+Confronta	Сравнить
+Catalogo	Каталог
+Funzioni	Функции
+Cronologia	История
+Problemi	Проблемы
+Attività	Активность
+Anteprima	Предпросмотр
+Laboratorio	Лаборатория
+Flusso	Поток
+Estensioni	Расширения
+Pulisci output	Очистить вывод
+Nascondi	Скрыть
++ Terminale	+ Терминал
+↻ Riesegui	↻ Запустить снова
+Fine input (Ctrl+D)	Конец ввода (Ctrl+D)
+Modifica a colonna — Esc per uscire	Редактирование столбцом — Esc для выхода
+Vista divisa:	Разделённый вид:
+Scegli uno strumento e premi il pulsante.	Выберите инструмент и нажмите кнопку.
+Tutti i comandi (Ctrl+Maiusc+P)	Все команды (Ctrl+Shift+P)
+Pannello laterale: funzioni, cronologia, test, attività, debug	Боковая панель: функции, история, тесты, активность, отладка
+Salva ed esegue il file aperto (F5)	Сохраняет и запускает открытый файл (F5)
+Modalità di utilizzo: clic per cambiare	Режим работы: нажмите, чтобы сменить
+Versione installata	Установленная версия
+Apre questa cartella come cartella di lavoro	Открывает эту папку как рабочую
+Crea un nuovo file scegliendo il linguaggio	Создаёт новый файл с выбором языка
+Crea una nuova cartella	Создаёт новую папку
+Cambia il nome del file aperto	Меняет имя открытого файла
+Svuota il contenuto dell'editor (si può annullare)	Очищает содержимое редактора (можно отменить)
+Scegli un file da aprire (Ctrl+O)	Выберите файл для открытия (Ctrl+O)
+Codifica con cui verrà salvato il file	Кодировка, в которой будет сохранён файл
+Fine riga con cui verrà salvato il file	Конец строки, с которым будет сохранён файл
+Ramo Git: apri CodeFlow	Ветка Git: открыть CodeFlow
+File: Salva	Файл: Сохранить
+File: Salva con nome…	Файл: Сохранить как…
+File: Salva tutto	Файл: Сохранить все
+File: Apri…	Файл: Открыть…
+File: Nuovo file…	Файл: Новый файл…
+File: Nuova cartella…	Файл: Новая папка…
+File: Rinomina	Файл: Переименовать
+File: Pulisci codice (svuota l'editor)	Файл: Очистить код (очистить редактор)
+File: Chiudi scheda	Файл: Закрыть вкладку
+Esegui il file aperto	Запустить открытый файл
+Esegui di nuovo l'ultimo file	Снова запустить последний файл
+Esegui: configurazione (argomenti, cartella, variabili)…	Запуск: конфигурация (аргументы, папка, переменные)…
+Esegui: cronologia delle esecuzioni	Запуск: история запусков
+Linguaggio: cambia per questa scheda…	Язык: изменить для этой вкладки…
+Terminale: nuovo	Терминал: новый
+Terminale: mostra/nascondi	Терминал: показать/скрыть
+Ferma il programma in esecuzione	Остановить запущенную программу
+Modifica: Cerca	Правка: Найти
+Modifica: Sostituisci	Правка: Заменить
+Modifica: Trova successivo	Правка: Найти далее
+Modifica: Trova precedente	Правка: Найти ранее
+Vai alla riga…	Перейти к строке…
+Modifica: Commenta/decommenta righe	Правка: Закомментировать/раскомментировать строки
+Modifica: Duplica riga	Правка: Дублировать строку
+Modifica: Elimina riga	Правка: Удалить строку
+Modifica: Sposta riga su	Правка: Переместить строку вверх
+Modifica: Sposta riga giù	Правка: Переместить строку вниз
+Modifica: Inserisci in colonna…	Правка: Вставить в столбец…
+Modifica: Aumenta rientro	Правка: Увеличить отступ
+Modifica: Riduci rientro	Правка: Уменьшить отступ
+Modifica: Suggerimenti	Правка: Подсказки
+Debug: breakpoint sulla riga corrente	Отладка: точка останова на текущей строке
+Debug: condizione del breakpoint sulla riga corrente…	Отладка: условие точки останова на текущей строке…
+Debug: avvia (Python, JavaScript, C, C++, Rust)	Отладка: запустить (Python, JavaScript, C, C++, Rust)
+Vista: pannello laterale	Вид: боковая панель
+Vista: elenco funzioni	Вид: список функций
+Vista: cronologia del file	Вид: история файла
+Vista: attività	Вид: активность
+Vista: estensioni	Вид: расширения
+Strumenti: Sicurezza	Инструменты: Безопасность
+Strumenti: Cerca nei file	Инструменты: Поиск в файлах
+Strumenti: Confronta	Инструменты: Сравнить
+Strumenti: CodeFlow (codice, versioni, Git e repository)	Инструменты: CodeFlow (код, версии, Git и репозитории)
+CodeFlow: versioni del file aperto (confronta, ripristina)	CodeFlow: версии открытого файла (сравнить, восстановить)
+CodeFlow: attività del progetto	CodeFlow: активность проекта
+CodeFlow: modifiche messe da parte (stash)	CodeFlow: отложенные изменения (stash)
+Strumenti: Snapshot	Инструменты: Snapshot
+Strumenti: Catalogo linguaggi	Инструменты: Каталог языков
+Aggiornamenti di LoneCode…	Обновления LoneCode…
+Esegui: compila (Debug) — C, C++, Rust, Go	Запуск: сборка (Debug) — C, C++, Rust, Go
+Esegui: compila (Release) — C, C++, Rust, Go	Запуск: сборка (Release) — C, C++, Rust, Go
+Vista: anteprima HTML (si aggiorna mentre scrivi)	Вид: предпросмотр HTML (обновляется при вводе)
+Debug: aggiungi espressione da osservare (Watch)…	Отладка: добавить выражение для наблюдения (Watch)…
+Vai al problema successivo nel file	Перейти к следующей проблеме в файле
+Vai al problema precedente nel file	Перейти к предыдущей проблеме в файле
+Modifica: selezione multipla — aggiungi la prossima occorrenza	Правка: множественное выделение — добавить следующее вхождение
+Modifica: selezione multipla — tutte le occorrenze	Правка: множественное выделение — все вхождения
+Modifica: annulla	Правка: отменить
+Modifica: ripeti	Правка: повторить
+Modalità di utilizzo (Developer / Education / Beginner)…	Режим работы (Developer / Education / Beginner)…
+Aiuto: Primi passi (guida per chi inizia)	Справка: Первые шаги (руководство для начинающих)
+Aiuto: esempi commentati…	Справка: примеры с комментариями…
+Laboratorio: esercizi con verifica automatica	Лаборатория: упражнения с автоматической проверкой
+Laboratorio: apri raccolta di esercizi…	Лаборатория: открыть сборник упражнений…
+Laboratorio: nuova raccolta (docente)…	Лаборатория: новый сборник (преподаватель)…
+Strumenti per sviluppatori…	Инструменты разработчика…
+Strumenti: calcolatrice	Инструменты: калькулятор
+Strumenti: convertitore di unità	Инструменты: конвертер единиц
+Strumenti: JSON (controlla, formatta, CSV)	Инструменты: JSON (проверить, форматировать, CSV)
+Strumenti: XML (controlla, formatta)	Инструменты: XML (проверить, форматировать)
+Strumenti: SQL (formatta)	Инструменты: SQL (форматировать)
+Strumenti: Base64, URL, HTML, hash, UUID, maiuscole/minuscole	Инструменты: Base64, URL, HTML, хеш, UUID, регистр букв
+Strumenti: generatore di classi/strutture	Инструменты: генератор классов/структур
+Aiuto: riferimenti rapidi (Python, JS, C, Rust, Git, SQL, regex)	Справка: краткие справочники (Python, JS, C, Rust, Git, SQL, regex)
+Progetto: dipendenze (elenco, installa, aggiorna, aggiungi)…	Проект: зависимости (список, установить, обновить, добавить)…
+Esegui con il profiler (Python, cProfile)…	Запустить с профилировщиком (Python, cProfile)…
+Vai al file… (per nome, nel progetto)	Перейти к файлу… (по имени, в проекте)
+Vai al simbolo nel file…	Перейти к символу в файле…
+Vai al simbolo nei file aperti…	Перейти к символу в открытых файлах…
+Cerca: sostituisci nei file trovati…	Поиск: заменить в найденных файлах…
+Righe: ordina A→Z (selezione o tutto il file)	Строки: сортировать А→Я (выделение или весь файл)
+Righe: ordina Z→A	Строки: сортировать Я→А
+Righe: rimuovi le righe doppie	Строки: удалить повторяющиеся строки
+Righe: rimuovi le righe vuote	Строки: удалить пустые строки
+Righe: togli gli spazi a fine riga	Строки: удалить пробелы в конце строк
+Righe: unisci le righe selezionate	Строки: объединить выделенные строки
+Testo: MAIUSCOLE	Текст: ПРОПИСНЫЕ
+Testo: minuscole	Текст: строчные
+Testo: Iniziali Maiuscole	Текст: Каждое Слово С Прописной
+Segnalibro: metti/togli sulla riga	Закладка: поставить/убрать на строке
+Segnalibro: successivo	Закладка: следующая
+Segnalibro: precedente	Закладка: предыдущая
+Segnalibro: elenco…	Закладка: список…
+Segnalibro: togli tutti	Закладка: убрать все
+Modifica: mostra i parametri della funzione (cursore dentro le parentesi)	Правка: показать параметры функции (курсор внутри скобок)
+Esegui: crea programma da distribuire (Release)…	Запуск: создать программу для распространения (Release)…
+Progetto: nuovo…	Проект: новый…
+Vista: ingrandisci testo (Ctrl++ o Ctrl+rotellina)	Вид: увеличить текст (Ctrl++ или Ctrl+колесо)
+Vista: riduci testo (Ctrl+-)	Вид: уменьшить текст (Ctrl+-)
+Vista: dimensione testo predefinita (Ctrl+0)	Вид: размер текста по умолчанию (Ctrl+0)
+Vista: mostra/nascondi spazi, tabulazioni e a capo	Вид: показать/скрыть пробелы, табуляции и переводы строк
+Modifica: formatta documento	Правка: форматировать документ
+File: fine riga (LF / CRLF / CR)…	Файл: конец строки (LF / CRLF / CR)…
+File: codifica (UTF-8, UTF-16, Latin-1…)…	Файл: кодировка (UTF-8, UTF-16, Latin-1…)…
+Aiuto: diagnostica interna di LoneCode	Справка: внутренняя диагностика LoneCode
+CodeFlow: Converti codice…	CodeFlow: Преобразовать код…
+CodeFlow: Clona repository…	CodeFlow: Клонировать репозиторий…
+CodeFlow: Repository recenti…	CodeFlow: Недавние репозитории…
+CodeFlow: Apri repository locale…	CodeFlow: Открыть локальный репозиторий…
+Compilatori e interpreti (rileva / installa)	Компиляторы и интерпретаторы (найти / установить)
+Installa compilatori… (scegli i linguaggi)	Установить компиляторы… (выберите языки)
+Vista: cambia tema…	Вид: сменить тему…
+Vista: pannello Debug	Вид: панель отладки
+Catalogo linguaggi: scheda del linguaggio del file aperto	Каталог языков: карточка языка открытого файла
+Workspace: salva lo stato ora	Рабочее пространство: сохранить состояние сейчас
+Centro Impostazioni…	Центр настроек…
+Palette dei comandi	Палитра команд
+Codice: ripiega il blocco	Код: свернуть блок
+Codice: espandi il blocco	Код: развернуть блок
+Codice: ripiega tutto	Код: свернуть всё
+Codice: espandi tutto	Код: развернуть всё
+Vista: dividi/chiudi la vista divisa	Вид: разделить/закрыть разделённый вид
+Vista: apri nell'editor principale il file della vista divisa	Вид: открыть файл разделённого вида в основном редакторе
+Vista: mostra/nascondi la minimappa	Вид: показать/скрыть миникарту
+Modifica: incolla dalla cronologia degli appunti…	Правка: вставить из истории буфера обмена…
+Formatta la selezione (server dei linguaggi)	Форматировать выделение (языковой сервер)
+Macro: registra	Макрос: записать
+Macro: ferma la registrazione	Макрос: остановить запись
+Macro: riproduci l'ultima	Макрос: воспроизвести последний
+Macro: gestisci/salvate…	Макрос: управление/сохранённые…
+Modifica: modalità colonna (Alt+Maiusc+frecce, Alt+trascina)	Правка: режим столбца (Alt+Shift+стрелки, Alt+перетаскивание)
+Vai alla definizione	Перейти к определению
+Vai all'implementazione	Перейти к реализации
+Cerca simbolo nel progetto…	Найти символ в проекте…
+Gerarchia del tipo (classi base e derivate)	Иерархия типов (базовые и производные классы)
+Gerarchia delle chiamate (server dei linguaggi)	Иерархия вызовов (языковой сервер)
+Vista: mostra/nascondi il percorso nel codice (breadcrumbs)	Вид: показать/скрыть путь в коде (breadcrumbs)
+Inserisci modello di codice…	Вставить шаблон кода…
+Modelli di codice (live templates)…	Шаблоны кода (live templates)…
+Formatta al salvataggio: accendi/spegni	Форматировать при сохранении: вкл/выкл
+Debug: cambia il valore di una variabile…	Отладка: изменить значение переменной…
+Vai alla dichiarazione	Перейти к объявлению
+Vai: posizione precedente	Перейти: предыдущая позиция
+Vai: posizione successiva	Перейти: следующая позиция
+Informazioni sul simbolo (server dei linguaggi)	Сведения о символе (языковой сервер)
+Server dei linguaggi: ferma tutti	Языковые серверы: остановить все
+Trova tutti i riferimenti	Найти все ссылки
+Rinomina simbolo…	Переименовать символ…
+Correzioni rapide…	Быстрые исправления…
+Azioni del server dei linguaggi (LSP)…	Действия языкового сервера (LSP)…
+Organizza gli import con il server dei linguaggi (LSP)	Упорядочить импорты с помощью языкового сервера (LSP)
+Server dei linguaggi (LSP): elenco, stato e installazione…	Языковые серверы (LSP): список, состояние и установка…
+Correttore: controlla il file aperto	Проверка: проверить открытый файл
+Correttore: correggi tutto (correzioni sicure)…	Проверка: исправить всё (безопасные исправления)…
+Correttore mentre scrivi: accendi/spegni	Проверка при вводе: вкл/выкл
+Debugger visuale: passo passo avanti e indietro (Python)…	Визуальный отладчик: шаг вперёд и назад (Python)…
+Diagramma di flusso del file	Блок-схема файла
+Controlla il file (diagnostica)	Проверить файл (диагностика)
+Vista: problemi	Вид: проблемы
+Vista: Test Explorer	Вид: Test Explorer
+Test: cerca ed esegui	Тесты: найти и запустить
+Workspace: aggiungi cartella…	Рабочее пространство: добавить папку…
+Workspace: togli cartella…	Рабочее пространство: убрать папку…
+Progetto: impostazioni…	Проект: настройки…
+Profilo: nuovo da modello…	Профиль: новый из шаблона…
+Schede: riapri l'ultima chiusa	Вкладки: открыть последнюю закрытую
+Schede: chiudi tutte	Вкладки: закрыть все
+Schede: chiudi le altre	Вкладки: закрыть остальные
+Aiuto: scorciatoie e limiti noti	Справка: сочетания клавиш и известные ограничения
+Aiuto: manuale di LoneCode	Справка: руководство LoneCode
+Documentazione: documenta la funzione sotto il cursore	Документация: задокументировать функцию под курсором
+Documentazione: genera la documentazione del progetto…	Документация: создать документацию проекта…
+Documentazione: crea README.md del progetto	Документация: создать README.md проекта
+Chiudi	Закрыть
+Annulla	Отмена
+OK	OK
+Applica	Применить
+Crea	Создать
+Non salvare	Не сохранять
+Sovrascrivi	Перезаписать
+Apri	Открыть
+Aggiungi	Добавить
+Ho capito	Понятно
+Rimuovi	Удалить
+Salva ed esegui	Сохранить и запустить
+Avvia un'altra istanza	Запустить ещё один экземпляр
+Ferma e riavvia	Остановить и перезапустить
+Avvia	Запустить
+Ripristina	Восстановить
+Elimina	Удалить
+Cambia	Изменить
+Togli	Убрать
+Più tardi	Позже
+Recupera	Восстановить
+Scarta	Отбросить
+Svuota	Очистить
+Vai alla riga	Перейти к строке
+Mostra le differenze	Показать различия
+Conferma ed esegui	Подтвердить и запустить
+Snapshot	Snapshot
+Sì	Да
+No	Нет
+Scrivi un comando…	Введите команду…
+Salvare prima di eseguire?	Сохранить перед запуском?
+Eseguire il file?	Запустить файл?
+Già in esecuzione	Уже запущено
+Converti il tuo codice	Преобразуйте свой код
+Maiusc	Shift
+AREA 1 · Editor centrale	ОБЛАСТЬ 1 · Центральный редактор
+La grande area dove scrivi il codice	Большая область, где вы пишете код
+AREA 2 · Pannello inferiore	ОБЛАСТЬ 2 · Нижняя панель
+Sicurezza, Cerca, Confronta, CodeFlow, Snapshot, Catalogo	Безопасность, Найти, Сравнить, CodeFlow, Snapshot, Каталог
+AREA 3 · Sidebar sinistra	ОБЛАСТЬ 3 · Левая боковая панель
+Cartella, file nuovi, file aperti, cartelle recenti	Папка, новые файлы, открытые файлы, недавние папки
+AREA 4 · Pannello destro	ОБЛАСТЬ 4 · Правая панель
+Funzioni, Cronologia, Problemi, Test, Debug…	Функции, История, Проблемы, Тесты, Отладка…
+Predefinito (Cascadia Code / Consolas)	По умолчанию (Cascadia Code / Consolas)
+^Scegli il colore di	Выберите цвет для
+^Codice HEX di	HEX-код для
+Torna al colore originale di questa area	Вернуть исходный цвет этой области
+RIPRISTINA TUTTI I COLORI	ВОССТАНОВИТЬ ВСЕ ЦВЕТА
+Cambia colori — le quattro aree	Изменить цвета — четыре области
+«Annulla» riporta l'interfaccia ai colori di prima.	«Отмена» возвращает интерфейсу прежние цвета.
+Colori delle quattro aree applicati e salvati.	Цвета четырёх областей применены и сохранены.
+Cerca un comando o una combinazione…	Найдите команду или сочетание клавиш…
+Ripristina la scorciatoia originale	Восстановить исходное сочетание
+^La combinazione originale «	Исходное сочетание «
+Nessun comando trovato.	Команды не найдены.
+Ripristina tutte le predefinite	Восстановить все значения по умолчанию
+Ripristinare le scorciatoie?	Восстановить сочетания клавиш?
+^Tutte le combinazioni del profilo «	Все сочетания профиля «
+Scorciatoie ripristinate.	Сочетания клавиш восстановлены.
+Cerca e cambia	Найти и изменить
+Ripristino	Восстановление
+^Vale per il profilo attivo: «	Относится к активному профилю: «
+Controllo in corso: contatto la repository GitHub ufficiale…	Проверка: обращение к официальному репозиторию GitHub…
+^Controllo non riuscito:	Проверка не удалась:
+^Nuova versione disponibile: v.	Доступна новая версия: v.
+Aggiornamento disponibile	Доступно обновление
+^Versione installata:	Установленная версия:
+^Nuova versione:	Новая версия:
+Sì, aggiorna	Да, обновить
+^LoneCode è aggiornato (v.	LoneCode обновлён (v.
+Nessun aggiornamento	Обновлений нет
+Questa è già l'ultima versione pubblicata nella repository ufficiale.	Это уже последняя версия, опубликованная в официальном репозитории.
+^Stato del controllo:	Состояние проверки:
+Controllo non riuscito	Проверка не удалась
+Non riesco a contattare la repository.	Не удаётся связаться с репозиторием.
+Il controllo usa la repository GitHub configurata. Puoi impostarla in «Repository e opzioni».	Проверка использует настроенный репозиторий GitHub. Его можно задать в «Репозиторий и параметры».
+Apri le opzioni di aggiornamento…	Открыть параметры обновления…
+Nessuna bozza di recupero: non ci sono modifiche non salvate in sospeso.	Нет черновиков восстановления: несохранённых изменений нет.
+Bozze di recupero	Черновики восстановления
+Elimina tutte le bozze	Удалить все черновики
+Eliminare le bozze?	Удалить черновики?
+Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati.	Несохранённые изменения будут потеряны. Файлы на диске не затрагиваются.
+Bozze eliminate.	Черновики удалены.
+Impostazioni esportate in «lonecode-impostazioni.json».	Настройки экспортированы в «lonecode-impostazioni.json».
+Il file non contiene impostazioni di LoneCode.	Файл не содержит настроек LoneCode.
+Impostazioni importate dal file.	Настройки импортированы из файла.
+^Importazione non riuscita:	Импорт не удался:
+Ripristinare tutte le impostazioni?	Восстановить все настройки?
+Impostazioni predefinite ripristinate. I tuoi file non sono stati toccati.	Настройки по умолчанию восстановлены. Ваши файлы не затронуты.
+^Versione del programma:	Версия программы:
+^Sistema:	Система:
+^Browser:	Браузер:
+^Account:	Учётная запись:
+Account: non rilevabile	Учётная запись: не определяется
+^Cartella personale:	Личная папка:
+^Server locale: porta	Локальный сервер: порт
+Informazioni sul sistema	Сведения о системе
+Cerca un'impostazione (colori, font, lingua…)	Найдите настройку (цвета, шрифт, язык…)
+Cerca un'impostazione	Найдите настройку
+Generali	Общие
+Avvio, sessione, salvataggio automatico e modalità di utilizzo	Запуск, сеанс, автосохранение и режим работы
+Profilo e modalità	Профиль и режим
+Profilo attivo	Активный профиль
+Ogni profilo ha impostazioni e scorciatoie separate	У каждого профиля свои настройки и сочетания клавиш
+Profilo	Профиль
+Nuovo	Новый
+Nuovo profilo	Новый профиль
+Nome	Имя
+Da modello…	Из шаблона…
+Il profilo raccoglie tutte le preferenze	Профиль содержит все предпочтения
+Modalità di utilizzo	Режим работы
+Developer: tutto · Education: più spiegazioni · Beginner: interfaccia semplice	Developer: всё · Education: больше пояснений · Beginner: простой интерфейс
+Avvio e sessione	Запуск и сеанс
+Riapri le schede della sessione precedente	Открывать вкладки предыдущего сеанса
+All'avvio tornano i file che avevi aperto	При запуске возвращаются файлы, которые были открыты
+Riapri l'ultima cartella di lavoro	Открывать последнюю рабочую папку
+All'avvio torna la cartella usata l'ultima volta	При запуске возвращается папка, использованная в прошлый раз
+Mostra la schermata iniziale	Показывать начальный экран
+Quando non c'è nessun file aperto, mostra il logo e le scorciatoie	Когда нет открытых файлов, показывает логотип и сочетания клавиш
+Cartella di lavoro predefinita	Рабочая папка по умолчанию
+Vuoto = cartella personale	Пусто = личная папка
+Salvataggio automatico	Автосохранение
+Spento (si salva con Ctrl+S)	Выключено (сохранение по Ctrl+S)
+Dopo alcuni secondi senza modifiche	Через несколько секунд без изменений
+Quando passi a un'altra finestra	При переходе в другое окно
+Non sovrascrive mai un file cambiato da un altro programma	Никогда не перезаписывает файл, изменённый другой программой
+Secondi senza modifiche	Секунды без изменений
+Attesa prima del salvataggio automatico	Ожидание перед автосохранением
+Salva una copia delle modifiche non ancora salvate, per recuperarle dopo una chiusura imprevista	Сохраняет копию несохранённых изменений, чтобы восстановить их после неожиданного закрытия
+Chiusura dei file	Закрытие файлов
+Chiedi conferma prima di chiudere un file non salvato	Спрашивать подтверждение перед закрытием несохранённого файла
+Se spento, il file viene salvato automaticamente prima di chiudersi	Если выключено, файл сохраняется автоматически перед закрытием
+Lingua	Язык
+Lingua dell'interfaccia, mantenuta dopo ogni riavvio	Язык интерфейса, сохраняется после каждого перезапуска
+^Lingua dell'interfaccia:	Язык интерфейса:
+Lingua dell'interfaccia	Язык интерфейса
+La scelta si applica subito e resta salvata dopo la chiusura	Выбор применяется сразу и сохраняется после закрытия
+Lingue disponibili	Доступные языки
+Le traduzioni già presenti sono mantenute	Существующие переводы сохраняются
+Aspetto e colori	Внешний вид и цвета
+Tema, colori delle quattro aree e densità dell'interfaccia	Тема, цвета четырёх областей и плотность интерфейса
+Colori delle quattro aree	Цвета четырёх областей
+Colori dell'interfaccia	Цвета интерфейса
+CAMBIA COLORI	ИЗМЕНИТЬ ЦВЕТА
+Colori attuali	Текущие цвета
+Colore dell'accento	Акцентный цвет
+Tema e accento	Тема и акцент
+Tema	Тема
+Varianti dello stesso design; i colori delle aree restano quelli scelti	Варианты одного дизайна; цвета областей остаются выбранными
+Predefinito	По умолчанию
+Pulsanti principali, schede attive, cursore	Основные кнопки, активные вкладки, курсор
+Dimensione delle icone	Размер значков
+Normale	Обычный
+Piccole	Маленькие
+Grandi	Большие
+Icone di barra e pulsanti	Значки панели и кнопок
+Densità dell'interfaccia	Плотность интерфейса
+Compatta	Компактная
+Comoda	Свободная
+Spaziature di sidebar, pannelli e strumenti	Отступы боковой панели, панелей и инструментов
+Animazioni	Анимации
+Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento	Анимированные переходы и открытия; если их выключить, интерфейс остаётся прежним, но без движения
+Editor	Редактор
+Testo, righe, minimappa, rientro, sintassi e salvataggio	Текст, строки, миникарта, отступы, синтаксис и сохранение
+Testo	Текст
+Dimensione del carattere	Размер шрифта
+In pixel, da 8 a 32	В пикселях, от 8 до 32
+Tipo di carattere	Шрифт
+Carattere a spaziatura fissa dell'editor e della vista divisa	Моноширинный шрифт редактора и разделённого вида
+Dimensione dei tab	Размер табуляции
+Numero di spazi di una tabulazione	Количество пробелов в табуляции
+Visualizzazione	Отображение
+Numeri di riga	Номера строк
+Evidenzia la riga corrente	Подсвечивать текущую строку
+Minimappa	Миникарта
+La forma del file a destra dell'editor	Очертания файла справа от редактора
+Mostra spazi, tabulazioni e a capo	Показывать пробелы, табуляции и переводы строк
+Spazi (·), tabulazioni (→), a capo (↵)	Пробелы (·), табуляции (→), переводы строк (↵)
+Evidenziazione della sintassi	Подсветка синтаксиса
+Colori per parole chiave, stringhe, numeri, funzioni	Цвета для ключевых слов, строк, чисел, функций
+Percorso nel codice	Путь в коде
+Progetto › file › classe › metodo sopra l'editor	Проект › файл › класс › метод над редактором
+Scrittura	Ввод
+Rientro automatico	Автоматический отступ
+Chiudi da solo parentesi e virgolette	Автоматически закрывать скобки и кавычки
+Suggerimenti mentre scrivi	Подсказки при вводе
+Ctrl+Spazio per richiamarli	Ctrl+Пробел, чтобы вызвать их
+Evidenzia le altre occorrenze della parola	Подсвечивать другие вхождения слова
+Evidenzia la parentesi corrispondente	Подсвечивать парную скобку
+Modelli di codice	Шаблоны кода
+Abbreviazione + Tab	Сокращение + Tab
+Formatta al salvataggio	Форматировать при сохранении
+Usa il formatter reale del linguaggio, se installato	Использует настоящий форматировщик языка, если он установлен
+Solo questi tipi di file	Только эти типы файлов
+Vuoto = tutti quelli con un formatter	Пусто = все, у которых есть форматировщик
+Apri l'elenco…	Открыть список…
+Esecuzione e linguaggi	Запуск и языки
+Timeout, linguaggio predefinito, compilatori e configurazioni di avvio	Тайм-аут, язык по умолчанию, компиляторы и конфигурации запуска
+C++	C++
+Esecuzione	Запуск
+Tempo massimo di esecuzione	Максимальное время выполнения
+Secondi per «Esegui» e i test; 0 = nessun limite	Секунды для «Запустить» и тестов; 0 = без ограничения
+Linguaggio predefinito	Язык по умолчанию
+Usato quando crei un nuovo file	Используется при создании нового файла
+Configurazione del file aperto	Конфигурация открытого файла
+Argomenti, cartella e variabili…	Аргументы, папка и переменные…
+Resta salvata nel progetto	Сохраняется в проекте
+Cronologia delle esecuzioni	История запусков
+Apri…	Открыть…
+Compilatori e interpreti	Компиляторы и интерпретаторы
+Rilevati sul computer	Найдены на компьютере
+Compilatori e interpreti…	Компиляторы и интерпретаторы…
+Installa…	Установить…
+LoneCode non installa nulla da solo: chiede sempre conferma	LoneCode ничего не устанавливает сам: всегда спрашивает подтверждение
+Catalogo linguaggi	Каталог языков
+Apri il Catalogo	Открыть каталог
+Quali strumenti sono presenti e come si esegue ogni linguaggio	Какие инструменты есть и как запускается каждый язык
+Terminale	Терминал
+Aspetto dell'output e pulizia	Вид вывода и очистка
+Output del terminale svuotato.	Вывод терминала очищен.
+Aspetto	Внешний вид
+Carattere del terminale	Шрифт терминала
+Stesso elenco dell'editor oppure predefinito	Тот же список, что и в редакторе, или по умолчанию
+Dimensione del testo	Размер текста
+In pixel	В пикселях
+Uso	Использование
+Svuota l'output adesso	Очистить вывод сейчас
+Non ferma il programma in esecuzione	Не останавливает запущенную программу
+Backup e sicurezza	Резервные копии и безопасность
+Bozze di recupero, versioni precedenti e conferme	Черновики восстановления, предыдущие версии и подтверждения
+Protezione del lavoro	Защита работы
+Bozze di recupero automatiche	Автоматические черновики восстановления
+Le modifiche non salvate restano in una bozza: dopo una chiusura imprevista vengono proposte al riavvio	Несохранённые изменения остаются в черновике: после неожиданного закрытия они предлагаются при перезапуске
+Recupera le bozze adesso	Восстановить черновики сейчас
+Recupera…	Восстановить…
+Apre le modifiche in sospeso come file non salvati	Открывает ожидающие изменения как несохранённые файлы
+Elenco e pulizia delle bozze	Список и очистка черновиков
+Versioni precedenti del file	Предыдущие версии файла
+Apri la cronologia	Открыть историю
+Ogni salvataggio conserva la versione precedente sul disco	Каждое сохранение хранит предыдущую версию на диске
+Conferma prima di chiudere un file non salvato	Подтверждать закрытие несохранённого файла
+Scorciatoie da tastiera	Сочетания клавиш
+Vedi e cambia le combinazioni, senza conflitti	Просмотр и изменение сочетаний без конфликтов
+Funzioni AI: stato reale nell'architettura attuale	Функции ИИ: реальное состояние в текущей архитектуре
+Intelligenza artificiale	Искусственный интеллект
+Stato	Состояние
+Non disponibile in questa versione	Недоступно в этой версии
+LoneCode non contiene funzioni AI	LoneCode не содержит функций ИИ
+Estensioni installate e stato del sistema di plugin	Установленные расширения и состояние системы плагинов
+Installate	Установленные
+Nessuna estensione installata	Расширения не установлены
+La cartella delle estensioni è vuota	Папка расширений пуста
+Aggiornamenti	Обновления
+Controllo della repository GitHub ufficiale	Проверка официального репозитория GitHub
+Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale.	Нажмите «Проверить обновления»: LoneCode сравнит установленную версию с последним официальным выпуском.
+CONTROLLA AGGIORNAMENTI	ПРОВЕРИТЬ ОБНОВЛЕНИЯ
+Aggiornamenti di LoneCode	Обновления LoneCode
+Controllo	Проверка
+Contatta GitHub solo quando lo premi	Обращается к GitHub только при нажатии
+Repository e opzioni	Репозиторий и параметры
+Apri le opzioni…	Открыть параметры…
+Repository ufficiale, controllo all'avvio, stato del download	Официальный репозиторий, проверка при запуске, состояние загрузки
+Avanzate	Дополнительно
+Diagnostica, informazioni, importazione ed esportazione	Диагностика, сведения, импорт и экспорт
+Diagnostica e informazioni	Диагностика и сведения
+Diagnostica interna	Внутренняя диагностика
+Registro, errori dell'interfaccia e stato dei processi	Журнал, ошибки интерфейса и состояние процессов
+Mostra…	Показать…
+Versione, sistema, account e cartella dei dati	Версия, система, учётная запись и папка данных
+Cartella dei dati	Папка данных
+Impostazioni, bozze e cronologia	Настройки, черновики и история
+Impostazioni	Настройки
+Esporta	Экспорт
+Esporta tutte le impostazioni…	Экспортировать все настройки…
+Un file JSON con profili, scorciatoie, colori e lingua	Файл JSON с профилями, сочетаниями клавиш, цветами и языком
+Importa	Импорт
+Importa da un file…	Импортировать из файла…
+Sostituisce i profili del computer con quelli del file	Заменяет профили компьютера профилями из файла
+Ripristino completo	Полный сброс
+RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	ВОССТАНОВИТЬ ВСЕ НАСТРОЙКИ ПО УМОЛЧАНИЮ
+Chiede conferma; non tocca progetti, file, codice o repository Git	Спрашивает подтверждение; не затрагивает проекты, файлы, код и репозитории Git
+^Nessuna impostazione contiene «	Ни одна настройка не содержит «
+Centro Impostazioni	Центр настроек
