@@ -129,7 +129,11 @@ function diffNode(text) {
 }
 
 /* ---------- impostazioni e profili (salvati sul disco, per profilo) ---------- */
-const DEF = {breadcrumbs: true, fmtOnSave: false, fmtOnSaveExts: "", liveTemplatesOn: true, fontSize: 13.5, tab: 4, autoIndent: true, autoClose: true, suggest: true, occ: true, bracket: true, lineNums: true, runSecs: 0, gitName: "", gitEmail: "", lastLang: "Python", reopenLast: true, restoreTabs: true, defaultDir: "", showWs: false, autoSave: "off", autoSaveSecs: 30, minimap: true};
+const DEF = {breadcrumbs: true, fmtOnSave: false, fmtOnSaveExts: "", liveTemplatesOn: true, fontSize: 15, tab: 4, autoIndent: true, autoClose: true, suggest: true, occ: true, bracket: true, lineNums: true, runSecs: 0, gitName: "", gitEmail: "", lastLang: "Python", reopenLast: true, restoreTabs: true, defaultDir: "", showWs: false, autoSave: "off", autoSaveSecs: 30, minimap: true,
+  /* Centro Impostazioni */
+  welcome: true, confirmClose: true, autoBackup: true, curLine: true, syntaxOn: true, fontFamily: "",
+  icons: "normale", density: "normale", anims: true, accent: "", areas: null,
+  termFontSize: 14, termFontFamily: ""};
 let PROF = {active: "Predefinito", list: {"Predefinito": {settings: {}, keys: {}}}};
 const SET = () => Object.assign({}, DEF, PROF.list[PROF.active].settings);
 const USERKEYS = () => PROF.list[PROF.active].keys || {};
@@ -141,6 +145,15 @@ async function loadProfiles() {
     const p = await callJ("cfg_get", {name: "profiles"});
     if (p && p.list && p.list[p.active]) PROF = p;
   } catch (e) { /* si parte con le impostazioni predefinite */ }
+  /* i testi dell'interfaccia sono cresciuti di 1,5 px: allinea una volta la dimensione già salvata */
+  let bumped = false;
+  Object.keys(PROF.list).forEach((n) => {
+    const st = PROF.list[n].settings || (PROF.list[n].settings = {});
+    if (st.fontScaleRev) return;
+    if (typeof st.fontSize === "number") st.fontSize = Math.min(32, st.fontSize + 1.5);
+    st.fontScaleRev = 1; bumped = true;
+  });
+  if (bumped) saveProfiles();
   applySettings();
 }
 function applySettings() {
@@ -150,6 +163,7 @@ function applySettings() {
   let st = $("dyn"); if (!st) { st = el("style", {id: "dyn"}); document.head.appendChild(st); }
   st.textContent = "#code pre,#code textarea,#splittext,#splitta{tab-size:" + s.tab + "}";
   if (typeof applyTheme === "function") applyTheme(); measure(); refreshView(); if (typeof buildKeymap === "function") buildKeymap();
+  if (typeof applyLookSettings === "function") applyLookSettings(s);
   if (typeof applyMode === "function") applyMode();
 }
 
@@ -157,7 +171,7 @@ function applySettings() {
 const E = {lh: 20.9, cw: 8.1, padT: 12, padL: 16};
 function measure() {
   const code = $("code"); if (!code) return;
-  const p = el("span", {textContent: "M".repeat(100), style: "position:absolute;visibility:hidden;white-space:pre;font:var(--fs) Consolas,'Cascadia Mono',monospace;left:0;top:0"});
+  const p = el("span", {textContent: "M".repeat(100), style: "position:absolute;visibility:hidden;white-space:pre;left:0;top:0;font-size:var(--fs);font-family:var(--mono)"});
   code.appendChild(p); E.cw = p.getBoundingClientRect().width / 100 || 8.1; p.remove();
   E.lh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fs")) * 1.55 || 20.9;
 }
@@ -208,6 +222,7 @@ const LANGS = (() => {
   return m;
 })();
 function highlight(text, ext) {
+  if (typeof SET === "function" && SET().syntaxOn === false) return escH(text);
   const L = LANGS[ext];
   if (!L || text.length > 200000) return escH(text);
   let out = "", i = 0; const n = text.length;
@@ -306,7 +321,7 @@ function activate(i) {
 function showTab() {
   tabs.forEach((t, i) => t.ta.classList.toggle("on", i === cur));
   const t = curTab();
-  $("welcome").hidden = !!t;
+  $("welcome").hidden = !!t || SET().welcome === false;
   if (t) {
     t.ta.scrollTop = t.sy; t.ta.scrollLeft = t.sx;
     try { t.ta.setSelectionRange(t.ss, t.se); } catch (e) { /* niente */ }
@@ -338,11 +353,16 @@ function renderTabs() {
 async function closeTab(i) {
   const t = tabs[i];
   if (isDirty(t)) {
-    const v = await dialog("Modifiche non salvate", [el("p", {textContent: "«" + baseName(t.path) + "» ha modifiche non salvate."})],
-      [{label: "Annulla", value: null}, {label: "Non salvare", cls: "danger", value: "no"}, {label: "Salva", cls: "primary", value: "yes"}]);
-    if (!v) return;
-    if (v === "yes" && !(await saveTab(t))) return;
-    if (v === "no") api("draft_clear", {path: t.path}).catch(() => {});
+    if (SET().confirmClose === false) {
+      /* conferma spenta: si salva prima di chiudere, così il lavoro non si perde */
+      if (!(await saveTab(t))) return;
+    } else {
+      const v = await dialog("Modifiche non salvate", [el("p", {textContent: "«" + baseName(t.path) + "» ha modifiche non salvate."})],
+        [{label: "Annulla", value: null}, {label: "Non salvare", cls: "danger", value: "no"}, {label: "Salva", cls: "primary", value: "yes"}]);
+      if (!v) return;
+      if (v === "yes" && !(await saveTab(t))) return;
+      if (v === "no") api("draft_clear", {path: t.path}).catch(() => {});
+    }
   }
   CLOSED.push(t.path); if (CLOSED.length > 15) CLOSED.shift(); t.ta.remove(); tabs.splice(i, 1);
   if (!tabs.length) cur = -1; else if (cur > i || cur >= tabs.length) cur = Math.max(0, Math.min(cur - (cur >= i ? 1 : 0), tabs.length - 1));
@@ -658,7 +678,7 @@ function lineOf(text, pos) {
 }
 const lineCount = (text) => (text.length < 20000 ? text.split("\n").length : lineIndex(text).length);
 function curLine() {
-  const a = edTa(), c = $("curline"); if (!a) { c.style.display = "none"; return; }
+  const a = edTa(), c = $("curline"); if (!a || SET().curLine === false) { c.style.display = "none"; return; }
   const ln = lineOf(a.value, a.selectionStart);
   c.style.display = "block"; c.style.height = E.lh + "px"; c.style.top = (E.padT + (ln - 1) * E.lh - a.scrollTop) + "px";
 }

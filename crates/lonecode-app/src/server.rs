@@ -48,6 +48,8 @@ const PAGE: &str = concat!(
     include_str!("ui/js_edit.js"),
     include_str!("ui/js_lsp.js"),
     include_str!("ui/js_editor.js"),
+    include_str!("ui/js_i18n.js"),
+    include_str!("ui/js_settings.js"),
     include_str!("ui/js3.js")
 );
 const LOGO: &[u8] = include_bytes!("../assets/logo.png");

@@ -128,7 +128,7 @@ function onEdited(t) {
   flowEdited(t);
   if (isDirty(t) && !t._bhDirty) { t._bhDirty = true; beginnerHint("dirty"); }
   clearTimeout(rtimer); if (!$("rside").hidden && rtab === "func") rtimer = setTimeout(renderRight, 700);
-  clearTimeout(t.dTimer); t.dTimer = setTimeout(() => { if (isDirty(t)) api("draft_save", {path: t.path, content: t.text}).catch(() => {}); }, 2500);
+  clearTimeout(t.dTimer); t.dTimer = setTimeout(() => { if (isDirty(t) && SET().autoBackup !== false) api("draft_save", {path: t.path, content: t.text}).catch(() => {}); }, 2500);
 }
 function onSaved(t) { t._bhDirty = false; beginnerHint("saved"); if (typeof SRCH !== "undefined" && SRCH.last) SRCH.dirty = true; clearTimeout(t.dTimer); api("draft_clear", {path: t.path}).catch(() => {}); if (!$("rside").hidden) renderRight(); if (tool.id === "git") buildForm(); }
 function onCwd() { loadTasks(); projectLoad(); renderRight(); if (tool.id === "git" || tool.id === "snap" || tool.id === "cat" || tool.id === "scan" || tool.id === "search") buildForm(); }
@@ -198,7 +198,7 @@ const CMDS = [
   ["convert", "CodeFlow: Converti codice…", "", convertCode], ["clone", "CodeFlow: Clona repository…", "", cloneDialog], ["recentrepos", "CodeFlow: Repository recenti…", "", recentReposDialog], ["openrepo", "CodeFlow: Apri repository locale…", "", openRepoLocal],
   ["compilers", "Compilatori e interpreti (rileva / installa)", "", compilersDialog], ["compinst", "Installa compilatori… (scegli i linguaggi)", "", () => compilersInstallDialog(false)], ["theme", "Vista: cambia tema…", "", themePick], ["dbgview", "Vista: pannello Debug", "", () => showRight(true, "dbg")], ["langcard", "Catalogo linguaggi: scheda del linguaggio del file aperto", "", () => { const t = curTab(); const n = t && langName(t.ext); if (n) catInfoDialog(n); else openTool("cat"); }],
   ["workspace", "Workspace: salva lo stato ora", "", async () => { wsSave(); toast("Stato dell'area di lavoro salvato (cartella e file aperti)."); }],
-  ["settings", "Impostazioni e scorciatoie…", "Ctrl+,", settingsDialog], ["palette", "Palette dei comandi", "Ctrl+Shift+P", paletteOpen],
+  ["settings", "Centro Impostazioni…", "Ctrl+,", settingsDialog], ["palette", "Palette dei comandi", "Ctrl+Shift+P", paletteOpen],
   ["fold", "Codice: ripiega il blocco", "Ctrl+Shift+[", () => foldCurrent(true)], ["unfold", "Codice: espandi il blocco", "Ctrl+Shift+]", () => foldCurrent(false)], ["foldall", "Codice: ripiega tutto", "", () => foldAll(true)], ["unfoldall", "Codice: espandi tutto", "", () => foldAll(false)],
   ["split", "Vista: dividi/chiudi la vista divisa", "Ctrl+\\", splitToggle], ["splitedit", "Vista: apri nell'editor principale il file della vista divisa", "", splitEditThis], ["minimap", "Vista: mostra/nascondi la minimappa", "", mmToggle], ["cliphist", "Modifica: incolla dalla cronologia degli appunti…", "Ctrl+Shift+V", clipHistory], ["fmtsel", "Formatta la selezione (server dei linguaggi)", "", formatSelection],
   ["macrorec", "Macro: registra", "", macroStart], ["macrostop", "Macro: ferma la registrazione", "", macroStop], ["macroplay", "Macro: riproduci l'ultima", "Ctrl+Shift+M", () => macroPlay(MAC.last, 1)], ["macrodlg", "Macro: gestisci/salvate…", "", macroDialog],
@@ -246,87 +246,6 @@ async function paletteOpen() {
   draw();
   const p = dialog("Palette dei comandi", [q, list], [], {wide: true}); q.focus();
   const c = await p; if (c) setTimeout(() => c[3](), 0);
-}
-async function settingsDialog() {
-  const S = SET(), body = [];
-  const num = (k, label, min, max, step) => { const i = el("input", {type: "number", min, max, step: step || 1, value: S[k]}); i.onchange = () => { const v = parseFloat(i.value); if (v >= min && v <= max) setSetting(k, v); else i.value = SET()[k]; }; return el("label", {className: "fld"}, [label, i]); };
-  const bool = (k, label) => { const [i, l] = chk(label); i.checked = !!S[k]; i.onchange = () => setSetting(k, i.checked); return l; };
-  const text = (k, label, ph) => { const i = txt(ph || "", S[k] || ""); i.onchange = () => setSetting(k, i.value.trim()); return el("label", {className: "fld"}, [label, i]); };
-  const link = (label, fn) => el("button", {className: "btn sm", textContent: label, onclick: () => { closeModal && closeModal(null); setTimeout(fn, 0); }});
-  const sections = [];
-  const section = (title, items) => { const sec = el("div", {className: "setsec"}, [el("div", {className: "grp", textContent: title, style: "color:var(--silver);font-weight:600;margin-top:8px"})].concat(items)); sections.push(sec); body.push(sec); return sec; };
-  const search = txt("Cerca un'impostazione o un comando…");
-  body.push(search);
-  const profSel = el("select", {}, Object.keys(PROF.list).map((n) => el("option", {value: n, textContent: n}))); profSel.value = PROF.active;
-  profSel.onchange = () => { PROF.active = profSel.value; saveProfiles(); applySettings(); settingsDialog(); };
-  const acc = el("div", {className: "note", textContent: "Account rilevato: …"});
-  callJ("account").then((a) => { acc.textContent = "Account rilevato dal sistema: " + a.display + (a.login !== a.display ? " (accesso: " + a.login + ")" : "") + " · cartella personale: " + a.home + " · le informazioni restano su questo computer."; }).catch(() => { acc.textContent = "Account non rilevabile."; });
-  section("Profilo", [el("div", {className: "row"}, [el("label", {className: "fld", style: "flex:1"}, ["Profilo attivo (impostazioni e scorciatoie separate)", profSel]),
-    el("button", {className: "btn sm", textContent: "Nuovo", onclick: async () => { const n = await askText("Nuovo profilo", "Nome", ""); if (n && !PROF.list[n]) { PROF.list[n] = {settings: JSON.parse(JSON.stringify(PROF.list[PROF.active].settings)), keys: JSON.parse(JSON.stringify(USERKEYS()))}; PROF.active = n; saveProfiles(); applySettings(); settingsDialog(); } }}),
-    el("button", {className: "btn sm", textContent: "Da modello…", onclick: profileNewFromTemplate}), el("button", {className: "btn sm", textContent: "Rinomina", onclick: profileRename}), el("button", {className: "btn sm danger", textContent: "Elimina", onclick: profileDelete})]), acc]);
-  section("Editor", [num("fontSize", "Dimensione del testo (8–32)", 8, 32, 0.5), num("tab", "Larghezza del tab (1–8 spazi)", 1, 8),
-    bool("lineNums", "Numeri di riga"), bool("minimap", "Minimappa a destra dell'editor"), bool("autoIndent", "Rientro automatico"), bool("autoClose", "Chiudi da solo parentesi e virgolette"), bool("suggest", "Suggerimenti mentre scrivi"), bool("occ", "Evidenzia le altre occorrenze della parola"), bool("bracket", "Evidenzia la parentesi corrispondente"),
-    bool("showWs", "Mostra spazi (·), tabulazioni (→) e a capo (↵)"),
-    bool("breadcrumbs", "Percorso nel codice sopra l'editor (progetto › file › classe › metodo)"), bool("liveTemplatesOn", "Modelli di codice: abbreviazione + Tab"),
-    bool("fmtOnSave", "Formatta al salvataggio (Ctrl+S) con il formatter reale del linguaggio"), text("fmtOnSaveExts", "Formatta al salvataggio solo questi tipi di file (vuoto = tutti quelli con un formatter)", "es. py, rs, go, js"),
-    el("div", {className: "row"}, [link("Modelli di codice…", () => tplDialog())]),
-    (() => { const sel = el("select", {}, [["off", "Spento (si salva solo con Ctrl+S)"], ["delay", "Dopo alcuni secondi senza modifiche"], ["blur", "Quando passi a un'altra finestra"]].map(([v, l]) => el("option", {value: v, textContent: l}))); sel.value = S.autoSave || "off"; sel.onchange = () => setSetting("autoSave", sel.value); return el("label", {className: "fld"}, ["Salvataggio automatico", sel]); })(),
-    num("autoSaveSecs", "Secondi senza modifiche prima del salvataggio automatico (5–600)", 5, 600),
-    el("div", {className: "note", textContent: "Zoom: Ctrl++ / Ctrl+- / Ctrl+0 o Ctrl+rotellina sull'editor. Il salvataggio automatico non sovrascrive mai un file cambiato da un altro programma."})]);
-  const thSel = el("select", {}, Object.keys(THEMES).map((n) => el("option", {value: n, textContent: n}))); thSel.value = S.theme || "Scuro (predefinito)"; thSel.onchange = () => setSetting("theme", thSel.value);
-  section("Aspetto", [el("label", {className: "fld"}, ["Tema (tutti scuri, stesso design)", thSel])]);
-  section("Esecuzione", [num("runSecs", "Tempo massimo di «Esegui» e dei test in secondi (0 = nessun limite)", 0, 3600),
-    el("div", {className: "row"}, [link("Configurazione del file aperto…", runConfigDialog), link("Cronologia delle esecuzioni…", runHistoryDialog)]),
-    el("div", {className: "note", textContent: "Argomenti, cartella e variabili si impostano per singolo file e restano salvati nel progetto."})]);
-  section("Catalogo linguaggi e compilatori", [el("div", {className: "row"}, [link("Catalogo linguaggi", () => openTool("cat")), link("Compilatori e interpreti…", compilersDialog), link("Installa compilatori…", () => compilersInstallDialog(false))]),
-    el("div", {className: "note", textContent: "Il Catalogo mostra quali compilatori e interpreti sono installati (✓ = trovato nel PATH). LoneCode non installa nulla da solo."})]);
-  section("Modalità di utilizzo", [el("div", {className: "row"}, [el("span", {textContent: "Adesso: " + MODES[modeNow()].label}), link("Cambia modalità…", modeDialog), link("Primi passi", guideDialog)]), bool("explainErrors", "Spiega gli errori in italiano anche in modalità Developer"), bool("smartOff", "Correttore: non controllare mentre scrivo (solo con «Controlla il file»)"),
-    el("div", {className: "note", textContent: "Developer: tutto. Education: tutto + spiegazioni ed esempi. Beginner: interfaccia semplificata con guida e suggerimenti."})]);
-  section("Comportamento generale", [bool("reopenLast", "All'avvio riapri l'ultima cartella di lavoro"), bool("restoreTabs", "All'avvio riapri le schede della sessione precedente"),
-    text("defaultDir", "Cartella di lavoro predefinita (vuoto = cartella personale)", "es. C:\\Users\\Nome\\Progetti"),
-    el("div", {className: "note", textContent: "Le bozze non salvate vengono comunque recuperate dopo una chiusura imprevista. Il salvataggio automatico si sceglie nella sezione dell'editor (spento, dopo alcuni secondi o quando cambi finestra)."})]);
-  section("Aggiornamenti", [el("div", {className: "row"}, [el("span", {textContent: "Versione installata: LoneCode v." + (APP_TITLE.split("v.")[1] || "")}), link("Aggiornamenti…", updateDialog)])]);
-  const box = el("div", {className: "plist", style: "max-height:30vh"});
-  const kq = txt("Cerca un comando o una combinazione…");
-  const drawKeys = () => {
-    box.textContent = ""; const n = (kq.value + " " + search.value).trim().toLowerCase();
-    const dup = {}; CMDS.forEach((c) => { const k = keyOf(c); if (k) dup[k] = (dup[k] || 0) + 1; });
-    CMDS.filter((c) => !n || n.split(/\s+/).every((w) => (c[1] + " " + (keyOf(c) || "")).toLowerCase().includes(w))).forEach((c) => {
-      const k = el("small", {textContent: keyOf(c) || "—", style: dup[keyOf(c)] > 1 ? "color:var(--err2)" : ""});
-      const row = el("div", {}, [el("span", {textContent: c[1]}), el("span", {}, [k,
-        el("button", {className: "btn sm", textContent: "Cambia", style: "margin-left:8px", onclick: () => {
-          k.textContent = "premi i tasti…";
-          const h = (e) => { e.preventDefault(); e.stopPropagation(); const s = keyStr(e); if (!s) return; document.removeEventListener("keydown", h, true);
-            if (s === "Escape") { k.textContent = keyOf(c) || "—"; return; }
-            const clash = CMDS.find((x) => x !== c && keyOf(x) === s);
-            if (clash) { toast("«" + s + "» è già usato da «" + clash[1] + "»: scegline un'altra o cambia prima quella."); k.textContent = keyOf(c) || "—"; return; }
-            PROF.list[PROF.active].keys[c[0]] = s; saveProfiles(); buildKeymap(); drawKeys(); };
-          document.addEventListener("keydown", h, true); }}),
-        el("button", {className: "btn sm", textContent: "↺", title: "Ripristina la scorciatoia originale", style: "margin-left:4px", onclick: () => {
-          const orig = c[2] || ""; const clash = orig && CMDS.find((x) => x !== c && keyOf(x) === orig);
-          if (clash) { toast("La combinazione originale «" + orig + "» ora è usata da «" + clash[1] + "»: cambia prima quella."); return; }
-          delete PROF.list[PROF.active].keys[c[0]]; saveProfiles(); buildKeymap(); drawKeys(); }})])]);
-      box.appendChild(row);
-    });
-  };
-  kq.oninput = drawKeys;
-  const keysSec = section("Scorciatoie da tastiera", [kq, box, el("div", {className: "row"}, [el("button", {className: "btn sm danger", textContent: "Ripristina tutte le predefinite", onclick: async () => {
-    if (!(await confirmBox("Ripristinare le scorciatoie?", "Tutte le combinazioni del profilo «" + PROF.active + "» tornano quelle originali di LoneCode.", "Ripristina", true))) return;
-    PROF.list[PROF.active].keys = {}; saveProfiles(); buildKeymap(); settingsDialog(); }})])]);
-  void keysSec;
-  drawKeys();
-  search.oninput = () => {
-    const n = search.value.trim().toLowerCase();
-    sections.forEach((sec) => {
-      const kids = [...sec.children].slice(1); let any = false;
-      kids.forEach((k) => { const hit = !n || k.textContent.toLowerCase().includes(n) || sec.firstChild.textContent.toLowerCase().includes(n); if (k !== box && k !== kq) k.style.display = hit ? "" : "none"; any = any || hit; });
-      sec.style.display = any || sec.contains(box) ? "" : "none";
-    });
-    drawKeys();
-  };
-  body.push(el("div", {className: "note", textContent: "Le impostazioni si salvano da sole nella cartella di LoneCode (%APPDATA%\\LoneCode su Windows) e restano dopo il riavvio. Nessun dato esce dal tuo computer."}));
-  await dialog("Impostazioni", body, [{label: "Chiudi", cls: "primary", value: true}], {wide: true});
-  setTimeout(() => search.focus(), 0);
 }
 // Apre i file ricevuti da Windows (avvio o secondo doppio clic). Mai eseguiti:
 // si aprono solo nell'editor; un file già aperto con modifiche resta com'è.

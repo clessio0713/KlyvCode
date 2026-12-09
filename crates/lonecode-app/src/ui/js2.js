@@ -3,7 +3,7 @@
 const PR = {list: [], sel: 0, timer: 0, okRun: new Set()};
 const MAXOUT = 400000;
 
-function showTerm(on) { $("term").hidden = !on; $("app").style.gridTemplateRows = "48px 1fr " + (on ? "270px" : "270px") + " 26px"; }
+function showTerm(on) { $("term").hidden = !on; }   // l'impianto delle righe è nel CSS (--header-h / --foot-h)
 function procOf(id) { return PR.list.find((p) => p.id === id); }
 function addProc(info, o) {
   const p = {id: info.id, label: info.label, kind: info.kind, from: 0, chunks: [], size: 0, running: true, exit: null, note: "", loc: "", hidden: !!(o && o.hidden)};
