@@ -12,6 +12,7 @@ use ir::Diag;
 pub mod gen_html;
 pub mod gen_java;
 pub mod gen_js;
+pub mod gen_php;
 pub mod infer;
 pub mod ir;
 pub mod java_rt;
@@ -45,7 +46,7 @@ impl Default for Options {
 /// Coppie di linguaggi che il motore sa convertire davvero (estensione di partenza →
 /// estensioni di destinazione). Un linguaggio compare qui solo quando il suo modulo
 /// è completo e verificato dai test.
-pub const PAIRS: &[(&str, &[&str])] = &[("py", &["js", "ts", "html", "java"])];
+pub const PAIRS: &[(&str, &[&str])] = &[("py", &["js", "ts", "html", "php", "java"])];
 
 pub fn targets_for(ext: &str) -> &'static [&'static str] {
     let e = ext.to_ascii_lowercase();
@@ -161,6 +162,7 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
             (gen_html::page(&js, &opt.title), d, ch, h)
         }
         "java" => gen_java::Gen::new(&info, opt, &opt.main_class).module(&m),
+        "php" => gen_php::Gen::new(&info, opt).module(&m),
         _ => unreachable!(),
     };
     for d in diags {
@@ -175,6 +177,9 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
             ("math", "js" | "ts" | "html") => "Math (incluso in JavaScript)",
             ("random", "js" | "ts" | "html") => "Math.random (incluso in JavaScript)",
             ("sys", "js" | "ts") => "process (incluso in Node.js)",
+            ("math", "php") => "funzioni matematiche di PHP (sqrt, floor, M_PI…)",
+            ("random", "php") => "mt_rand (incluso in PHP)",
+            ("sys", "php") => "exit (incluso in PHP)",
             ("sys", "html") => "nessuna: nella pagina sys.exit ferma il programma",
             ("math", "java") => "java.lang.Math (incluso in Java)",
             ("random", "java") => "java.util.Random (incluso in Java)",
@@ -188,6 +193,11 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
             "Il programma gira nel browser: input() usa una finestra di richiesta (una per ogni valore) e non può leggere file del computer.".into(),
             "Numeri interi: JavaScript li rappresenta esatti fino a 2^53 (9.007.199.254.740.991); oltre perdono precisione, in Python no.".into(),
             "Testo: lunghezza e indici contano le unità UTF-16, quindi un'emoji vale 2 caratteri (in Python 1).".into(),
+        ],
+        "php" => vec![
+            "Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenze si fermano con OverflowError); in Python non c'è limite.".into(),
+            "Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva).".into(),
+            "Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\\Py) che riproducono Python: servono al programma, non vanno tolte.".into(),
         ],
         "js" | "ts" => vec![
             "Numeri interi: JavaScript li rappresenta esatti fino a 2^53 (9.007.199.254.740.991); oltre perdono precisione, in Python no.".into(),
@@ -253,6 +263,7 @@ pub fn api_targets(p: &crate::actions::Params) -> Result<crate::actions::Reply, 
             let tool = match l.ext {
                 "js" | "html" => "node",
                 "ts" => "tsc",
+                "php" => "php",
                 "java" => "javac",
                 _ => "",
             };

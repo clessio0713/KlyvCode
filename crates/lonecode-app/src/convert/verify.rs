@@ -60,6 +60,7 @@ pub fn compile(code: &str, to: &str, file_name: &str, dir: &Path) -> Check {
     }
     let (prog, args): (&str, Vec<String>) = match to {
         "js" => ("node", vec!["--check".into(), file_name.into()]),
+        "php" => ("php", vec!["-l".into(), file_name.into()]),
         "ts" => (
             "tsc",
             TSC_ARGS

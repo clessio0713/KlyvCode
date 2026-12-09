@@ -7,6 +7,11 @@ use std::path::Path;
 
 pub const PROGRAMS: &[(&str, &str, &str)] = &[
     (
+        "variabili del programma lette e modificate dalle funzioni",
+        "LIMITE = 3\nnomi = [\"a\", \"b\"]\n\ndef mostra():\n    for n in nomi:\n        print(n * LIMITE)\n\ndef aggiungi(x):\n    nomi.append(x)\n\naggiungi(\"c\")\nmostra()\nprint(len(nomi), nomi[-1])\n",
+        "",
+    ),
+    (
         "variabili assegnate dentro try, if e cicli e usate fuori (indovina il numero)",
         "segreto = 6\ntentativi = 0\nwhile True:\n    risposta = input(\"Numero: \")\n    try:\n        numero = int(risposta)\n    except ValueError:\n        print(\"non valido\")\n        continue\n    tentativi += 1\n    if numero < segreto:\n        print(\"troppo piccolo\")\n    elif numero > segreto:\n        print(\"troppo grande\")\n    else:\n        print(\"indovinato in\", tentativi)\n        break\nprint(\"ultimo:\", numero)\ni = 0\nwhile i < 3:\n    if i == 0:\n        primo = \"a\"\n    else:\n        print(\"primo era\", primo)\n    i += 1\nk = 0\nwhile k < 2:\n    k += 1\n    if k == 1:\n        stato = \"pronto\"\n    else:\n        stato = stato + \"!\"\nprint(stato)\n",
         "x\n3\n9\n6\n",
@@ -261,7 +266,7 @@ fn api_lists_targets_from_the_catalog_and_converts_verifies_and_compares() {
         .iter()
         .map(|x| x.get("name").unwrap().as_str().unwrap())
         .collect();
-    assert_eq!(names, ["JavaScript", "TypeScript", "HTML", "Java"]);
+    assert_eq!(names, ["JavaScript", "TypeScript", "HTML", "PHP", "Java"]);
     let file = |i: usize| {
         t.get("targets")
             .unwrap()
@@ -275,11 +280,12 @@ fn api_lists_targets_from_the_catalog_and_converts_verifies_and_compares() {
     };
     assert_eq!(file(1), "conti banca.ts");
     assert_eq!(file(2), "conti banca.html");
+    assert_eq!(file(3), "conti banca.php");
     // Java: la classe deve avere lo stesso nome del file
     assert_eq!(
         t.get("targets")
             .unwrap()
-            .idx(3)
+            .idx(4)
             .unwrap()
             .get("file")
             .unwrap()
@@ -450,6 +456,47 @@ fn python_to_html_pages_behave_the_same() {
         if po != jo || pok != jok {
             failures.push(format!(
                 "{name}:\n--- Python ({pok})\n{po}\n--- pagina ({jok})\n{jo}"
+            ));
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(failures.is_empty(), "{}", failures.join("\n\n"));
+}
+
+#[test]
+fn python_to_php_programs_behave_the_same() {
+    let (Some(py), Some(php)) = (
+        lonecode_run::find_working("python3"),
+        lonecode_run::find_working("php"),
+    ) else {
+        return;
+    };
+    let dir = std::env::temp_dir().join(format!("lc_conv_php_{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut failures = Vec::new();
+    for (i, (name, src, input)) in PROGRAMS.iter().enumerate() {
+        let c = convert(src, "py", "php", &Options::default());
+        if c.errors() > 0 {
+            failures.push(format!("{name}: non convertito: {:?}", c.diags));
+            continue;
+        }
+        let chk = super::verify::compile(&c.code, "php", &format!("p{i}.php"), &dir);
+        if !chk.ok {
+            failures.push(format!(
+                "{name}: php -l: {}\n{}",
+                chk.output,
+                numbered(&c.code)
+            ));
+            continue;
+        }
+        std::fs::write(dir.join(format!("p{i}.py")), src).unwrap();
+        let (po, pok) = run(py.to_str().unwrap(), &[&format!("p{i}.py")], &dir, input);
+        let (jo, jok) = run(php.to_str().unwrap(), &[&format!("p{i}.php")], &dir, input);
+        if po != jo || pok != jok {
+            let body = c.code.split("namespace Programma {").nth(1).unwrap_or("");
+            failures.push(format!(
+                "{name}:\n--- Python ({pok})\n{po}\n--- PHP ({jok})\n{jo}\n--- programma\n{}",
+                numbered(body)
             ));
         }
     }
