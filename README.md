@@ -14,7 +14,7 @@ Scaricare e installare
 
 Cosa sa fare
 - Editor: colori della sintassi, numeri di riga, schede, cerca e sostituisci (anche su più file), più cursori, minimappa, percorso nel codice (progetto › file › classe › metodo), modelli di codice con Tab, formatta al salvataggio, vista divisa modificabile, cronologia degli appunti (solo in memoria), zoom, temi, salvataggio automatico, ripristino delle schede aperte.
-- Interfaccia in 10 lingue (selettore «Language» in alto): italiano, inglese UK e US, spagnolo, francese, tedesco, portoghese, russo, cinese, giapponese. Centro Impostazioni con colori indipendenti per le quattro aree.
+- Interfaccia in 10 lingue (Centro Impostazioni → Lingua): italiano, inglese UK e US, spagnolo, francese, tedesco, portoghese, russo, cinese, giapponese. Centro Impostazioni con colori indipendenti per le quattro aree.
 - Navigazione: cerca simbolo in tutto il progetto, vai alla definizione e all'implementazione, gerarchia del tipo e delle chiamate (con il server dei linguaggi o con l'indice dei simboli di LoneCode).
 - Catalogo linguaggi: 90 linguaggi riconosciuti dall'estensione del file (Python, C, C++, C#, Java, JavaScript, TypeScript, Rust, Go, Kotlin, Swift, PHP, Ruby, Dart, HTML, CSS, SQL, Lua, R, Assembly, Visual Basic, PowerShell, Bash e molti altri).
 - Esegui (F5): compila ed esegue il file con i compilatori veri, mostra l'output, accetta l'input da tastiera e si ferma con Stop. Gli errori compaiono nel pannello Problemi con la riga giusta.

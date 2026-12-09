@@ -904,19 +904,9 @@ mod page_tests {
                 "{code} nell'elenco delle lingue"
             );
         }
-        // l'etichetta «Language» e l'elenco non scrivibile stanno prima dei pulsanti della barra
-        let head = include_str!("ui/head.html");
-        let lang = head.find("<select id=\"lang\"").unwrap();
-        assert!(head.contains("<label class=\"langlbl\" for=\"lang\">Language</label>"));
-        for b in [
-            "id=\"pal\"",
-            "id=\"rtog\"",
-            "id=\"run\"",
-            "id=\"save\"",
-            "id=\"quit\"",
-        ] {
-            assert!(lang < head.find(b).unwrap(), "Language prima di {b}");
-        }
+        // la lingua si sceglie nel Centro Impostazioni (categoria Lingua), non nella barra in alto
+        assert!(!include_str!("ui/head.html").contains("id=\"lang\""));
+        assert!(include_str!("ui/js_settings.js").contains("LC_LANG.list()"));
     }
 
     #[test]
