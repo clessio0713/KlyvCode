@@ -130,7 +130,7 @@ function onEdited(t) {
   clearTimeout(rtimer); if (!$("rside").hidden && rtab === "func") rtimer = setTimeout(renderRight, 700);
   clearTimeout(t.dTimer); t.dTimer = setTimeout(() => { if (isDirty(t) && SET().autoBackup !== false) api("draft_save", {path: t.path, content: t.text}).catch(() => {}); }, 2500);
 }
-function onSaved(t) { t._bhDirty = false; beginnerHint("saved"); if (typeof SRCH !== "undefined" && SRCH.last) SRCH.dirty = true; clearTimeout(t.dTimer); api("draft_clear", {path: t.path}).catch(() => {}); if (!$("rside").hidden) renderRight(); if (tool.id === "git") buildForm(); }
+function onSaved(t) { t._bhDirty = false; beginnerHint("saved"); if (typeof SRCH !== "undefined" && SRCH.last) SRCH.dirty = true; clearTimeout(t.dTimer); api("draft_clear", {path: t.path}).catch(() => {}); if (typeof webSaved === "function") webSaved(t); if (!$("rside").hidden) renderRight(); if (tool.id === "git") buildForm(); }
 function onCwd() { loadTasks(); projectLoad(); renderRight(); if (tool.id === "git" || tool.id === "snap" || tool.id === "cat" || tool.id === "scan" || tool.id === "search") buildForm(); }
 
 /* ---------- controllo modifiche esterne ---------- */

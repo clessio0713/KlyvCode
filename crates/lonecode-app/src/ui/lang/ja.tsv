@@ -519,3 +519,19 @@ RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	すべての設定を既定に戻�
 Chiede conferma; non tocca progetti, file, codice o repository Git	確認します。プロジェクト、ファイル、コード、Git リポジトリには触れません
 ^Nessuna impostazione contiene «	この文字を含む設定はありません «
 Centro Impostazioni	設定センター
+↻ Ricarica	↻ 再読み込み
+Apri nel browser	ブラウザーで開く
+Consenti risorse da internet	インターネットのリソースを許可
+■ Ferma il server	■ サーバーを停止
+Chiudi anteprima	プレビューを閉じる
+Anteprima del file aperto	開いているファイルをプレビュー
+Console della pagina	ページのコンソール
+^⚠ Errori della pagina: 	⚠ ページのエラー: 
+Foglio di stile senza pagina HTML	HTML ページのないスタイルシート
+Mostralo su una pagina di prova	テストページで表示
+Ambiente non installato	環境がインストールされていません
+Dipendenze mancanti	依存関係が不足しています
+Esegui npm install	npm install を実行
+Avviare il server PHP?	PHP サーバーを起動しますか？
+Avviare il progetto?	プロジェクトを起動しますか？
+Non chiedermelo più per questo progetto (finché non chiudi LoneCode)	このプロジェクトでは今後確認しない（LoneCode を閉じるまで）

@@ -519,3 +519,19 @@ RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	ВОССТАНОВИТЬ ВСЕ Н�
 Chiede conferma; non tocca progetti, file, codice o repository Git	Спрашивает подтверждение; не затрагивает проекты, файлы, код и репозитории Git
 ^Nessuna impostazione contiene «	Ни одна настройка не содержит «
 Centro Impostazioni	Центр настроек
+↻ Ricarica	↻ Обновить
+Apri nel browser	Открыть в браузере
+Consenti risorse da internet	Разрешить ресурсы из интернета
+■ Ferma il server	■ Остановить сервер
+Chiudi anteprima	Закрыть просмотр
+Anteprima del file aperto	Просмотр открытого файла
+Console della pagina	Консоль страницы
+^⚠ Errori della pagina: 	⚠ Ошибки страницы: 
+Foglio di stile senza pagina HTML	Таблица стилей без HTML-страницы
+Mostralo su una pagina di prova	Показать на тестовой странице
+Ambiente non installato	Среда не установлена
+Dipendenze mancanti	Отсутствуют зависимости
+Esegui npm install	Выполнить npm install
+Avviare il server PHP?	Запустить сервер PHP?
+Avviare il progetto?	Запустить проект?
+Non chiedermelo più per questo progetto (finché non chiudi LoneCode)	Больше не спрашивать для этого проекта (до закрытия LoneCode)

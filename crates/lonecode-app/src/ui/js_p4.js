@@ -17,13 +17,13 @@ async function buildLocal(release) {
 }
 
 /* ---------- Anteprima HTML: nel pannello a destra, si aggiorna mentre scrivi ---------- */
-const PV = {path: "", url: "", note: "", timer: 0, n: 0};
+const PV = {path: "", url: "", note: "", timer: 0, n: 0, ext: "", net: false};
 async function previewOpen() {
   const t = curTab();
   if (!t || !t.path || !/\.(html?|svg)$/i.test(t.path)) { showMsg("Apri una pagina .html (o un'immagine .svg) per vederne l'anteprima."); return; }
   try {
     const r = await callJ("preview_open", {path: t.path, text: t.ta ? t.ta.value : t.text});
-    PV.path = t.path; PV.url = r.url; PV.note = r.note; PV.n++;
+    PV.path = t.path; PV.url = r.url; PV.note = r.note; PV.n++; PV.ext = ""; PV.net = false; if (typeof WEB !== "undefined") { WEB.mode = "static"; WEB.detect = null; WEB.pid = 0; }
     showRight(true, "prev");
   } catch (e) { showMsg(e.message); }
 }
@@ -35,19 +35,7 @@ function previewEdited(t) {
     try { await call("preview_update", {text: t.ta ? t.ta.value : t.text}); PV.n++; const f = $("pvframe"); if (f) f.src = PV.url + "?v=" + PV.n; } catch (e) { /* anteprima chiusa */ }
   }, 700);
 }
-function rPrev(b) {
-  $("rside").classList.add("wide");
-  if (!PV.url) {
-    b.appendChild(el("div", {className: "note", textContent: "Apri una pagina .html e scegli «Anteprima HTML» (palette dei comandi o il pulsante qui sotto)."}));
-    b.appendChild(el("button", {className: "btn primary", textContent: "Anteprima del file aperto", onclick: previewOpen}));
-    return;
-  }
-  b.appendChild(el("div", {className: "row"}, [el("span", {className: "note", textContent: baseName(PV.path)}),
-    el("button", {className: "btn sm", textContent: "Aggiorna", onclick: () => { const t = tabs.find((x) => x.path === PV.path); if (t) previewEdited(t); else { const f = $("pvframe"); if (f) f.src = PV.url + "?v=" + (++PV.n); } }}),
-    el("button", {className: "btn sm", textContent: "Chiudi anteprima", onclick: async () => { await call("preview_close").catch(() => {}); PV.url = ""; PV.path = ""; renderRight(); }})]));
-  b.appendChild(el("iframe", {sandbox: "allow-scripts allow-forms allow-modals", id: "pvframe", src: PV.url + "?v=" + PV.n, title: "Anteprima", style: "width:100%;flex:1;min-height:60vh;border:1px solid var(--line);border-radius:6px;background:#fff"}));
-  b.appendChild(el("div", {className: "note", textContent: PV.note + " Gli script della pagina girano isolati: non possono leggere LoneCode né i tuoi file."}));
-}
+/* rPrev (pannello Anteprima) è in js_web.js: pagine, server locali, console della pagina */
 
 /* ---------- Catalogo linguaggi: scheda di un linguaggio (dalle tabelle vere di LoneCode) ---------- */
 async function catInfoDialog(name) {

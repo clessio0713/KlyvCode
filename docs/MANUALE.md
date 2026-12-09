@@ -91,6 +91,21 @@ Per i linguaggi che ne hanno uno, LoneCode usa il **server dei linguaggi ufficia
 - **Crea programma** (CodeFlow → Crea programma…): prepara la cartella `dist\Nome` con il programma e le librerie che gli servono, da copiare su un altro PC; anche per Linux e Mac quando il linguaggio lo permette. Il file `pacchetto-info.txt` spiega come avviarlo e cosa manca.
 - **Anteprima HTML** (pannello Anteprima): la pagina si aggiorna mentre scrivi; gira isolata e non può leggere i tuoi file.
 
+### Esegui per le pagine web e i progetti (dalla v.0.2.0)
+
+Il pulsante **Esegui** (F5) riconosce da solo che cosa è il file e lo apre nel modo giusto; tutti gli altri linguaggi (Python, Node.js da riga di comando, C, Java…) continuano come prima, nel terminale.
+
+- **Pagina HTML:** si apre nel pannello **Anteprima** a destra, servita da LoneCode stesso, con i file collegati (CSS, JavaScript, immagini) e i link verso le altre pagine della cartella. Se il progetto ha più pagine, in alto c'è l'elenco per sceglierle.
+- **File CSS:** il CSS non è un programma. Esegui apre la pagina che lo usa; se nessuna pagina lo usa, LoneCode lo spiega, mostra la riga `<link rel="stylesheet" …>` da aggiungere e può applicarlo a una **pagina di prova** (non viene salvata).
+- **JavaScript per il browser** (usa `document` o `window`): si apre con la pagina che lo carica, oppure in una pagina di prova. JavaScript senza `document`/`window` resta un programma Node.js e va nel terminale.
+- **Errori della pagina:** sotto l'anteprima compaiono gli errori JavaScript (con file e riga), le risorse non trovate e l'output di `console.log`.
+- **Pagina PHP** (con HTML o variabili come `$_GET`): LoneCode chiede conferma e avvia il server PHP locale (`php -S`), poi mostra la pagina. Uno script PHP da riga di comando va nel terminale come prima. Serve PHP installato (da «Compilatori e interpreti»).
+- **Progetti npm** (React, Vue, Angular, Svelte, Vite, Next.js, server Node.js con Express o simili, TypeScript): da qualunque file del progetto, Esegui chiede conferma e lancia lo script `dev` (o `start`, `serve`, `preview`) di `package.json`. Il server ascolta solo su questo PC (127.0.0.1): quando scrive il suo indirizzo nel terminale, l'anteprima si apre da sola.
+- **Dipendenze mancanti:** se la cartella `node_modules` non contiene i pacchetti di `package.json`, LoneCode lo dice e propone **npm install** (scarica da internet; chiede conferma). Se manca Node.js o PHP, il messaggio è «Ambiente non installato» con il collegamento a «Compilatori e interpreti».
+- **Componente da solo** (`.jsx`, `.tsx`, `.vue`, `.svelte` senza `package.json`): LoneCode dice il linguaggio riconosciuto e spiega che serve un progetto (per esempio creato con Vite).
+- **Pulsanti dell'anteprima:** **Ricarica**, **Apri nel browser** (il tuo browser predefinito, sempre all'indirizzo di questo PC), **Consenti risorse da internet** (per le pagine che usano CDN come Bootstrap: sono bloccate finché non lo consenti), **Ferma il server** e **Chiudi anteprima**. Quando salvi un CSS o un JavaScript, la pagina si ricarica.
+- **Sicurezza:** le pagine girano in un riquadro isolato e non possono leggere LoneCode né i tuoi file; i file nascosti (come `.env`) non vengono serviti. I server dei progetti girano con i tuoi permessi, come se li avviassi da un terminale: per questo Esegui chiede sempre conferma.
+
 ## Trovare e correggere gli errori
 
 - **Correttore** (mentre scrivi, senza compilatori né rete): parentesi, virgolette e commenti non chiusi; in Python «:» mancanti, rientri, `=` al posto di `==`, print senza parentesi, true/false, refusi come `pritn`; in C e C++ «;» mancanti, scanf senza `&`, #include mancanti; in Java, C# e JavaScript System.out, console.log e altri errori di battitura. Ogni segnalazione ha **Perché?** e, quando possibile, **Correggi** (con anteprima).

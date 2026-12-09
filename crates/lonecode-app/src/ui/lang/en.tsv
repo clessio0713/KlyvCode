@@ -519,3 +519,19 @@ RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	RESTORE ALL DEFAULT SETTINGS
 Chiede conferma; non tocca progetti, file, codice o repository Git	Asks for confirmation; does not touch projects, files, code or Git repositories
 ^Nessuna impostazione contiene «	No setting contains «
 Centro Impostazioni	Settings Centre
+↻ Ricarica	↻ Reload
+Apri nel browser	Open in browser
+Consenti risorse da internet	Allow internet resources
+■ Ferma il server	■ Stop server
+Chiudi anteprima	Close preview
+Anteprima del file aperto	Preview the open file
+Console della pagina	Page console
+^⚠ Errori della pagina: 	⚠ Page errors: 
+Foglio di stile senza pagina HTML	Style sheet without an HTML page
+Mostralo su una pagina di prova	Show it on a test page
+Ambiente non installato	Environment not installed
+Dipendenze mancanti	Missing dependencies
+Esegui npm install	Run npm install
+Avviare il server PHP?	Start the PHP server?
+Avviare il progetto?	Start the project?
+Non chiedermelo più per questo progetto (finché non chiudi LoneCode)	Don't ask again for this project (until you close LoneCode)

@@ -519,3 +519,19 @@ RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	RESTAURER TOUS LES PARAMÈTRES PAR 
 Chiede conferma; non tocca progetti, file, codice o repository Git	Demande confirmation ; ne touche ni projets, ni fichiers, ni code, ni dépôts Git
 ^Nessuna impostazione contiene «	Aucun paramètre ne contient «
 Centro Impostazioni	Centre des paramètres
+↻ Ricarica	↻ Recharger
+Apri nel browser	Ouvrir dans le navigateur
+Consenti risorse da internet	Autoriser les ressources Internet
+■ Ferma il server	■ Arrêter le serveur
+Chiudi anteprima	Fermer l'aperçu
+Anteprima del file aperto	Aperçu du fichier ouvert
+Console della pagina	Console de la page
+^⚠ Errori della pagina: 	⚠ Erreurs de la page : 
+Foglio di stile senza pagina HTML	Feuille de style sans page HTML
+Mostralo su una pagina di prova	L'afficher sur une page de test
+Ambiente non installato	Environnement non installé
+Dipendenze mancanti	Dépendances manquantes
+Esegui npm install	Lancer npm install
+Avviare il server PHP?	Démarrer le serveur PHP ?
+Avviare il progetto?	Démarrer le projet ?
+Non chiedermelo più per questo progetto (finché non chiudi LoneCode)	Ne plus demander pour ce projet (jusqu'à la fermeture de LoneCode)

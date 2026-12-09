@@ -30,6 +30,7 @@ pub mod server;
 pub mod setup;
 pub mod store;
 pub mod symbols;
+pub mod webrun;
 pub mod userlangs;
 pub mod visual;
 

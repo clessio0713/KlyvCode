@@ -519,3 +519,19 @@ RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	RESTAURAR TODA LA CONFIGURACIÓN PR
 Chiede conferma; non tocca progetti, file, codice o repository Git	Pide confirmación; no toca proyectos, archivos, código ni repositorios Git
 ^Nessuna impostazione contiene «	Ningún ajuste contiene «
 Centro Impostazioni	Centro de configuración
+↻ Ricarica	↻ Recargar
+Apri nel browser	Abrir en el navegador
+Consenti risorse da internet	Permitir recursos de internet
+■ Ferma il server	■ Detener el servidor
+Chiudi anteprima	Cerrar vista previa
+Anteprima del file aperto	Vista previa del archivo abierto
+Console della pagina	Consola de la página
+^⚠ Errori della pagina: 	⚠ Errores de la página: 
+Foglio di stile senza pagina HTML	Hoja de estilo sin página HTML
+Mostralo su una pagina di prova	Mostrarlo en una página de prueba
+Ambiente non installato	Entorno no instalado
+Dipendenze mancanti	Faltan dependencias
+Esegui npm install	Ejecutar npm install
+Avviare il server PHP?	¿Iniciar el servidor PHP?
+Avviare il progetto?	¿Iniciar el proyecto?
+Non chiedermelo più per questo progetto (finché non chiudi LoneCode)	No volver a preguntar para este proyecto (hasta cerrar LoneCode)

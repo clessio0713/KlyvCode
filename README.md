@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.webp" alt="Logo di LoneCode" width="200"></p>
 
-LoneCode v.0.1.50
+LoneCode v.0.2.0
 Ambiente di sviluppo (IDE) per Windows, gratuito e open source, di Clessio Barone.
 
 LoneCode serve per scrivere, eseguire e correggere programmi in molti linguaggi, in un'unica finestra. È pensato sia per chi programma da tempo sia per studenti, docenti e principianti.
@@ -18,6 +18,7 @@ Cosa sa fare
 - Navigazione: cerca simbolo in tutto il progetto, vai alla definizione e all'implementazione, gerarchia del tipo e delle chiamate (con il server dei linguaggi o con l'indice dei simboli di LoneCode).
 - Catalogo linguaggi: 90 linguaggi riconosciuti dall'estensione del file (Python, C, C++, C#, Java, JavaScript, TypeScript, Rust, Go, Kotlin, Swift, PHP, Ruby, Dart, HTML, CSS, SQL, Lua, R, Assembly, Visual Basic, PowerShell, Bash e molti altri).
 - Esegui (F5): compila ed esegue il file con i compilatori veri, mostra l'output, accetta l'input da tastiera e si ferma con Stop. Gli errori compaiono nel pannello Problemi con la riga giusta.
+- Esegui per il web: pagine HTML, CSS e JavaScript da browser nell'anteprima integrata (con le altre pagine, i file collegati e gli errori della pagina); pagine PHP con il server PHP locale; progetti React, Vue, Angular, Svelte, Vite, TypeScript e server Node.js con il loro script `dev`/`start`, solo su questo PC. Se mancano le dipendenze propone npm install.
 - Installa compilatori: per tutti i 90 linguaggi, con winget o in versione portatile dal sito ufficiale (controllata con SHA-256). Per i linguaggi che non hanno bisogno di niente, la finestra spiega perché.
 - Server dei linguaggi (LSP): se sul PC c'è il server ufficiale del linguaggio (pyright, rust-analyzer, gopls, clangd, jdtls, typescript-language-server e altri), completamento, definizione, riferimenti, rinomina e azioni rapide capiscono tipi e import. Parte solo con la tua conferma e ogni modifica si vede prima di applicarla.
 - Correttore: trova gli errori mentre scrivi, li spiega con parole semplici e propone la correzione, che si applica solo dopo averla vista.

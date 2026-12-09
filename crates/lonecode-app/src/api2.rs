@@ -189,6 +189,9 @@ pub fn handle(name: &str, p: &Params) -> Option<Res> {
         n if n.starts_with("lab_") => {
             return crate::lab::api(n, p).map(|r| r.map(|text| Reply { text }))
         }
+        n if n.starts_with("web_") => {
+            return crate::webrun::api(n, p).map(|r| r.map(|text| Reply { text }))
+        }
         n if n.starts_with("preview_") => {
             return crate::preview::api(n, p).map(|r| r.map(|text| Reply { text }))
         }

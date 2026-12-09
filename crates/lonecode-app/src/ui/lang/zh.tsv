@@ -519,3 +519,19 @@ RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	恢复所有默认设置
 Chiede conferma; non tocca progetti, file, codice o repository Git	会请求确认；不会改动项目、文件、代码或 Git 仓库
 ^Nessuna impostazione contiene «	没有设置包含 «
 Centro Impostazioni	设置中心
+↻ Ricarica	↻ 重新加载
+Apri nel browser	在浏览器中打开
+Consenti risorse da internet	允许互联网资源
+■ Ferma il server	■ 停止服务器
+Chiudi anteprima	关闭预览
+Anteprima del file aperto	预览打开的文件
+Console della pagina	页面控制台
+^⚠ Errori della pagina: 	⚠ 页面错误：
+Foglio di stile senza pagina HTML	没有 HTML 页面的样式表
+Mostralo su una pagina di prova	在测试页面上显示
+Ambiente non installato	环境未安装
+Dipendenze mancanti	缺少依赖项
+Esegui npm install	运行 npm install
+Avviare il server PHP?	启动 PHP 服务器？
+Avviare il progetto?	启动项目？
+Non chiedermelo più per questo progetto (finché non chiudi LoneCode)	此项目不再询问（直到关闭 LoneCode）

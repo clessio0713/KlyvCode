@@ -48,7 +48,7 @@ Nessun controllo avviene se non lo chiedi. Il «controllo all'avvio» è spento 
 
 1. Cambia la versione in **un solo punto**: `Cargo.toml` nella radice, riga
    `version = "0.1.17"` (sezione `[workspace.package]`) e la stessa in
-   `window/Cargo.toml`. Regola dei numeri: dopo `0.1.50` viene `0.2.1`.
+   `window/Cargo.toml`. Regola dei numeri: dopo `0.1.50` viene `0.2.0`, poi `0.2.1`.
 2. Esegui `build-windows.bat`.
 3. Esegui `crea-pacchetto-aggiornamento.bat`. Nella cartella `pacchetto-release`
    trovi i due file da pubblicare. Il pacchetto contiene un file `VERSION`

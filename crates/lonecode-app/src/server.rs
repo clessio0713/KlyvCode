@@ -63,6 +63,7 @@ const PAGE: &str = concat!(
     include_str!("ui/js_update.js"),
     include_str!("ui/js_pkg.js"),
     include_str!("ui/js_p4.js"),
+    include_str!("ui/js_web.js"),
     include_str!("ui/js_p7.js"),
     include_str!("ui/js_p8.js"),
     include_str!("ui/js_p9.js"),
@@ -190,7 +191,7 @@ struct Resp {
 
 /// Regole di sicurezza della pagina di LoneCode: tutto incorporato, nessuna
 /// risorsa esterna; i riquadri solo dall'anteprima locale (`/preview/`).
-const MAIN_CSP: &str = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'";
+const MAIN_CSP: &str = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'self' http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'";
 
 fn text_resp(status: u16, msg: &str) -> Resp {
     Resp {
@@ -215,13 +216,15 @@ fn write_resp(s: &mut TcpStream, r: &Resp) {
     let head = format!(
         "HTTP/1.1 {} {}\r\nContent-Type: {}\r\nContent-Length: {}\r\nCache-Control: no-store\r\n\
          X-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n\
-         Content-Security-Policy: {}\r\n\
+         Content-Security-Policy: {}\r\n{}\
          Connection: close\r\n\r\n",
         r.status,
         status_text(r.status),
         r.ctype,
         r.body.len(),
-        r.csp
+        r.csp,
+        // anteprima: gli script della pagina isolata (origine «null») possono riportare i propri errori
+        if r.csp.starts_with("sandbox") { "Access-Control-Allow-Origin: null\r\n" } else { "" }
     );
     let _ = s.write_all(head.as_bytes());
     let _ = s.write_all(&r.body);
@@ -407,12 +410,12 @@ fn route(r: &Req, app: &App) -> Resp {
             body: LOGO_MASK.to_vec(),
         },
         ("GET", p) if p.starts_with("/preview/") => {
-            let (status, ctype, body) = crate::preview::get(&p[9..]);
+            let (status, ctype, body, csp) = crate::preview::get_csp(&p[9..]);
             Resp {
                 status,
                 ctype,
                 body,
-                csp: crate::preview::CSP,
+                csp,
             }
         }
         ("POST", p) if p.starts_with("/api/") => api(&p[5..], r, app, &own),
@@ -842,7 +845,7 @@ mod page_tests {
 
     #[test]
     fn every_dom_id_used_by_js_exists() {
-        let created = ["dyn", "pvframe"];
+        let created = ["dyn", "pvframe", "pvpage", "pvlog"];
         let mut missing = Vec::new();
         for part in PAGE.split("$(\"").skip(1) {
             let id = part.split('"').next().unwrap_or("");

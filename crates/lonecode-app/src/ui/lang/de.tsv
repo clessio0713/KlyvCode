@@ -519,3 +519,19 @@ RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE	ALLE STANDARDEINSTELLUNGEN WIEDERHE
 Chiede conferma; non tocca progetti, file, codice o repository Git	Fragt nach; berührt keine Projekte, Dateien, Code oder Git-Repositories
 ^Nessuna impostazione contiene «	Keine Einstellung enthält «
 Centro Impostazioni	Einstellungszentrale
+↻ Ricarica	↻ Neu laden
+Apri nel browser	Im Browser öffnen
+Consenti risorse da internet	Internet-Ressourcen erlauben
+■ Ferma il server	■ Server stoppen
+Chiudi anteprima	Vorschau schließen
+Anteprima del file aperto	Vorschau der geöffneten Datei
+Console della pagina	Seitenkonsole
+^⚠ Errori della pagina: 	⚠ Seitenfehler: 
+Foglio di stile senza pagina HTML	Stylesheet ohne HTML-Seite
+Mostralo su una pagina di prova	Auf einer Testseite zeigen
+Ambiente non installato	Umgebung nicht installiert
+Dipendenze mancanti	Fehlende Abhängigkeiten
+Esegui npm install	npm install ausführen
+Avviare il server PHP?	PHP-Server starten?
+Avviare il progetto?	Projekt starten?
+Non chiedermelo più per questo progetto (finché non chiudi LoneCode)	Für dieses Projekt nicht mehr fragen (bis LoneCode geschlossen wird)

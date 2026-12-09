@@ -191,6 +191,8 @@ async function runPath(path) {
     const v = await dialog("Salvare prima di eseguire?", [el("p", {textContent: "«" + baseName(path) + "» ha modifiche non salvate. Esegui esegue il file salvato sul disco."})], [{label: "Annulla", value: null}, {label: "Salva ed esegui", cls: "primary", value: true}]);
     if (!v || !(await saveTab(t))) return;
   }
+  // pagine web, PHP e progetti npm: Esegui per il web (js_web.js); il resto segue la strada di sempre
+  if (typeof webRunTry === "function" && await webRunTry(path)) return;
   const same = PR.list.find((p) => p.kind === "run" && p.running && p.file === path);
   if (same) {
     const v = await dialog("Già in esecuzione", [el("p", {textContent: "«" + baseName(path) + "» è già in esecuzione."})], [{label: "Annulla", value: null}, {label: "Avvia un'altra istanza", value: "more"}, {label: "Ferma e riavvia", cls: "primary", value: "restart"}]);
