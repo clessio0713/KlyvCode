@@ -7,6 +7,11 @@ use std::path::Path;
 
 pub const PROGRAMS: &[(&str, &str, &str)] = &[
     (
+        "try con return, break, continue e finally; metodo ridefinito chiamato dalla classe base",
+        "class Forma:\n    def __init__(self, nome: str):\n        self.nome = nome\n\n    def area(self) -> float:\n        return 0.0\n\n    def descrivi(self) -> str:\n        return self.nome + \" con area \" + str(self.area())\n\nclass Quadrato(Forma):\n    def __init__(self, lato: float):\n        super().__init__(\"quadrato\")\n        self.lato = lato\n\n    def area(self) -> float:\n        return self.lato * self.lato\n\ndef primo_negativo(v: list[int]) -> int:\n    for i in range(len(v)):\n        try:\n            if v[i] < 0:\n                return i\n        finally:\n            print(\"controllato\", i)\n    return -1\n\ndef dividi(a: int, b: int) -> float:\n    try:\n        return a / b\n    except ZeroDivisionError:\n        print(\"diviso zero\")\n        raise\n\nforme = [Forma(\"punto\"), Quadrato(3.0)]\nfor f in forme:\n    print(f.descrivi())\nprint(primo_negativo([4, 7, -1, 5]))\nn = 0\nwhile True:\n    n += 1\n    try:\n        if n == 3:\n            break\n        if n == 1:\n            continue\n        print(\"giro\", n)\n    except ValueError:\n        pass\nprint(\"fine ciclo\", n)\ntry:\n    print(dividi(7, 2))\n    print(dividi(1, 0))\nexcept Exception as e:\n    print(\"preso:\", e)\n",
+        "",
+    ),
+    (
         "variabili del programma lette e modificate dalle funzioni",
         "LIMITE = 3\nnomi = [\"a\", \"b\"]\n\ndef mostra():\n    for n in nomi:\n        print(n * LIMITE)\n\ndef aggiungi(x):\n    nomi.append(x)\n\naggiungi(\"c\")\nmostra()\nprint(len(nomi), nomi[-1])\n",
         "",
@@ -266,7 +271,7 @@ fn api_lists_targets_from_the_catalog_and_converts_verifies_and_compares() {
         .iter()
         .map(|x| x.get("name").unwrap().as_str().unwrap())
         .collect();
-    assert_eq!(names, ["JavaScript", "TypeScript", "HTML", "PHP", "Java"]);
+    assert_eq!(names, ["JavaScript", "TypeScript", "HTML", "PHP", "Java", "Go"]);
     let file = |i: usize| {
         t.get("targets")
             .unwrap()
@@ -502,4 +507,49 @@ fn python_to_php_programs_behave_the_same() {
     }
     let _ = std::fs::remove_dir_all(&dir);
     assert!(failures.is_empty(), "{}", failures.join("\n\n"));
+}
+
+#[test]
+fn python_to_go_programs_behave_the_same() {
+    let (Some(py), Some(go)) = (
+        lonecode_run::find_working("python3"),
+        lonecode_run::find_working("go"),
+    ) else {
+        return;
+    };
+    let dir = std::env::temp_dir().join(format!("lc_conv_go_{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut failures = Vec::new();
+    for (i, (name, src, input)) in PROGRAMS.iter().enumerate() {
+        let c = convert(src, "py", "go", &Options::default());
+        if c.errors() > 0 {
+            failures.push(format!("{name}: non convertito: {:?}", c.diags));
+            continue;
+        }
+        let pf = dir.join(format!("p{i}.py"));
+        let gf = dir.join(format!("p{i}.go"));
+        let bin = dir.join(format!("p{i}.bin"));
+        std::fs::write(&pf, src).unwrap();
+        std::fs::write(&gf, &c.code).unwrap();
+        let b = lonecode_run::run(
+            go.to_str().unwrap(),
+            &["build", "-o", bin.to_str().unwrap(), gf.to_str().unwrap()],
+            &crate::runner::cfg(&dir, 120, None),
+        )
+        .expect("go build");
+        if b.exit_code != Some(0) {
+            failures.push(format!("{name}: non compila:\n{}{}\n--- codice\n{}", b.stdout, b.stderr, c.code.split("// ---- supporto aggiunto da LoneCode").next().unwrap_or("")));
+            continue;
+        }
+        let (po, pok) = run(py.to_str().unwrap(), &[pf.to_str().unwrap()], &dir, input);
+        let (go_out, gok) = run(bin.to_str().unwrap(), &[], &dir, input);
+        if po != go_out || pok != gok {
+            failures.push(format!(
+                "{name}:\n--- Python ({pok})\n{po}\n--- Go ({gok})\n{go_out}\n--- codice\n{}",
+                c.code.split("// ---- supporto aggiunto da LoneCode").next().unwrap_or("")
+            ));
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(failures.is_empty(), "{} programmi diversi:\n\n{}", failures.len(), failures.join("\n\n"));
 }

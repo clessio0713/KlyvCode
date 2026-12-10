@@ -4029,3 +4029,45 @@ parametro	参数
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
 Salva (Ctrl+S)	保存 (Ctrl+S)
 Esci da LoneCode	退出 LoneCode
+^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
+è una parola riservata di Go: rinominato	是 Go 的保留字：已重命名为
+in Go le chiavi di un dizionario devono essere numeri o testi	在 Go 中字典的键必须是数字或文本
+il tipo non si può stabilire (per esempio una lista sempre vuota): Go ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	无法确定类型（例如始终为空的列表）：Go 需要类型；请添加类似「x: list[int
+contiene valori di tipi diversi; in Go una variabile ha un solo tipo	包含不同类型的值；在 Go 中变量只有一种类型
+condizione su un valore di tipo non noto: non convertibile in Go	对未知类型值的条件：无法转换为 Go
+senza __str__: Python scrive il suo indirizzo in memoria, Go i valori dei campi	没有 __str__：Python 打印内存地址，Go 打印字段值
+and»/«or» tra valori che non sono True/False: in Go non danno un valore; scrivi la condizione con un confronto	and」/「or」用于非 True/False 的值：在 Go 中不产生值；请用比较写条件
+valore dell'espressione condizionale	条件表达式的值
+variabile della comprensione	推导式变量
+random.randint → math/rand di Go (numeri casuali diversi da quelli di Python)	random.randint → Go 的 math/rand（随机数与 Python 不同）
+random.seed(): Go usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed()：Go 使用与 Python 不同的生成器，即使种子相同随机数也不同
+operazione sui bit tra valori che non sono interi: non convertibile	非整数值之间的位运算：无法转换
+confronto a catena con un'espressione al centro: in Go viene calcolata due volte	中间带表达式的链式比较：在 Go 中会计算两次
+chiamata di un valore che non è una funzione: non convertibile	调用的值不是函数：无法转换
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Go no; converti prima con float()	) 在整数和小数之间：在 Python 中结果类型取决于值，在 Go 中不是；请先用 float() 转换
+)»: non convertibile in Go	)」：无法转换为 Go
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Go il programma si ferma con KeyError	d.get(键) 没有默认值：键不存在时 Python 返回 None，Go 中程序会因 KeyError 停止
+non convertibile in Go	无法转换为 Go
+assegnazione multipla da una lista: in Go scrivila una variabile per volta	从列表进行多重赋值：在 Go 中请逐个变量书写
+una variabile intera diventa decimale: in Go una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	整数变量变成小数：在 Go 中变量只有一种类型；请用小数初始化（例如 0.0）
+non ancora convertibile in Go	暂不能转换为 Go
+con attributi o metodi: in Go non ancora convertibile (vanno bene le eccezioni con solo «pass»)	带属性或方法：暂不能转换为 Go（只有「pass」的异常可以）
+classe base	基类
+ha sottoclassi: in Go i suoi valori sono l'interfaccia	有子类：在 Go 中其值是接口
+I», così i metodi ridefiniti funzionano come in Python	I」，因此重写的方法与 Python 一样工作
+pacchetto math (incluso in Go)	math 包（Go 自带）
+pacchetto math/rand (incluso in Go)	math/rand 包（Go 自带）
+os.Exit (incluso in Go)	os.Exit（Go 自带）
+Numeri interi: Go usa 64 bit (int64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	整数：Go 使用 64 位（int64）；乘法超过 2^63 时程序以 OverflowError 停止，而不是给出错误结果；Python 没有上限
+Le eccezioni di Python diventano panic/recover: try/except è una funzione con defer, break, continue e return dentro il try passano con un codice	Python 异常变为 panic/recover：try/except 是带 defer 的函数；try 中的 break、continue 和 return 通过代码传递
+In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Go 1.21 o più recente	文件末尾是辅助函数（列表、字典、像 Python 一样打印）：程序需要它们，不要删除。需要 Go 1.21 或更高版本
+Il programma è diventato una pagina web: print scrive nel riquadro della pagina, input() chiede il valore con una finestra del browser	程序已变为网页：print 写入页面区域，input() 用浏览器窗口请求值
+funzioni matematiche di PHP (sqrt, floor, M_PI…)	PHP 数学函数（sqrt、floor、M_PI…）
+mt_rand (incluso in PHP)	mt_rand（PHP 自带）
+exit (incluso in PHP)	exit（PHP 自带）
+nessuna: nella pagina sys.exit ferma il programma	无：在页面中 sys.exit 会停止程序
+Il programma gira nel browser: input() usa una finestra di richiesta (una per ogni valore) e non può leggere file del computer	程序在浏览器中运行：input() 使用提示窗口（每个值一个），无法读取计算机上的文件
+Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenze si fermano con OverflowError); in Python non c'è limite	整数：PHP 使用 64 位；超过 2^63 时计算变为小数（幂运算以 OverflowError 停止）；Python 没有上限
+Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	文本：长度、索引和切片按字符计算，与 Python 相同；英文字母以外的大小写需要 mbstring 扩展（通常已启用）
+Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	文件开头是重现 Python 的辅助函数（命名空间 LoneCode\Py）：程序需要它们，不要删除
+la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	页面在浏览器中测试：用“运行”打开（内置预览）；自动比较适用于命令行程序

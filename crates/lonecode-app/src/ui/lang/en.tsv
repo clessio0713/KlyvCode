@@ -4029,3 +4029,45 @@ parametro	parameter
 ^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
 Salva (Ctrl+S)	Save (Ctrl+S)
 Esci da LoneCode	Quit LoneCode
+^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
+è una parola riservata di Go: rinominato	is a reserved word in Go: renamed
+in Go le chiavi di un dizionario devono essere numeri o testi	in Go dictionary keys must be numbers or strings
+il tipo non si può stabilire (per esempio una lista sempre vuota): Go ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	the type can't be determined (for example a list that is always empty): Go needs a type; add an annotation like «x: list[int
+contiene valori di tipi diversi; in Go una variabile ha un solo tipo	contains values of different types; in Go a variable has only one type
+condizione su un valore di tipo non noto: non convertibile in Go	condition on a value of unknown type: can't be converted to Go
+senza __str__: Python scrive il suo indirizzo in memoria, Go i valori dei campi	without __str__: Python prints its memory address, Go the field values
+and»/«or» tra valori che non sono True/False: in Go non danno un valore; scrivi la condizione con un confronto	and»/«or» between values that aren't True/False: in Go they don't give a value; write the condition with a comparison
+valore dell'espressione condizionale	value of the conditional expression
+variabile della comprensione	comprehension variable
+random.randint → math/rand di Go (numeri casuali diversi da quelli di Python)	random.randint → Go's math/rand (random numbers different from Python's)
+random.seed(): Go usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): Go uses a different generator from Python, so the random numbers differ even with the same seed
+operazione sui bit tra valori che non sono interi: non convertibile	bitwise operation between values that aren't integers: can't be converted
+confronto a catena con un'espressione al centro: in Go viene calcolata due volte	chained comparison with an expression in the middle: in Go it is computed twice
+chiamata di un valore che non è una funzione: non convertibile	call of a value that isn't a function: can't be converted
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Go no; converti prima con float()	) between integers and decimals: in Python the result type depends on the value, in Go it doesn't; convert first with float()
+)»: non convertibile in Go	)»: can't be converted to Go
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Go il programma si ferma con KeyError	d.get(key) without a default value: if the key is missing Python gives None, in Go the program stops with KeyError
+non convertibile in Go	can't be converted to Go
+assegnazione multipla da una lista: in Go scrivila una variabile per volta	multiple assignment from a list: in Go write it one variable at a time
+una variabile intera diventa decimale: in Go una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	an integer variable becomes a decimal: in Go a variable has only one type; initialize it with a decimal (for example 0.0)
+non ancora convertibile in Go	not yet convertible to Go
+con attributi o metodi: in Go non ancora convertibile (vanno bene le eccezioni con solo «pass»)	with attributes or methods: not yet convertible to Go (exceptions with only «pass» are fine)
+classe base	base class
+ha sottoclassi: in Go i suoi valori sono l'interfaccia	has subclasses: in Go its values are the interface
+I», così i metodi ridefiniti funzionano come in Python	I», so overridden methods work as in Python
+pacchetto math (incluso in Go)	math package (included in Go)
+pacchetto math/rand (incluso in Go)	math/rand package (included in Go)
+os.Exit (incluso in Go)	os.Exit (included in Go)
+Numeri interi: Go usa 64 bit (int64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	Integers: Go uses 64 bits (int64); if a multiplication exceeds 2^63 the program stops with OverflowError instead of giving a wrong result; Python has no limit
+Le eccezioni di Python diventano panic/recover: try/except è una funzione con defer, break, continue e return dentro il try passano con un codice	Python exceptions become panic/recover: try/except is a function with defer; break, continue and return inside the try pass through a code
+In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Go 1.21 o più recente	At the end of the file there are support functions (lists, dictionaries, printing like Python): the program needs them, don't remove them. Go 1.21 or newer is required
+Il programma è diventato una pagina web: print scrive nel riquadro della pagina, input() chiede il valore con una finestra del browser	The program became a web page: print writes in the page's box, input() asks for the value with a browser window
+funzioni matematiche di PHP (sqrt, floor, M_PI…)	PHP math functions (sqrt, floor, M_PI…)
+mt_rand (incluso in PHP)	mt_rand (included in PHP)
+exit (incluso in PHP)	exit (included in PHP)
+nessuna: nella pagina sys.exit ferma il programma	none: in the page sys.exit stops the program
+Il programma gira nel browser: input() usa una finestra di richiesta (una per ogni valore) e non può leggere file del computer	The program runs in the browser: input() uses a prompt window (one per value) and can't read files on the computer
+Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenze si fermano con OverflowError); in Python non c'è limite	Integers: PHP uses 64 bits; beyond 2^63 a calculation becomes a decimal (powers stop with OverflowError); Python has no limit
+Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	Text: length, indexes and slices count characters like Python; upper/lower case outside the English alphabet needs the mbstring extension (usually enabled)
+Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	At the top the file contains support functions (namespace LoneCode\Py) that reproduce Python: the program needs them, don't remove them
+la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	the page is tested in the browser: open it with Run (built-in preview); the automatic comparison is for command-line programs

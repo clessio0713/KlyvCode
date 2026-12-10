@@ -4029,3 +4029,45 @@ parametro	параметр
 ^  inizio riga   $  fine riga   \b  confine di parola	^  начало строки   $  конец строки   \b  граница слова
 Salva (Ctrl+S)	Сохранить (Ctrl+S)
 Esci da LoneCode	Выйти из LoneCode
+^  inizio riga   $  fine riga   \b  confine di parola	^  начало строки   $  конец строки   \b  граница слова
+è una parola riservata di Go: rinominato	— зарезервированное слово Go: переименовано в
+in Go le chiavi di un dizionario devono essere numeri o testi	в Go ключи словаря должны быть числами или строками
+il tipo non si può stabilire (per esempio una lista sempre vuota): Go ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	тип определить нельзя (например, список всегда пуст): Go нужен тип; добавьте аннотацию вроде «x: list[int
+contiene valori di tipi diversi; in Go una variabile ha un solo tipo	содержит значения разных типов; в Go у переменной только один тип
+condizione su un valore di tipo non noto: non convertibile in Go	условие для значения неизвестного типа: нельзя конвертировать в Go
+senza __str__: Python scrive il suo indirizzo in memoria, Go i valori dei campi	без __str__: Python выводит адрес в памяти, Go — значения полей
+and»/«or» tra valori che non sono True/False: in Go non danno un valore; scrivi la condizione con un confronto	and»/«or» между значениями, которые не True/False: в Go они не дают значения; запишите условие через сравнение
+valore dell'espressione condizionale	значение условного выражения
+variabile della comprensione	переменная генератора списка
+random.randint → math/rand di Go (numeri casuali diversi da quelli di Python)	random.randint → math/rand в Go (случайные числа отличаются от Python)
+random.seed(): Go usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): в Go другой генератор, поэтому случайные числа отличаются даже при том же зерне
+operazione sui bit tra valori che non sono interi: non convertibile	побитовая операция над нецелыми значениями: нельзя конвертировать
+confronto a catena con un'espressione al centro: in Go viene calcolata due volte	цепочка сравнений с выражением в середине: в Go оно вычисляется дважды
+chiamata di un valore che non è una funzione: non convertibile	вызов значения, которое не является функцией: нельзя конвертировать
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Go no; converti prima con float()	) между целыми и дробными: в Python тип результата зависит от значения, в Go нет; сначала преобразуйте через float()
+)»: non convertibile in Go	)»: нельзя конвертировать в Go
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Go il programma si ferma con KeyError	d.get(ключ) без значения по умолчанию: если ключа нет, Python даёт None, а в Go программа останавливается с KeyError
+non convertibile in Go	нельзя конвертировать в Go
+assegnazione multipla da una lista: in Go scrivila una variabile per volta	множественное присваивание из списка: в Go пишите по одной переменной
+una variabile intera diventa decimale: in Go una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	целая переменная становится дробной: в Go у переменной один тип; инициализируйте её дробным (например 0.0)
+non ancora convertibile in Go	пока нельзя конвертировать в Go
+con attributi o metodi: in Go non ancora convertibile (vanno bene le eccezioni con solo «pass»)	с атрибутами или методами: пока нельзя конвертировать в Go (подходят исключения только с «pass»)
+classe base	базовый класс
+ha sottoclassi: in Go i suoi valori sono l'interfaccia	имеет подклассы: в Go её значения — интерфейс
+I», così i metodi ridefiniti funzionano come in Python	I», поэтому переопределённые методы работают как в Python
+pacchetto math (incluso in Go)	пакет math (входит в Go)
+pacchetto math/rand (incluso in Go)	пакет math/rand (входит в Go)
+os.Exit (incluso in Go)	os.Exit (входит в Go)
+Numeri interi: Go usa 64 bit (int64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	Целые: Go использует 64 бита (int64); если умножение превышает 2^63, программа останавливается с OverflowError вместо неверного результата; в Python ограничения нет
+Le eccezioni di Python diventano panic/recover: try/except è una funzione con defer, break, continue e return dentro il try passano con un codice	Исключения Python становятся panic/recover: try/except — функция с defer; break, continue и return внутри try передаются кодом
+In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Go 1.21 o più recente	В конце файла — вспомогательные функции (списки, словари, вывод как в Python): они нужны программе, не удаляйте их. Нужен Go 1.21 или новее
+Il programma è diventato una pagina web: print scrive nel riquadro della pagina, input() chiede il valore con una finestra del browser	Программа стала веб-страницей: print пишет в поле страницы, input() запрашивает значение окном браузера
+funzioni matematiche di PHP (sqrt, floor, M_PI…)	математические функции PHP (sqrt, floor, M_PI…)
+mt_rand (incluso in PHP)	mt_rand (входит в PHP)
+exit (incluso in PHP)	exit (входит в PHP)
+nessuna: nella pagina sys.exit ferma il programma	нет: на странице sys.exit останавливает программу
+Il programma gira nel browser: input() usa una finestra di richiesta (una per ogni valore) e non può leggere file del computer	Программа работает в браузере: input() использует окно запроса (по одному на значение) и не может читать файлы компьютера
+Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenze si fermano con OverflowError); in Python non c'è limite	Целые: PHP использует 64 бита; выше 2^63 вычисление становится дробным (степени останавливаются с OverflowError); в Python ограничения нет
+Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	Текст: длина, индексы и срезы считают символы как Python; регистр вне английского алфавита требует расширения mbstring (обычно включено)
+Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	В начале файла — вспомогательные функции (пространство имён LoneCode\Py), воспроизводящие Python: они нужны программе, не удаляйте их
+la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	страница проверяется в браузере: откройте её через «Запустить» (встроенный предпросмотр); автоматическое сравнение — для программ командной строки

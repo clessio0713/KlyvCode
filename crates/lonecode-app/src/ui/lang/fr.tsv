@@ -4029,3 +4029,45 @@ parametro	paramètre
 ^  inizio riga   $  fine riga   \b  confine di parola	^  début de ligne   $  fin de ligne   \b  limite de mot
 Salva (Ctrl+S)	Enregistrer (Ctrl+S)
 Esci da LoneCode	Quitter LoneCode
+^  inizio riga   $  fine riga   \b  confine di parola	^  début de ligne   $  fin de ligne   \b  limite de mot
+è una parola riservata di Go: rinominato	est un mot réservé de Go : renommé
+in Go le chiavi di un dizionario devono essere numeri o testi	en Go les clés d'un dictionnaire doivent être des nombres ou des textes
+il tipo non si può stabilire (per esempio una lista sempre vuota): Go ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	le type ne peut pas être déterminé (par exemple une liste toujours vide) : Go a besoin d'un type ; ajoutez une annotation comme «x: list[int
+contiene valori di tipi diversi; in Go una variabile ha un solo tipo	contient des valeurs de types différents ; en Go une variable n'a qu'un type
+condizione su un valore di tipo non noto: non convertibile in Go	condition sur une valeur de type inconnu : non convertible en Go
+senza __str__: Python scrive il suo indirizzo in memoria, Go i valori dei campi	sans __str__ : Python affiche son adresse mémoire, Go les valeurs des champs
+and»/«or» tra valori che non sono True/False: in Go non danno un valore; scrivi la condizione con un confronto	and»/«or» entre des valeurs qui ne sont pas True/False : en Go elles ne donnent pas de valeur ; écrivez la condition avec une comparaison
+valore dell'espressione condizionale	valeur de l'expression conditionnelle
+variabile della comprensione	variable de la compréhension
+random.randint → math/rand di Go (numeri casuali diversi da quelli di Python)	random.randint → math/rand de Go (nombres aléatoires différents de ceux de Python)
+random.seed(): Go usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed() : Go utilise un générateur différent de Python, donc les nombres aléatoires diffèrent même avec la même graine
+operazione sui bit tra valori che non sono interi: non convertibile	opération sur les bits entre des valeurs non entières : non convertible
+confronto a catena con un'espressione al centro: in Go viene calcolata due volte	comparaison en chaîne avec une expression au milieu : en Go elle est calculée deux fois
+chiamata di un valore che non è una funzione: non convertibile	appel d'une valeur qui n'est pas une fonction : non convertible
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Go no; converti prima con float()	) entre entiers et décimaux : en Python le type du résultat dépend de la valeur, en Go non ; convertissez d'abord avec float()
+)»: non convertibile in Go	)» : non convertible en Go
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Go il programma si ferma con KeyError	d.get(clé) sans valeur par défaut : si la clé manque Python donne None, en Go le programme s'arrête avec KeyError
+non convertibile in Go	non convertible en Go
+assegnazione multipla da una lista: in Go scrivila una variabile per volta	affectation multiple depuis une liste : en Go écrivez-la une variable à la fois
+una variabile intera diventa decimale: in Go una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	une variable entière devient décimale : en Go une variable n'a qu'un type ; initialisez-la avec un décimal (par exemple 0.0)
+non ancora convertibile in Go	pas encore convertible en Go
+con attributi o metodi: in Go non ancora convertibile (vanno bene le eccezioni con solo «pass»)	avec attributs ou méthodes : pas encore convertible en Go (les exceptions avec seulement «pass» conviennent)
+classe base	classe de base
+ha sottoclassi: in Go i suoi valori sono l'interfaccia	a des sous-classes : en Go ses valeurs sont l'interface
+I», così i metodi ridefiniti funzionano come in Python	I», ainsi les méthodes redéfinies fonctionnent comme en Python
+pacchetto math (incluso in Go)	paquet math (inclus dans Go)
+pacchetto math/rand (incluso in Go)	paquet math/rand (inclus dans Go)
+os.Exit (incluso in Go)	os.Exit (inclus dans Go)
+Numeri interi: Go usa 64 bit (int64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	Entiers : Go utilise 64 bits (int64) ; si une multiplication dépasse 2^63 le programme s'arrête avec OverflowError au lieu de donner un résultat faux ; Python n'a pas de limite
+Le eccezioni di Python diventano panic/recover: try/except è una funzione con defer, break, continue e return dentro il try passano con un codice	Les exceptions de Python deviennent panic/recover : try/except est une fonction avec defer ; break, continue et return dans le try passent par un code
+In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Go 1.21 o più recente	À la fin du fichier se trouvent les fonctions de support (listes, dictionnaires, affichage comme Python) : le programme en a besoin, ne les supprimez pas. Go 1.21 ou plus récent est requis
+Il programma è diventato una pagina web: print scrive nel riquadro della pagina, input() chiede il valore con una finestra del browser	Le programme est devenu une page web : print écrit dans le cadre de la page, input() demande la valeur avec une fenêtre du navigateur
+funzioni matematiche di PHP (sqrt, floor, M_PI…)	fonctions mathématiques de PHP (sqrt, floor, M_PI…)
+mt_rand (incluso in PHP)	mt_rand (inclus dans PHP)
+exit (incluso in PHP)	exit (inclus dans PHP)
+nessuna: nella pagina sys.exit ferma il programma	aucune : dans la page sys.exit arrête le programme
+Il programma gira nel browser: input() usa una finestra di richiesta (una per ogni valore) e non può leggere file del computer	Le programme tourne dans le navigateur : input() utilise une fenêtre de saisie (une par valeur) et ne peut pas lire les fichiers de l'ordinateur
+Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenze si fermano con OverflowError); in Python non c'è limite	Entiers : PHP utilise 64 bits ; au-delà de 2^63 un calcul devient décimal (les puissances s'arrêtent avec OverflowError) ; Python n'a pas de limite
+Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	Texte : longueur, indices et tranches comptent les caractères comme Python ; majuscules/minuscules hors alphabet anglais nécessitent l'extension mbstring (généralement active)
+Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	Le fichier contient en tête les fonctions de support (espace de noms LoneCode\Py) qui reproduisent Python : le programme en a besoin, ne les supprimez pas
+la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	la page se teste dans le navigateur : ouvrez-la avec Exécuter (aperçu intégré) ; la comparaison automatique vaut pour les programmes en ligne de commande

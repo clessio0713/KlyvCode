@@ -1068,6 +1068,14 @@ pub fn ends_with_return(b: &[Stmt]) -> bool {
                 && arms.iter().all(|(_, x)| ends_with_return(x))
                 && ends_with_return(els)
         }
+        // try: il blocco finisce con return e ogni except con return o raise
+        Some(Stmt {
+            k: S::Try(body, hs, fin),
+            ..
+        }) => {
+            ends_with_return(fin)
+                || (ends_with_return(body) && hs.iter().all(|h| ends_with_return(&h.body)))
+        }
         _ => false,
     }
 }

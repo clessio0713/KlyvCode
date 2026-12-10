@@ -207,7 +207,7 @@ Restano NON eseguibili, con un messaggio che spiega perché (`why_not`): HTML/CS
 
 ### 9.8 Versione 0.1.16: revisione, sicurezza, strumenti, Esegui, Auto-Updater
 
-Versione: unica fonte `[workspace.package] version` in `Cargo.toml` (letta come `lonecode_app::VERSION`); `version.rs` confronta le versioni e applica la regola «dopo 0.x.50 → 0.(x+1).0» (la versione va solo avanti). Titolo della finestra e intestazione: «LoneCode v.0.2.7». `window/Cargo.toml` va tenuto uguale a mano (è fuori dal workspace).
+Versione: unica fonte `[workspace.package] version` in `Cargo.toml` (letta come `lonecode_app::VERSION`); `version.rs` confronta le versioni e applica la regola «dopo 0.x.50 → 0.(x+1).0» (la versione va solo avanti). Titolo della finestra e intestazione: «LoneCode v.0.2.8». `window/Cargo.toml` va tenuto uguale a mano (è fuori dal workspace).
 
 Nuovi moduli: `lonecode-security/{code,deps,files,score}.rs`, `lonecode-audit::file` (registro su file con catena), `lonecode-search::regex` e `search_dir_ex`, `lonecode-diff::{side_by_side,stats}`, `lonecode-snapshot::{meta,set_meta,delete,list_all,size,compare_snapshots}`, `lonecode-app/{security,updater,version,runhist}.rs`, interfaccia `ui/js_sec.js`, `ui/js_update.js`.
 
@@ -452,4 +452,11 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - Il campo di un `input()` si riconosce dalla domanda; le domande calcolate usano i campi senza domanda nell'ordine. Il valore viene scritto nel riquadro dopo la domanda, come alla tastiera.
 - `gui_api.rs`: API `gui_analyze`, `gui_preview` (pagina unica con stile e script dentro, mostrata in un iframe con `sandbox="allow-scripts"`) e `gui_build` (cartella nuova `nome-interfaccia[-N]`, file creati con `create_new`, controllo con node/python/javac). UI in `ui/js_gui.js`.
 - Prove: `convert/gui_tests.rs` esegue lo stesso programma con gli stessi valori e gli stessi pulsanti nelle tre interfacce (pagina con un mini DOM in Node.js, Python senza finestra, Java Swing vero sotto Xvfb) e confronta il testo che compare con quello atteso, uguale all'esecuzione del programma originale.
+
+## Convertitore Python → Go (v.0.2.8)
+
+- `convert/gen_go.rs` + `convert/go_rt.go` (supporto aggiunto in fondo al file generato, sempre intero così gli import sono tutti usati). Tipi come Java: int64, float64, `*List[T]`, `*Dict[K, V]` (generici, Go 1.21+). Variabili locali dichiarate all'inizio della funzione (solo quelle assegnate nella funzione) con `_ = []any{…}` perché Go rifiuta le variabili non usate; le variabili del programma sono variabili del pacchetto.
+- try/except/finally: una funzione `func() (c_ int)` con `defer` (finally) e `defer recover` (except); break/continue/return dentro il try (fuori dai suoi cicli) restituiscono 1/2/3 e il valore va in `r_`; dopo la chiamata un `if c_ == …` rifà il salto. `Frame` tiene il conto dei cicli aperti dentro il try.
+- Classi: struct con la classe base incorporata (embedding); se una classe ha sottoclassi i suoi valori hanno il tipo interfaccia `CI` (metodi visibili + `base_C()` per gli attributi) e la radice tiene `self_` (l'oggetto vero) per chiamare da un metodo della base un metodo ridefinito. Eccezioni del programma: solo il nome e la classe base in `pyParents`.
+- Prove: `python_to_go_programs_behave_the_same` compila con `go build` ed esegue i 15 programmi di `PROGRAMS` confrontandoli con Python.
 

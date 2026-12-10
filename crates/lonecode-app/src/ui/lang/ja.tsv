@@ -4029,3 +4029,45 @@ parametro	パラメーター
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
 Salva (Ctrl+S)	保存 (Ctrl+S)
 Esci da LoneCode	LoneCode を終了
+^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
+è una parola riservata di Go: rinominato	は Go の予約語です。名前を変更:
+in Go le chiavi di un dizionario devono essere numeri o testi	Go では辞書のキーは数値か文字列でなければなりません
+il tipo non si può stabilire (per esempio una lista sempre vuota): Go ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	型を決められません（たとえば常に空のリスト）。Go には型が必要です。「x: list[int
+contiene valori di tipi diversi; in Go una variabile ha un solo tipo	異なる型の値を含みます。Go では変数の型は 1 つだけです
+condizione su un valore di tipo non noto: non convertibile in Go	型不明の値に対する条件: Go に変換できません
+senza __str__: Python scrive il suo indirizzo in memoria, Go i valori dei campi	__str__ なし: Python はメモリアドレス、Go はフィールドの値を表示します
+and»/«or» tra valori che non sono True/False: in Go non danno un valore; scrivi la condizione con un confronto	and」/「or」が True/False 以外の値に使われています。Go では値になりません。比較で条件を書いてください
+valore dell'espressione condizionale	条件式の値
+variabile della comprensione	内包表記の変数
+random.randint → math/rand di Go (numeri casuali diversi da quelli di Python)	random.randint → Go の math/rand（乱数は Python と異なります）
+random.seed(): Go usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): Go は Python と別の生成器を使うため、同じシードでも乱数は異なります
+operazione sui bit tra valori che non sono interi: non convertibile	整数でない値どうしのビット演算: 変換できません
+confronto a catena con un'espressione al centro: in Go viene calcolata due volte	中央に式がある連鎖比較: Go では 2 回計算されます
+chiamata di un valore che non è una funzione: non convertibile	関数でない値の呼び出し: 変換できません
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Go no; converti prima con float()	) 整数と小数の混在: Python では結果の型が値で決まりますが Go では違います。先に float() で変換してください
+)»: non convertibile in Go	)」: Go に変換できません
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Go il programma si ferma con KeyError	d.get(キー) に既定値がありません。キーがないと Python は None、Go では KeyError で停止します
+non convertibile in Go	Go に変換できません
+assegnazione multipla da una lista: in Go scrivila una variabile per volta	リストからの多重代入: Go では 1 つずつ書いてください
+una variabile intera diventa decimale: in Go una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	整数の変数が小数になります。Go では変数の型は 1 つです。小数で初期化してください（例 0.0）
+non ancora convertibile in Go	まだ Go に変換できません
+con attributi o metodi: in Go non ancora convertibile (vanno bene le eccezioni con solo «pass»)	属性やメソッドあり: まだ Go に変換できません（「pass」だけの例外は可）
+classe base	基底クラス
+ha sottoclassi: in Go i suoi valori sono l'interfaccia	サブクラスがあります。Go では値はインターフェース
+I», così i metodi ridefiniti funzionano come in Python	I」です。再定義したメソッドは Python と同じように動きます
+pacchetto math (incluso in Go)	math パッケージ（Go に付属）
+pacchetto math/rand (incluso in Go)	math/rand パッケージ（Go に付属）
+os.Exit (incluso in Go)	os.Exit（Go に付属）
+Numeri interi: Go usa 64 bit (int64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	整数: Go は 64 ビット（int64）。掛け算が 2^63 を超えると誤った結果ではなく OverflowError で停止します。Python に上限はありません
+Le eccezioni di Python diventano panic/recover: try/except è una funzione con defer, break, continue e return dentro il try passano con un codice	Python の例外は panic/recover になります。try/except は defer を使う関数で、try 内の break・continue・return はコードで受け渡されます
+In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Go 1.21 o più recente	ファイルの最後に補助関数（リスト、辞書、Python と同じ表示）があります。プログラムに必要なので消さないでください。Go 1.21 以降が必要です
+Il programma è diventato una pagina web: print scrive nel riquadro della pagina, input() chiede il valore con una finestra del browser	プログラムは Web ページになりました。print はページの枠に書き、input() はブラウザーの窓で値を尋ねます
+funzioni matematiche di PHP (sqrt, floor, M_PI…)	PHP の数学関数（sqrt、floor、M_PI…）
+mt_rand (incluso in PHP)	mt_rand（PHP に付属）
+exit (incluso in PHP)	exit（PHP に付属）
+nessuna: nella pagina sys.exit ferma il programma	なし: ページでは sys.exit がプログラムを止めます
+Il programma gira nel browser: input() usa una finestra di richiesta (una per ogni valore) e non può leggere file del computer	プログラムはブラウザーで動きます。input() は入力窓（値ごとに 1 つ）を使い、コンピューターのファイルは読めません
+Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenze si fermano con OverflowError); in Python non c'è limite	整数: PHP は 64 ビット。2^63 を超えると計算は小数になります（累乗は OverflowError で停止）。Python に上限はありません
+Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	テキスト: 長さ・添字・スライスは Python と同じく文字単位です。英字以外の大文字小文字には mbstring 拡張が必要です（通常は有効）
+Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	ファイルの先頭に Python を再現する補助関数（名前空間 LoneCode\Py）があります。プログラムに必要なので消さないでください
+la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	ページはブラウザーで試します。「実行」で開いてください（内蔵プレビュー）。自動比較はコマンドラインのプログラム用です
