@@ -101,6 +101,10 @@ fn snapshot_cycle() {
 
 #[test]
 fn git_status_and_log() {
+    if std::process::Command::new("git").arg("--version").output().is_err() {
+        eprintln!("git non c'è: prova saltata");
+        return;
+    }
     let d = temp("git");
     let p = d.to_str().unwrap();
     let r = lonecode_git_init(&d);
