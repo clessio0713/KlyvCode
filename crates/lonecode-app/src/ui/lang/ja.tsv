@@ -4103,3 +4103,34 @@ generatore di numeri casuali nel supporto (Rust non ne ha uno incluso)	サポー
 Numeri interi: Rust usa 64 bit (i64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	整数: Rust は 64 ビット (i64) を使います。掛け算が 2^63 を超えると、誤った結果ではなく OverflowError で止まります。Python には上限がありません
 Le eccezioni di Python diventano panic: try/except è catch_unwind su una chiusura, break, continue e return dentro il try passano con un codice. Le variabili del programma sono thread_local	Python の例外は panic になります。try/except はクロージャに対する catch_unwind で、try 内の break・continue・return はコードで受け渡されます。プログラムの変数は thread_local です
 In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None come valore non è ancora convertibile	ファイルの最後にサポート関数（リスト、辞書、Python と同じ表示）があります。プログラムに必要なので削除しないでください。Rust 1.77 以降が必要です。値としての None はまだ変換できません
+^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
+è una parola riservata di C (o un nome della libreria standard): rinominato	は C の予約語（または標準ライブラリの名前）です。名前を変更:
+in C le chiavi di un dizionario devono essere numeri o testi	C では辞書のキーは数値か文字列でなければなりません
+il tipo non si può stabilire (per esempio una lista sempre vuota): C ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	型を決められません（例えば常に空のリスト）。C には型が必要です。次のような注釈を追加してください «x: list[int
+contiene valori di tipi diversi; in C una variabile ha un solo tipo	異なる型の値を含みます。C では変数の型は一つだけです
+condizione su un valore di tipo non noto: non convertibile in C	型が不明な値の条件: C に変換できません
+senza __str__: Python scrive anche il suo indirizzo in memoria, C solo il nome della classe	__str__ なし: Python はメモリアドレスも書きますが、C はクラス名だけです
+None come valore: in C non ancora convertibile (una variabile ha sempre un valore del suo tipo)	値としての None: まだ C に変換できません（変数は常にその型の値を持ちます）
+and»/«or» tra valori che non sono True/False: in C non danno un valore; scrivi la condizione con un confronto	and»/«or» が True/False 以外の値の間にあります: C では値になりません。比較で条件を書いてください
+di un'eccezione: in C non ancora convertibile	（例外の）: まだ C に変換できません
+indice su un valore che non è una lista, un testo o un dizionario: non convertibile in C	リスト・文字列・辞書以外の値へのインデックス: C に変換できません
+random.seed(): C usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): C は Python と異なる生成器を使うため、同じシードでも乱数は異なります
+confronto con None: in C non ancora convertibile	None との比較: まだ C に変換できません
+confronto a catena con un'espressione al centro: in C viene calcolata due volte	中央に式がある連鎖比較: C では 2 回計算されます
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in C no; converti prima con float()	) が整数と小数の間: Python では結果の型が値で決まりますが C では違います。先に float() で変換してください
+)»: non convertibile in C	)»: C に変換できません
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in C il programma si ferma con KeyError	既定値なしの d.get(キー): キーがないと Python は None を返しますが、C ではプログラムが KeyError で止まります
+non convertibile in C	C に変換できません
+assegnazione con indice su un valore che non è una lista o un dizionario: non convertibile in C	リストでも辞書でもない値へのインデックス代入: C に変換できません
+assegnazione multipla da una lista: in C scrivila una variabile per volta	リストからの多重代入: C では変数ごとに書いてください
+una variabile intera diventa decimale: in C una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	整数の変数が小数になります: C では変数の型は一つだけです。小数で初期化してください（例: 0.0）
+non ancora convertibile in C	まだ C に変換できません
+in C deve avere un solo tipo	C では型は一つでなければなりません
+e le sue sottoclassi sono in C una sola struct	とそのサブクラスは C では一つの struct です
+con attributi o metodi: in C non ancora convertibile (vanno bene le eccezioni con solo «pass»)	属性やメソッド付き: まだ C に変換できません（«pass» だけの例外は大丈夫です）
+math.h (inclusa in C; con GCC serve -lm)	math.h（C に含まれる。GCC では -lm が必要）
+generatore di numeri casuali nel supporto (rand() di C è troppo semplice)	サポートコードの乱数生成器（C の rand() は単純すぎます）
+exit (incluso in C)	exit（C に含まれる）
+Serve GCC o Clang (il programma usa le «statement expression» di GNU C); con GCC si compila con «gcc nome.c -lm». La memoria non viene liberata durante il programma: il sistema la recupera alla fine	GCC か Clang が必要です（プログラムは GNU C の «statement expression» を使います）。GCC では «gcc 名前.c -lm» でコンパイルします。実行中はメモリを解放しません。終了時にシステムが回収します
+Numeri interi: C usa 64 bit (int64_t); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. Maiuscole e minuscole valgono per l'alfabeto inglese e le lettere accentate dell'Europa occidentale	整数: C は 64 ビット (int64_t) を使います。掛け算が 2^63 を超えると OverflowError で止まります。Python には上限がありません。大文字・小文字は英語のアルファベットと西ヨーロッパのアクセント付き文字に対応します
+Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None come valore non è ancora convertibile	Python の例外は setjmp/longjmp を使います。try を含む関数の変数は volatile です。サポートの宣言はファイルの先頭に、関数は最後にあります。プログラムに必要なので削除しないでください。値としての None はまだ変換できません

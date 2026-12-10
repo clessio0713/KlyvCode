@@ -207,7 +207,7 @@ Restano NON eseguibili, con un messaggio che spiega perché (`why_not`): HTML/CS
 
 ### 9.8 Versione 0.1.16: revisione, sicurezza, strumenti, Esegui, Auto-Updater
 
-Versione: unica fonte `[workspace.package] version` in `Cargo.toml` (letta come `lonecode_app::VERSION`); `version.rs` confronta le versioni e applica la regola «dopo 0.x.50 → 0.(x+1).0» (la versione va solo avanti). Titolo della finestra e intestazione: «LoneCode v.0.2.9». `window/Cargo.toml` va tenuto uguale a mano (è fuori dal workspace).
+Versione: unica fonte `[workspace.package] version` in `Cargo.toml` (letta come `lonecode_app::VERSION`); `version.rs` confronta le versioni e applica la regola «dopo 0.x.50 → 0.(x+1).0» (la versione va solo avanti). Titolo della finestra e intestazione: «LoneCode v.0.2.10». `window/Cargo.toml` va tenuto uguale a mano (è fuori dal workspace).
 
 Nuovi moduli: `lonecode-security/{code,deps,files,score}.rs`, `lonecode-audit::file` (registro su file con catena), `lonecode-search::regex` e `search_dir_ex`, `lonecode-diff::{side_by_side,stats}`, `lonecode-snapshot::{meta,set_meta,delete,list_all,size,compare_snapshots}`, `lonecode-app/{security,updater,version,runhist}.rs`, interfaccia `ui/js_sec.js`, `ui/js_update.js`.
 
@@ -467,4 +467,12 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - try/except/finally: il corpo è una chiusura `|| -> i32` dentro `catch_unwind`; ogni except è un'altra chiusura; break/continue/return restituiscono 1/2/3 (valore in `r_`) e dopo il blocco un `if c_ == …` rifà il salto. finally sta fuori dalle chiusure, poi `resume_unwind` se l'eccezione non è stata gestita. `py_top` installa un gancio di panic muto e scrive l'errore come Python.
 - Classi: ogni famiglia (radice + sottoclassi) è un solo tipo `R(Rc<RefCell<RD>>)` con il campo `cls_` (classe vera) e tutti gli attributi della famiglia; attributi con `get_x()`/`set_x(v)` (il prestito del RefCell dura solo dentro la funzione); ogni metodo ha un'implementazione per classe (`C__m`) e un metodo `m` che sceglie con `match self.cls_()`; super() chiama direttamente l'implementazione della base.
 - Prove: `python_to_rust_programs_behave_the_same` compila con `rustc --edition 2021` ed esegue i 16 programmi di `PROGRAMS` confrontandoli con Python.
+
+## Convertitore Python → C (v.0.2.10)
+
+- `convert/gen_c.rs` + `convert/c_rt.c`: il supporto è diviso dalla riga `// ==== IMPLEMENTAZIONE ====`; le dichiarazioni (tipi `Val`, `PyT`, `List`, `Dict`, `PyExc`, `PyTry` e i prototipi `py_*`) vanno in testa al file, le funzioni in fondo. Ordine del file: dichiarazioni del supporto, struct delle classi, prototipi di tutte le funzioni, descrizioni dei tipi composti (`static const PyT T_l_i = {'l', &T_i, 0, 0};`), variabili globali del programma, funzioni, `main`, implementazione del supporto.
+- Valori: liste e dizionari tengono `Val` (union di int64_t, double, bool, char*, void*) e la descrizione del tipo degli elementi; il generatore impacchetta (`py_vi(x)`…) e spacchetta (`(v).i`, `((List*)(v).p)`) secondo il tipo dedotto. Testo: `char*` UTF-8 mai modificato; lunghezza, indici e sezioni contano i caratteri. La memoria non viene liberata (calloc senza free).
+- Eccezioni: `PyTry` con `setjmp` in una pila (`py_tries`); `py_throw` fa `longjmp` al try più vicino o, senza try, scrive l'errore come Python ed esce con 1. Un try: corpo nel ramo `setjmp == 0`, gli except dentro un secondo `setjmp` (così un errore in un except fa comunque eseguire finally), poi finally, poi `py_throw(x)` se l'errore non è stato gestito e i codici di break/continue/return (`cN_`, salto con `goto oN_`/`hN_`). Le variabili locali (e i parametri, copiati) di una funzione con try sono `volatile`.
+- Comprensioni con le «statement expression» di GNU C `({ … })`: serve GCC o Clang. Classi: una struct per famiglia con `cls_`, implementazioni `C__m(R *self, …)`, scelta `R_m` con `strcmp(self->cls_, …)`, costruttori `C_new`, testo dell'oggetto `R__pystr`.
+- Prove: `python_to_c_programs_behave_the_same` compila con `gcc -std=gnu11 … -lm` ed esegue i 16 programmi; a mano sono stati provati anche con `-O2` (GCC e Clang) e con AddressSanitizer/UBSan senza errori.
 

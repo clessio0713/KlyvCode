@@ -4103,3 +4103,34 @@ generatore di numeri casuali nel supporto (Rust non ne ha uno incluso)	generador
 Numeri interi: Rust usa 64 bit (i64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	Números enteros: Rust usa 64 bits (i64); si una multiplicación supera 2^63 el programa se detiene con OverflowError en lugar de dar un resultado erróneo; en Python no hay límite
 Le eccezioni di Python diventano panic: try/except è catch_unwind su una chiusura, break, continue e return dentro il try passano con un codice. Le variabili del programma sono thread_local	Las excepciones de Python se vuelven panic: try/except es catch_unwind sobre una clausura, break, continue y return dentro del try pasan con un código. Las variables del programa son thread_local
 In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None come valore non è ancora convertibile	Al final del archivo están las funciones de soporte (listas, diccionarios, impresión como Python): el programa las necesita, no las quites. Hace falta Rust 1.77 o más reciente; None como valor aún no es convertible
+^  inizio riga   $  fine riga   \b  confine di parola	^  inicio de línea   $  fin de línea   \b  límite de palabra
+è una parola riservata di C (o un nome della libreria standard): rinominato	es una palabra reservada de C (o un nombre de la biblioteca estándar): renombrado
+in C le chiavi di un dizionario devono essere numeri o testi	en C las claves de un diccionario deben ser números o textos
+il tipo non si può stabilire (per esempio una lista sempre vuota): C ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	no se puede determinar el tipo (por ejemplo una lista siempre vacía): C necesita un tipo; añade una anotación como «x: list[int
+contiene valori di tipi diversi; in C una variabile ha un solo tipo	contiene valores de tipos distintos; en C una variable tiene un solo tipo
+condizione su un valore di tipo non noto: non convertibile in C	condición sobre un valor de tipo desconocido: no se puede convertir a C
+senza __str__: Python scrive anche il suo indirizzo in memoria, C solo il nome della classe	sin __str__: Python escribe también su dirección de memoria, C solo el nombre de la clase
+None come valore: in C non ancora convertibile (una variabile ha sempre un valore del suo tipo)	None como valor: aún no convertible a C (una variable siempre tiene un valor de su tipo)
+and»/«or» tra valori che non sono True/False: in C non danno un valore; scrivi la condizione con un confronto	and»/«or» entre valores que no son True/False: en C no dan un valor; escribe la condición con una comparación
+di un'eccezione: in C non ancora convertibile	de una excepción: aún no convertible a C
+indice su un valore che non è una lista, un testo o un dizionario: non convertibile in C	índice sobre un valor que no es una lista, un texto ni un diccionario: no se puede convertir a C
+random.seed(): C usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): C usa un generador distinto de Python, así que los números aleatorios son distintos incluso con la misma semilla
+confronto con None: in C non ancora convertibile	comparación con None: aún no convertible a C
+confronto a catena con un'espressione al centro: in C viene calcolata due volte	comparación encadenada con una expresión en el medio: en C se calcula dos veces
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in C no; converti prima con float()	) entre enteros y decimales: en Python el tipo del resultado depende del valor, en C no; convierte antes con float()
+)»: non convertibile in C	)»: no se puede convertir a C
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in C il programma si ferma con KeyError	d.get(clave) sin valor predeterminado: si falta la clave Python da None, en C el programa se detiene con KeyError
+non convertibile in C	no se puede convertir a C
+assegnazione con indice su un valore che non è una lista o un dizionario: non convertibile in C	asignación con índice sobre un valor que no es una lista ni un diccionario: no se puede convertir a C
+assegnazione multipla da una lista: in C scrivila una variabile per volta	asignación múltiple desde una lista: en C escríbela una variable cada vez
+una variabile intera diventa decimale: in C una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	una variable entera se vuelve decimal: en C una variable tiene un solo tipo; inicialízala con un decimal (por ejemplo 0.0)
+non ancora convertibile in C	aún no convertible a C
+in C deve avere un solo tipo	en C debe tener un solo tipo
+e le sue sottoclassi sono in C una sola struct	y sus subclases son en C una sola struct
+con attributi o metodi: in C non ancora convertibile (vanno bene le eccezioni con solo «pass»)	con atributos o métodos: aún no convertible a C (valen las excepciones con solo «pass»)
+math.h (inclusa in C; con GCC serve -lm)	math.h (incluida en C; con GCC hace falta -lm)
+generatore di numeri casuali nel supporto (rand() di C è troppo semplice)	generador de números aleatorios en el código de soporte (rand() de C es demasiado simple)
+exit (incluso in C)	exit (incluido en C)
+Serve GCC o Clang (il programma usa le «statement expression» di GNU C); con GCC si compila con «gcc nome.c -lm». La memoria non viene liberata durante il programma: il sistema la recupera alla fine	Hace falta GCC o Clang (el programa usa las «statement expression» de GNU C); con GCC se compila con «gcc nombre.c -lm». La memoria no se libera durante el programa: el sistema la recupera al final
+Numeri interi: C usa 64 bit (int64_t); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. Maiuscole e minuscole valgono per l'alfabeto inglese e le lettere accentate dell'Europa occidentale	Números enteros: C usa 64 bits (int64_t); si una multiplicación supera 2^63 el programa se detiene con OverflowError; en Python no hay límite. Mayúsculas y minúsculas valen para el alfabeto inglés y las letras acentuadas de Europa occidental
+Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None come valore non è ancora convertibile	Las excepciones de Python usan setjmp/longjmp: las variables de una función con try son volatile. Las declaraciones del soporte están al principio del archivo, sus funciones al final: el programa las necesita, no las quites. None como valor aún no es convertible

@@ -4103,3 +4103,34 @@ generatore di numeri casuali nel supporto (Rust non ne ha uno incluso)	гене�
 Numeri interi: Rust usa 64 bit (i64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	Целые числа: Rust использует 64 бита (i64); если умножение превышает 2^63, программа останавливается с OverflowError вместо неверного результата; в Python ограничения нет
 Le eccezioni di Python diventano panic: try/except è catch_unwind su una chiusura, break, continue e return dentro il try passano con un codice. Le variabili del programma sono thread_local	Исключения Python становятся panic: try/except — это catch_unwind на замыкании, break, continue и return внутри try передаются кодом. Переменные программы — thread_local
 In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None come valore non è ancora convertibile	В конце файла — вспомогательные функции (списки, словари, вывод как в Python): они нужны программе, не удаляйте их. Нужен Rust 1.77 или новее; None как значение пока не преобразуется
+^  inizio riga   $  fine riga   \b  confine di parola	^  начало строки   $  конец строки   \b  граница слова
+è una parola riservata di C (o un nome della libreria standard): rinominato	— зарезервированное слово C (или имя стандартной библиотеки): переименовано в
+in C le chiavi di un dizionario devono essere numeri o testi	в C ключи словаря должны быть числами или строками
+il tipo non si può stabilire (per esempio una lista sempre vuota): C ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	тип определить нельзя (например, список всегда пуст): C нужен тип; добавьте аннотацию вроде «x: list[int
+contiene valori di tipi diversi; in C una variabile ha un solo tipo	содержит значения разных типов; в C у переменной только один тип
+condizione su un valore di tipo non noto: non convertibile in C	условие для значения неизвестного типа: не преобразуется в C
+senza __str__: Python scrive anche il suo indirizzo in memoria, C solo il nome della classe	без __str__: Python пишет и адрес в памяти, C — только имя класса
+None come valore: in C non ancora convertibile (una variabile ha sempre un valore del suo tipo)	None как значение: пока не преобразуется в C (у переменной всегда есть значение её типа)
+and»/«or» tra valori che non sono True/False: in C non danno un valore; scrivi la condizione con un confronto	and»/«or» между значениями, которые не True/False: в C они не дают значения; запишите условие через сравнение
+di un'eccezione: in C non ancora convertibile	исключения: пока не преобразуется в C
+indice su un valore che non è una lista, un testo o un dizionario: non convertibile in C	индекс у значения, которое не список, не строка и не словарь: не преобразуется в C
+random.seed(): C usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): C использует другой генератор, чем Python, поэтому случайные числа различаются даже при том же зерне
+confronto con None: in C non ancora convertibile	сравнение с None: пока не преобразуется в C
+confronto a catena con un'espressione al centro: in C viene calcolata due volte	цепочка сравнений с выражением в середине: в C оно вычисляется дважды
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in C no; converti prima con float()	) между целыми и дробными: в Python тип результата зависит от значения, в C — нет; сначала преобразуйте через float()
+)»: non convertibile in C	)»: не преобразуется в C
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in C il programma si ferma con KeyError	d.get(ключ) без значения по умолчанию: если ключа нет, Python даёт None, а в C программа останавливается с KeyError
+non convertibile in C	не преобразуется в C
+assegnazione con indice su un valore che non è una lista o un dizionario: non convertibile in C	присваивание по индексу значению, которое не список и не словарь: не преобразуется в C
+assegnazione multipla da una lista: in C scrivila una variabile per volta	множественное присваивание из списка: в C записывайте по одной переменной
+una variabile intera diventa decimale: in C una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	целая переменная становится дробной: в C у переменной только один тип; инициализируйте её дробным числом (например 0.0)
+non ancora convertibile in C	пока не преобразуется в C
+in C deve avere un solo tipo	в C он должен иметь один тип
+e le sue sottoclassi sono in C una sola struct	и его подклассы в C — одна struct
+con attributi o metodi: in C non ancora convertibile (vanno bene le eccezioni con solo «pass»)	с атрибутами или методами: пока не преобразуется в C (исключения только с «pass» подходят)
+math.h (inclusa in C; con GCC serve -lm)	math.h (входит в C; с GCC нужен -lm)
+generatore di numeri casuali nel supporto (rand() di C è troppo semplice)	генератор случайных чисел во вспомогательном коде (rand() в C слишком прост)
+exit (incluso in C)	exit (входит в C)
+Serve GCC o Clang (il programma usa le «statement expression» di GNU C); con GCC si compila con «gcc nome.c -lm». La memoria non viene liberata durante il programma: il sistema la recupera alla fine	Нужен GCC или Clang (программа использует «statement expression» GNU C); с GCC компилируйте командой «gcc имя.c -lm». Память не освобождается во время работы программы: система забирает её в конце
+Numeri interi: C usa 64 bit (int64_t); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. Maiuscole e minuscole valgono per l'alfabeto inglese e le lettere accentate dell'Europa occidentale	Целые числа: C использует 64 бита (int64_t); если умножение превышает 2^63, программа останавливается с OverflowError; в Python ограничения нет. Заглавные и строчные буквы работают для английского алфавита и западноевропейских букв с диакритикой
+Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None come valore non è ancora convertibile	Исключения Python используют setjmp/longjmp: переменные функции с try объявлены volatile. Объявления вспомогательного кода — в начале файла, его функции — в конце: они нужны программе, не удаляйте их. None как значение пока не преобразуется

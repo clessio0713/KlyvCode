@@ -9,6 +9,7 @@
 
 use ir::Diag;
 
+pub mod gen_c;
 pub mod gen_go;
 pub mod gen_rust;
 pub mod gen_html;
@@ -53,7 +54,7 @@ impl Default for Options {
 /// Coppie di linguaggi che il motore sa convertire davvero (estensione di partenza →
 /// estensioni di destinazione). Un linguaggio compare qui solo quando il suo modulo
 /// è completo e verificato dai test.
-pub const PAIRS: &[(&str, &[&str])] = &[("py", &["js", "ts", "html", "php", "java", "go", "rs"])];
+pub const PAIRS: &[(&str, &[&str])] = &[("py", &["js", "ts", "html", "php", "java", "go", "rs", "c"])];
 
 pub fn targets_for(ext: &str) -> &'static [&'static str] {
     let e = ext.to_ascii_lowercase();
@@ -177,6 +178,10 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
             let (c, d, ch) = gen_rust::Gen::new(&info, opt).module(&m);
             (c, d, ch, Vec::new())
         }
+        "c" => {
+            let (c, d, ch) = gen_c::Gen::new(&info, opt).module(&m);
+            (c, d, ch, Vec::new())
+        }
         "php" => gen_php::Gen::new(&info, opt).module(&m),
         _ => unreachable!(),
     };
@@ -205,6 +210,9 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
             ("math", "rs") => "funzioni di f64 (incluse in Rust)",
             ("random", "rs") => "generatore di numeri casuali nel supporto (Rust non ne ha uno incluso)",
             ("sys", "rs") => "std::process::exit (incluso in Rust)",
+            ("math", "c") => "math.h (inclusa in C; con GCC serve -lm)",
+            ("random", "c") => "generatore di numeri casuali nel supporto (rand() di C è troppo semplice)",
+            ("sys", "c") => "exit (incluso in C)",
             _ => "",
         };
         out.libs.push((l.clone(), to_lib.to_string()));
@@ -229,6 +237,11 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
             "Numeri interi: Go usa 64 bit (int64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite.".into(),
             "Le eccezioni di Python diventano panic/recover: try/except è una funzione con defer, break, continue e return dentro il try passano con un codice.".into(),
             "In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Go 1.21 o più recente.".into(),
+        ],
+        "c" => vec![
+            "Serve GCC o Clang (il programma usa le «statement expression» di GNU C); con GCC si compila con «gcc nome.c -lm». La memoria non viene liberata durante il programma: il sistema la recupera alla fine.".into(),
+            "Numeri interi: C usa 64 bit (int64_t); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. Maiuscole e minuscole valgono per l'alfabeto inglese e le lettere accentate dell'Europa occidentale.".into(),
+            "Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None come valore non è ancora convertibile.".into(),
         ],
         "rs" => vec![
             "Numeri interi: Rust usa 64 bit (i64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite.".into(),
@@ -296,6 +309,7 @@ pub fn api_targets(p: &crate::actions::Params) -> Result<crate::actions::Reply, 
                 "ts" => "tsc",
                 "go" => "go",
                 "rs" => "rustc",
+                "c" => "gcc",
                 "php" => "php",
                 "java" => "javac",
                 _ => "",

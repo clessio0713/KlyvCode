@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.webp" alt="Logo di LoneCode" width="200"></p>
 
-LoneCode v.0.2.9
+LoneCode v.0.2.10
 Ambiente di sviluppo (IDE) per Windows, gratuito e open source, di Clessio Barone.
 
 LoneCode serve per scrivere, eseguire e correggere programmi in molti linguaggi, in un'unica finestra. È pensato sia per chi programma da tempo sia per studenti, docenti e principianti.
@@ -24,7 +24,7 @@ Cosa sa fare
 - Correttore: trova gli errori mentre scrivi, li spiega con parole semplici e propone la correzione, che si applica solo dopo averla vista.
 - Debugger: punti di interruzione (anche con una condizione o alla N-esima volta), passo passo, variabili, valori accanto alla riga ferma, watch e pausa sulle eccezioni (Python, JavaScript con Node.js, C, C++, Rust). Per Python c'è anche il debugger visuale, che va avanti e indietro tra i passi.
 - Diagrammi di flusso disegnati dal codice.
-- Converti codice (in CodeFlow): riscrive un programma Python in JavaScript, TypeScript, PHP, Java, Go, Rust o in una pagina web HTML analizzandone struttura e tipi, controlla il risultato con il compilatore vero e, se lo chiedi, confronta l'esecuzione dei due programmi. L'originale non viene toccato; quello che non si può convertire viene segnalato con la riga.
+- Converti codice (in CodeFlow): riscrive un programma Python in JavaScript, TypeScript, PHP, Java, Go, Rust, C o in una pagina web HTML analizzandone struttura e tipi, controlla il risultato con il compilatore vero e, se lo chiedi, confronta l'esecuzione dei due programmi. L'originale non viene toccato; quello che non si può convertire viene segnalato con la riga.
 - Crea interfaccia grafica (in CodeFlow, dalla v.0.2.6): analizza il programma Python e crea una finestra con campi e pulsanti collegati davvero ai suoi input() e alle sue funzioni, come pagina web, Python tkinter o Java Swing, con progettista e anteprima; i file vanno in una cartella nuova e si provano con Esegui.
 - CodeFlow: la gestione del codice e delle versioni, con Git come motore. Clona e crea repository, stage, commit, cronologia, rami, merge e conflitti, pull e push con conferma, annulla modifiche, metti da parte (stash), versioni di un file, attività del progetto e snapshot di sicurezza prima delle operazioni rischiose.
 - Palette dei comandi (Ctrl+Maiusc+P), terminale, confronto tra file, attività e test.

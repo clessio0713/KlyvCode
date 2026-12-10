@@ -276,7 +276,7 @@ fn api_lists_targets_from_the_catalog_and_converts_verifies_and_compares() {
         .iter()
         .map(|x| x.get("name").unwrap().as_str().unwrap())
         .collect();
-    assert_eq!(names, ["JavaScript", "TypeScript", "HTML", "PHP", "Java", "Go", "Rust"]);
+    assert_eq!(names, ["JavaScript", "TypeScript", "HTML", "PHP", "Java", "Go", "Rust", "C"]);
     let file = |i: usize| {
         t.get("targets")
             .unwrap()
@@ -596,6 +596,49 @@ fn python_to_rust_programs_behave_the_same() {
         let (ro, rok) = run(bin.to_str().unwrap(), &[], &dir, input);
         if po != ro || pok != rok {
             failures.push(format!("{name}:\n--- Python ({pok})\n{po}\n--- Rust ({rok})\n{ro}\n--- codice\n{}", numbered(&body)));
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(failures.is_empty(), "{} programmi diversi:\n\n{}", failures.len(), failures.join("\n\n"));
+}
+
+#[test]
+fn python_to_c_programs_behave_the_same() {
+    let (Some(py), Some(gcc)) = (
+        lonecode_run::find_working("python3"),
+        lonecode_run::find_working("gcc"),
+    ) else {
+        return;
+    };
+    let dir = std::env::temp_dir().join(format!("lc_conv_c_{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut failures = Vec::new();
+    for (i, (name, src, input)) in PROGRAMS.iter().enumerate() {
+        let c = convert(src, "py", "c", &Options::default());
+        if c.errors() > 0 {
+            failures.push(format!("{name}: non convertito: {:?}", c.diags));
+            continue;
+        }
+        let pf = dir.join(format!("p{i}.py"));
+        let rf = dir.join(format!("p{i}.c"));
+        let bin = dir.join(format!("p{i}.bin"));
+        std::fs::write(&pf, src).unwrap();
+        std::fs::write(&rf, &c.code).unwrap();
+        let b = lonecode_run::run(
+            gcc.to_str().unwrap(),
+            &["-std=gnu11", "-o", bin.to_str().unwrap(), rf.to_str().unwrap(), "-lm"],
+            &crate::runner::cfg(&dir, 180, None),
+        )
+        .expect("gcc");
+        let body = c.code.split("// ---- fine delle dichiarazioni del supporto").nth(1).unwrap_or("").split("// ---- supporto aggiunto da LoneCode (continua)").next().unwrap_or("").to_string();
+        if b.exit_code != Some(0) {
+            failures.push(format!("{name}: non compila:\n{}{}\n--- codice\n{}", b.stdout, b.stderr, numbered(&body)));
+            continue;
+        }
+        let (po, pok) = run(py.to_str().unwrap(), &[pf.to_str().unwrap()], &dir, input);
+        let (ro, rok) = run(bin.to_str().unwrap(), &[], &dir, input);
+        if po != ro || pok != rok {
+            failures.push(format!("{name}:\n--- Python ({pok})\n{po}\n--- C ({rok})\n{ro}\n--- codice\n{}", numbered(&body)));
         }
     }
     let _ = std::fs::remove_dir_all(&dir);
