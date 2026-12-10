@@ -3901,3 +3901,8 @@ sessione scaduta	sesión caducada
 salvato sul PC, verrà inviato appena il server risponde	guardado en el PC, se enviará en cuanto responda el servidor
 azione non valida	acción no válida
 compito non valido	tarea no válida
+^  inizio riga   $  fine riga   \b  confine di parola	^  inicio de línea   $  fin de línea   \b  límite de palabra
+Repository ufficiale delle release	Repositorio oficial de las versiones
+la repository degli aggiornamenti è fissa (	el repositorio de las actualizaciones es fijo (
+) e non si può cambiare	) y no se puede cambiar
+Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	La comprobación usa el repositorio oficial de LoneCode en GitHub: revisa la conexión a internet y vuelve a intentarlo

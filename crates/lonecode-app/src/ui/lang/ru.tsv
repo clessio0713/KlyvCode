@@ -3901,3 +3901,8 @@ sessione scaduta	сеанс истёк
 salvato sul PC, verrà inviato appena il server risponde	сохранено на ПК, будет отправлено, как только сервер ответит
 azione non valida	недопустимое действие
 compito non valido	недопустимое задание
+^  inizio riga   $  fine riga   \b  confine di parola	^  начало строки   $  конец строки   \b  граница слова
+Repository ufficiale delle release	Официальный репозиторий релизов
+la repository degli aggiornamenti è fissa (	репозиторий обновлений фиксирован (
+) e non si può cambiare	) и не может быть изменён
+Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	Проверка использует официальный репозиторий LoneCode на GitHub: проверьте подключение к интернету и повторите

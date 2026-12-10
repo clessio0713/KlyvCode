@@ -3901,3 +3901,8 @@ sessione scaduta	Sitzung abgelaufen
 salvato sul PC, verrà inviato appena il server risponde	auf dem PC gespeichert, wird gesendet, sobald der Server antwortet
 azione non valida	ungültige Aktion
 compito non valido	ungültige Aufgabe
+^  inizio riga   $  fine riga   \b  confine di parola	^  Zeilenanfang   $  Zeilenende   \b  Wortgrenze
+Repository ufficiale delle release	Offizielles Release-Repository
+la repository degli aggiornamenti è fissa (	das Update-Repository ist fest (
+) e non si può cambiare	) und kann nicht geändert werden
+Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	Die Prüfung nutzt das offizielle GitHub-Repository von LoneCode: prüfe die Internetverbindung und versuche es erneut

@@ -12,11 +12,11 @@ async function updateDialog() {
     body.appendChild(el("p", {className: "note", textContent: s.mode === "installatore"
       ? "LoneCode è installato con LoneCode-Setup (o in una cartella protetta come Programmi): l'aggiornamento scarica l'installatore nuovo, ne controlla l'SHA-256 e lo avvia solo quando premi «Installa». Così anche il disinstallatore resta aggiornato."
       : "LoneCode è in una tua cartella: l'aggiornamento sostituisce i programmi accanto all'eseguibile, con copia di sicurezza e ritorno automatico alla versione precedente se qualcosa va storto."}));
-    const repo = txt("proprietario/nome (la repository GitHub delle release)", s.repo);
     const auto = el("input", {type: "checkbox", checked: s.auto});
-    body.appendChild(labelOf("Repository GitHub delle release", repo));
+    // repository ufficiale scritta nel programma: solo da leggere
+    body.appendChild(el("p", {}, [el("b", {textContent: "Repository ufficiale delle release: "}), el("code", {className: "nt", textContent: "github.com/" + s.repo})]));
     body.appendChild(el("label", {}, [auto, document.createTextNode(" Controlla all'avvio (al massimo una volta al giorno; di default spento)")]));
-    body.appendChild(el("button", {className: "btn sm", textContent: "Salva impostazioni", onclick: async () => { const r = await act("update_config", {repo: repo.value.trim(), auto: auto.checked ? "1" : "0"}); if (r) { toast("Impostazioni di aggiornamento salvate."); draw(r); } }}));
+    body.appendChild(el("button", {className: "btn sm", textContent: "Salva impostazioni", onclick: async () => { const r = await act("update_config", {auto: auto.checked ? "1" : "0"}); if (r) { toast("Impostazioni di aggiornamento salvate."); draw(r); } }}));
     body.appendChild(el("div", {className: "grp", textContent: "Stato: " + (UPD_LABEL[s.phase] || s.phase), style: "margin-top:10px"}));
     if (s.message) body.appendChild(el("p", {className: s.phase === "error" || s.phase === "rolledback" ? "note err" : "note", textContent: s.message, style: s.phase === "error" ? "color:var(--err2)" : ""}));
     if (s.phase === "downloading") body.appendChild(el("p", {textContent: "Scaricati " + fmtBytes(s.bytes)}));
@@ -32,7 +32,7 @@ async function updateDialog() {
     }
     const row = el("div", {style: "display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"});
     const busy = ["checking", "downloading", "verifying", "installing"].includes(s.phase);
-    row.appendChild(el("button", {className: "btn" + (s.phase === "uptodate" || s.phase === "idle" || s.phase === "error" ? " primary" : ""), textContent: "Controlla aggiornamenti", disabled: busy || !s.repo, title: s.repo ? "Contatta GitHub (solo questa richiesta)" : "Imposta prima la repository", onclick: async () => { draw(Object.assign(s, {phase: "checking", message: "Controllo in corso…"})); const r = await act("update_check"); if (r) draw(r); }}));
+    row.appendChild(el("button", {className: "btn" + (s.phase === "uptodate" || s.phase === "idle" || s.phase === "error" ? " primary" : ""), textContent: "Controlla aggiornamenti", disabled: busy, title: "Contatta GitHub (solo questa richiesta)", onclick: async () => { draw(Object.assign(s, {phase: "checking", message: "Controllo in corso…"})); const r = await act("update_check"); if (r) draw(r); }}));
     if (s.phase === "available" && s.release && (s.mode === "installatore" ? s.release.setup : s.release.complete)) row.appendChild(el("button", {className: "btn primary", textContent: "Scarica e verifica v." + s.release.version, onclick: async () => { const r = await act("update_download"); if (r) { draw(r); poll(); } }}));
     if (s.phase === "ready") row.appendChild(el("button", {className: "btn primary", textContent: "Installa", onclick: async () => { if (isAnyDirty() && !(await confirmBox("Modifiche non salvate", "Ci sono file con modifiche non salvate. Salvale prima di aggiornare e riavviare.\n\nInstallare comunque?", "Installa"))) return; if (s.mode === "installatore" && !(await confirmBox("Avviare l'installatore?", "Viene avviato LoneCode-Setup.exe v." + s.release.version + " (scaricato da GitHub, SHA-256 verificato). LoneCode si chiude per lasciargli aggiornare i file; i tuoi progetti e le impostazioni restano.", "Avvia l'installatore"))) return;
       const r = await act("update_install"); if (r) draw(r);

@@ -3901,3 +3901,8 @@ sessione scaduta	session expired
 salvato sul PC, verrà inviato appena il server risponde	saved on the PC, it will be sent as soon as the server responds
 azione non valida	invalid action
 compito non valido	invalid assignment
+^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
+Repository ufficiale delle release	Official release repository
+la repository degli aggiornamenti è fissa (	the update repository is fixed (
+) e non si può cambiare	) and cannot be changed
+Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	The check uses LoneCode's official GitHub repository: check the internet connection and try again

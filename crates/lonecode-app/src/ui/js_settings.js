@@ -263,7 +263,7 @@ async function scUpdateCheck(status, btn) {
   status.textContent = "Stato del controllo: " + (UPD_LABEL[s.phase] || s.phase) + (s.message ? " — " + s.message : "");
   if (s.phase === "error") {
     const v = await dialog("Controllo non riuscito", [el("p", {textContent: s.message || "Non riesco a contattare la repository."}),
-      el("p", {className: "note", textContent: "Il controllo usa la repository GitHub configurata. Puoi impostarla in «Repository e opzioni»."})],
+      el("p", {className: "note", textContent: "Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova."})],
       [{label: "Chiudi", value: null}, {label: "Apri le opzioni di aggiornamento…", cls: "primary", value: "open"}], {wide: true});
     if (v === "open") scNear(updateDialog)();
   }

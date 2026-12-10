@@ -3901,3 +3901,8 @@ sessione scaduta	会话已过期
 salvato sul PC, verrà inviato appena il server risponde	已保存在电脑上，服务器响应后立即发送
 azione non valida	操作无效
 compito non valido	作业无效
+^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
+Repository ufficiale delle release	官方发布仓库
+la repository degli aggiornamenti è fissa (	更新仓库是固定的（
+) e non si può cambiare	），无法更改
+Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	检查使用 LoneCode 的官方 GitHub 仓库：请检查网络连接后重试

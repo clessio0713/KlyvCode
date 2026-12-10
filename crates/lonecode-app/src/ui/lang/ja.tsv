@@ -3901,3 +3901,8 @@ sessione scaduta	セッション期限切れ
 salvato sul PC, verrà inviato appena il server risponde	PC に保存しました。サーバーが応答したらすぐに送信します
 azione non valida	無効な操作
 compito non valido	無効な課題
+^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
+Repository ufficiale delle release	公式リリースのリポジトリ
+la repository degli aggiornamenti è fissa (	更新用リポジトリは固定です（
+) e non si può cambiare	）。変更できません
+Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	確認には LoneCode の公式 GitHub リポジトリを使います。インターネット接続を確認して再試行してください

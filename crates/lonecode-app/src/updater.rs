@@ -56,8 +56,13 @@ const OLD_SUFFIX: &str = ".old-update";
 
 // ------------------------------------------------------------ configurazione
 
+/// Repository ufficiale delle release: scritta nel programma, non si può cambiare né
+/// cancellare dalle impostazioni (così LoneCode scarica aggiornamenti solo da qui).
+pub const OFFICIAL_REPO: &str = "clessio0713/LoneCode";
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Config {
+    /// sempre `OFFICIAL_REPO`
     pub repo: String,
     pub auto: bool,
     pub last_check_ms: u128,
@@ -91,11 +96,14 @@ pub fn load_config() -> Config {
 }
 
 fn parse_config(t: &str) -> Config {
-    let mut c = Config::default();
+    let mut c = Config {
+        repo: OFFICIAL_REPO.to_string(),
+        ..Config::default()
+    };
     {
         for l in t.lines() {
+            // una riga «repo=…» di versioni precedenti o scritta a mano viene ignorata
             match l.split_once('=') {
-                Some(("repo", v)) if valid_repo(v.trim()) => c.repo = v.trim().to_string(),
                 Some(("auto", v)) => c.auto = v.trim() == "1",
                 Some(("last", v)) => c.last_check_ms = v.trim().parse().unwrap_or(0),
                 Some(("skip", v)) if version::parse(v.trim()).is_some() => {
@@ -115,8 +123,7 @@ fn save_config(c: &Config) -> Result<(), String> {
 
 fn render_config(c: &Config) -> String {
     format!(
-        "repo={}\nauto={}\nlast={}\nskip={}\n",
-        c.repo,
+        "auto={}\nlast={}\nskip={}\n",
         if c.auto { 1 } else { 0 },
         c.last_check_ms,
         c.skip
@@ -143,8 +150,9 @@ pub fn download_url_ok(url: &str, repo: &str) -> bool {
     let Some(rest) = url.strip_prefix("https://github.com/") else {
         return false;
     };
-    let prefix = format!("{repo}/releases/download/");
-    rest.starts_with(&prefix)
+    // i nomi di GitHub non distinguono maiuscole e minuscole
+    let prefix = format!("{repo}/releases/download/").to_ascii_lowercase();
+    rest.to_ascii_lowercase().starts_with(&prefix)
         && !rest.contains("..")
         && !rest.contains('?')
         && !rest.contains('#')
@@ -864,26 +872,25 @@ fn confirmed(p: &crate::actions::Params) -> Result<(), String> {
 pub fn api(name: &str, p: &crate::actions::Params) -> Option<Result<String, String>> {
     Some(match name {
         "update_info" => Ok(status_json()),
-        "update_config" => {
-            (|| {
-                let mut c = load_config();
-                if let Some(r) = p.get("repo") {
-                    let r = r
-                        .trim()
-                        .trim_start_matches("https://github.com/")
-                        .trim_end_matches('/');
-                    if !r.is_empty() && !valid_repo(r) {
-                        return Err("scrivi la repository come «proprietario/nome», per esempio mario/lonecode".to_string());
-                    }
-                    c.repo = r.to_string();
+        "update_config" => (|| {
+            let mut c = load_config();
+            if let Some(r) = p.get("repo") {
+                let r = r
+                    .trim()
+                    .trim_start_matches("https://github.com/")
+                    .trim_end_matches('/');
+                if !r.eq_ignore_ascii_case(OFFICIAL_REPO) {
+                    return Err(format!(
+                            "la repository degli aggiornamenti è fissa ({OFFICIAL_REPO}) e non si può cambiare"
+                        ));
                 }
-                if let Some(a) = p.get("auto") {
-                    c.auto = a == "1";
-                }
-                save_config(&c)?;
-                Ok(status_json())
-            })()
-        }
+            }
+            if let Some(a) = p.get("auto") {
+                c.auto = a == "1";
+            }
+            save_config(&c)?;
+            Ok(status_json())
+        })(),
         "update_check" => (|| {
             confirmed(p)?;
             let mut c = load_config();
@@ -1534,24 +1541,28 @@ mod tests {
     #[test]
     fn config_roundtrip_default_off_and_no_network_without_confirmation() {
         let c = parse_config("");
-        assert!(
-            !c.auto && c.repo.is_empty(),
-            "controllo automatico spento di default"
-        );
+        assert!(!c.auto, "controllo automatico spento di default");
+        assert_eq!(c.repo, OFFICIAL_REPO, "repository ufficiale già impostata");
         let c = Config {
-            repo: "mario/lonecode".into(),
+            repo: OFFICIAL_REPO.into(),
             auto: true,
             last_check_ms: 42,
             skip: "0.2.0".into(),
         };
         assert_eq!(parse_config(&render_config(&c)), c);
-        assert!(
-            parse_config("repo=../../x\nauto=1").repo.is_empty(),
-            "repo non valida ignorata"
-        );
-        let mut p = crate::actions::Params::new();
-        p.insert("repo".into(), "x y/z".into());
-        assert!(api("update_config", &p).unwrap().is_err());
+        // la repository non si cambia né si cancella: né dal file né dall'interfaccia
+        assert_eq!(parse_config("repo=mario/altro\nauto=1").repo, OFFICIAL_REPO);
+        assert_eq!(parse_config("repo=\nauto=1").repo, OFFICIAL_REPO);
+        assert!(!render_config(&c).contains("repo="));
+        for r in ["x y/z", "mario/altro", ""] {
+            let mut p = crate::actions::Params::new();
+            p.insert("repo".into(), r.into());
+            assert!(api("update_config", &p).unwrap().is_err(), "{r}");
+        }
+        assert!(download_url_ok(
+            "https://github.com/clessio0713/lonecode/releases/download/v.0.2.4/x.zip",
+            OFFICIAL_REPO
+        ));
         for a in [
             "update_check",
             "update_download",

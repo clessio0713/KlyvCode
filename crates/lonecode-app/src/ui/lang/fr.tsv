@@ -3901,3 +3901,8 @@ sessione scaduta	session expirée
 salvato sul PC, verrà inviato appena il server risponde	enregistré sur le PC, il sera envoyé dès que le serveur répondra
 azione non valida	action non valide
 compito non valido	devoir non valide
+^  inizio riga   $  fine riga   \b  confine di parola	^  début de ligne   $  fin de ligne   \b  limite de mot
+Repository ufficiale delle release	Dépôt officiel des versions
+la repository degli aggiornamenti è fissa (	le dépôt des mises à jour est fixe (
+) e non si può cambiare	) et ne peut pas être modifié
+Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	La vérification utilise le dépôt GitHub officiel de LoneCode : vérifiez la connexion internet et réessayez

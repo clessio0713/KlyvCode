@@ -10,8 +10,9 @@ la scarichi, la verifichi e la installi.
    `LoneCode-windows-x64.zip` con la sua impronta `LoneCode-windows-x64.zip.sha256`,
    e l'installatore `LoneCode-Setup.exe` con `LoneCode-Setup.exe.sha256`
    (li prepara tutti `crea-pacchetto-aggiornamento.bat`).
-2. In LoneCode, chi usa il programma scrive una volta la repository
-   (`proprietario/nome`) e preme **Controlla aggiornamenti**.
+2. In LoneCode la repository delle release è già scritta nel programma
+   (`clessio0713/LoneCode`, dalla v.0.2.5): chi usa il programma preme solo
+   **Controlla aggiornamenti**. L'indirizzo non si può cambiare né cancellare.
 3. LoneCode chiede a GitHub solo l'ultima release (nessun dato personale inviato),
    confronta la versione, e se è più recente mostra le note di rilascio.
 4. Con **Scarica e verifica** scarica il pacchetto, calcola l'SHA-256 e lo confronta con
@@ -69,13 +70,17 @@ Nessun controllo avviene se non lo chiedi. Il «controllo all'avvio» è spento 
 6. Lascia **non** spuntato «Set as a pre-release» e premi **Publish release**.
    LoneCode legge solo l'ultima release pubblicata (`releases/latest`).
 
-## 4. Collegare LoneCode alla repository
+## 4. La repository delle release
+
+Dalla v.0.2.5 la repository è fissa e scritta nel programma
+(`OFFICIAL_REPO` in `crates/lonecode-app/src/updater.rs`: `clessio0713/LoneCode`).
+In **Aggiornamenti…** si vede solo in lettura; non si può modificare né cancellare
+(una riga `repo=` nel file `update.cfg` viene ignorata). Per pubblicare da un'altra
+repository bisogna cambiare quella costante e compilare di nuovo LoneCode.
 
 1. Apri LoneCode → scheda **CodeFlow** → **Aggiornamenti…**
-2. In «Repository GitHub delle release» scrivi `TUO-NOME/lonecode`
-   (va bene anche incollare `https://github.com/TUO-NOME/lonecode`) e premi
+2. Se vuoi, spunta «Controlla all'avvio» (al massimo una volta al giorno) e premi
    **Salva impostazioni**.
-3. Se vuoi, spunta «Controlla all'avvio» (al massimo una volta al giorno).
 
 ## 5. Provare l'aggiornamento
 
