@@ -201,9 +201,18 @@ def costruisci(tk, ttk, scrolledtext, logica):
     corpo.bind("<Configure>", lambda e: tela.configure(scrollregion=tela.bbox("all")))
     fin = tela.create_window((0, 0), window=corpo, anchor="nw")
     tela.bind("<Configure>", lambda e: tela.itemconfigure(fin, width=e.width))
-    tela.configure(yscrollcommand=barra.set)
+    tela.configure(yscrollcommand=barra.set, yscrollincrement=24)
     tela.pack(side="left", fill="both", expand=True)
     barra.pack(side="right", fill="y")
+
+    # rotella del mouse (Windows e macOS: <MouseWheel>; Linux: pulsanti 4 e 5)
+    def rotella(e):
+        if tela.yview() != (0.0, 1.0):
+            tela.yview_scroll(-1 if e.delta > 0 else 1, "units")
+
+    r.bind_all("<MouseWheel>", rotella)
+    r.bind_all("<Button-4>", lambda e: tela.yview_scroll(-1, "units"))
+    r.bind_all("<Button-5>", lambda e: tela.yview_scroll(1, "units"))
     ttk.Label(corpo, text=TITOLO, font=("TkDefaultFont", 14, "bold")).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 8))
     colonne = 2 if DUE_COLONNE else 1
     for c in range(colonne):
