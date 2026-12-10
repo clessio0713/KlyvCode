@@ -3646,3 +3646,258 @@ non riesco ad aprire il browser	I cannot open the browser
 ^Progetto: 	Project: 
 ^Per i file «	For «
 Il CSS è un foglio di stile, non un programma, e nessuna pagina HTML della cartella lo usa. Per collegarlo aggiungi nella pagina, dentro <head>:	CSS is a style sheet, not a program, and no HTML page in the folder uses it. To link it, add inside <head> of the page:
+^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
+Classe	Class
+Education: classe, compiti e consegne	Education: class, assignments and submissions
+Education: area docente	Education: teacher area
+classi	classes
+Salvato sul PC: verrà inviato appena il server risponde	Saved on the PC: it will be sent as soon as the server responds
+Education senza rete: dati dell'ultima connessione	Education offline: data from the last connection
+docente amministratore	administrator teacher
+docente	teacher
+studente	student
+es. 192.168.1.20 oppure server-scuola	e.g. 192.168.1.20 or school-server
+nome utente	username
+Scrivi l'indirizzo del server della scuola	Enter the address of the school server
+Scrivi nome utente e password	Enter username and password
+Collegamento al server della scuola	Connection to the school server
+Indirizzo del server	Server address
+Porta	Port
+Nome utente	Username
+Password	Password
+Accedi	Log in
+Prova il collegamento	Test the connection
+Server raggiungibile	Server reachable
+nessun docente registrato: il primo che si registra sarà amministratore)	no teacher registered: the first one to register will be administrator)
+Registrati come docente	Register as a teacher
+Password dimenticata (docenti)	Forgotten password (teachers)
+Indirizzo, porta e credenziali li dà la scuola (sul computer della scuola il server si avvia con «lonecode edu-server»). Studenti: la prima password la dà il docente, che può anche reimpostarla. La password non viene salvata sul PC: resta solo la sessione, protetta	Address, port and credentials are given by the school (on the school computer the server is started with «lonecode edu-server»). Students: the first password is given by the teacher, who can also reset it. The password is not saved on the PC: only the protected session remains
+almeno 8 caratteri	at least 8 characters
+ripeti la password	repeat the password
+Registrazione docente	Teacher registration
+Il primo docente che si registra su un server diventa amministratore. Gli altri docenti restano in attesa finché l'amministratore non li autorizza	The first teacher to register on a server becomes administrator. The other teachers remain pending until the administrator authorizes them
+Nome visualizzato	Display name
+Ripeti la password	Repeat the password
+Le due password non coincidono	The two passwords do not match
+Account creato	Account created
+Sei il primo docente di questo server: sei l'amministratore (autorizzi gli altri docenti)	You are the first teacher on this server: you are the administrator (you authorize the other teachers)
+Account creato: l'amministratore deve autorizzarlo prima che tu possa accedere	Account created: the administrator must authorize it before you can log in
+Codice di recupero (mostrato solo ora)	Recovery code (shown only now)
+Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. LoneCode non lo salva in chiaro e non può mostrarlo di nuovo	Write it down and keep it in a safe place: it is needed to reset the password if you forget it. LoneCode does not save it in plain text and cannot show it again
+L'ho scritto	I wrote it down
+nuova password	new password
+Recupero dell'accesso (docenti)	Access recovery (teachers)
+Codice di recupero	Recovery code
+Nuova password	New password
+Senza codice: chiedi all'amministratore di reimpostare la password (studenti: chiedi al docente)	Without a code: ask the administrator to reset the password (students: ask the teacher)
+Reimposta	Reset
+Password reimpostata	Password reset
+Ora puoi accedere con la nuova password. Il vecchio codice di recupero non vale più; quello nuovo è	Now you can log in with the new password. The old recovery code is no longer valid; the new one is
+password attuale	current password
+ripeti la nuova password	repeat the new password
+Scegli la tua password	Choose your password
+Cambia password	Change password
+Stai usando una password temporanea data dal docente: scegline una tua (almeno 8 caratteri, con lettere e un numero o un simbolo)	You are using a temporary password given by the teacher: choose your own (at least 8 characters, with letters and a number or a symbol)
+Password temporanea	Temporary password
+Password attuale	Current password
+Password cambiata	Password changed
+esercizio	exercise
+in LoneCode	in LoneCode
+dopo l'interruzione della rete	after the network interruption
+Caricamento	Loading
+In attesa di invio	Waiting to be sent
+partono da sole quando il server risponde)	they leave by themselves when the server responds)
+Non accettate dal server	Not accepted by the server
+correzione	correction
+Ho letto: togli l'avviso	I have read it: remove the notice
+Server	Server
+senza rete	offline
+Apri l'area docente	Open the teacher area
+Il docente vede soltanto: che sei collegato a LoneCode	The teacher only sees: that you are connected to LoneCode
+le tue consegne e i messaggi. Non vede lo schermo, altri programmi o i tuoi file	your submissions and messages. They do not see the screen, other programs or your files
+Non sei ancora in una classe: chiedi al docente di aggiungerti	You are not in a class yet: ask the teacher to add you
+Compiti	Assignments
+Nessun compito assegnato	No assignments
+scaduto)	overdue)
+da fare	to do
+voto	grade
+Correzione di	Correction by
+Comunicazioni	Messages
+Scrivi al docente	Write to the teacher
+Messaggio al docente	Message to the teacher
+Lo leggono i docenti della classe	Read by the teachers of the class
+Messaggio inviato	Message sent
+Questo compito non si può aprire (raccolta non valida)	This assignment cannot be opened (invalid collection)
+Consegnare senza verifica	Submit without checking
+Non hai ancora verificato questo esercizio: il docente vedrà la consegna con 0 casi superati. Puoi prima premere «Verifica	You have not checked this exercise yet: the teacher will see the submission with 0 cases passed. You can first press «Check
+Consegna comunque	Submit anyway
+Il docente riceve il codice di	The teacher receives the code of
+e l'esito dell'ultima verifica	and the result of the last check
+Puoi consegnare di nuovo: conta l'ultima consegna	You can submit again: the last submission counts
+Consegnato	Submitted
+Classi e studenti	Classes and students
+Consegne e correzioni	Submissions and corrections
+registro	register
+Registro	Register
+docenti	teachers
+Docenti	Teachers
+Collegamento e account	Connection and account
+Area docente	Teacher area
+Nessuna classe: creala nella scheda «Classi e studenti	No class: create it in the «Classes and students» tab
+password temporanea (da cambiare al primo accesso)	temporary password (to change at first login)
+Comunicala di persona. Non viene salvata in chiaro: se si perde, reimpostala di nuovo	Tell it in person. It is not saved in plain text: if it gets lost, reset it again
+Nuova classe	New class
+Es. 3A Informatica	E.g. 3A Computer science
+Rinomina classe	Rename class
+Riattiva	Reactivate
+Archivia	Archive
+Aggiungi un docente	Add a teacher
+Docente della classe	Teacher of the class
+Nome utente del docente	Teacher's username
+Docente aggiunto	Teacher added
+Nuovo studente	New student
+Nome e cognome	First and last name
+Nuovo studente in	New student in
+Studente creato	Student created
+Aggiungi studente esistente	Add existing student
+Studente esistente	Existing student
+Ultimo segnale	Last signal
+Reimpostare la password di	Reset the password of
+Riceverà una password temporanea da cambiare al primo accesso; le sue sessioni aperte si chiudono	They will receive a temporary password to change at first login; their open sessions are closed
+Togli dalla classe	Remove from the class
+Togliere	Remove
+L'account e le consegne restano (nel registro); lo studente non vede più la classe	The account and submissions remain (in the register); the student no longer sees the class
+Assegna una raccolta del Laboratorio	Assign a Lab collection
+oppure il percorso completo di un file .lclab.json	or the full path of a .lclab.json file
+titolo (facoltativo)	title (optional)
+Nuovo compito per	New assignment for
+Raccolta nella cartella di lavoro	Collection in the working folder
+Nessuna raccolta nella cartella di lavoro: scrivi il percorso, oppure creala con «Laboratorio: nuova raccolta	No collection in the working folder: write the path, or create it with «Lab: new collection
+Percorso	Path
+Scadenza (facoltativa)	Due date (optional)
+Assegna	Assign
+Compito assegnato	Assignment given
+Compito	Assignment
+Esercizi	Exercises
+Gli studenti non lo vedranno più. Le consegne già fatte restano nel registro	Students will no longer see it. Submissions already made remain in the register
+Nessun compito	No assignment
+in ritardo)	late)
+Apri e correggi	Open and correct
+Voto	Grade
+Esporta registro (CSV)	Export register (CSV)
+Registro esportato	Register exported
+Attività della classe	Class activity
+Studenti	Students
+media dei voti della classe	class grade average
+Studenti che hanno consegnato	Students who submitted
+Solo l'attività didattica dentro LoneCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	Only the learning activity inside LoneCode, which the student sees in their panel: connection, open exercise, submissions. Updated every 20 seconds
+Ultima consegna	Last submission
+Tutta la classe	The whole class
+Avviso o messaggio	Notice or message
+tutta la classe	the whole class
+Il primo docente registrato è l'amministratore: autorizza gli altri docenti, può disattivarli e reimpostare le password	The first teacher registered is the administrator: authorizes the other teachers, can disable them and reset passwords
+attivo	active
+in attesa	pending
+Autorizza	Authorize
+Disattiva	Disable
+Togli amministratore	Remove administrator
+Rendi amministratore	Make administrator
+Collegato a	Connected to
+Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di LoneCode non li toccano	The school server is started on the school computer with «lonecode edu-server» (options --port and --dir). The data stay in that folder, with one backup a day; LoneCode updates do not touch them
+Nuovo codice di recupero	New recovery code
+Il codice precedente non vale più. Conservalo in un posto sicuro	The previous code is no longer valid. Keep it in a safe place
+voto (vuoto = senza voto)	grade (empty = no grade)
+Commento per lo studente	Comment for the student
+casi superati alla consegna	cases passed at submission
+Commento	Comment
+Copia il codice in un file	Copy the code into a file
+Salva correzione	Save correction
+Codice dello studente aperto: puoi eseguirlo con Esegui (gira con i tuoi permessi)	Student's code opened: you can run it with Run (it runs with your permissions)
+Correzione salvata	Correction saved
+Consegna al docente	Submit to the teacher
+Compito di Education	Education assignment
+generatore casuale di Windows non disponibile	Windows random generator not available
+generatore casuale non disponibile	random generator not available
+dati di Education di una versione più nuova o sconosciuta (schema	Education data from a newer or unknown version (schema
+dati aggiornati dallo schema	data updated from schema
+allo schema	to schema
+copia di sicurezza salvata)	backup saved)
+il file dei dati era danneggiato	the data file was damaged
+): ripristinata la copia	): backup restored
+il file dei dati di Education è danneggiato	the Education data file is damaged
+) e non c'è una copia valida; il file è stato messo da parte in	) and there is no valid backup; the file was set aside in
+manca il campo	field missing
+nome utente: da 3 a 40 caratteri tra lettere, numeri, punto, trattino e trattino basso	username: 3 to 40 characters among letters, numbers, dot, hyphen and underscore
+la password deve avere almeno 8 caratteri	the password must have at least 8 characters
+password troppo lunga	password too long
+la password deve contenere lettere e almeno un numero o un simbolo	the password must contain letters and at least a number or a symbol
+troppo lungo (al massimo	too long (at most
+caratteri)	characters)
+sessione scaduta o non valida: accedi di nuovo	session expired or invalid: log in again
+account inesistente	account does not exist
+account in attesa di autorizzazione da parte dell'amministratore	account waiting for authorization by the administrator
+classe inesistente	class does not exist
+non sei un docente di questa classe	you are not a teacher of this class
+non fai parte di questa classe	you are not part of this class
+operazione riservata ai docenti	operation reserved for teachers
+operazione riservata all'amministratore	operation reserved for the administrator
+il nome utente	the username
+registrazione docente	teacher registration
+primo docente: amministratore	first teacher: administrator
+in attesa di autorizzazione	waiting for authorization
+nome utente o password errati	wrong username or password
+troppi tentativi sbagliati: riprova tra	too many wrong attempts: try again in
+account in attesa: l'amministratore deve autorizzarlo	account pending: the administrator must authorize it
+nome utente o codice di recupero errati	wrong username or recovery code
+troppi tentativi sbagliati: riprova tra un minuto	too many wrong attempts: try again in a minute
+recupero accesso	access recovery
+password reimpostata con il codice di recupero	password reset with the recovery code
+la password attuale non è corretta	the current password is not correct
+la nuova password deve essere diversa	the new password must be different
+cambio password	password change
+non puoi cambiare lo stato del tuo account	you cannot change the status of your own account
+questo account non è in attesa	this account is not pending
+non puoi cambiare il tuo ruolo	you cannot change your own role
+solo i docenti possono diventare amministratori	only teachers can become administrators
+non puoi reimpostare la password di questo account	you cannot reset the password of this account
+nome della classe	class name
+classe creata	class created
+nessun docente attivo con questo nome utente	no active teacher with this username
+studente aggiunto	student added
+nessuno studente con questo nome utente	no student with this username
+studente tolto dalla classe	student removed from the class
+raccolta troppo grande (al massimo 2 MB)	collection too large (at most 2 MB)
+compito assegnato	assignment given
+compito inesistente	assignment does not exist
+ci sono già consegne per questo compito: conferma per eliminarlo comunque (le consegne restano nel registro)	there are already submissions for this assignment: confirm to delete it anyway (the submissions remain in the register)
+compito eliminato	assignment deleted
+solo gli studenti consegnano	only students submit
+codice troppo lungo (al massimo 200 KB)	code too long (at most 200 KB)
+consegna inesistente	submission does not exist
+il compito di questa consegna è stato eliminato	the assignment of this submission was deleted
+voto non valido	invalid grade
+commento troppo lungo	comment too long
+senza voto	no grade
+lo studente non è in questa classe	the student is not in this class
+puoi scrivere solo ai docenti della classe	you can only write to the teachers of the class
+azione sconosciuta	unknown action
+intestazioni troppo grandi	headers too large
+connessione chiusa	connection closed
+richiesta troppo grande	request too large
+richiesta incompleta	incomplete request
+richiesta da una pagina web rifiutata: il server di Education risponde solo a LoneCode	request from a web page refused: the Education server only answers LoneCode
+percorso sconosciuto	unknown path
+dati non salvati	data not saved
+): forse il server è già avviato o un altro programma la usa	): maybe the server is already started or another program uses it
+non raggiungibile	not reachable
+risposta non valida	invalid response
+risposta non valida dal server (è davvero un server LoneCode Education?)	invalid response from the server (is it really a LoneCode Education server?)
+protezione del token (DPAPI) non riuscita	token protection (DPAPI) failed
+token non leggibile (creato da un altro account di Windows?)	token not readable (created by another Windows account?)
+risposta senza token	response without token
+nessun server di Education: collegati prima a un server	no Education server: connect to a server first
+accedi prima a Education	log in to Education first
+sessione scaduta	session expired
+salvato sul PC, verrà inviato appena il server risponde	saved on the PC, it will be sent as soon as the server responds
+azione non valida	invalid action
+compito non valido	invalid assignment

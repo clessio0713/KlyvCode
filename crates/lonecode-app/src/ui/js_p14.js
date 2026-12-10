@@ -1,7 +1,7 @@
 /* ===================== Punto 14: Laboratorio didattico =====================
    Raccolte di esercizi (*.lclab.json) con verifica automatica vera (lab.rs), progressi
    salvati nel progetto (.lonecode/lab.json), risultati esportabili in CSV, editor per il docente. */
-const LAB = {path: "", c: null, sel: 0, prog: {}, hintN: {}, okRun: false};
+const LAB = {path: "", c: null, sel: 0, prog: {}, hintN: {}, okRun: false, edu: null};
 const labDir = () => dirOf(LAB.path);
 const labKey = () => baseName(LAB.path);
 const labStudent = () => (SET().labStudent || "").trim();
@@ -9,6 +9,7 @@ const labStudent = () => (SET().labStudent || "").trim();
 async function labOpen(path) {
   try {
     const c = await callJ("lab_load", {path, teacher: "1"});
+    LAB.edu = null;
     LAB.path = path; LAB.c = c; LAB.sel = 0; LAB.hintN = {}; LAB.okRun = false;
     try { const p = await callJ("proj_get", {dir: dirOf(path), name: "lab"}); LAB.prog = p && typeof p === "object" ? p : {}; } catch (e) { LAB.prog = {}; }
     showRight(true, "lab");
@@ -138,10 +139,11 @@ function rLab(b) {
       el("button", {className: "btn sm", textContent: "Apri / inizia", onclick: () => labStart(LAB.sel)}),
       el("button", {className: "btn sm primary", textContent: "Verifica", onclick: () => labVerify(LAB.sel)}),
       el("button", {className: "btn sm", textContent: "Suggerimento (" + (LAB.hintN[LAB.sel] || 0) + "/" + e.hints.length + ")", disabled: !e.hints.length, onclick: () => labHint(LAB.sel)})]));
+    if (LAB.edu) b.appendChild(el("div", {className: "btns"}, [el("button", {className: "btn sm primary", textContent: "Consegna al docente", onclick: () => eduSubmit(LAB.sel)}), el("span", {className: "note", textContent: "Compito di Education: «" + LAB.edu.title + "»"})]));
   }
   b.appendChild(el("div", {className: "row", style: "flex-wrap:wrap;gap:4px;margin-top:8px"}, [
     el("button", {className: "btn sm", textContent: "Esporta risultati (CSV)", onclick: labExport}),
-    el("button", {className: "btn sm", textContent: "Modifica (docente)…", onclick: () => labEditor(LAB.path)}),
+    LAB.edu ? el("span") : el("button", {className: "btn sm", textContent: "Modifica (docente)…", onclick: () => labEditor(LAB.path)}),
     el("button", {className: "btn sm", textContent: "Chiudi raccolta", onclick: () => { LAB.c = null; LAB.path = ""; renderRight(); }})]));
 }
 

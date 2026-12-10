@@ -1,16 +1,16 @@
 
 /* ===================== LoneCode: pannello laterale destro, comandi, impostazioni, avvio ===================== */
-const RT = [["func", "Funzioni"], ["hist", "Cronologia"], ["prob", "Problemi"], ["test", "Test"], ["task", "Attività"], ["dbg", "Debug"], ["prev", "Anteprima"], ["lab", "Laboratorio"], ["flow", "Flusso"], ["ext", "Estensioni"]];
+const RT = [["func", "Funzioni"], ["hist", "Cronologia"], ["prob", "Problemi"], ["test", "Test"], ["task", "Attività"], ["dbg", "Debug"], ["prev", "Anteprima"], ["lab", "Laboratorio"], ["edu", "Classe"], ["flow", "Flusso"], ["ext", "Estensioni"]];
 let rtab = "func", rtimer = 0;
 function showRight(on, tab) { if (tab) rtab = tab; $("rside").hidden = !on; if (on) renderRight(); }
 function renderRight() {
   if ($("rside").hidden) return;
-  $("rside").classList.toggle("wide", rtab === "prev" || rtab === "lab" || rtab === "flow");
+  $("rside").classList.toggle("wide", rtab === "prev" || rtab === "lab" || rtab === "flow" || rtab === "edu");
   const bar = $("rtabs"); bar.textContent = "";
   if (typeof rightVisible === "function" && !rightVisible(rtab)) rtab = "func";
   RT.filter(([id]) => typeof rightVisible !== "function" || rightVisible(id)).forEach(([id, l]) => bar.appendChild(el("div", {className: "rt" + (id === rtab ? " on" : ""), textContent: l, onclick: () => { rtab = id; renderRight(); }})));
   const b = $("rbody"); b.textContent = "";
-  ({func: rFunc, hist: rHist, task: rTask, dbg: rDbg2, ext: rExt, prob: rProb, test: rTest, prev: rPrev, lab: rLab, flow: rFlow}[rtab])(b);
+  ({func: rFunc, hist: rHist, task: rTask, dbg: rDbg2, ext: rExt, prob: rProb, test: rTest, prev: rPrev, lab: rLab, edu: rEdu, flow: rFlow}[rtab])(b);
 }
 /* Elenco funzioni/struttura del file (analisi a espressioni regolari: è un'approssimazione, non un vero parser) */
 const FN_RE = {
@@ -181,6 +181,7 @@ const CMDS = [
   ["undo", "Modifica: annulla", "", () => { const a = edTa(); if (a) { a.focus(); document.execCommand("undo"); } }], ["redo", "Modifica: ripeti", "", () => { const a = edTa(); if (a) { a.focus(); document.execCommand("redo"); } }],
   ["mode", "Modalità di utilizzo (Developer / Education / Beginner)…", "", modeDialog], ["guide", "Aiuto: Primi passi (guida per chi inizia)", "", guideDialog], ["examples", "Aiuto: esempi commentati…", "", examplesDialog],
   ["lab", "Laboratorio: esercizi con verifica automatica", "", () => showRight(true, "lab")], ["labopen", "Laboratorio: apri raccolta di esercizi…", "", labPick], ["labnew", "Laboratorio: nuova raccolta (docente)…", "", () => labEditor(null)],
+  ["edu", "Education: classe, compiti e consegne", "", () => showRight(true, "edu")], ["edudash", "Education: area docente", "", async () => { await eduRefresh(); if (eduTeacher()) eduDashboard(); else showRight(true, "edu"); }],
   ["tools", "Strumenti per sviluppatori…", "", () => toolsDialog()], ["calc", "Strumenti: calcolatrice", "", () => toolsDialog("Calcolatrice")], ["units", "Strumenti: convertitore di unità", "", () => toolsDialog("Unità")],
   ["jsontool", "Strumenti: JSON (controlla, formatta, CSV)", "", () => toolsDialog("JSON")], ["xmltool", "Strumenti: XML (controlla, formatta)", "", () => toolsDialog("XML")], ["sqltool", "Strumenti: SQL (formatta)", "", () => toolsDialog("SQL")],
   ["enctool", "Strumenti: Base64, URL, HTML, hash, UUID, maiuscole/minuscole", "", () => toolsDialog("Testo e codifiche")], ["gentool", "Strumenti: generatore di classi/strutture", "", () => toolsDialog("Generatore di codice")], ["quickref", "Aiuto: riferimenti rapidi (Python, JS, C, Rust, Git, SQL, regex)", "", () => toolsDialog("Riferimenti rapidi")],

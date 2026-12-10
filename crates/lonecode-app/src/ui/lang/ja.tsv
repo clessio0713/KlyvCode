@@ -3646,3 +3646,258 @@ non riesco ad aprire il browser	ブラウザーを開けません
 ^Progetto: 	プロジェクト: 
 ^Per i file «	「
 Il CSS è un foglio di stile, non un programma, e nessuna pagina HTML della cartella lo usa. Per collegarlo aggiungi nella pagina, dentro <head>:	CSS はスタイルシートでプログラムではなく、フォルダー内のどの HTML ページも使っていません。リンクするにはページの <head> 内に次を追加してください:
+^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
+Classe	クラス
+Education: classe, compiti e consegne	Education: クラス・課題・提出
+Education: area docente	Education: 教師エリア
+classi	クラス
+Salvato sul PC: verrà inviato appena il server risponde	PC に保存しました。サーバーが応答したらすぐに送信します
+Education senza rete: dati dell'ultima connessione	Education オフライン: 最後の接続時のデータ
+docente amministratore	管理者の教師
+docente	教師
+studente	生徒
+es. 192.168.1.20 oppure server-scuola	例: 192.168.1.20 または school-server
+nome utente	ユーザー名
+Scrivi l'indirizzo del server della scuola	学校のサーバーのアドレスを入力してください
+Scrivi nome utente e password	ユーザー名とパスワードを入力してください
+Collegamento al server della scuola	学校のサーバーへの接続
+Indirizzo del server	サーバーのアドレス
+Porta	ポート
+Nome utente	ユーザー名
+Password	パスワード
+Accedi	ログイン
+Prova il collegamento	接続を確認
+Server raggiungibile	サーバーに接続できます
+nessun docente registrato: il primo che si registra sarà amministratore)	教師が未登録です。最初に登録した人が管理者になります）
+Registrati come docente	教師として登録
+Password dimenticata (docenti)	パスワードを忘れた場合（教師）
+Indirizzo, porta e credenziali li dà la scuola (sul computer della scuola il server si avvia con «lonecode edu-server»). Studenti: la prima password la dà il docente, che può anche reimpostarla. La password non viene salvata sul PC: resta solo la sessione, protetta	アドレス、ポート、認証情報は学校から提供されます（学校のコンピューターで「lonecode edu-server」でサーバーを起動）。生徒: 最初のパスワードは教師が渡し、再設定もできます。パスワードは PC に保存されず、保護されたセッションだけが残ります
+almeno 8 caratteri	8 文字以上
+ripeti la password	パスワードをもう一度
+Registrazione docente	教師の登録
+Il primo docente che si registra su un server diventa amministratore. Gli altri docenti restano in attesa finché l'amministratore non li autorizza	サーバーに最初に登録した教師が管理者になります。他の教師は管理者が承認するまで待機します
+Nome visualizzato	表示名
+Ripeti la password	パスワードをもう一度
+Le due password non coincidono	2 つのパスワードが一致しません
+Account creato	アカウントを作成しました
+Sei il primo docente di questo server: sei l'amministratore (autorizzi gli altri docenti)	このサーバー最初の教師です。あなたが管理者です（他の教師を承認します）
+Account creato: l'amministratore deve autorizzarlo prima che tu possa accedere	アカウントを作成しました。ログインには管理者の承認が必要です
+Codice di recupero (mostrato solo ora)	回復コード（今回だけ表示）
+Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. LoneCode non lo salva in chiaro e non può mostrarlo di nuovo	書き留めて安全な場所に保管してください。パスワードを忘れたときの再設定に使います。LoneCode は平文で保存せず、再表示もできません
+L'ho scritto	書き留めました
+nuova password	新しいパスワード
+Recupero dell'accesso (docenti)	アクセスの回復（教師）
+Codice di recupero	回復コード
+Nuova password	新しいパスワード
+Senza codice: chiedi all'amministratore di reimpostare la password (studenti: chiedi al docente)	コードがない場合: 管理者にパスワードの再設定を依頼してください（生徒は教師へ）
+Reimposta	再設定
+Password reimpostata	パスワードを再設定しました
+Ora puoi accedere con la nuova password. Il vecchio codice di recupero non vale più; quello nuovo è	新しいパスワードでログインできます。古い回復コードは無効になりました。新しいコード:
+password attuale	現在のパスワード
+ripeti la nuova password	新しいパスワードをもう一度
+Scegli la tua password	パスワードを決めてください
+Cambia password	パスワードを変更
+Stai usando una password temporanea data dal docente: scegline una tua (almeno 8 caratteri, con lettere e un numero o un simbolo)	教師から渡された仮パスワードを使っています。自分のパスワードを決めてください（8 文字以上、英字と数字または記号を含む）
+Password temporanea	仮パスワード
+Password attuale	現在のパスワード
+Password cambiata	パスワードを変更しました
+esercizio	演習
+in LoneCode	LoneCode で作業中
+dopo l'interruzione della rete	ネットワーク中断の後
+Caricamento	読み込み中
+In attesa di invio	送信待ち
+partono da sole quando il server risponde)	サーバーが応答すると自動で送信されます）
+Non accettate dal server	サーバーが受け付けなかったもの
+correzione	添削
+Ho letto: togli l'avviso	読みました: 通知を消す
+Server	サーバー
+senza rete	オフライン
+Apri l'area docente	教師エリアを開く
+Il docente vede soltanto: che sei collegato a LoneCode	教師に見えるのは次だけです: LoneCode に接続していること
+le tue consegne e i messaggi. Non vede lo schermo, altri programmi o i tuoi file	あなたの提出物とメッセージ。画面、他のプログラム、あなたのファイルは見えません
+Non sei ancora in una classe: chiedi al docente di aggiungerti	まだクラスに入っていません。教師に追加を頼んでください
+Compiti	課題
+Nessun compito assegnato	課題はありません
+scaduto)	期限切れ）
+da fare	未着手
+voto	評価
+Correzione di	添削:
+Comunicazioni	連絡
+Scrivi al docente	教師に書く
+Messaggio al docente	教師へのメッセージ
+Lo leggono i docenti della classe	クラスの教師が読みます:
+Messaggio inviato	メッセージを送信しました
+Questo compito non si può aprire (raccolta non valida)	この課題は開けません（無効なコレクション）
+Consegnare senza verifica	確認せずに提出しますか
+Non hai ancora verificato questo esercizio: il docente vedrà la consegna con 0 casi superati. Puoi prima premere «Verifica	この演習はまだ確認していません。教師には合格 0 件の提出として表示されます。先に「確認
+Consegna comunque	それでも提出
+Il docente riceve il codice di	教師が受け取るコード:
+e l'esito dell'ultima verifica	と最後の確認結果
+Puoi consegnare di nuovo: conta l'ultima consegna	再提出できます。最後の提出が有効です
+Consegnato	提出しました
+Classi e studenti	クラスと生徒
+Consegne e correzioni	提出と添削
+registro	成績簿
+Registro	成績簿
+docenti	教師
+Docenti	教師
+Collegamento e account	接続とアカウント
+Area docente	教師エリア
+Nessuna classe: creala nella scheda «Classi e studenti	クラスがありません。「クラスと生徒」タブで作成してください
+password temporanea (da cambiare al primo accesso)	仮パスワード（初回ログイン時に変更）
+Comunicala di persona. Non viene salvata in chiaro: se si perde, reimpostala di nuovo	直接伝えてください。平文では保存されません。紛失した場合は再設定してください
+Nuova classe	新しいクラス
+Es. 3A Informatica	例: 3A 情報
+Rinomina classe	クラス名を変更
+Riattiva	再開
+Archivia	アーカイブ
+Aggiungi un docente	教師を追加
+Docente della classe	クラスの教師
+Nome utente del docente	教師のユーザー名
+Docente aggiunto	教師を追加しました
+Nuovo studente	新しい生徒
+Nome e cognome	氏名
+Nuovo studente in	新しい生徒:
+Studente creato	生徒を作成しました
+Aggiungi studente esistente	既存の生徒を追加
+Studente esistente	既存の生徒
+Ultimo segnale	最終接続
+Reimpostare la password di	次のパスワードを再設定:
+Riceverà una password temporanea da cambiare al primo accesso; le sue sessioni aperte si chiudono	初回ログイン時に変更する仮パスワードが発行され、開いているセッションは閉じられます
+Togli dalla classe	クラスから外す
+Togliere	外す:
+L'account e le consegne restano (nel registro); lo studente non vede più la classe	アカウントと提出物は残ります（成績簿）。生徒にはクラスが見えなくなります
+Assegna una raccolta del Laboratorio	ラボのコレクションを割り当て
+oppure il percorso completo di un file .lclab.json	または .lclab.json ファイルのフルパス
+titolo (facoltativo)	タイトル（任意）
+Nuovo compito per	新しい課題:
+Raccolta nella cartella di lavoro	作業フォルダー内のコレクション
+Nessuna raccolta nella cartella di lavoro: scrivi il percorso, oppure creala con «Laboratorio: nuova raccolta	作業フォルダーにコレクションがありません。パスを書くか「ラボ: 新しいコレクション」で作成してください
+Percorso	パス
+Scadenza (facoltativa)	期限（任意）
+Assegna	割り当て
+Compito assegnato	課題を割り当てました
+Compito	課題
+Esercizi	演習
+Gli studenti non lo vedranno più. Le consegne già fatte restano nel registro	生徒には表示されなくなります。提出済みのものは成績簿に残ります
+Nessun compito	課題なし
+in ritardo)	遅れ）
+Apri e correggi	開いて添削
+Voto	評価
+Esporta registro (CSV)	成績簿をエクスポート (CSV)
+Registro esportato	成績簿をエクスポートしました
+Attività della classe	クラスの活動
+Studenti	生徒
+media dei voti della classe	クラスの平均評価
+Studenti che hanno consegnato	提出した生徒
+Solo l'attività didattica dentro LoneCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	LoneCode 内の学習活動のみ（生徒も自分のパネルで確認できます）: 接続、開いている演習、提出。20 秒ごとに更新
+Ultima consegna	最後の提出
+Tutta la classe	クラス全体
+Avviso o messaggio	お知らせまたはメッセージ
+tutta la classe	クラス全体
+Il primo docente registrato è l'amministratore: autorizza gli altri docenti, può disattivarli e reimpostare le password	最初に登録した教師が管理者です。他の教師の承認、無効化、パスワードの再設定ができます
+attivo	有効
+in attesa	承認待ち
+Autorizza	承認
+Disattiva	無効化
+Togli amministratore	管理者を外す
+Rendi amministratore	管理者にする
+Collegato a	接続先
+Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di LoneCode non li toccano	学校のサーバーは学校のコンピューターで「lonecode edu-server」で起動します（オプション --port と --dir）。データはそのフォルダーに保存され、毎日バックアップされます。LoneCode の更新では変更されません
+Nuovo codice di recupero	新しい回復コード
+Il codice precedente non vale più. Conservalo in un posto sicuro	以前のコードは無効です。安全な場所に保管してください
+voto (vuoto = senza voto)	評価（空欄 = 評価なし）
+Commento per lo studente	生徒へのコメント
+casi superati alla consegna	提出時の合格ケース
+Commento	コメント
+Copia il codice in un file	コードをファイルにコピー
+Salva correzione	添削を保存
+Codice dello studente aperto: puoi eseguirlo con Esegui (gira con i tuoi permessi)	生徒のコードを開きました。「実行」で実行できます（あなたの権限で動きます）
+Correzione salvata	添削を保存しました
+Consegna al docente	教師に提出
+Compito di Education	Education の課題
+generatore casuale di Windows non disponibile	Windows の乱数生成器を利用できません
+generatore casuale non disponibile	乱数生成器を利用できません
+dati di Education di una versione più nuova o sconosciuta (schema	新しいまたは不明なバージョンの Education データ（スキーマ
+dati aggiornati dallo schema	データをスキーマから更新:
+allo schema	→ スキーマ
+copia di sicurezza salvata)	バックアップを保存）
+il file dei dati era danneggiato	データファイルが破損していました
+): ripristinata la copia	）: バックアップを復元しました
+il file dei dati di Education è danneggiato	Education のデータファイルが破損しています
+) e non c'è una copia valida; il file è stato messo da parte in	）。有効なバックアップがありません。ファイルの退避先:
+manca il campo	項目がありません
+nome utente: da 3 a 40 caratteri tra lettere, numeri, punto, trattino e trattino basso	ユーザー名: 英字・数字・ピリオド・ハイフン・下線で 3〜40 文字
+la password deve avere almeno 8 caratteri	パスワードは 8 文字以上必要です
+password troppo lunga	パスワードが長すぎます
+la password deve contenere lettere e almeno un numero o un simbolo	パスワードには英字と、数字または記号を 1 つ以上含めてください
+troppo lungo (al massimo	長すぎます（最大
+caratteri)	文字）
+sessione scaduta o non valida: accedi di nuovo	セッションが期限切れか無効です。もう一度ログインしてください
+account inesistente	アカウントが存在しません
+account in attesa di autorizzazione da parte dell'amministratore	アカウントは管理者の承認待ちです
+classe inesistente	クラスが存在しません
+non sei un docente di questa classe	このクラスの教師ではありません
+non fai parte di questa classe	このクラスに所属していません
+operazione riservata ai docenti	教師専用の操作です
+operazione riservata all'amministratore	管理者専用の操作です
+il nome utente	ユーザー名
+registrazione docente	教師の登録
+primo docente: amministratore	最初の教師: 管理者
+in attesa di autorizzazione	承認待ち
+nome utente o password errati	ユーザー名またはパスワードが違います
+troppi tentativi sbagliati: riprova tra	失敗が多すぎます。再試行まで:
+account in attesa: l'amministratore deve autorizzarlo	承認待ちのアカウントです。管理者の承認が必要です
+nome utente o codice di recupero errati	ユーザー名または回復コードが違います
+troppi tentativi sbagliati: riprova tra un minuto	失敗が多すぎます。1 分後に再試行してください
+recupero accesso	アクセスの回復
+password reimpostata con il codice di recupero	回復コードでパスワードを再設定
+la password attuale non è corretta	現在のパスワードが正しくありません
+la nuova password deve essere diversa	新しいパスワードは別のものにしてください
+cambio password	パスワード変更
+non puoi cambiare lo stato del tuo account	自分のアカウントの状態は変更できません
+questo account non è in attesa	このアカウントは承認待ちではありません
+non puoi cambiare il tuo ruolo	自分の役割は変更できません
+solo i docenti possono diventare amministratori	管理者になれるのは教師だけです
+non puoi reimpostare la password di questo account	このアカウントのパスワードは再設定できません
+nome della classe	クラス名
+classe creata	クラスを作成
+nessun docente attivo con questo nome utente	このユーザー名の有効な教師はいません
+studente aggiunto	生徒を追加
+nessuno studente con questo nome utente	このユーザー名の生徒はいません
+studente tolto dalla classe	生徒をクラスから外しました
+raccolta troppo grande (al massimo 2 MB)	コレクションが大きすぎます（最大 2 MB）
+compito assegnato	課題を割り当て
+compito inesistente	課題が存在しません
+ci sono già consegne per questo compito: conferma per eliminarlo comunque (le consegne restano nel registro)	この課題には提出があります。それでも削除するには確認してください（提出物は成績簿に残ります）
+compito eliminato	課題を削除
+solo gli studenti consegnano	提出できるのは生徒だけです
+codice troppo lungo (al massimo 200 KB)	コードが長すぎます（最大 200 KB）
+consegna inesistente	提出物が存在しません
+il compito di questa consegna è stato eliminato	この提出物の課題は削除されています
+voto non valido	無効な評価です
+commento troppo lungo	コメントが長すぎます
+senza voto	評価なし
+lo studente non è in questa classe	この生徒はこのクラスにいません
+puoi scrivere solo ai docenti della classe	書けるのはクラスの教師だけです
+azione sconosciuta	不明な操作
+intestazioni troppo grandi	ヘッダーが大きすぎます
+connessione chiusa	接続が閉じられました
+richiesta troppo grande	リクエストが大きすぎます
+richiesta incompleta	リクエストが不完全です
+richiesta da una pagina web rifiutata: il server di Education risponde solo a LoneCode	Web ページからのリクエストを拒否しました。Education サーバーは LoneCode にのみ応答します
+percorso sconosciuto	不明なパス
+dati non salvati	データを保存できませんでした
+): forse il server è già avviato o un altro programma la usa	）: サーバーが起動済みか、別のプログラムが使っている可能性があります
+non raggiungibile	に接続できません
+risposta non valida	無効な応答
+risposta non valida dal server (è davvero un server LoneCode Education?)	サーバーの応答が無効です（本当に LoneCode Education のサーバーですか？）
+protezione del token (DPAPI) non riuscita	トークンの保護 (DPAPI) に失敗しました
+token non leggibile (creato da un altro account di Windows?)	トークンを読み取れません（別の Windows アカウントで作成？）
+risposta senza token	トークンのない応答
+nessun server di Education: collegati prima a un server	Education サーバーがありません。先にサーバーに接続してください
+accedi prima a Education	先に Education にログインしてください
+sessione scaduta	セッション期限切れ
+salvato sul PC, verrà inviato appena il server risponde	PC に保存しました。サーバーが応答したらすぐに送信します
+azione non valida	無効な操作
+compito non valido	無効な課題

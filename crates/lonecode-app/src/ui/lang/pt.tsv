@@ -3646,3 +3646,258 @@ non riesco ad aprire il browser	não consigo abrir o navegador
 ^Progetto: 	Projeto: 
 ^Per i file «	Para os arquivos «
 Il CSS è un foglio di stile, non un programma, e nessuna pagina HTML della cartella lo usa. Per collegarlo aggiungi nella pagina, dentro <head>:	O CSS é uma folha de estilo, não um programa, e nenhuma página HTML da pasta o usa. Para vinculá-lo, adicione na página, dentro de <head>:
+^  inizio riga   $  fine riga   \b  confine di parola	^  início da linha   $  fim da linha   \b  limite de palavra
+Classe	Turma
+Education: classe, compiti e consegne	Education: turma, tarefas e entregas
+Education: area docente	Education: área do professor
+classi	turmas
+Salvato sul PC: verrà inviato appena il server risponde	Salvo no PC: será enviado assim que o servidor responder
+Education senza rete: dati dell'ultima connessione	Education sem rede: dados da última conexão
+docente amministratore	professor administrador
+docente	professor
+studente	aluno
+es. 192.168.1.20 oppure server-scuola	ex. 192.168.1.20 ou servidor-escola
+nome utente	nome de usuário
+Scrivi l'indirizzo del server della scuola	Escreva o endereço do servidor da escola
+Scrivi nome utente e password	Escreva nome de usuário e senha
+Collegamento al server della scuola	Conexão ao servidor da escola
+Indirizzo del server	Endereço do servidor
+Porta	Porta
+Nome utente	Nome de usuário
+Password	Senha
+Accedi	Entrar
+Prova il collegamento	Testar a conexão
+Server raggiungibile	Servidor acessível
+nessun docente registrato: il primo che si registra sarà amministratore)	nenhum professor registrado: o primeiro a se registrar será administrador)
+Registrati come docente	Registrar-se como professor
+Password dimenticata (docenti)	Senha esquecida (professores)
+Indirizzo, porta e credenziali li dà la scuola (sul computer della scuola il server si avvia con «lonecode edu-server»). Studenti: la prima password la dà il docente, che può anche reimpostarla. La password non viene salvata sul PC: resta solo la sessione, protetta	Endereço, porta e credenciais são fornecidos pela escola (no computador da escola o servidor é iniciado com «lonecode edu-server»). Alunos: a primeira senha é dada pelo professor, que também pode redefini-la. A senha não é salva no PC: fica apenas a sessão, protegida
+almeno 8 caratteri	pelo menos 8 caracteres
+ripeti la password	repita a senha
+Registrazione docente	Registro de professor
+Il primo docente che si registra su un server diventa amministratore. Gli altri docenti restano in attesa finché l'amministratore non li autorizza	O primeiro professor a se registrar num servidor torna-se administrador. Os outros ficam em espera até o administrador autorizá-los
+Nome visualizzato	Nome exibido
+Ripeti la password	Repita a senha
+Le due password non coincidono	As duas senhas não coincidem
+Account creato	Conta criada
+Sei il primo docente di questo server: sei l'amministratore (autorizzi gli altri docenti)	Você é o primeiro professor deste servidor: é o administrador (autoriza os outros professores)
+Account creato: l'amministratore deve autorizzarlo prima che tu possa accedere	Conta criada: o administrador deve autorizá-la antes que você possa entrar
+Codice di recupero (mostrato solo ora)	Código de recuperação (mostrado só agora)
+Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. LoneCode non lo salva in chiaro e non può mostrarlo di nuovo	Anote e guarde num lugar seguro: serve para redefinir a senha se você esquecê-la. O LoneCode não o salva em texto simples e não pode mostrá-lo de novo
+L'ho scritto	Anotei
+nuova password	nova senha
+Recupero dell'accesso (docenti)	Recuperação do acesso (professores)
+Codice di recupero	Código de recuperação
+Nuova password	Nova senha
+Senza codice: chiedi all'amministratore di reimpostare la password (studenti: chiedi al docente)	Sem código: peça ao administrador para redefinir a senha (alunos: peçam ao professor)
+Reimposta	Redefinir
+Password reimpostata	Senha redefinida
+Ora puoi accedere con la nuova password. Il vecchio codice di recupero non vale più; quello nuovo è	Agora você pode entrar com a nova senha. O código de recuperação antigo não vale mais; o novo é
+password attuale	senha atual
+ripeti la nuova password	repita a nova senha
+Scegli la tua password	Escolha sua senha
+Cambia password	Alterar senha
+Stai usando una password temporanea data dal docente: scegline una tua (almeno 8 caratteri, con lettere e un numero o un simbolo)	Você está usando uma senha temporária dada pelo professor: escolha a sua (pelo menos 8 caracteres, com letras e um número ou símbolo)
+Password temporanea	Senha temporária
+Password attuale	Senha atual
+Password cambiata	Senha alterada
+esercizio	exercício
+in LoneCode	no LoneCode
+dopo l'interruzione della rete	após a interrupção da rede
+Caricamento	Carregando
+In attesa di invio	Aguardando envio
+partono da sole quando il server risponde)	são enviados sozinhos quando o servidor responde)
+Non accettate dal server	Não aceitas pelo servidor
+correzione	correção
+Ho letto: togli l'avviso	Li: tirar o aviso
+Server	Servidor
+senza rete	sem rede
+Apri l'area docente	Abrir a área do professor
+Il docente vede soltanto: che sei collegato a LoneCode	O professor vê apenas: que você está conectado ao LoneCode
+le tue consegne e i messaggi. Non vede lo schermo, altri programmi o i tuoi file	suas entregas e as mensagens. Não vê a tela, outros programas nem seus arquivos
+Non sei ancora in una classe: chiedi al docente di aggiungerti	Você ainda não está numa turma: peça ao professor para adicioná-lo
+Compiti	Tarefas
+Nessun compito assegnato	Nenhuma tarefa atribuída
+scaduto)	vencida)
+da fare	a fazer
+voto	nota
+Correzione di	Correção de
+Comunicazioni	Comunicações
+Scrivi al docente	Escrever ao professor
+Messaggio al docente	Mensagem ao professor
+Lo leggono i docenti della classe	Lido pelos professores da turma
+Messaggio inviato	Mensagem enviada
+Questo compito non si può aprire (raccolta non valida)	Esta tarefa não pode ser aberta (coleção inválida)
+Consegnare senza verifica	Entregar sem verificar
+Non hai ancora verificato questo esercizio: il docente vedrà la consegna con 0 casi superati. Puoi prima premere «Verifica	Você ainda não verificou este exercício: o professor verá a entrega com 0 casos aprovados. Pode antes apertar «Verificar
+Consegna comunque	Entregar mesmo assim
+Il docente riceve il codice di	O professor recebe o código de
+e l'esito dell'ultima verifica	e o resultado da última verificação
+Puoi consegnare di nuovo: conta l'ultima consegna	Você pode entregar de novo: vale a última entrega
+Consegnato	Entregue
+Classi e studenti	Turmas e alunos
+Consegne e correzioni	Entregas e correções
+registro	registro
+Registro	Registro
+docenti	professores
+Docenti	Professores
+Collegamento e account	Conexão e conta
+Area docente	Área do professor
+Nessuna classe: creala nella scheda «Classi e studenti	Nenhuma turma: crie-a na aba «Turmas e alunos
+password temporanea (da cambiare al primo accesso)	senha temporária (a trocar no primeiro acesso)
+Comunicala di persona. Non viene salvata in chiaro: se si perde, reimpostala di nuovo	Comunique pessoalmente. Não é salva em texto simples: se for perdida, redefina-a de novo
+Nuova classe	Nova turma
+Es. 3A Informatica	Ex. 3A Informática
+Rinomina classe	Renomear turma
+Riattiva	Reativar
+Archivia	Arquivar
+Aggiungi un docente	Adicionar um professor
+Docente della classe	Professor da turma
+Nome utente del docente	Nome de usuário do professor
+Docente aggiunto	Professor adicionado
+Nuovo studente	Novo aluno
+Nome e cognome	Nome e sobrenome
+Nuovo studente in	Novo aluno em
+Studente creato	Aluno criado
+Aggiungi studente esistente	Adicionar aluno existente
+Studente esistente	Aluno existente
+Ultimo segnale	Último sinal
+Reimpostare la password di	Redefinir a senha de
+Riceverà una password temporanea da cambiare al primo accesso; le sue sessioni aperte si chiudono	Receberá uma senha temporária a trocar no primeiro acesso; as sessões abertas são fechadas
+Togli dalla classe	Tirar da turma
+Togliere	Tirar
+L'account e le consegne restano (nel registro); lo studente non vede più la classe	A conta e as entregas permanecem (no registro); o aluno não vê mais a turma
+Assegna una raccolta del Laboratorio	Atribuir uma coleção do Laboratório
+oppure il percorso completo di un file .lclab.json	ou o caminho completo de um arquivo .lclab.json
+titolo (facoltativo)	título (opcional)
+Nuovo compito per	Nova tarefa para
+Raccolta nella cartella di lavoro	Coleção na pasta de trabalho
+Nessuna raccolta nella cartella di lavoro: scrivi il percorso, oppure creala con «Laboratorio: nuova raccolta	Nenhuma coleção na pasta de trabalho: escreva o caminho, ou crie-a com «Laboratório: nova coleção
+Percorso	Caminho
+Scadenza (facoltativa)	Prazo (opcional)
+Assegna	Atribuir
+Compito assegnato	Tarefa atribuída
+Compito	Tarefa
+Esercizi	Exercícios
+Gli studenti non lo vedranno più. Le consegne già fatte restano nel registro	Os alunos não a verão mais. As entregas já feitas ficam no registro
+Nessun compito	Nenhuma tarefa
+in ritardo)	atrasada)
+Apri e correggi	Abrir e corrigir
+Voto	Nota
+Esporta registro (CSV)	Exportar registro (CSV)
+Registro esportato	Registro exportado
+Attività della classe	Atividade da turma
+Studenti	Alunos
+media dei voti della classe	média das notas da turma
+Studenti che hanno consegnato	Alunos que entregaram
+Solo l'attività didattica dentro LoneCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	Apenas a atividade didática dentro do LoneCode, que o aluno vê no seu painel: conexão, exercício aberto, entregas. Atualizado a cada 20 segundos
+Ultima consegna	Última entrega
+Tutta la classe	A turma toda
+Avviso o messaggio	Aviso ou mensagem
+tutta la classe	a turma toda
+Il primo docente registrato è l'amministratore: autorizza gli altri docenti, può disattivarli e reimpostare le password	O primeiro professor registrado é o administrador: autoriza os outros professores, pode desativá-los e redefinir senhas
+attivo	ativo
+in attesa	em espera
+Autorizza	Autorizar
+Disattiva	Desativar
+Togli amministratore	Tirar administrador
+Rendi amministratore	Tornar administrador
+Collegato a	Conectado a
+Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di LoneCode non li toccano	O servidor da escola é iniciado no computador da escola com «lonecode edu-server» (opções --port e --dir). Os dados ficam nessa pasta, com uma cópia de segurança por dia; as atualizações do LoneCode não os tocam
+Nuovo codice di recupero	Novo código de recuperação
+Il codice precedente non vale più. Conservalo in un posto sicuro	O código anterior não vale mais. Guarde-o num lugar seguro
+voto (vuoto = senza voto)	nota (vazio = sem nota)
+Commento per lo studente	Comentário para o aluno
+casi superati alla consegna	casos aprovados na entrega
+Commento	Comentário
+Copia il codice in un file	Copiar o código num arquivo
+Salva correzione	Salvar correção
+Codice dello studente aperto: puoi eseguirlo con Esegui (gira con i tuoi permessi)	Código do aluno aberto: você pode executá-lo com Executar (roda com suas permissões)
+Correzione salvata	Correção salva
+Consegna al docente	Entregar ao professor
+Compito di Education	Tarefa do Education
+generatore casuale di Windows non disponibile	gerador aleatório do Windows não disponível
+generatore casuale non disponibile	gerador aleatório não disponível
+dati di Education di una versione più nuova o sconosciuta (schema	dados do Education de uma versão mais nova ou desconhecida (esquema
+dati aggiornati dallo schema	dados atualizados do esquema
+allo schema	para o esquema
+copia di sicurezza salvata)	cópia de segurança salva)
+il file dei dati era danneggiato	o arquivo de dados estava danificado
+): ripristinata la copia	): cópia restaurada
+il file dei dati di Education è danneggiato	o arquivo de dados do Education está danificado
+) e non c'è una copia valida; il file è stato messo da parte in	) e não há cópia válida; o arquivo foi colocado de lado em
+manca il campo	falta o campo
+nome utente: da 3 a 40 caratteri tra lettere, numeri, punto, trattino e trattino basso	nome de usuário: de 3 a 40 caracteres entre letras, números, ponto, hífen e sublinhado
+la password deve avere almeno 8 caratteri	a senha deve ter pelo menos 8 caracteres
+password troppo lunga	senha longa demais
+la password deve contenere lettere e almeno un numero o un simbolo	a senha deve conter letras e pelo menos um número ou símbolo
+troppo lungo (al massimo	longo demais (no máximo
+caratteri)	caracteres)
+sessione scaduta o non valida: accedi di nuovo	sessão expirada ou inválida: entre de novo
+account inesistente	conta inexistente
+account in attesa di autorizzazione da parte dell'amministratore	conta aguardando autorização do administrador
+classe inesistente	turma inexistente
+non sei un docente di questa classe	você não é professor desta turma
+non fai parte di questa classe	você não faz parte desta turma
+operazione riservata ai docenti	operação reservada aos professores
+operazione riservata all'amministratore	operação reservada ao administrador
+il nome utente	o nome de usuário
+registrazione docente	registro de professor
+primo docente: amministratore	primeiro professor: administrador
+in attesa di autorizzazione	aguardando autorização
+nome utente o password errati	nome de usuário ou senha incorretos
+troppi tentativi sbagliati: riprova tra	tentativas erradas demais: tente de novo em
+account in attesa: l'amministratore deve autorizzarlo	conta em espera: o administrador deve autorizá-la
+nome utente o codice di recupero errati	nome de usuário ou código de recuperação incorretos
+troppi tentativi sbagliati: riprova tra un minuto	tentativas erradas demais: tente de novo em um minuto
+recupero accesso	recuperação do acesso
+password reimpostata con il codice di recupero	senha redefinida com o código de recuperação
+la password attuale non è corretta	a senha atual não está correta
+la nuova password deve essere diversa	a nova senha deve ser diferente
+cambio password	troca de senha
+non puoi cambiare lo stato del tuo account	você não pode mudar o estado da sua conta
+questo account non è in attesa	esta conta não está em espera
+non puoi cambiare il tuo ruolo	você não pode mudar seu papel
+solo i docenti possono diventare amministratori	só professores podem ser administradores
+non puoi reimpostare la password di questo account	você não pode redefinir a senha desta conta
+nome della classe	nome da turma
+classe creata	turma criada
+nessun docente attivo con questo nome utente	nenhum professor ativo com este nome de usuário
+studente aggiunto	aluno adicionado
+nessuno studente con questo nome utente	nenhum aluno com este nome de usuário
+studente tolto dalla classe	aluno tirado da turma
+raccolta troppo grande (al massimo 2 MB)	coleção grande demais (máximo 2 MB)
+compito assegnato	tarefa atribuída
+compito inesistente	tarefa inexistente
+ci sono già consegne per questo compito: conferma per eliminarlo comunque (le consegne restano nel registro)	já há entregas para esta tarefa: confirme para excluí-la mesmo assim (as entregas ficam no registro)
+compito eliminato	tarefa excluída
+solo gli studenti consegnano	só os alunos entregam
+codice troppo lungo (al massimo 200 KB)	código longo demais (máximo 200 KB)
+consegna inesistente	entrega inexistente
+il compito di questa consegna è stato eliminato	a tarefa desta entrega foi excluída
+voto non valido	nota inválida
+commento troppo lungo	comentário longo demais
+senza voto	sem nota
+lo studente non è in questa classe	o aluno não está nesta turma
+puoi scrivere solo ai docenti della classe	você só pode escrever aos professores da turma
+azione sconosciuta	ação desconhecida
+intestazioni troppo grandi	cabeçalhos grandes demais
+connessione chiusa	conexão fechada
+richiesta troppo grande	requisição grande demais
+richiesta incompleta	requisição incompleta
+richiesta da una pagina web rifiutata: il server di Education risponde solo a LoneCode	requisição de uma página web recusada: o servidor do Education responde só ao LoneCode
+percorso sconosciuto	caminho desconhecido
+dati non salvati	dados não salvos
+): forse il server è già avviato o un altro programma la usa	): talvez o servidor já esteja iniciado ou outro programa a use
+non raggiungibile	inacessível
+risposta non valida	resposta inválida
+risposta non valida dal server (è davvero un server LoneCode Education?)	resposta inválida do servidor (é mesmo um servidor LoneCode Education?)
+protezione del token (DPAPI) non riuscita	proteção do token (DPAPI) falhou
+token non leggibile (creato da un altro account di Windows?)	token ilegível (criado por outra conta do Windows?)
+risposta senza token	resposta sem token
+nessun server di Education: collegati prima a un server	nenhum servidor do Education: conecte-se antes a um servidor
+accedi prima a Education	entre antes no Education
+sessione scaduta	sessão expirada
+salvato sul PC, verrà inviato appena il server risponde	salvo no PC, será enviado assim que o servidor responder
+azione non valida	ação inválida
+compito non valido	tarefa inválida

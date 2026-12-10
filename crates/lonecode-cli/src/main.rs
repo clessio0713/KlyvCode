@@ -18,6 +18,7 @@ Uso:
   lonecode --version                          mostra la versione
   lonecode toolchains
   lonecode compilatori [--cmd]                compilatori portatili di LoneCode (--cmd: righe «set» per cmd.exe)
+  lonecode edu-server [--port 8740] [--dir CARTELLA]  server scolastico di LoneCode Education (rete della scuola)
   lonecode setup [--install]                  linguaggi mancanti (--install: winget, solo Windows)
   lonecode scan <cartella>                    esce con 1 se trova credenziali
   lonecode search <cartella> <testo> [-i] [-w]  -i ignora maiuscole, -w parola intera
@@ -63,6 +64,31 @@ fn run(args: &[String]) -> Result<u8, String> {
     match a.as_slice() {
         ["--version"] | ["-V"] | ["version"] => {
             println!("LoneCode v.{VERSION}");
+            Ok(0)
+        }
+        ["edu-server", rest @ ..] => {
+            // server scolastico dedicato di LoneCode Education
+            let mut port = lonecode_app::edu::net::DEFAULT_PORT;
+            let mut dir: Option<std::path::PathBuf> = None;
+            let mut i = 0;
+            while i < rest.len() {
+                match rest[i] {
+                    "--port" if i + 1 < rest.len() => {
+                        port = rest[i + 1].parse().map_err(|_| "porta non valida".to_string())?;
+                        i += 2;
+                    }
+                    "--dir" if i + 1 < rest.len() => {
+                        dir = Some(std::path::PathBuf::from(rest[i + 1]));
+                        i += 2;
+                    }
+                    x => return Err(format!("opzione sconosciuta: {x} (uso: lonecode edu-server [--port 8740] [--dir CARTELLA])")),
+                }
+            }
+            let dir = match dir {
+                Some(d) => d,
+                None => lonecode_app::edu::net::base_dir()?.join("server"),
+            };
+            lonecode_app::edu::net::run_headless(port, &dir)?;
             Ok(0)
         }
         ["compilatori"] => {

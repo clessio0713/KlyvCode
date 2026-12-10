@@ -3646,3 +3646,258 @@ non riesco ad aprire il browser	无法打开浏览器
 ^Progetto: 	项目：
 ^Per i file «	对于“
 Il CSS è un foglio di stile, non un programma, e nessuna pagina HTML della cartella lo usa. Per collegarlo aggiungi nella pagina, dentro <head>:	CSS 是样式表，不是程序，而且文件夹中没有任何 HTML 页面使用它。要关联它，请在页面的 <head> 中添加：
+^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
+Classe	班级
+Education: classe, compiti e consegne	Education：班级、作业和提交
+Education: area docente	Education：教师区
+classi	班级
+Salvato sul PC: verrà inviato appena il server risponde	已保存在电脑上：服务器响应后立即发送
+Education senza rete: dati dell'ultima connessione	Education 离线：上次连接的数据
+docente amministratore	管理员教师
+docente	教师
+studente	学生
+es. 192.168.1.20 oppure server-scuola	例如 192.168.1.20 或 school-server
+nome utente	用户名
+Scrivi l'indirizzo del server della scuola	请输入学校服务器的地址
+Scrivi nome utente e password	请输入用户名和密码
+Collegamento al server della scuola	连接学校服务器
+Indirizzo del server	服务器地址
+Porta	端口
+Nome utente	用户名
+Password	密码
+Accedi	登录
+Prova il collegamento	测试连接
+Server raggiungibile	服务器可访问
+nessun docente registrato: il primo che si registra sarà amministratore)	尚无教师注册：第一个注册的将成为管理员）
+Registrati come docente	注册为教师
+Password dimenticata (docenti)	忘记密码（教师）
+Indirizzo, porta e credenziali li dà la scuola (sul computer della scuola il server si avvia con «lonecode edu-server»). Studenti: la prima password la dà il docente, che può anche reimpostarla. La password non viene salvata sul PC: resta solo la sessione, protetta	地址、端口和账户信息由学校提供（在学校的电脑上用“lonecode edu-server”启动服务器）。学生：初始密码由教师提供，教师也可以重置。密码不会保存在电脑上，只保留受保护的会话
+almeno 8 caratteri	至少 8 个字符
+ripeti la password	再次输入密码
+Registrazione docente	教师注册
+Il primo docente che si registra su un server diventa amministratore. Gli altri docenti restano in attesa finché l'amministratore non li autorizza	第一个在服务器上注册的教师成为管理员。其他教师需等待管理员批准
+Nome visualizzato	显示名称
+Ripeti la password	再次输入密码
+Le due password non coincidono	两次输入的密码不一致
+Account creato	账户已创建
+Sei il primo docente di questo server: sei l'amministratore (autorizzi gli altri docenti)	你是此服务器的第一位教师：你是管理员（负责批准其他教师）
+Account creato: l'amministratore deve autorizzarlo prima che tu possa accedere	账户已创建：管理员批准后你才能登录
+Codice di recupero (mostrato solo ora)	恢复码（仅此一次显示）
+Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. LoneCode non lo salva in chiaro e non può mostrarlo di nuovo	请记下并妥善保管：忘记密码时用它重置。LoneCode 不以明文保存，也无法再次显示
+L'ho scritto	我已记下
+nuova password	新密码
+Recupero dell'accesso (docenti)	恢复访问（教师）
+Codice di recupero	恢复码
+Nuova password	新密码
+Senza codice: chiedi all'amministratore di reimpostare la password (studenti: chiedi al docente)	没有恢复码：请管理员重置密码（学生请找教师）
+Reimposta	重置
+Password reimpostata	密码已重置
+Ora puoi accedere con la nuova password. Il vecchio codice di recupero non vale più; quello nuovo è	现在可以用新密码登录。旧恢复码已失效，新的恢复码为
+password attuale	当前密码
+ripeti la nuova password	再次输入新密码
+Scegli la tua password	设置你的密码
+Cambia password	修改密码
+Stai usando una password temporanea data dal docente: scegline una tua (almeno 8 caratteri, con lettere e un numero o un simbolo)	你正在使用教师提供的临时密码：请设置自己的密码（至少 8 个字符，包含字母和数字或符号）
+Password temporanea	临时密码
+Password attuale	当前密码
+Password cambiata	密码已修改
+esercizio	练习
+in LoneCode	在 LoneCode 中
+dopo l'interruzione della rete	网络中断之后
+Caricamento	正在加载
+In attesa di invio	等待发送
+partono da sole quando il server risponde)	服务器响应后会自动发送）
+Non accettate dal server	服务器未接受
+correzione	批改
+Ho letto: togli l'avviso	已读：移除提示
+Server	服务器
+senza rete	离线
+Apri l'area docente	打开教师区
+Il docente vede soltanto: che sei collegato a LoneCode	教师只能看到：你已连接到 LoneCode
+le tue consegne e i messaggi. Non vede lo schermo, altri programmi o i tuoi file	你的提交和消息。看不到屏幕、其他程序或你的文件
+Non sei ancora in una classe: chiedi al docente di aggiungerti	你还不在任何班级中：请教师把你加入
+Compiti	作业
+Nessun compito assegnato	没有布置作业
+scaduto)	已过期）
+da fare	待完成
+voto	分数
+Correzione di	批改人
+Comunicazioni	通知
+Scrivi al docente	写信给教师
+Messaggio al docente	给教师的消息
+Lo leggono i docenti della classe	由该班级的教师阅读
+Messaggio inviato	消息已发送
+Questo compito non si può aprire (raccolta non valida)	无法打开此作业（合集无效）
+Consegnare senza verifica	不检查就提交
+Non hai ancora verificato questo esercizio: il docente vedrà la consegna con 0 casi superati. Puoi prima premere «Verifica	你还没有检查这个练习：教师将看到通过 0 个用例的提交。可以先点击“检查
+Consegna comunque	仍然提交
+Il docente riceve il codice di	教师将收到以下文件的代码：
+e l'esito dell'ultima verifica	以及最近一次检查的结果
+Puoi consegnare di nuovo: conta l'ultima consegna	可以再次提交：以最后一次为准
+Consegnato	已提交
+Classi e studenti	班级和学生
+Consegne e correzioni	提交与批改
+registro	登记册
+Registro	登记册
+docenti	教师
+Docenti	教师
+Collegamento e account	连接与账户
+Area docente	教师区
+Nessuna classe: creala nella scheda «Classi e studenti	没有班级：请在“班级和学生”标签页中创建
+password temporanea (da cambiare al primo accesso)	临时密码（首次登录时修改）
+Comunicala di persona. Non viene salvata in chiaro: se si perde, reimpostala di nuovo	请当面告知。密码不以明文保存：丢失后请重新重置
+Nuova classe	新建班级
+Es. 3A Informatica	例如 3A 信息技术
+Rinomina classe	重命名班级
+Riattiva	重新启用
+Archivia	归档
+Aggiungi un docente	添加教师
+Docente della classe	班级教师
+Nome utente del docente	教师的用户名
+Docente aggiunto	教师已添加
+Nuovo studente	新学生
+Nome e cognome	姓名
+Nuovo studente in	新学生加入
+Studente creato	学生已创建
+Aggiungi studente esistente	添加已有学生
+Studente esistente	已有学生
+Ultimo segnale	最近信号
+Reimpostare la password di	重置以下用户的密码
+Riceverà una password temporanea da cambiare al primo accesso; le sue sessioni aperte si chiudono	将获得一个首次登录时需修改的临时密码；其已打开的会话会关闭
+Togli dalla classe	移出班级
+Togliere	移出
+L'account e le consegne restano (nel registro); lo studente non vede più la classe	账户和提交记录保留（在登记册中）；学生将看不到该班级
+Assegna una raccolta del Laboratorio	布置实验室合集
+oppure il percorso completo di un file .lclab.json	或 .lclab.json 文件的完整路径
+titolo (facoltativo)	标题（可选）
+Nuovo compito per	新作业，对象：
+Raccolta nella cartella di lavoro	工作文件夹中的合集
+Nessuna raccolta nella cartella di lavoro: scrivi il percorso, oppure creala con «Laboratorio: nuova raccolta	工作文件夹中没有合集：请填写路径，或用“实验室：新建合集”创建
+Percorso	路径
+Scadenza (facoltativa)	截止时间（可选）
+Assegna	布置
+Compito assegnato	作业已布置
+Compito	作业
+Esercizi	练习
+Gli studenti non lo vedranno più. Le consegne già fatte restano nel registro	学生将看不到它。已提交的内容保留在登记册中
+Nessun compito	没有作业
+in ritardo)	逾期）
+Apri e correggi	打开并批改
+Voto	分数
+Esporta registro (CSV)	导出登记册（CSV）
+Registro esportato	登记册已导出
+Attività della classe	班级动态
+Studenti	学生
+media dei voti della classe	班级平均分
+Studenti che hanno consegnato	已提交的学生
+Solo l'attività didattica dentro LoneCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	仅显示 LoneCode 内的学习活动（学生在自己的面板中也能看到）：连接、打开的练习、提交。每 20 秒更新
+Ultima consegna	最近提交
+Tutta la classe	全班
+Avviso o messaggio	通知或消息
+tutta la classe	全班
+Il primo docente registrato è l'amministratore: autorizza gli altri docenti, può disattivarli e reimpostare le password	第一位注册的教师是管理员：批准其他教师，可停用账户并重置密码
+attivo	启用
+in attesa	等待中
+Autorizza	批准
+Disattiva	停用
+Togli amministratore	取消管理员
+Rendi amministratore	设为管理员
+Collegato a	已连接到
+Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di LoneCode non li toccano	学校服务器在学校电脑上用“lonecode edu-server”启动（选项 --port 和 --dir）。数据保存在该文件夹中，每天一份备份；LoneCode 更新不会影响它们
+Nuovo codice di recupero	新恢复码
+Il codice precedente non vale più. Conservalo in un posto sicuro	之前的恢复码已失效。请妥善保管
+voto (vuoto = senza voto)	分数（留空 = 不打分）
+Commento per lo studente	给学生的评语
+casi superati alla consegna	提交时通过的用例
+Commento	评语
+Copia il codice in un file	把代码复制到文件
+Salva correzione	保存批改
+Codice dello studente aperto: puoi eseguirlo con Esegui (gira con i tuoi permessi)	学生的代码已打开：可以用“运行”执行（以你的权限运行）
+Correzione salvata	批改已保存
+Consegna al docente	提交给教师
+Compito di Education	Education 作业
+generatore casuale di Windows non disponibile	Windows 随机数生成器不可用
+generatore casuale non disponibile	随机数生成器不可用
+dati di Education di una versione più nuova o sconosciuta (schema	来自更新或未知版本的 Education 数据（架构
+dati aggiornati dallo schema	数据已从架构
+allo schema	更新到架构
+copia di sicurezza salvata)	已保存备份）
+il file dei dati era danneggiato	数据文件已损坏
+): ripristinata la copia	）：已恢复备份
+il file dei dati di Education è danneggiato	Education 数据文件已损坏
+) e non c'è una copia valida; il file è stato messo da parte in	），且没有有效的备份；文件已移至
+manca il campo	缺少字段
+nome utente: da 3 a 40 caratteri tra lettere, numeri, punto, trattino e trattino basso	用户名：3 到 40 个字符，可用字母、数字、点、连字符和下划线
+la password deve avere almeno 8 caratteri	密码至少需要 8 个字符
+password troppo lunga	密码过长
+la password deve contenere lettere e almeno un numero o un simbolo	密码必须包含字母，以及至少一个数字或符号
+troppo lungo (al massimo	过长（最多
+caratteri)	个字符）
+sessione scaduta o non valida: accedi di nuovo	会话已过期或无效：请重新登录
+account inesistente	账户不存在
+account in attesa di autorizzazione da parte dell'amministratore	账户等待管理员批准
+classe inesistente	班级不存在
+non sei un docente di questa classe	你不是该班级的教师
+non fai parte di questa classe	你不属于该班级
+operazione riservata ai docenti	仅限教师的操作
+operazione riservata all'amministratore	仅限管理员的操作
+il nome utente	用户名
+registrazione docente	教师注册
+primo docente: amministratore	第一位教师：管理员
+in attesa di autorizzazione	等待批准
+nome utente o password errati	用户名或密码错误
+troppi tentativi sbagliati: riprova tra	错误尝试次数过多：请稍后重试，剩余
+account in attesa: l'amministratore deve autorizzarlo	账户待批准：需要管理员批准
+nome utente o codice di recupero errati	用户名或恢复码错误
+troppi tentativi sbagliati: riprova tra un minuto	错误尝试次数过多：请一分钟后重试
+recupero accesso	恢复访问
+password reimpostata con il codice di recupero	已用恢复码重置密码
+la password attuale non è corretta	当前密码不正确
+la nuova password deve essere diversa	新密码必须不同
+cambio password	修改密码
+non puoi cambiare lo stato del tuo account	不能更改自己账户的状态
+questo account non è in attesa	该账户不在等待状态
+non puoi cambiare il tuo ruolo	不能更改自己的角色
+solo i docenti possono diventare amministratori	只有教师能成为管理员
+non puoi reimpostare la password di questo account	不能重置该账户的密码
+nome della classe	班级名称
+classe creata	班级已创建
+nessun docente attivo con questo nome utente	没有使用该用户名的有效教师
+studente aggiunto	学生已添加
+nessuno studente con questo nome utente	没有使用该用户名的学生
+studente tolto dalla classe	学生已移出班级
+raccolta troppo grande (al massimo 2 MB)	合集过大（最大 2 MB）
+compito assegnato	作业已布置
+compito inesistente	作业不存在
+ci sono già consegne per questo compito: conferma per eliminarlo comunque (le consegne restano nel registro)	该作业已有提交：确认后仍可删除（提交记录保留在登记册中）
+compito eliminato	作业已删除
+solo gli studenti consegnano	只有学生提交
+codice troppo lungo (al massimo 200 KB)	代码过长（最大 200 KB）
+consegna inesistente	提交不存在
+il compito di questa consegna è stato eliminato	该提交所属的作业已删除
+voto non valido	分数无效
+commento troppo lungo	评语过长
+senza voto	未打分
+lo studente non è in questa classe	该学生不在此班级
+puoi scrivere solo ai docenti della classe	你只能写信给本班的教师
+azione sconosciuta	未知操作
+intestazioni troppo grandi	请求头过大
+connessione chiusa	连接已关闭
+richiesta troppo grande	请求过大
+richiesta incompleta	请求不完整
+richiesta da una pagina web rifiutata: il server di Education risponde solo a LoneCode	已拒绝来自网页的请求：Education 服务器只响应 LoneCode
+percorso sconosciuto	未知路径
+dati non salvati	数据未保存
+): forse il server è già avviato o un altro programma la usa	）：可能服务器已启动，或其他程序占用了它
+non raggiungibile	无法访问
+risposta non valida	响应无效
+risposta non valida dal server (è davvero un server LoneCode Education?)	服务器响应无效（确定是 LoneCode Education 服务器吗？）
+protezione del token (DPAPI) non riuscita	令牌保护（DPAPI）失败
+token non leggibile (creato da un altro account di Windows?)	令牌无法读取（由其他 Windows 账户创建？）
+risposta senza token	响应中没有令牌
+nessun server di Education: collegati prima a un server	没有 Education 服务器：请先连接服务器
+accedi prima a Education	请先登录 Education
+sessione scaduta	会话已过期
+salvato sul PC, verrà inviato appena il server risponde	已保存在电脑上，服务器响应后立即发送
+azione non valida	操作无效
+compito non valido	作业无效

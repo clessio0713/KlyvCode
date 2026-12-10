@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.webp" alt="Logo di LoneCode" width="200"></p>
 
-LoneCode v.0.2.3
+LoneCode v.0.2.4
 Ambiente di sviluppo (IDE) per Windows, gratuito e open source, di Clessio Barone.
 
 LoneCode serve per scrivere, eseguire e correggere programmi in molti linguaggi, in un'unica finestra. È pensato sia per chi programma da tempo sia per studenti, docenti e principianti.
@@ -28,7 +28,7 @@ Cosa sa fare
 - CodeFlow: la gestione del codice e delle versioni, con Git come motore. Clona e crea repository, stage, commit, cronologia, rami, merge e conflitti, pull e push con conferma, annulla modifiche, metti da parte (stash), versioni di un file, attività del progetto e snapshot di sicurezza prima delle operazioni rischiose.
 - Palette dei comandi (Ctrl+Maiusc+P), terminale, confronto tra file, attività e test.
 - CodeFlow (Altri strumenti): calcolatrice, convertitori, strumenti per JSON, XML e SQL, crea programma (un .exe o una cartella pronta da distribuire), aggiornamenti.
-- Tre modalità: Developer, Education (laboratorio con esercizi e verifica automatica, per studenti e docenti) e Beginner (interfaccia semplice, guide, esempi).
+- Tre modalità: Developer, Education (laboratorio con esercizi e verifica automatica; classi, compiti, consegne, correzioni e registro con il server della scuola) e Beginner (interfaccia semplice, guide, esempi).
 - Manuale in italiano dentro il programma (F1).
 - Apri con LoneCode da Esplora file; una sola finestra anche aprendo più file.
 - Aggiornamenti da questa pagina, solo quando lo chiedi, controllati con SHA-256 e con ritorno alla versione precedente se qualcosa va storto.

@@ -246,7 +246,7 @@ fn load(path: &str) -> Result<Collection, String> {
     parse(&std::fs::read_to_string(p).map_err(|e| format!("{path}: {e}"))?)
 }
 
-fn collection_json(c: &Collection, with_solutions: bool) -> String {
+pub fn collection_json(c: &Collection, with_solutions: bool) -> String {
     let exs: Vec<String> = c
         .exercises
         .iter()

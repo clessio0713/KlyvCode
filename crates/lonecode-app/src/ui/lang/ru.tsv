@@ -3646,3 +3646,258 @@ non riesco ad aprire il browser	не удаётся открыть браузе�
 ^Progetto: 	Проект: 
 ^Per i file «	Для файлов «
 Il CSS è un foglio di stile, non un programma, e nessuna pagina HTML della cartella lo usa. Per collegarlo aggiungi nella pagina, dentro <head>:	CSS — это таблица стилей, а не программа, и ни одна HTML-страница папки её не использует. Чтобы подключить, добавьте на страницу внутри <head>:
+^  inizio riga   $  fine riga   \b  confine di parola	^  начало строки   $  конец строки   \b  граница слова
+Classe	Класс
+Education: classe, compiti e consegne	Education: класс, задания и сдачи
+Education: area docente	Education: раздел преподавателя
+classi	классы
+Salvato sul PC: verrà inviato appena il server risponde	Сохранено на ПК: будет отправлено, как только сервер ответит
+Education senza rete: dati dell'ultima connessione	Education без сети: данные последнего подключения
+docente amministratore	преподаватель-администратор
+docente	преподаватель
+studente	ученик
+es. 192.168.1.20 oppure server-scuola	напр. 192.168.1.20 или school-server
+nome utente	имя пользователя
+Scrivi l'indirizzo del server della scuola	Введите адрес школьного сервера
+Scrivi nome utente e password	Введите имя пользователя и пароль
+Collegamento al server della scuola	Подключение к школьному серверу
+Indirizzo del server	Адрес сервера
+Porta	Порт
+Nome utente	Имя пользователя
+Password	Пароль
+Accedi	Войти
+Prova il collegamento	Проверить подключение
+Server raggiungibile	Сервер доступен
+nessun docente registrato: il primo che si registra sarà amministratore)	нет зарегистрированных преподавателей: первый зарегистрировавшийся станет администратором)
+Registrati come docente	Зарегистрироваться как преподаватель
+Password dimenticata (docenti)	Забыли пароль (преподаватели)
+Indirizzo, porta e credenziali li dà la scuola (sul computer della scuola il server si avvia con «lonecode edu-server»). Studenti: la prima password la dà il docente, che può anche reimpostarla. La password non viene salvata sul PC: resta solo la sessione, protetta	Адрес, порт и учётные данные выдаёт школа (на школьном компьютере сервер запускается командой «lonecode edu-server»). Ученики: первый пароль даёт преподаватель, он же может его сбросить. Пароль не сохраняется на ПК: остаётся только защищённый сеанс
+almeno 8 caratteri	не менее 8 символов
+ripeti la password	повторите пароль
+Registrazione docente	Регистрация преподавателя
+Il primo docente che si registra su un server diventa amministratore. Gli altri docenti restano in attesa finché l'amministratore non li autorizza	Первый преподаватель, зарегистрировавшийся на сервере, становится администратором. Остальные ждут, пока администратор их не одобрит
+Nome visualizzato	Отображаемое имя
+Ripeti la password	Повторите пароль
+Le due password non coincidono	Пароли не совпадают
+Account creato	Учётная запись создана
+Sei il primo docente di questo server: sei l'amministratore (autorizzi gli altri docenti)	Вы первый преподаватель на этом сервере: вы администратор (одобряете других преподавателей)
+Account creato: l'amministratore deve autorizzarlo prima che tu possa accedere	Учётная запись создана: администратор должен её одобрить, прежде чем вы сможете войти
+Codice di recupero (mostrato solo ora)	Код восстановления (показывается только сейчас)
+Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. LoneCode non lo salva in chiaro e non può mostrarlo di nuovo	Запишите его и храните в надёжном месте: он нужен для сброса пароля, если вы его забудете. LoneCode не хранит его в открытом виде и не может показать снова
+L'ho scritto	Я записал
+nuova password	новый пароль
+Recupero dell'accesso (docenti)	Восстановление доступа (преподаватели)
+Codice di recupero	Код восстановления
+Nuova password	Новый пароль
+Senza codice: chiedi all'amministratore di reimpostare la password (studenti: chiedi al docente)	Без кода: попросите администратора сбросить пароль (ученики: обращайтесь к преподавателю)
+Reimposta	Сбросить
+Password reimpostata	Пароль сброшен
+Ora puoi accedere con la nuova password. Il vecchio codice di recupero non vale più; quello nuovo è	Теперь можно войти с новым паролем. Старый код восстановления больше не действует; новый
+password attuale	текущий пароль
+ripeti la nuova password	повторите новый пароль
+Scegli la tua password	Выберите свой пароль
+Cambia password	Сменить пароль
+Stai usando una password temporanea data dal docente: scegline una tua (almeno 8 caratteri, con lettere e un numero o un simbolo)	Вы используете временный пароль от преподавателя: выберите свой (не менее 8 символов, буквы и цифра или символ)
+Password temporanea	Временный пароль
+Password attuale	Текущий пароль
+Password cambiata	Пароль изменён
+esercizio	упражнение
+in LoneCode	в LoneCode
+dopo l'interruzione della rete	после перерыва в сети
+Caricamento	Загрузка
+In attesa di invio	Ожидает отправки
+partono da sole quando il server risponde)	отправятся сами, когда сервер ответит)
+Non accettate dal server	Не приняты сервером
+correzione	исправление
+Ho letto: togli l'avviso	Прочитано: убрать уведомление
+Server	Сервер
+senza rete	без сети
+Apri l'area docente	Открыть раздел преподавателя
+Il docente vede soltanto: che sei collegato a LoneCode	Преподаватель видит только: что вы подключены к LoneCode
+le tue consegne e i messaggi. Non vede lo schermo, altri programmi o i tuoi file	ваши сдачи и сообщения. Он не видит экран, другие программы и ваши файлы
+Non sei ancora in una classe: chiedi al docente di aggiungerti	Вы ещё не в классе: попросите преподавателя добавить вас
+Compiti	Задания
+Nessun compito assegnato	Заданий нет
+scaduto)	срок истёк)
+da fare	сделать
+voto	оценка
+Correzione di	Исправление от
+Comunicazioni	Сообщения
+Scrivi al docente	Написать преподавателю
+Messaggio al docente	Сообщение преподавателю
+Lo leggono i docenti della classe	Читают преподаватели класса
+Messaggio inviato	Сообщение отправлено
+Questo compito non si può aprire (raccolta non valida)	Это задание нельзя открыть (недопустимая подборка)
+Consegnare senza verifica	Сдать без проверки
+Non hai ancora verificato questo esercizio: il docente vedrà la consegna con 0 casi superati. Puoi prima premere «Verifica	Вы ещё не проверили это упражнение: преподаватель увидит сдачу с 0 пройденных случаев. Сначала можно нажать «Проверить
+Consegna comunque	Всё равно сдать
+Il docente riceve il codice di	Преподаватель получит код
+e l'esito dell'ultima verifica	и результат последней проверки
+Puoi consegnare di nuovo: conta l'ultima consegna	Можно сдать снова: учитывается последняя сдача
+Consegnato	Сдано
+Classi e studenti	Классы и ученики
+Consegne e correzioni	Сдачи и проверка
+registro	журнал
+Registro	Журнал
+docenti	преподаватели
+Docenti	Преподаватели
+Collegamento e account	Подключение и учётная запись
+Area docente	Раздел преподавателя
+Nessuna classe: creala nella scheda «Classi e studenti	Нет классов: создайте класс на вкладке «Классы и ученики
+password temporanea (da cambiare al primo accesso)	временный пароль (сменить при первом входе)
+Comunicala di persona. Non viene salvata in chiaro: se si perde, reimpostala di nuovo	Сообщите его лично. Он не хранится в открытом виде: если потеряется, сбросьте снова
+Nuova classe	Новый класс
+Es. 3A Informatica	Напр. 3А Информатика
+Rinomina classe	Переименовать класс
+Riattiva	Восстановить
+Archivia	В архив
+Aggiungi un docente	Добавить преподавателя
+Docente della classe	Преподаватель класса
+Nome utente del docente	Имя пользователя преподавателя
+Docente aggiunto	Преподаватель добавлен
+Nuovo studente	Новый ученик
+Nome e cognome	Имя и фамилия
+Nuovo studente in	Новый ученик в
+Studente creato	Ученик создан
+Aggiungi studente esistente	Добавить существующего ученика
+Studente esistente	Существующий ученик
+Ultimo segnale	Последний сигнал
+Reimpostare la password di	Сбросить пароль для
+Riceverà una password temporanea da cambiare al primo accesso; le sue sessioni aperte si chiudono	Получит временный пароль для смены при первом входе; открытые сеансы закроются
+Togli dalla classe	Убрать из класса
+Togliere	Убрать
+L'account e le consegne restano (nel registro); lo studente non vede più la classe	Учётная запись и сдачи остаются (в журнале); ученик больше не видит класс
+Assegna una raccolta del Laboratorio	Назначить подборку лаборатории
+oppure il percorso completo di un file .lclab.json	или полный путь к файлу .lclab.json
+titolo (facoltativo)	название (необязательно)
+Nuovo compito per	Новое задание для
+Raccolta nella cartella di lavoro	Подборка в рабочей папке
+Nessuna raccolta nella cartella di lavoro: scrivi il percorso, oppure creala con «Laboratorio: nuova raccolta	В рабочей папке нет подборок: укажите путь или создайте её через «Лаборатория: новая подборка
+Percorso	Путь
+Scadenza (facoltativa)	Срок (необязательно)
+Assegna	Назначить
+Compito assegnato	Задание назначено
+Compito	Задание
+Esercizi	Упражнения
+Gli studenti non lo vedranno più. Le consegne già fatte restano nel registro	Ученики больше не увидят его. Уже сданные работы остаются в журнале
+Nessun compito	Нет заданий
+in ritardo)	с опозданием)
+Apri e correggi	Открыть и проверить
+Voto	Оценка
+Esporta registro (CSV)	Экспорт журнала (CSV)
+Registro esportato	Журнал экспортирован
+Attività della classe	Активность класса
+Studenti	Ученики
+media dei voti della classe	средняя оценка класса
+Studenti che hanno consegnato	Сдавшие ученики
+Solo l'attività didattica dentro LoneCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	Только учебная активность внутри LoneCode, которую ученик видит на своей панели: подключение, открытое упражнение, сдачи. Обновляется каждые 20 секунд
+Ultima consegna	Последняя сдача
+Tutta la classe	Весь класс
+Avviso o messaggio	Объявление или сообщение
+tutta la classe	весь класс
+Il primo docente registrato è l'amministratore: autorizza gli altri docenti, può disattivarli e reimpostare le password	Первый зарегистрированный преподаватель — администратор: одобряет других, может их отключать и сбрасывать пароли
+attivo	активен
+in attesa	ожидает
+Autorizza	Одобрить
+Disattiva	Отключить
+Togli amministratore	Снять права администратора
+Rendi amministratore	Сделать администратором
+Collegato a	Подключено к
+Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di LoneCode non li toccano	Школьный сервер запускается на школьном компьютере командой «lonecode edu-server» (параметры --port и --dir). Данные хранятся в этой папке с ежедневной резервной копией; обновления LoneCode их не трогают
+Nuovo codice di recupero	Новый код восстановления
+Il codice precedente non vale più. Conservalo in un posto sicuro	Предыдущий код больше не действует. Храните его в надёжном месте
+voto (vuoto = senza voto)	оценка (пусто = без оценки)
+Commento per lo studente	Комментарий для ученика
+casi superati alla consegna	пройдено случаев при сдаче
+Commento	Комментарий
+Copia il codice in un file	Скопировать код в файл
+Salva correzione	Сохранить проверку
+Codice dello studente aperto: puoi eseguirlo con Esegui (gira con i tuoi permessi)	Код ученика открыт: его можно запустить кнопкой «Запустить» (с вашими правами)
+Correzione salvata	Проверка сохранена
+Consegna al docente	Сдать преподавателю
+Compito di Education	Задание Education
+generatore casuale di Windows non disponibile	генератор случайных чисел Windows недоступен
+generatore casuale non disponibile	генератор случайных чисел недоступен
+dati di Education di una versione più nuova o sconosciuta (schema	данные Education более новой или неизвестной версии (схема
+dati aggiornati dallo schema	данные обновлены со схемы
+allo schema	до схемы
+copia di sicurezza salvata)	резервная копия сохранена)
+il file dei dati era danneggiato	файл данных был повреждён
+): ripristinata la copia	): восстановлена копия
+il file dei dati di Education è danneggiato	файл данных Education повреждён
+) e non c'è una copia valida; il file è stato messo da parte in	) и действительной копии нет; файл отложен в
+manca il campo	отсутствует поле
+nome utente: da 3 a 40 caratteri tra lettere, numeri, punto, trattino e trattino basso	имя пользователя: от 3 до 40 символов (буквы, цифры, точка, дефис, подчёркивание)
+la password deve avere almeno 8 caratteri	пароль должен содержать не менее 8 символов
+password troppo lunga	пароль слишком длинный
+la password deve contenere lettere e almeno un numero o un simbolo	пароль должен содержать буквы и хотя бы цифру или символ
+troppo lungo (al massimo	слишком длинный (не более
+caratteri)	символов)
+sessione scaduta o non valida: accedi di nuovo	сеанс истёк или недействителен: войдите снова
+account inesistente	учётная запись не существует
+account in attesa di autorizzazione da parte dell'amministratore	учётная запись ждёт одобрения администратора
+classe inesistente	класс не существует
+non sei un docente di questa classe	вы не преподаватель этого класса
+non fai parte di questa classe	вы не состоите в этом классе
+operazione riservata ai docenti	операция только для преподавателей
+operazione riservata all'amministratore	операция только для администратора
+il nome utente	имя пользователя
+registrazione docente	регистрация преподавателя
+primo docente: amministratore	первый преподаватель: администратор
+in attesa di autorizzazione	ожидает одобрения
+nome utente o password errati	неверное имя пользователя или пароль
+troppi tentativi sbagliati: riprova tra	слишком много неудачных попыток: повторите через
+account in attesa: l'amministratore deve autorizzarlo	учётная запись ожидает: администратор должен её одобрить
+nome utente o codice di recupero errati	неверное имя пользователя или код восстановления
+troppi tentativi sbagliati: riprova tra un minuto	слишком много неудачных попыток: повторите через минуту
+recupero accesso	восстановление доступа
+password reimpostata con il codice di recupero	пароль сброшен кодом восстановления
+la password attuale non è corretta	текущий пароль неверен
+la nuova password deve essere diversa	новый пароль должен отличаться
+cambio password	смена пароля
+non puoi cambiare lo stato del tuo account	нельзя менять статус своей учётной записи
+questo account non è in attesa	эта учётная запись не ожидает одобрения
+non puoi cambiare il tuo ruolo	нельзя менять свою роль
+solo i docenti possono diventare amministratori	администраторами могут быть только преподаватели
+non puoi reimpostare la password di questo account	нельзя сбросить пароль этой учётной записи
+nome della classe	название класса
+classe creata	класс создан
+nessun docente attivo con questo nome utente	нет активного преподавателя с таким именем
+studente aggiunto	ученик добавлен
+nessuno studente con questo nome utente	нет ученика с таким именем
+studente tolto dalla classe	ученик убран из класса
+raccolta troppo grande (al massimo 2 MB)	подборка слишком большая (максимум 2 МБ)
+compito assegnato	задание назначено
+compito inesistente	задание не существует
+ci sono già consegne per questo compito: conferma per eliminarlo comunque (le consegne restano nel registro)	по этому заданию уже есть сдачи: подтвердите удаление (сдачи останутся в журнале)
+compito eliminato	задание удалено
+solo gli studenti consegnano	сдают только ученики
+codice troppo lungo (al massimo 200 KB)	код слишком длинный (максимум 200 КБ)
+consegna inesistente	сдача не существует
+il compito di questa consegna è stato eliminato	задание этой сдачи удалено
+voto non valido	недопустимая оценка
+commento troppo lungo	комментарий слишком длинный
+senza voto	без оценки
+lo studente non è in questa classe	ученик не в этом классе
+puoi scrivere solo ai docenti della classe	писать можно только преподавателям класса
+azione sconosciuta	неизвестное действие
+intestazioni troppo grandi	заголовки слишком большие
+connessione chiusa	соединение закрыто
+richiesta troppo grande	запрос слишком большой
+richiesta incompleta	неполный запрос
+richiesta da una pagina web rifiutata: il server di Education risponde solo a LoneCode	запрос с веб-страницы отклонён: сервер Education отвечает только LoneCode
+percorso sconosciuto	неизвестный путь
+dati non salvati	данные не сохранены
+): forse il server è già avviato o un altro programma la usa	): возможно, сервер уже запущен или порт занят другой программой
+non raggiungibile	недоступен
+risposta non valida	недопустимый ответ
+risposta non valida dal server (è davvero un server LoneCode Education?)	недопустимый ответ сервера (это точно сервер LoneCode Education?)
+protezione del token (DPAPI) non riuscita	защита токена (DPAPI) не удалась
+token non leggibile (creato da un altro account di Windows?)	токен не читается (создан другой учётной записью Windows?)
+risposta senza token	ответ без токена
+nessun server di Education: collegati prima a un server	нет сервера Education: сначала подключитесь к серверу
+accedi prima a Education	сначала войдите в Education
+sessione scaduta	сеанс истёк
+salvato sul PC, verrà inviato appena il server risponde	сохранено на ПК, будет отправлено, как только сервер ответит
+azione non valida	недопустимое действие
+compito non valido	недопустимое задание

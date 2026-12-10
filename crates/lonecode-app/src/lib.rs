@@ -11,6 +11,7 @@ pub mod convert;
 pub mod cross;
 pub mod deplist;
 pub mod docgen;
+pub mod edu;
 pub mod fileio;
 pub mod flow;
 pub mod gitnet;

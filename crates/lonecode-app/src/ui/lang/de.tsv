@@ -3646,3 +3646,258 @@ non riesco ad aprire il browser	ich kann den Browser nicht öffnen
 ^Progetto: 	Projekt: 
 ^Per i file «	Für «
 Il CSS è un foglio di stile, non un programma, e nessuna pagina HTML della cartella lo usa. Per collegarlo aggiungi nella pagina, dentro <head>:	CSS ist ein Stylesheet, kein Programm, und keine HTML-Seite des Ordners nutzt es. Zum Verknüpfen füge in der Seite innerhalb von <head> ein:
+^  inizio riga   $  fine riga   \b  confine di parola	^  Zeilenanfang   $  Zeilenende   \b  Wortgrenze
+Classe	Klasse
+Education: classe, compiti e consegne	Education: Klasse, Aufgaben und Abgaben
+Education: area docente	Education: Lehrkraftbereich
+classi	Klassen
+Salvato sul PC: verrà inviato appena il server risponde	Auf dem PC gespeichert: wird gesendet, sobald der Server antwortet
+Education senza rete: dati dell'ultima connessione	Education ohne Netz: Daten der letzten Verbindung
+docente amministratore	Lehrkraft (Administrator)
+docente	Lehrkraft
+studente	Schüler/in
+es. 192.168.1.20 oppure server-scuola	z. B. 192.168.1.20 oder schul-server
+nome utente	Benutzername
+Scrivi l'indirizzo del server della scuola	Gib die Adresse des Schulservers ein
+Scrivi nome utente e password	Gib Benutzername und Passwort ein
+Collegamento al server della scuola	Verbindung zum Schulserver
+Indirizzo del server	Serveradresse
+Porta	Port
+Nome utente	Benutzername
+Password	Passwort
+Accedi	Anmelden
+Prova il collegamento	Verbindung testen
+Server raggiungibile	Server erreichbar
+nessun docente registrato: il primo che si registra sarà amministratore)	keine Lehrkraft registriert: wer sich zuerst registriert, wird Administrator)
+Registrati come docente	Als Lehrkraft registrieren
+Password dimenticata (docenti)	Passwort vergessen (Lehrkräfte)
+Indirizzo, porta e credenziali li dà la scuola (sul computer della scuola il server si avvia con «lonecode edu-server»). Studenti: la prima password la dà il docente, che può anche reimpostarla. La password non viene salvata sul PC: resta solo la sessione, protetta	Adresse, Port und Zugangsdaten gibt die Schule vor (auf dem Schulrechner startet der Server mit «lonecode edu-server»). Schüler: das erste Passwort gibt die Lehrkraft, die es auch zurücksetzen kann. Das Passwort wird nicht auf dem PC gespeichert: nur die geschützte Sitzung bleibt
+almeno 8 caratteri	mindestens 8 Zeichen
+ripeti la password	Passwort wiederholen
+Registrazione docente	Registrierung als Lehrkraft
+Il primo docente che si registra su un server diventa amministratore. Gli altri docenti restano in attesa finché l'amministratore non li autorizza	Die erste Lehrkraft, die sich auf einem Server registriert, wird Administrator. Die anderen warten, bis der Administrator sie freigibt
+Nome visualizzato	Anzeigename
+Ripeti la password	Passwort wiederholen
+Le due password non coincidono	Die beiden Passwörter stimmen nicht überein
+Account creato	Konto erstellt
+Sei il primo docente di questo server: sei l'amministratore (autorizzi gli altri docenti)	Du bist die erste Lehrkraft auf diesem Server: du bist Administrator (du gibst die anderen Lehrkräfte frei)
+Account creato: l'amministratore deve autorizzarlo prima che tu possa accedere	Konto erstellt: der Administrator muss es freigeben, bevor du dich anmelden kannst
+Codice di recupero (mostrato solo ora)	Wiederherstellungscode (nur jetzt angezeigt)
+Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. LoneCode non lo salva in chiaro e non può mostrarlo di nuovo	Schreib ihn auf und bewahre ihn sicher auf: damit setzt du das Passwort zurück, falls du es vergisst. LoneCode speichert ihn nicht im Klartext und kann ihn nicht erneut anzeigen
+L'ho scritto	Ich habe ihn notiert
+nuova password	neues Passwort
+Recupero dell'accesso (docenti)	Zugang wiederherstellen (Lehrkräfte)
+Codice di recupero	Wiederherstellungscode
+Nuova password	Neues Passwort
+Senza codice: chiedi all'amministratore di reimpostare la password (studenti: chiedi al docente)	Ohne Code: bitte den Administrator, das Passwort zurückzusetzen (Schüler: fragt die Lehrkraft)
+Reimposta	Zurücksetzen
+Password reimpostata	Passwort zurückgesetzt
+Ora puoi accedere con la nuova password. Il vecchio codice di recupero non vale più; quello nuovo è	Jetzt kannst du dich mit dem neuen Passwort anmelden. Der alte Wiederherstellungscode gilt nicht mehr; der neue lautet
+password attuale	aktuelles Passwort
+ripeti la nuova password	neues Passwort wiederholen
+Scegli la tua password	Wähle dein Passwort
+Cambia password	Passwort ändern
+Stai usando una password temporanea data dal docente: scegline una tua (almeno 8 caratteri, con lettere e un numero o un simbolo)	Du verwendest ein temporäres Passwort der Lehrkraft: wähle ein eigenes (mindestens 8 Zeichen, mit Buchstaben und einer Zahl oder einem Symbol)
+Password temporanea	Temporäres Passwort
+Password attuale	Aktuelles Passwort
+Password cambiata	Passwort geändert
+esercizio	Übung
+in LoneCode	in LoneCode
+dopo l'interruzione della rete	nach der Netzunterbrechung
+Caricamento	Wird geladen
+In attesa di invio	Wartet auf Versand
+partono da sole quando il server risponde)	werden automatisch gesendet, wenn der Server antwortet)
+Non accettate dal server	Vom Server nicht angenommen
+correzione	Korrektur
+Ho letto: togli l'avviso	Gelesen: Hinweis entfernen
+Server	Server
+senza rete	ohne Netz
+Apri l'area docente	Lehrkraftbereich öffnen
+Il docente vede soltanto: che sei collegato a LoneCode	Die Lehrkraft sieht nur: dass du mit LoneCode verbunden bist
+le tue consegne e i messaggi. Non vede lo schermo, altri programmi o i tuoi file	deine Abgaben und Nachrichten. Bildschirm, andere Programme und deine Dateien sieht sie nicht
+Non sei ancora in una classe: chiedi al docente di aggiungerti	Du bist noch in keiner Klasse: bitte die Lehrkraft, dich hinzuzufügen
+Compiti	Aufgaben
+Nessun compito assegnato	Keine Aufgaben zugewiesen
+scaduto)	abgelaufen)
+da fare	offen
+voto	Note
+Correzione di	Korrektur von
+Comunicazioni	Mitteilungen
+Scrivi al docente	Der Lehrkraft schreiben
+Messaggio al docente	Nachricht an die Lehrkraft
+Lo leggono i docenti della classe	Lesen die Lehrkräfte der Klasse
+Messaggio inviato	Nachricht gesendet
+Questo compito non si può aprire (raccolta non valida)	Diese Aufgabe kann nicht geöffnet werden (ungültige Sammlung)
+Consegnare senza verifica	Ohne Prüfung abgeben
+Non hai ancora verificato questo esercizio: il docente vedrà la consegna con 0 casi superati. Puoi prima premere «Verifica	Du hast diese Übung noch nicht geprüft: die Lehrkraft sieht die Abgabe mit 0 bestandenen Fällen. Du kannst zuerst «Prüfen» drücken
+Consegna comunque	Trotzdem abgeben
+Il docente riceve il codice di	Die Lehrkraft erhält den Code von
+e l'esito dell'ultima verifica	und das Ergebnis der letzten Prüfung
+Puoi consegnare di nuovo: conta l'ultima consegna	Du kannst erneut abgeben: die letzte Abgabe zählt
+Consegnato	Abgegeben
+Classi e studenti	Klassen und Schüler
+Consegne e correzioni	Abgaben und Korrekturen
+registro	Notenbuch
+Registro	Notenbuch
+docenti	Lehrkräfte
+Docenti	Lehrkräfte
+Collegamento e account	Verbindung und Konto
+Area docente	Lehrkraftbereich
+Nessuna classe: creala nella scheda «Classi e studenti	Keine Klasse: erstelle sie im Tab «Klassen und Schüler
+password temporanea (da cambiare al primo accesso)	temporäres Passwort (bei der ersten Anmeldung ändern)
+Comunicala di persona. Non viene salvata in chiaro: se si perde, reimpostala di nuovo	Teile es persönlich mit. Es wird nicht im Klartext gespeichert: geht es verloren, setze es erneut zurück
+Nuova classe	Neue Klasse
+Es. 3A Informatica	Z. B. 3A Informatik
+Rinomina classe	Klasse umbenennen
+Riattiva	Reaktivieren
+Archivia	Archivieren
+Aggiungi un docente	Lehrkraft hinzufügen
+Docente della classe	Lehrkraft der Klasse
+Nome utente del docente	Benutzername der Lehrkraft
+Docente aggiunto	Lehrkraft hinzugefügt
+Nuovo studente	Neue/r Schüler/in
+Nome e cognome	Vor- und Nachname
+Nuovo studente in	Neue/r Schüler/in in
+Studente creato	Schüler/in erstellt
+Aggiungi studente esistente	Bestehende/n Schüler/in hinzufügen
+Studente esistente	Bestehende/r Schüler/in
+Ultimo segnale	Letztes Signal
+Reimpostare la password di	Passwort zurücksetzen von
+Riceverà una password temporanea da cambiare al primo accesso; le sue sessioni aperte si chiudono	Erhält ein temporäres Passwort, das bei der ersten Anmeldung zu ändern ist; offene Sitzungen werden geschlossen
+Togli dalla classe	Aus der Klasse entfernen
+Togliere	Entfernen
+L'account e le consegne restano (nel registro); lo studente non vede più la classe	Konto und Abgaben bleiben (im Notenbuch); die Klasse ist für den Schüler nicht mehr sichtbar
+Assegna una raccolta del Laboratorio	Eine Labor-Sammlung zuweisen
+oppure il percorso completo di un file .lclab.json	oder der vollständige Pfad einer .lclab.json-Datei
+titolo (facoltativo)	Titel (optional)
+Nuovo compito per	Neue Aufgabe für
+Raccolta nella cartella di lavoro	Sammlung im Arbeitsordner
+Nessuna raccolta nella cartella di lavoro: scrivi il percorso, oppure creala con «Laboratorio: nuova raccolta	Keine Sammlung im Arbeitsordner: schreib den Pfad oder erstelle sie mit «Labor: neue Sammlung
+Percorso	Pfad
+Scadenza (facoltativa)	Fälligkeit (optional)
+Assegna	Zuweisen
+Compito assegnato	Aufgabe zugewiesen
+Compito	Aufgabe
+Esercizi	Übungen
+Gli studenti non lo vedranno più. Le consegne già fatte restano nel registro	Die Schüler sehen sie nicht mehr. Bereits erfolgte Abgaben bleiben im Notenbuch
+Nessun compito	Keine Aufgabe
+in ritardo)	verspätet)
+Apri e correggi	Öffnen und korrigieren
+Voto	Note
+Esporta registro (CSV)	Notenbuch exportieren (CSV)
+Registro esportato	Notenbuch exportiert
+Attività della classe	Aktivität der Klasse
+Studenti	Schüler
+media dei voti della classe	Notendurchschnitt der Klasse
+Studenti che hanno consegnato	Schüler mit Abgabe
+Solo l'attività didattica dentro LoneCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	Nur die Lernaktivität in LoneCode, die der Schüler in seinem Bereich sieht: Verbindung, geöffnete Übung, Abgaben. Aktualisierung alle 20 Sekunden
+Ultima consegna	Letzte Abgabe
+Tutta la classe	Die ganze Klasse
+Avviso o messaggio	Hinweis oder Nachricht
+tutta la classe	die ganze Klasse
+Il primo docente registrato è l'amministratore: autorizza gli altri docenti, può disattivarli e reimpostare le password	Die zuerst registrierte Lehrkraft ist Administrator: gibt andere Lehrkräfte frei, kann sie deaktivieren und Passwörter zurücksetzen
+attivo	aktiv
+in attesa	wartend
+Autorizza	Freigeben
+Disattiva	Deaktivieren
+Togli amministratore	Administratorrecht entziehen
+Rendi amministratore	Zum Administrator machen
+Collegato a	Verbunden mit
+Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di LoneCode non li toccano	Der Schulserver startet auf dem Schulrechner mit «lonecode edu-server» (Optionen --port und --dir). Die Daten bleiben in diesem Ordner, mit einer Sicherung pro Tag; LoneCode-Updates berühren sie nicht
+Nuovo codice di recupero	Neuer Wiederherstellungscode
+Il codice precedente non vale più. Conservalo in un posto sicuro	Der vorherige Code gilt nicht mehr. Bewahre ihn sicher auf
+voto (vuoto = senza voto)	Note (leer = ohne Note)
+Commento per lo studente	Kommentar für den Schüler
+casi superati alla consegna	bei der Abgabe bestandene Fälle
+Commento	Kommentar
+Copia il codice in un file	Code in eine Datei kopieren
+Salva correzione	Korrektur speichern
+Codice dello studente aperto: puoi eseguirlo con Esegui (gira con i tuoi permessi)	Code des Schülers geöffnet: du kannst ihn mit Ausführen starten (läuft mit deinen Rechten)
+Correzione salvata	Korrektur gespeichert
+Consegna al docente	Bei der Lehrkraft abgeben
+Compito di Education	Education-Aufgabe
+generatore casuale di Windows non disponibile	Windows-Zufallsgenerator nicht verfügbar
+generatore casuale non disponibile	Zufallsgenerator nicht verfügbar
+dati di Education di una versione più nuova o sconosciuta (schema	Education-Daten einer neueren oder unbekannten Version (Schema
+dati aggiornati dallo schema	Daten aktualisiert von Schema
+allo schema	auf Schema
+copia di sicurezza salvata)	Sicherung gespeichert)
+il file dei dati era danneggiato	die Datendatei war beschädigt
+): ripristinata la copia	): Sicherung wiederhergestellt
+il file dei dati di Education è danneggiato	die Education-Datendatei ist beschädigt
+) e non c'è una copia valida; il file è stato messo da parte in	) und es gibt keine gültige Sicherung; die Datei wurde abgelegt in
+manca il campo	Feld fehlt
+nome utente: da 3 a 40 caratteri tra lettere, numeri, punto, trattino e trattino basso	Benutzername: 3 bis 40 Zeichen aus Buchstaben, Ziffern, Punkt, Bindestrich und Unterstrich
+la password deve avere almeno 8 caratteri	das Passwort muss mindestens 8 Zeichen haben
+password troppo lunga	Passwort zu lang
+la password deve contenere lettere e almeno un numero o un simbolo	das Passwort muss Buchstaben und mindestens eine Zahl oder ein Symbol enthalten
+troppo lungo (al massimo	zu lang (höchstens
+caratteri)	Zeichen)
+sessione scaduta o non valida: accedi di nuovo	Sitzung abgelaufen oder ungültig: melde dich erneut an
+account inesistente	Konto existiert nicht
+account in attesa di autorizzazione da parte dell'amministratore	Konto wartet auf Freigabe durch den Administrator
+classe inesistente	Klasse existiert nicht
+non sei un docente di questa classe	du bist keine Lehrkraft dieser Klasse
+non fai parte di questa classe	du gehörst nicht zu dieser Klasse
+operazione riservata ai docenti	Vorgang nur für Lehrkräfte
+operazione riservata all'amministratore	Vorgang nur für den Administrator
+il nome utente	der Benutzername
+registrazione docente	Registrierung als Lehrkraft
+primo docente: amministratore	erste Lehrkraft: Administrator
+in attesa di autorizzazione	wartet auf Freigabe
+nome utente o password errati	Benutzername oder Passwort falsch
+troppi tentativi sbagliati: riprova tra	zu viele Fehlversuche: versuche es erneut in
+account in attesa: l'amministratore deve autorizzarlo	Konto wartet: der Administrator muss es freigeben
+nome utente o codice di recupero errati	Benutzername oder Wiederherstellungscode falsch
+troppi tentativi sbagliati: riprova tra un minuto	zu viele Fehlversuche: versuche es in einer Minute erneut
+recupero accesso	Zugangswiederherstellung
+password reimpostata con il codice di recupero	Passwort mit dem Wiederherstellungscode zurückgesetzt
+la password attuale non è corretta	das aktuelle Passwort ist falsch
+la nuova password deve essere diversa	das neue Passwort muss anders sein
+cambio password	Passwortänderung
+non puoi cambiare lo stato del tuo account	du kannst den Status deines eigenen Kontos nicht ändern
+questo account non è in attesa	dieses Konto wartet nicht
+non puoi cambiare il tuo ruolo	du kannst deine eigene Rolle nicht ändern
+solo i docenti possono diventare amministratori	nur Lehrkräfte können Administrator werden
+non puoi reimpostare la password di questo account	du kannst das Passwort dieses Kontos nicht zurücksetzen
+nome della classe	Klassenname
+classe creata	Klasse erstellt
+nessun docente attivo con questo nome utente	keine aktive Lehrkraft mit diesem Benutzernamen
+studente aggiunto	Schüler/in hinzugefügt
+nessuno studente con questo nome utente	kein/e Schüler/in mit diesem Benutzernamen
+studente tolto dalla classe	Schüler/in aus der Klasse entfernt
+raccolta troppo grande (al massimo 2 MB)	Sammlung zu groß (höchstens 2 MB)
+compito assegnato	Aufgabe zugewiesen
+compito inesistente	Aufgabe existiert nicht
+ci sono già consegne per questo compito: conferma per eliminarlo comunque (le consegne restano nel registro)	für diese Aufgabe gibt es bereits Abgaben: bestätige, um sie trotzdem zu löschen (die Abgaben bleiben im Notenbuch)
+compito eliminato	Aufgabe gelöscht
+solo gli studenti consegnano	nur Schüler geben ab
+codice troppo lungo (al massimo 200 KB)	Code zu lang (höchstens 200 KB)
+consegna inesistente	Abgabe existiert nicht
+il compito di questa consegna è stato eliminato	die Aufgabe dieser Abgabe wurde gelöscht
+voto non valido	ungültige Note
+commento troppo lungo	Kommentar zu lang
+senza voto	ohne Note
+lo studente non è in questa classe	der Schüler ist nicht in dieser Klasse
+puoi scrivere solo ai docenti della classe	du kannst nur den Lehrkräften der Klasse schreiben
+azione sconosciuta	unbekannte Aktion
+intestazioni troppo grandi	Header zu groß
+connessione chiusa	Verbindung geschlossen
+richiesta troppo grande	Anfrage zu groß
+richiesta incompleta	unvollständige Anfrage
+richiesta da una pagina web rifiutata: il server di Education risponde solo a LoneCode	Anfrage von einer Webseite abgelehnt: der Education-Server antwortet nur LoneCode
+percorso sconosciuto	unbekannter Pfad
+dati non salvati	Daten nicht gespeichert
+): forse il server è già avviato o un altro programma la usa	): vielleicht läuft der Server schon oder ein anderes Programm nutzt ihn
+non raggiungibile	nicht erreichbar
+risposta non valida	ungültige Antwort
+risposta non valida dal server (è davvero un server LoneCode Education?)	ungültige Antwort vom Server (ist es wirklich ein LoneCode-Education-Server?)
+protezione del token (DPAPI) non riuscita	Schutz des Tokens (DPAPI) fehlgeschlagen
+token non leggibile (creato da un altro account di Windows?)	Token nicht lesbar (von einem anderen Windows-Konto erstellt?)
+risposta senza token	Antwort ohne Token
+nessun server di Education: collegati prima a un server	kein Education-Server: verbinde dich zuerst mit einem Server
+accedi prima a Education	melde dich zuerst bei Education an
+sessione scaduta	Sitzung abgelaufen
+salvato sul PC, verrà inviato appena il server risponde	auf dem PC gespeichert, wird gesendet, sobald der Server antwortet
+azione non valida	ungültige Aktion
+compito non valido	ungültige Aufgabe
