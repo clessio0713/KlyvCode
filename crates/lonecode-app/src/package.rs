@@ -2397,9 +2397,10 @@ mod tests {
             lines.borrow_mut().push(l.to_string())
         });
         assert_eq!(r.machine, Some(0x8664));
-        let mut copied = r.copied.clone();
+        // su Windows i nomi dei file non distinguono maiuscole e minuscole
+        let mut copied: Vec<String> = r.copied.iter().map(|x| x.to_ascii_lowercase()).collect();
         copied.sort();
-        assert_eq!(copied, vec!["LIBSTDC++-6.DLL", "libgcc_s_seh-1.dll"]);
+        assert_eq!(copied, vec!["libgcc_s_seh-1.dll", "libstdc++-6.dll"]);
         assert_eq!(r.missing, vec!["introvabile.dll"]);
         assert!(r.vc_redist);
         assert_eq!(

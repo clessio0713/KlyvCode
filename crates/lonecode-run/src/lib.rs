@@ -21,8 +21,27 @@ pub fn find_all_in_path(name: &str) -> Vec<PathBuf> {
     };
     std::env::split_paths(&paths)
         .map(|d| d.join(name))
-        .filter(|p| is_executable(p))
+        .filter_map(|p| real_executable(&p))
         .collect()
+}
+
+/// Il file vero dell'eseguibile: su Windows `...\\node` diventa `...\\node.exe`
+/// (serve a chi copia il programma, per esempio Crea programma).
+#[cfg(unix)]
+fn real_executable(p: &Path) -> Option<PathBuf> {
+    is_executable(p).then(|| p.to_path_buf())
+}
+
+#[cfg(not(unix))]
+fn real_executable(p: &Path) -> Option<PathBuf> {
+    if p.is_file() {
+        Some(p.to_path_buf())
+    } else {
+        let mut s = p.as_os_str().to_os_string();
+        s.push(".exe");
+        let e = PathBuf::from(s);
+        e.is_file().then_some(e)
+    }
 }
 
 /// Cerca un eseguibile nel PATH.
@@ -63,10 +82,6 @@ fn is_executable(p: &Path) -> bool {
         .unwrap_or(false)
 }
 
-#[cfg(not(unix))]
-fn is_executable(p: &Path) -> bool {
-    p.is_file() || p.with_extension("exe").is_file()
-}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Toolchain {

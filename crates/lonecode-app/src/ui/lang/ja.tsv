@@ -4026,3 +4026,6 @@ la creazione dell'interfaccia	インターフェースの作成
 Data	日付
 Ora	時刻
 parametro	パラメーター
+^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
+Salva (Ctrl+S)	保存 (Ctrl+S)
+Esci da LoneCode	LoneCode を終了

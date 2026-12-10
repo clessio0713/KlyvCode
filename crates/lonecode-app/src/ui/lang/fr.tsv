@@ -4026,3 +4026,6 @@ la creazione dell'interfaccia	la création de l'interface
 Data	Date
 Ora	Heure
 parametro	paramètre
+^  inizio riga   $  fine riga   \b  confine di parola	^  début de ligne   $  fin de ligne   \b  limite de mot
+Salva (Ctrl+S)	Enregistrer (Ctrl+S)
+Esci da LoneCode	Quitter LoneCode

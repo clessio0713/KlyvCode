@@ -4026,3 +4026,6 @@ la creazione dell'interfaccia	creating the interface
 Data	Date
 Ora	Time
 parametro	parameter
+^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
+Salva (Ctrl+S)	Save (Ctrl+S)
+Esci da LoneCode	Quit LoneCode

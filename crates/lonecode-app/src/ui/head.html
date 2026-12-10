@@ -124,6 +124,7 @@ header .sp{flex:1}
   background:linear-gradient(180deg,rgba(56,227,86,.16),rgba(56,227,86,.06));
 }
 #run:hover{border-color:rgba(56,227,86,.7);color:#fff;box-shadow:0 0 0 1px rgba(56,227,86,.2),0 8px 20px -10px rgba(56,227,86,.8)}
+#save,#quit{padding-left:11px;padding-right:11px;gap:0}
 #quit{color:var(--muted);background:transparent;border-color:var(--line);box-shadow:none}
 #quit:hover{color:#ffb0a6;border-color:rgba(250,22,11,.5);background:rgba(250,22,11,.08)}
 /* icone della barra: maschere SVG, colorate dal testo */
@@ -720,8 +721,8 @@ body.bottom-light #out .row2 .path:hover{color:#0a3d6b}
     <button class="btn" id="pal" title="Tutti i comandi (Ctrl+Maiusc+P)">Comandi</button>
     <button class="btn" id="rtog" title="Pannello laterale: funzioni, cronologia, test, attività, debug">Pannello</button>
     <button class="btn" id="run" title="Salva ed esegue il file aperto (F5)">&#9654; Esegui</button>
-    <button class="btn primary" id="save">Salva</button>
-    <button class="btn" id="quit">Esci</button>
+    <button class="btn primary" id="save" title="Salva (Ctrl+S)" aria-label="Salva"></button>
+    <button class="btn" id="quit" title="Esci da LoneCode" aria-label="Esci"></button>
   </header>
   <main>
     <aside id="side">

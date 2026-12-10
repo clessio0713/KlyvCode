@@ -4026,3 +4026,6 @@ la creazione dell'interfaccia	das Erstellen der Oberfläche
 Data	Datum
 Ora	Uhrzeit
 parametro	Parameter
+^  inizio riga   $  fine riga   \b  confine di parola	^  Zeilenanfang   $  Zeilenende   \b  Wortgrenze
+Salva (Ctrl+S)	Speichern (Strg+S)
+Esci da LoneCode	LoneCode beenden

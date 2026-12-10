@@ -1628,6 +1628,10 @@ mod tests {
         assert!(r.is_ok() || body.contains("tag_name"));
     }
 
+    // Su Windows «LoneCode.exe» e «lonecode.exe» sono lo stesso file: questa installazione
+    // (con tutti e due) esiste solo su Linux; il caso di Windows lo copre plan_files con i
+    // nomi scritti nella cartella.
+    #[cfg(not(windows))]
     #[test]
     fn same_program_under_another_name_is_updated_too() {
         let d = tmp("alias");

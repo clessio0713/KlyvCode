@@ -755,6 +755,10 @@ mod tests {
 
     #[test]
     fn git_repository_is_checked_for_tracked_secrets() {
+        if lonecode_run::find_working("git").is_none() {
+            eprintln!("git non c'è: prova saltata");
+            return;
+        }
         let d = project();
         let git = |a: &[&str]| {
             std::process::Command::new("git")

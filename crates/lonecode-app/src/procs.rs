@@ -1041,7 +1041,8 @@ mod tests {
             let j = call(pr, "proc_poll", &[("id", id), ("from", &from.to_string())]).unwrap();
             *from = num(&j, "next") as usize;
             for c in j.get("chunks").and_then(|c| c.as_array()).unwrap() {
-                acc.push_str(c.idx(1).and_then(|s| s.as_str()).unwrap());
+                // su Windows le righe finiscono con \r\n
+                acc.push_str(&c.idx(1).and_then(|s| s.as_str()).unwrap().replace("\r\n", "\n"));
             }
             let running = j
                 .get("running")
@@ -1080,8 +1081,8 @@ mod tests {
     fn nothing_starts_without_confirmation() {
         let pr = Procs::new();
         let d = temp("conf");
-        let f = d.join("x.sh");
-        fs::write(&f, "echo non-deve-partire > partito.txt\n").unwrap();
+        let f = d.join("x.py");
+        fs::write(&f, "open('partito.txt', 'w').write('non doveva partire')\n").unwrap();
         assert!(pr
             .handle("run_start", &params(&[("path", f.to_str().unwrap())]))
             .unwrap()

@@ -4026,3 +4026,6 @@ la creazione dell'interfaccia	la creación de la interfaz
 Data	Fecha
 Ora	Hora
 parametro	parámetro
+^  inizio riga   $  fine riga   \b  confine di parola	^  inicio de línea   $  fin de línea   \b  límite de palabra
+Salva (Ctrl+S)	Guardar (Ctrl+S)
+Esci da LoneCode	Salir de LoneCode

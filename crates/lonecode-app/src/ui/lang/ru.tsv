@@ -4026,3 +4026,6 @@ la creazione dell'interfaccia	создание интерфейса
 Data	Дата
 Ora	Время
 parametro	параметр
+^  inizio riga   $  fine riga   \b  confine di parola	^  начало строки   $  конец строки   \b  граница слова
+Salva (Ctrl+S)	Сохранить (Ctrl+S)
+Esci da LoneCode	Выйти из LoneCode
