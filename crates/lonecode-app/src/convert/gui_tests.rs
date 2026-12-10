@@ -102,6 +102,8 @@ fn original_program_matches_the_expected_window_text() {
     let d = super::verify::work_dir().unwrap();
     std::fs::write(d.join("p.py"), PROG).unwrap();
     let o = Command::new("python3")
+        .env("PYTHONUTF8", "1")
+        .env("PYTHONIOENCODING", "utf-8")
         .arg("p.py")
         .current_dir(&d)
         .stdin(std::process::Stdio::piped())
@@ -113,7 +115,7 @@ fn original_program_matches_the_expected_window_text() {
             c.wait_with_output()
         })
         .unwrap();
-    let got = String::from_utf8_lossy(&o.stdout).to_string();
+    let got = String::from_utf8_lossy(&o.stdout).replace("\r\n", "\n");
     // nella finestra ogni valore compare anche dopo la sua domanda (come scritto alla tastiera)
     assert_eq!(got, "Come ti chiami? Quanti anni hai: Vuoi la media? (s/n) Media: 7.0\nValore: 3.0\nValore: 4.0\nCiao Ada 30 città\n");
     let _ = std::fs::remove_dir_all(&d);

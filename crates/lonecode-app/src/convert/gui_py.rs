@@ -374,6 +374,8 @@ def prova_logica(casi):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # il risultato della prova in UTF-8 anche su Windows
     if len(sys.argv) == 3 and sys.argv[1] in ("--prova", "--prova-finestra"):
         with open(sys.argv[2], encoding="utf-8") as f:
             casi = json.load(f)

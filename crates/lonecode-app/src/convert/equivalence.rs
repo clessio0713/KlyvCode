@@ -80,7 +80,7 @@ pub const PROGRAMS: &[(&str, &str, &str)] = &[
 
 pub fn run(cmd: &str, args: &[&str], dir: &Path, input: &str) -> (String, bool) {
     let o = lonecode_run::run(cmd, args, &crate::runner::cfg(dir, 30, Some(input))).expect("avvio");
-    (o.stdout, o.exit_code == Some(0))
+    (o.stdout.replace("\r\n", "\n"), o.exit_code == Some(0))
 }
 
 #[test]

@@ -374,7 +374,13 @@ pub(crate) fn cfg(cwd: &Path, secs: u64, input: Option<&str>) -> RunConfig {
         timeout: Duration::from_secs(secs),
         max_output: 256 * 1024,
         cwd: Some(cwd.to_path_buf()),
-        env: host_env(),
+        env: {
+            // Python scrive in UTF-8 anche su Windows (altrimenti «è» diventa illeggibile)
+            let mut e = host_env();
+            e.push(("PYTHONUTF8".into(), "1".into()));
+            e.push(("PYTHONIOENCODING".into(), "utf-8".into()));
+            e
+        },
         stdin: input.map(|t| t.as_bytes().to_vec()),
     }
 }

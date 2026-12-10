@@ -47,6 +47,12 @@ fn home() -> Option<PathBuf> {
 
 /// Classifica una cartella. `home_override` serve solo ai test.
 pub fn classify_with(dir: &Path, home_dir: Option<&Path>) -> Risk {
+    // «C:» da solo su Windows vuol dire «la cartella corrente del disco C»: va trattato
+    // come il disco intero, prima di normalizzare il percorso
+    let raw = dir.to_string_lossy();
+    if raw.len() == 2 && raw.as_bytes()[1] == b':' && raw.as_bytes()[0].is_ascii_alphabetic() {
+        return Risk::System;
+    }
     let d = norm(dir);
     let s = d.to_string_lossy().to_string();
     // disco intero: "/", "C:", "C:\"
