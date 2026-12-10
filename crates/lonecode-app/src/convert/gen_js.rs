@@ -1600,8 +1600,9 @@ impl<'a> Gen<'a> {
             .collect();
         let head = |g: &mut Gen, inner: String| -> String {
             if outer.iter().any(|x| *x) {
-                for (i, v) in vars.iter().enumerate() {
-                    if !g.declared.contains(v) && outer[i] {
+                // tutte le variabili del ciclo ricevono il valore fuori dal for: vanno dichiarate
+                for v in vars.iter() {
+                    if !g.declared.contains(v) {
                         g.declared.insert(v.clone());
                         let id = g.id(v);
                         g.line(format!("let {id};"));
@@ -1695,7 +1696,9 @@ impl<'a> Gen<'a> {
             }
             self.ind -= 1;
         } else {
-            self.line(format!("for (const {pat} of {src}) {{"));
+            // la variabile cambiata dentro il ciclo (p = p.strip()) non può essere const
+            let kw = if vars.iter().any(|v| assigns(b, v)) { "let" } else { "const" };
+            self.line(format!("for ({kw} {pat} of {src}) {{"));
         }
         self.inner_block(b, vars);
         self.line("}");
@@ -2258,7 +2261,7 @@ impl Gen<'_> {
             // senza i tipi di Node.js installati: le poche cose di Node usate dal programma
             out.push("declare const require: any, process: any, Buffer: any, module: any;".into());
         }
-        out.extend(self.out.drain(..));
+        out.append(&mut self.out);
         if !need.is_empty() {
             out.push(String::new());
             out.push("// ---- funzioni di supporto aggiunte da LoneCode: riproducono il comportamento di Python ----".into());

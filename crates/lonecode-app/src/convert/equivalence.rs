@@ -7,6 +7,11 @@ use std::path::Path;
 
 pub const PROGRAMS: &[(&str, &str, &str)] = &[
     (
+        "conteggio di parole, albero di oggetti, ricerca con try in un ciclo",
+        "def conta_parole(testo: str) -> dict[str, int]:\n    conteggi: dict[str, int] = {}\n    for p in testo.lower().split():\n        p = p.strip(\".,!\")\n        if p in conteggi:\n            conteggi[p] += 1\n        else:\n            conteggi[p] = 1\n    return conteggi\n\nclass Nodo:\n    def __init__(self, valore: int):\n        self.valore = valore\n        self.figli = [Nodo(0)] if valore < 0 else []\n\n    def aggiungi(self, n):\n        self.figli.append(n)\n\n    def somma(self) -> int:\n        t = self.valore\n        for f in self.figli:\n            t += f.somma()\n        return t\n\ndef cerca(v: list[int], x: int) -> int:\n    i = 0\n    while i < len(v):\n        try:\n            if v[i] == x:\n                return i\n        except IndexError:\n            return -2\n        i += 1\n    return -1\n\nc = conta_parole(\"Il gatto e il cane. Il gatto!\")\nfor k, n in c.items():\n    print(k, n)\nprint(sorted(c.keys()), max(c.values()))\nr = Nodo(1)\na = Nodo(2)\na.aggiungi(Nodo(5))\nr.aggiungi(a)\nr.aggiungi(Nodo(3))\nprint(r.somma(), len(r.figli), r.figli[0].figli[0].valore)\nprint(cerca([3, 1, 4], 4), cerca([3], 9))\ntotale = 0.0\nfor x in [1.5, 2.5]:\n    totale += x\nprint(totale, f\"{totale:8.3f}|\", round(totale / 3, 2))\nparole = [\"pera\", \"Mela\", \"kiwi\"]\nparole.sort()\nprint(parole, \"-\".join(reversed(parole)), [len(p) for p in parole if len(p) > 3])\n",
+        "",
+    ),
+    (
         "try con return, break, continue e finally; metodo ridefinito chiamato dalla classe base",
         "class Forma:\n    def __init__(self, nome: str):\n        self.nome = nome\n\n    def area(self) -> float:\n        return 0.0\n\n    def descrivi(self) -> str:\n        return self.nome + \" con area \" + str(self.area())\n\nclass Quadrato(Forma):\n    def __init__(self, lato: float):\n        super().__init__(\"quadrato\")\n        self.lato = lato\n\n    def area(self) -> float:\n        return self.lato * self.lato\n\ndef primo_negativo(v: list[int]) -> int:\n    for i in range(len(v)):\n        try:\n            if v[i] < 0:\n                return i\n        finally:\n            print(\"controllato\", i)\n    return -1\n\ndef dividi(a: int, b: int) -> float:\n    try:\n        return a / b\n    except ZeroDivisionError:\n        print(\"diviso zero\")\n        raise\n\nforme = [Forma(\"punto\"), Quadrato(3.0)]\nfor f in forme:\n    print(f.descrivi())\nprint(primo_negativo([4, 7, -1, 5]))\nn = 0\nwhile True:\n    n += 1\n    try:\n        if n == 3:\n            break\n        if n == 1:\n            continue\n        print(\"giro\", n)\n    except ValueError:\n        pass\nprint(\"fine ciclo\", n)\ntry:\n    print(dividi(7, 2))\n    print(dividi(1, 0))\nexcept Exception as e:\n    print(\"preso:\", e)\n",
         "",
@@ -271,7 +276,7 @@ fn api_lists_targets_from_the_catalog_and_converts_verifies_and_compares() {
         .iter()
         .map(|x| x.get("name").unwrap().as_str().unwrap())
         .collect();
-    assert_eq!(names, ["JavaScript", "TypeScript", "HTML", "PHP", "Java", "Go"]);
+    assert_eq!(names, ["JavaScript", "TypeScript", "HTML", "PHP", "Java", "Go", "Rust"]);
     let file = |i: usize| {
         t.get("targets")
             .unwrap()
@@ -548,6 +553,49 @@ fn python_to_go_programs_behave_the_same() {
                 "{name}:\n--- Python ({pok})\n{po}\n--- Go ({gok})\n{go_out}\n--- codice\n{}",
                 c.code.split("// ---- supporto aggiunto da LoneCode").next().unwrap_or("")
             ));
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(failures.is_empty(), "{} programmi diversi:\n\n{}", failures.len(), failures.join("\n\n"));
+}
+
+#[test]
+fn python_to_rust_programs_behave_the_same() {
+    let (Some(py), Some(rustc)) = (
+        lonecode_run::find_working("python3"),
+        lonecode_run::find_working("rustc"),
+    ) else {
+        return;
+    };
+    let dir = std::env::temp_dir().join(format!("lc_conv_rs_{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut failures = Vec::new();
+    for (i, (name, src, input)) in PROGRAMS.iter().enumerate() {
+        let c = convert(src, "py", "rs", &Options::default());
+        if c.errors() > 0 {
+            failures.push(format!("{name}: non convertito: {:?}", c.diags));
+            continue;
+        }
+        let pf = dir.join(format!("p{i}.py"));
+        let rf = dir.join(format!("p{i}.rs"));
+        let bin = dir.join(format!("p{i}.bin"));
+        std::fs::write(&pf, src).unwrap();
+        std::fs::write(&rf, &c.code).unwrap();
+        let b = lonecode_run::run(
+            rustc.to_str().unwrap(),
+            &["--edition", "2021", "-o", bin.to_str().unwrap(), rf.to_str().unwrap()],
+            &crate::runner::cfg(&dir, 180, None),
+        )
+        .expect("rustc");
+        let body = c.code.split("// ---- supporto aggiunto da LoneCode").next().unwrap_or("").to_string();
+        if b.exit_code != Some(0) {
+            failures.push(format!("{name}: non compila:\n{}{}\n--- codice\n{}", b.stdout, b.stderr, numbered(&body)));
+            continue;
+        }
+        let (po, pok) = run(py.to_str().unwrap(), &[pf.to_str().unwrap()], &dir, input);
+        let (ro, rok) = run(bin.to_str().unwrap(), &[], &dir, input);
+        if po != ro || pok != rok {
+            failures.push(format!("{name}:\n--- Python ({pok})\n{po}\n--- Rust ({rok})\n{ro}\n--- codice\n{}", numbered(&body)));
         }
     }
     let _ = std::fs::remove_dir_all(&dir);

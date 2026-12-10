@@ -62,6 +62,7 @@ pub fn compile(code: &str, to: &str, file_name: &str, dir: &Path) -> Check {
         "js" => ("node", vec!["--check".into(), file_name.into()]),
         "php" => ("php", vec!["-l".into(), file_name.into()]),
         "go" => ("go", vec!["build".into(), "-o".into(), "programma-go.bin".into(), file_name.into()]),
+        "rs" => ("rustc", vec!["--edition".into(), "2021".into(), "-o".into(), "programma-rs.bin".into(), file_name.into()]),
         "ts" => (
             "tsc",
             TSC_ARGS

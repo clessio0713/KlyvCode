@@ -4071,3 +4071,35 @@ Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenz
 Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	テキスト: 長さ・添字・スライスは Python と同じく文字単位です。英字以外の大文字小文字には mbstring 拡張が必要です（通常は有効）
 Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	ファイルの先頭に Python を再現する補助関数（名前空間 LoneCode\Py）があります。プログラムに必要なので消さないでください
 la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	ページはブラウザーで試します。「実行」で開いてください（内蔵プレビュー）。自動比較はコマンドラインのプログラム用です
+^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
+è una parola riservata di Rust (o del supporto): rinominato	は Rust（またはサポートコード）の予約語です。名前を変更:
+in Rust le chiavi di un dizionario devono essere numeri o testi	Rust では辞書のキーは数値か文字列でなければなりません
+il tipo non si può stabilire (per esempio una lista sempre vuota): Rust ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	型を決められません（例えば常に空のリスト）。Rust には型が必要です。次のような注釈を追加してください «x: list[int
+contiene valori di tipi diversi; in Rust una variabile ha un solo tipo	異なる型の値を含みます。Rust では変数の型は一つだけです
+condizione su un valore di tipo non noto: non convertibile in Rust	型が不明な値の条件: Rust に変換できません
+senza __str__: Python scrive anche il suo indirizzo in memoria, Rust solo il nome della classe	__str__ なし: Python はメモリアドレスも書きますが、Rust はクラス名だけです
+None come valore: in Rust non ancora convertibile (una variabile ha sempre un valore del suo tipo)	値としての None: まだ Rust に変換できません（変数は常にその型の値を持ちます）
+and»/«or» tra valori che non sono True/False: in Rust non danno un valore; scrivi la condizione con un confronto	and»/«or» が True/False 以外の値の間にあります: Rust では値になりません。比較で条件を書いてください
+di un'eccezione: in Rust non ancora convertibile	（例外の）: まだ Rust に変換できません
+random.randint → generatore di numeri casuali nel supporto (numeri diversi da quelli di Python)	random.randint → サポートコードの乱数生成器（Python とは異なる数値）
+random.seed(): Rust usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): Rust は Python と異なる生成器を使うため、同じシードでも乱数は異なります
+confronto con None: in Rust non ancora convertibile	None との比較: まだ Rust に変換できません
+confronto a catena con un'espressione al centro: in Rust viene calcolata due volte	中央に式がある連鎖比較: Rust では 2 回計算されます
+): la classe base non ha questo metodo	): 基底クラスにこのメソッドはありません
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Rust no; converti prima con float()	) が整数と小数の間: Python では結果の型が値で決まりますが Rust では違います。先に float() で変換してください
+)»: non convertibile in Rust	)»: Rust に変換できません
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Rust il programma si ferma con KeyError	既定値なしの d.get(キー): キーがないと Python は None を返しますが、Rust ではプログラムが KeyError で止まります
+non convertibile in Rust	Rust に変換できません
+assegnazione multipla da una lista: in Rust scrivila una variabile per volta	リストからの多重代入: Rust では変数ごとに書いてください
+una variabile intera diventa decimale: in Rust una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	整数の変数が小数になります: Rust では変数の型は一つだけです。小数で初期化してください（例: 0.0）
+non ancora convertibile in Rust	まだ Rust に変換できません
+ha tipi diversi nelle classi di	のクラスで型が異なります:
+in Rust deve avere un solo tipo	Rust では型は一つでなければなりません
+e le sue sottoclassi sono in Rust un solo tipo	とそのサブクラスは Rust では一つの型です
+che ricorda la classe vera di ogni oggetto: i metodi ridefiniti funzionano come in Python	各オブジェクトの本当のクラスを覚えています: オーバーライドしたメソッドは Python と同じように動きます
+con attributi o metodi: in Rust non ancora convertibile (vanno bene le eccezioni con solo «pass»)	属性やメソッド付き: まだ Rust に変換できません（«pass» だけの例外は大丈夫です）
+funzioni di f64 (incluse in Rust)	f64 の関数（Rust に含まれる）
+generatore di numeri casuali nel supporto (Rust non ne ha uno incluso)	サポートコードの乱数生成器（Rust には含まれていません）
+Numeri interi: Rust usa 64 bit (i64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	整数: Rust は 64 ビット (i64) を使います。掛け算が 2^63 を超えると、誤った結果ではなく OverflowError で止まります。Python には上限がありません
+Le eccezioni di Python diventano panic: try/except è catch_unwind su una chiusura, break, continue e return dentro il try passano con un codice. Le variabili del programma sono thread_local	Python の例外は panic になります。try/except はクロージャに対する catch_unwind で、try 内の break・continue・return はコードで受け渡されます。プログラムの変数は thread_local です
+In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None come valore non è ancora convertibile	ファイルの最後にサポート関数（リスト、辞書、Python と同じ表示）があります。プログラムに必要なので削除しないでください。Rust 1.77 以降が必要です。値としての None はまだ変換できません

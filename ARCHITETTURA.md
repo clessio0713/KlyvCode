@@ -207,7 +207,7 @@ Restano NON eseguibili, con un messaggio che spiega perché (`why_not`): HTML/CS
 
 ### 9.8 Versione 0.1.16: revisione, sicurezza, strumenti, Esegui, Auto-Updater
 
-Versione: unica fonte `[workspace.package] version` in `Cargo.toml` (letta come `lonecode_app::VERSION`); `version.rs` confronta le versioni e applica la regola «dopo 0.x.50 → 0.(x+1).0» (la versione va solo avanti). Titolo della finestra e intestazione: «LoneCode v.0.2.8». `window/Cargo.toml` va tenuto uguale a mano (è fuori dal workspace).
+Versione: unica fonte `[workspace.package] version` in `Cargo.toml` (letta come `lonecode_app::VERSION`); `version.rs` confronta le versioni e applica la regola «dopo 0.x.50 → 0.(x+1).0» (la versione va solo avanti). Titolo della finestra e intestazione: «LoneCode v.0.2.9». `window/Cargo.toml` va tenuto uguale a mano (è fuori dal workspace).
 
 Nuovi moduli: `lonecode-security/{code,deps,files,score}.rs`, `lonecode-audit::file` (registro su file con catena), `lonecode-search::regex` e `search_dir_ex`, `lonecode-diff::{side_by_side,stats}`, `lonecode-snapshot::{meta,set_meta,delete,list_all,size,compare_snapshots}`, `lonecode-app/{security,updater,version,runhist}.rs`, interfaccia `ui/js_sec.js`, `ui/js_update.js`.
 
@@ -459,4 +459,12 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - try/except/finally: una funzione `func() (c_ int)` con `defer` (finally) e `defer recover` (except); break/continue/return dentro il try (fuori dai suoi cicli) restituiscono 1/2/3 e il valore va in `r_`; dopo la chiamata un `if c_ == …` rifà il salto. `Frame` tiene il conto dei cicli aperti dentro il try.
 - Classi: struct con la classe base incorporata (embedding); se una classe ha sottoclassi i suoi valori hanno il tipo interfaccia `CI` (metodi visibili + `base_C()` per gli attributi) e la radice tiene `self_` (l'oggetto vero) per chiamare da un metodo della base un metodo ridefinito. Eccezioni del programma: solo il nome e la classe base in `pyParents`.
 - Prove: `python_to_go_programs_behave_the_same` compila con `go build` ed esegue i 15 programmi di `PROGRAMS` confrontandoli con Python.
+
+## Convertitore Python → Rust (v.0.2.9)
+
+- `convert/gen_rust.rs` + `convert/rust_rt.rs` (il supporto è testo aggiunto in fondo al file generato, non un modulo del progetto). Tipi: i64, f64, bool, String, `List<T>` e `Dict<K, V>` (dentro `Rc<RefCell<…>>`, così sono condivisi come in Python; il dizionario tiene l'ordine di inserimento e un indice `HashMap<HK, usize>`). Il tratto `PyV` dà repr/str/uguaglianza/ordine/chiave per ogni valore.
+- Variabili locali: tutte all'inizio della funzione con `Default::default()`; i parametri sono `mut`. Le variabili del programma sono `thread_local!` con le funzioni `G_x()` (legge) e `G_x_set(v)` (scrive), così una funzione le vede come in Python. Le espressioni danno sempre valori posseduti: una variabile non Copy si usa con `.clone()` (per liste, dizionari e oggetti è la copia del riferimento).
+- try/except/finally: il corpo è una chiusura `|| -> i32` dentro `catch_unwind`; ogni except è un'altra chiusura; break/continue/return restituiscono 1/2/3 (valore in `r_`) e dopo il blocco un `if c_ == …` rifà il salto. finally sta fuori dalle chiusure, poi `resume_unwind` se l'eccezione non è stata gestita. `py_top` installa un gancio di panic muto e scrive l'errore come Python.
+- Classi: ogni famiglia (radice + sottoclassi) è un solo tipo `R(Rc<RefCell<RD>>)` con il campo `cls_` (classe vera) e tutti gli attributi della famiglia; attributi con `get_x()`/`set_x(v)` (il prestito del RefCell dura solo dentro la funzione); ogni metodo ha un'implementazione per classe (`C__m`) e un metodo `m` che sceglie con `match self.cls_()`; super() chiama direttamente l'implementazione della base.
+- Prove: `python_to_rust_programs_behave_the_same` compila con `rustc --edition 2021` ed esegue i 16 programmi di `PROGRAMS` confrontandoli con Python.
 

@@ -4071,3 +4071,35 @@ Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenz
 Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	Text: Länge, Indizes und Ausschnitte zählen Zeichen wie Python; Groß-/Kleinschreibung außerhalb des englischen Alphabets braucht die Erweiterung mbstring (meist aktiv)
 Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	Die Datei enthält oben Hilfsfunktionen (Namensraum LoneCode\Py), die Python nachbilden: das Programm braucht sie, nicht entfernen
 la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	die Seite wird im Browser getestet: öffne sie mit Ausführen (eingebaute Vorschau); der automatische Vergleich gilt für Kommandozeilenprogramme
+^  inizio riga   $  fine riga   \b  confine di parola	^  Zeilenanfang   $  Zeilenende   \b  Wortgrenze
+è una parola riservata di Rust (o del supporto): rinominato	ist ein reserviertes Wort in Rust (oder im Hilfscode): umbenannt in
+in Rust le chiavi di un dizionario devono essere numeri o testi	in Rust müssen Wörterbuchschlüssel Zahlen oder Texte sein
+il tipo non si può stabilire (per esempio una lista sempre vuota): Rust ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	der Typ lässt sich nicht bestimmen (zum Beispiel eine immer leere Liste): Rust braucht einen Typ; füge eine Annotation wie «x: list[int
+contiene valori di tipi diversi; in Rust una variabile ha un solo tipo	enthält Werte verschiedener Typen; in Rust hat eine Variable nur einen Typ
+condizione su un valore di tipo non noto: non convertibile in Rust	Bedingung über einen Wert unbekannten Typs: nicht nach Rust umwandelbar
+senza __str__: Python scrive anche il suo indirizzo in memoria, Rust solo il nome della classe	ohne __str__: Python schreibt auch seine Speicheradresse, Rust nur den Klassennamen
+None come valore: in Rust non ancora convertibile (una variabile ha sempre un valore del suo tipo)	None als Wert: noch nicht nach Rust umwandelbar (eine Variable hat immer einen Wert ihres Typs)
+and»/«or» tra valori che non sono True/False: in Rust non danno un valore; scrivi la condizione con un confronto	and»/«or» zwischen Werten, die nicht True/False sind: in Rust ergeben sie keinen Wert; schreibe die Bedingung mit einem Vergleich
+di un'eccezione: in Rust non ancora convertibile	einer Ausnahme: noch nicht nach Rust umwandelbar
+random.randint → generatore di numeri casuali nel supporto (numeri diversi da quelli di Python)	random.randint → Zufallszahlengenerator im Hilfscode (andere Zahlen als in Python)
+random.seed(): Rust usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): Rust verwendet einen anderen Generator als Python, daher unterscheiden sich die Zufallszahlen auch bei gleichem Startwert
+confronto con None: in Rust non ancora convertibile	Vergleich mit None: noch nicht nach Rust umwandelbar
+confronto a catena con un'espressione al centro: in Rust viene calcolata due volte	verketteter Vergleich mit einem Ausdruck in der Mitte: in Rust wird er zweimal berechnet
+): la classe base non ha questo metodo	): die Basisklasse hat diese Methode nicht
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Rust no; converti prima con float()	) zwischen Ganzzahlen und Dezimalzahlen: in Python hängt der Ergebnistyp vom Wert ab, in Rust nicht; wandle zuerst mit float() um
+)»: non convertibile in Rust	)»: nicht nach Rust umwandelbar
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Rust il programma si ferma con KeyError	d.get(Schlüssel) ohne Standardwert: fehlt der Schlüssel, gibt Python None, in Rust stoppt das Programm mit KeyError
+non convertibile in Rust	nicht nach Rust umwandelbar
+assegnazione multipla da una lista: in Rust scrivila una variabile per volta	Mehrfachzuweisung aus einer Liste: schreibe sie in Rust eine Variable nach der anderen
+una variabile intera diventa decimale: in Rust una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	eine Ganzzahlvariable wird zur Dezimalzahl: in Rust hat eine Variable nur einen Typ; initialisiere sie mit einer Dezimalzahl (zum Beispiel 0.0)
+non ancora convertibile in Rust	noch nicht nach Rust umwandelbar
+ha tipi diversi nelle classi di	hat verschiedene Typen in den Klassen von
+in Rust deve avere un solo tipo	in Rust darf es nur einen Typ haben
+e le sue sottoclassi sono in Rust un solo tipo	und seine Unterklassen sind in Rust ein einziger Typ
+che ricorda la classe vera di ogni oggetto: i metodi ridefiniti funzionano come in Python	der sich die echte Klasse jedes Objekts merkt: überschriebene Methoden funktionieren wie in Python
+con attributi o metodi: in Rust non ancora convertibile (vanno bene le eccezioni con solo «pass»)	mit Attributen oder Methoden: noch nicht nach Rust umwandelbar (Ausnahmen nur mit «pass» gehen)
+funzioni di f64 (incluse in Rust)	f64-Funktionen (in Rust enthalten)
+generatore di numeri casuali nel supporto (Rust non ne ha uno incluso)	Zufallszahlengenerator im Hilfscode (Rust enthält keinen)
+Numeri interi: Rust usa 64 bit (i64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	Ganzzahlen: Rust verwendet 64 Bit (i64); überschreitet eine Multiplikation 2^63, stoppt das Programm mit OverflowError statt ein falsches Ergebnis zu liefern; in Python gibt es keine Grenze
+Le eccezioni di Python diventano panic: try/except è catch_unwind su una chiusura, break, continue e return dentro il try passano con un codice. Le variabili del programma sono thread_local	Python-Ausnahmen werden zu Panics: try/except ist catch_unwind auf einer Closure, break, continue und return im try laufen über einen Code. Die Programmvariablen sind thread_local
+In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None come valore non è ancora convertibile	Am Ende der Datei stehen die Hilfsfunktionen (Listen, Wörterbücher, Ausgabe wie Python): das Programm braucht sie, entferne sie nicht. Rust 1.77 oder neuer ist nötig; None als Wert ist noch nicht umwandelbar

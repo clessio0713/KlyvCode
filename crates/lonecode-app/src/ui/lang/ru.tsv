@@ -4071,3 +4071,35 @@ Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenz
 Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	Текст: длина, индексы и срезы считают символы как Python; регистр вне английского алфавита требует расширения mbstring (обычно включено)
 Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	В начале файла — вспомогательные функции (пространство имён LoneCode\Py), воспроизводящие Python: они нужны программе, не удаляйте их
 la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	страница проверяется в браузере: откройте её через «Запустить» (встроенный предпросмотр); автоматическое сравнение — для программ командной строки
+^  inizio riga   $  fine riga   \b  confine di parola	^  начало строки   $  конец строки   \b  граница слова
+è una parola riservata di Rust (o del supporto): rinominato	— зарезервированное слово Rust (или вспомогательного кода): переименовано в
+in Rust le chiavi di un dizionario devono essere numeri o testi	в Rust ключи словаря должны быть числами или строками
+il tipo non si può stabilire (per esempio una lista sempre vuota): Rust ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	тип определить нельзя (например, список всегда пуст): Rust нужен тип; добавьте аннотацию вроде «x: list[int
+contiene valori di tipi diversi; in Rust una variabile ha un solo tipo	содержит значения разных типов; в Rust у переменной только один тип
+condizione su un valore di tipo non noto: non convertibile in Rust	условие для значения неизвестного типа: не преобразуется в Rust
+senza __str__: Python scrive anche il suo indirizzo in memoria, Rust solo il nome della classe	без __str__: Python пишет и адрес в памяти, Rust — только имя класса
+None come valore: in Rust non ancora convertibile (una variabile ha sempre un valore del suo tipo)	None как значение: пока не преобразуется в Rust (у переменной всегда есть значение её типа)
+and»/«or» tra valori che non sono True/False: in Rust non danno un valore; scrivi la condizione con un confronto	and»/«or» между значениями, которые не True/False: в Rust они не дают значения; запишите условие через сравнение
+di un'eccezione: in Rust non ancora convertibile	исключения: пока не преобразуется в Rust
+random.randint → generatore di numeri casuali nel supporto (numeri diversi da quelli di Python)	random.randint → генератор случайных чисел во вспомогательном коде (числа отличаются от Python)
+random.seed(): Rust usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): Rust использует другой генератор, чем Python, поэтому случайные числа различаются даже при том же зерне
+confronto con None: in Rust non ancora convertibile	сравнение с None: пока не преобразуется в Rust
+confronto a catena con un'espressione al centro: in Rust viene calcolata due volte	цепочка сравнений с выражением в середине: в Rust оно вычисляется дважды
+): la classe base non ha questo metodo	): у базового класса нет этого метода
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Rust no; converti prima con float()	) между целыми и дробными: в Python тип результата зависит от значения, в Rust — нет; сначала преобразуйте через float()
+)»: non convertibile in Rust	)»: не преобразуется в Rust
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Rust il programma si ferma con KeyError	d.get(ключ) без значения по умолчанию: если ключа нет, Python даёт None, а в Rust программа останавливается с KeyError
+non convertibile in Rust	не преобразуется в Rust
+assegnazione multipla da una lista: in Rust scrivila una variabile per volta	множественное присваивание из списка: в Rust записывайте по одной переменной
+una variabile intera diventa decimale: in Rust una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	целая переменная становится дробной: в Rust у переменной только один тип; инициализируйте её дробным числом (например 0.0)
+non ancora convertibile in Rust	пока не преобразуется в Rust
+ha tipi diversi nelle classi di	имеет разные типы в классах
+in Rust deve avere un solo tipo	в Rust он должен иметь один тип
+e le sue sottoclassi sono in Rust un solo tipo	и его подклассы в Rust — один тип
+che ricorda la classe vera di ogni oggetto: i metodi ridefiniti funzionano come in Python	который помнит настоящий класс каждого объекта: переопределённые методы работают как в Python
+con attributi o metodi: in Rust non ancora convertibile (vanno bene le eccezioni con solo «pass»)	с атрибутами или методами: пока не преобразуется в Rust (исключения только с «pass» подходят)
+funzioni di f64 (incluse in Rust)	функции f64 (входят в Rust)
+generatore di numeri casuali nel supporto (Rust non ne ha uno incluso)	генератор случайных чисел во вспомогательном коде (в Rust его нет)
+Numeri interi: Rust usa 64 bit (i64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	Целые числа: Rust использует 64 бита (i64); если умножение превышает 2^63, программа останавливается с OverflowError вместо неверного результата; в Python ограничения нет
+Le eccezioni di Python diventano panic: try/except è catch_unwind su una chiusura, break, continue e return dentro il try passano con un codice. Le variabili del programma sono thread_local	Исключения Python становятся panic: try/except — это catch_unwind на замыкании, break, continue и return внутри try передаются кодом. Переменные программы — thread_local
+In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None come valore non è ancora convertibile	В конце файла — вспомогательные функции (списки, словари, вывод как в Python): они нужны программе, не удаляйте их. Нужен Rust 1.77 или новее; None как значение пока не преобразуется

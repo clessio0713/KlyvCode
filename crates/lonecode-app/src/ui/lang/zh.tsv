@@ -4071,3 +4071,35 @@ Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenz
 Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	文本：长度、索引和切片按字符计算，与 Python 相同；英文字母以外的大小写需要 mbstring 扩展（通常已启用）
 Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	文件开头是重现 Python 的辅助函数（命名空间 LoneCode\Py）：程序需要它们，不要删除
 la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	页面在浏览器中测试：用“运行”打开（内置预览）；自动比较适用于命令行程序
+^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
+è una parola riservata di Rust (o del supporto): rinominato	是 Rust（或支持代码）的保留字：已重命名为
+in Rust le chiavi di un dizionario devono essere numeri o testi	在 Rust 中字典的键必须是数字或文本
+il tipo non si può stabilire (per esempio una lista sempre vuota): Rust ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	无法确定类型（例如一个始终为空的列表）：Rust 需要类型；请添加注解，例如 «x: list[int
+contiene valori di tipi diversi; in Rust una variabile ha un solo tipo	包含不同类型的值；在 Rust 中一个变量只有一种类型
+condizione su un valore di tipo non noto: non convertibile in Rust	对未知类型值的条件：无法转换为 Rust
+senza __str__: Python scrive anche il suo indirizzo in memoria, Rust solo il nome della classe	没有 __str__：Python 还会写出其内存地址，Rust 只写类名
+None come valore: in Rust non ancora convertibile (una variabile ha sempre un valore del suo tipo)	None 作为值：暂不能转换为 Rust（变量总是有其类型的值）
+and»/«or» tra valori che non sono True/False: in Rust non danno un valore; scrivi la condizione con un confronto	and»/«or» 用于非 True/False 的值：在 Rust 中不会产生值；请用比较写出条件
+di un'eccezione: in Rust non ancora convertibile	（异常的）：暂不能转换为 Rust
+random.randint → generatore di numeri casuali nel supporto (numeri diversi da quelli di Python)	random.randint → 支持代码中的随机数生成器（数字与 Python 不同）
+random.seed(): Rust usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed()：Rust 使用与 Python 不同的生成器，因此即使种子相同随机数也不同
+confronto con None: in Rust non ancora convertibile	与 None 比较：暂不能转换为 Rust
+confronto a catena con un'espressione al centro: in Rust viene calcolata due volte	中间带表达式的链式比较：在 Rust 中会计算两次
+): la classe base non ha questo metodo	)：基类没有这个方法
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Rust no; converti prima con float()	) 在整数与小数之间：在 Python 中结果类型取决于值，在 Rust 中不是；请先用 float() 转换
+)»: non convertibile in Rust	)»：无法转换为 Rust
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Rust il programma si ferma con KeyError	没有默认值的 d.get(键)：键不存在时 Python 返回 None，在 Rust 中程序会以 KeyError 停止
+non convertibile in Rust	无法转换为 Rust
+assegnazione multipla da una lista: in Rust scrivila una variabile per volta	从列表进行多重赋值：在 Rust 中请逐个变量书写
+una variabile intera diventa decimale: in Rust una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	整数变量变成了小数：在 Rust 中变量只有一种类型；请用小数初始化（例如 0.0）
+non ancora convertibile in Rust	暂不能转换为 Rust
+ha tipi diversi nelle classi di	在以下类中类型不同：
+in Rust deve avere un solo tipo	在 Rust 中只能有一种类型
+e le sue sottoclassi sono in Rust un solo tipo	及其子类在 Rust 中是同一个类型
+che ricorda la classe vera di ogni oggetto: i metodi ridefiniti funzionano come in Python	它记住每个对象的真实类：重写的方法像在 Python 中一样工作
+con attributi o metodi: in Rust non ancora convertibile (vanno bene le eccezioni con solo «pass»)	带有属性或方法：暂不能转换为 Rust（只有 «pass» 的异常可以）
+funzioni di f64 (incluse in Rust)	f64 函数（Rust 自带）
+generatore di numeri casuali nel supporto (Rust non ne ha uno incluso)	支持代码中的随机数生成器（Rust 不自带）
+Numeri interi: Rust usa 64 bit (i64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite	整数：Rust 使用 64 位 (i64)；如果乘法超过 2^63，程序会以 OverflowError 停止，而不是给出错误结果；Python 没有限制
+Le eccezioni di Python diventano panic: try/except è catch_unwind su una chiusura, break, continue e return dentro il try passano con un codice. Le variabili del programma sono thread_local	Python 的异常变成 panic：try/except 是对闭包的 catch_unwind，try 中的 break、continue 和 return 通过代码传递。程序变量是 thread_local
+In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None come valore non è ancora convertibile	文件末尾是支持函数（列表、字典、像 Python 一样打印）：程序需要它们，请勿删除。需要 Rust 1.77 或更高版本；None 作为值暂不能转换
