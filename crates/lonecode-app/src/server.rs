@@ -58,6 +58,7 @@ const PAGE: &str = concat!(
     include_str!("ui/js_git.js"),
     include_str!("ui/js_codeflow.js"),
     include_str!("ui/js_convert.js"),
+    include_str!("ui/js_gui.js"),
     include_str!("ui/js_nav.js"),
     include_str!("ui/js_tpl.js"),
     include_str!("ui/js_update.js"),

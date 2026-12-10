@@ -10,6 +10,7 @@ function cfHeader(f) {
 function cfCodeGroup(f) {
   f.appendChild(el("div", {className: "grp", textContent: "Codice", style: "margin:2px 0"}));
   f.appendChild(el("button", {className: "btn primary", textContent: "Converti codice…", title: "Riscrive il programma aperto nell'editor in un altro linguaggio (Universal Code Converter): l'originale resta com'è, il risultato si apre in una nuova scheda", onclick: () => convertCode()}));
+  f.appendChild(el("button", {className: "btn", textContent: "Crea interfaccia grafica…", title: "Crea una finestra con campi e pulsanti collegati al programma Python aperto (pagina web, Python tkinter o Java Swing), con anteprima", onclick: () => guiCreate()}));
 }
 function cfStatusWord(e) {
   if (e.conflict) return "in conflitto";

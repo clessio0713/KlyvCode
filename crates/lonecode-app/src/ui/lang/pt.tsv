@@ -3906,3 +3906,123 @@ Repository ufficiale delle release	Repositório oficial das versões
 la repository degli aggiornamenti è fissa (	o repositório das atualizações é fixo (
 ) e non si può cambiare	) e não pode ser alterado
 Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	A verificação usa o repositório oficial do LoneCode no GitHub: verifique a conexão com a internet e tente de novo
+^  inizio riga   $  fine riga   \b  confine di parola	^  início da linha   $  fim da linha   \b  limite de palavra
+CodeFlow: Crea interfaccia grafica	CodeFlow: Criar interface gráfica
+Crea interfaccia grafica	Criar interface gráfica
+Crea una finestra con campi e pulsanti collegati al programma Python aperto (pagina web, Python tkinter o Java Swing), con anteprima	Cria uma janela com campos e botões ligados ao programa Python aberto (página web, Python tkinter ou Java Swing), com pré-visualização
+Crea una finestra con campi e pulsanti collegati al programma aperto	Cria uma janela com campos e botões ligados ao programa aberto
+Campo di testo	Campo de texto
+Area di testo	Área de texto
+Numero intero	Número inteiro
+Numero decimale	Número decimal
+Elenco a discesa	Lista suspensa
+Pulsanti di opzione	Botões de opção
+Casella di spunta	Caixa de seleção
+Elenco (uno per riga)	Lista (um por linha)
+Un valore per riga	Um valor por linha
+Apri un programma Python nell'editor: l'interfaccia grafica si crea da lì	Abra um programa Python no editor: a interface gráfica é criada a partir dele
+L'interfaccia grafica si crea dai programmi Python (.py), anche dopo averli convertiti in un altro linguaggio	A interface gráfica é criada a partir de programas Python (.py), mesmo depois de convertê-los para outra linguagem
+Apri il programma Python originale e riprova	Abra o programa Python original e tente de novo
+Il documento è vuoto: scrivi o apri un programma	O documento está vazio: escreva ou abra um programa
+Il file ha blocchi ripiegati: espandili prima di creare l'interfaccia	O arquivo tem blocos recolhidos: expanda-os antes de criar a interface
+Crea interfaccia grafica: analisi del programma	Criar interface gráfica: análise do programa
+Tipo di interfaccia	Tipo de interface
+non disponibile)	não disponível)
+Altri linguaggi	Outras linguagens
+Disposizione	Disposição
+Una colonna	Uma coluna
+Due colonne	Duas colunas
+Mostra il pulsante che esegue tutto il programma	Mostrar o botão que executa o programa inteiro
+Titolo della finestra	Título da janela
+Sfondo	Fundo
+Pulsanti	Botões
+Testo del pulsante del programma	Texto do botão do programa
+Titolo del riquadro dei risultati	Título do painel de resultados
+opzioni, separate da virgole	opções, separadas por vírgulas
+Valori chiesti dal programma (input)	Valores pedidos pelo programa (input)
+Il programma non chiede valori con input()	O programa não pede valores com input()
+Tipo di controllo	Tipo de controle
+due valori: spuntata, non spuntata (es. s, n)	dois valores: marcada, desmarcada (ex. s, n)
+Sposta su	Mover para cima
+Sposta giù	Mover para baixo
+convertito con int()	convertido com int()
+convertito con float()	convertido com float()
+domanda calcolata	pergunta calculada
+dentro un ciclo	dentro de um laço
+Funzioni (un pulsante per funzione)	Funções (um botão por função)
+Il programma non ha funzioni	O programa não tem funções
+) — riga	) — linha
+Testo del pulsante	Texto do botão
+Etichetta di	Rótulo de
+Tipo di controllo di	Tipo de controle de
+valore iniziale	valor inicial
+Da configurare a mano	Configurar manualmente
+Analisi del programma	Análise do programa
+Valori chiesti (input)	Valores pedidos (input)
+il programma principale	o programa principal
+fa qualcosa da solo	faz algo sozinho
+definisce solo funzioni	só define funções
+Chiamate tra funzioni	Chamadas entre funções
+Errori che il programma può sollevare	Erros que o programa pode lançar
+Anteprima dell'interfaccia	Pré-visualização da interface
+Anteprima della pagina vera: i pulsanti funzionano già	Pré-visualização da página real: os botões já funcionam
+Anteprima nel browser con la stessa disposizione e gli stessi collegamenti; la finestra	Pré-visualização no navegador com a mesma disposição e as mesmas ligações; a janela
+ha l'aspetto del suo sistema	tem a aparência do seu sistema
+I file vanno in una cartella nuova accanto al programma: il programma originale e i file che esistono già non vengono toccati	Os arquivos vão para uma pasta nova ao lado do programa: o programa original e os arquivos existentes não são tocados
+Crea l'interfaccia	Criar a interface
+Correggi prima	Corrija primeiro
+Crea interfaccia grafica: creazione e controllo dei file	Criar interface gráfica: criação e verificação dos arquivos
+INTERFACCIA CREATA E CONTROLLATA	INTERFACE CRIADA E VERIFICADA
+INTERFACCIA CREATA, MA IL CONTROLLO HA TROVATO ERRORI	INTERFACE CRIADA, MAS A VERIFICAÇÃO ENCONTROU ERROS
+INTERFACCIA CREATA, NON CONTROLLATA	INTERFACE CRIADA, NÃO VERIFICADA
+File da avviare	Arquivo a iniciar
+File creati	Arquivos criados
+Da sapere	Bom saber
+Per provarla: apri il file da avviare e premi Esegui. Le pagine web si aprono nell'anteprima del browser	Para testá-la: abra o arquivo a iniciar e pressione Executar. As páginas web abrem na pré-visualização do navegador
+Interfaccia grafica	Interface gráfica
+Apri il file da avviare	Abrir o arquivo a iniciar
+Premi Esegui per avviare l'interfaccia	Pressione Executar para iniciar a interface
+il programma non si può analizzare (riga	o programa não pode ser analisado (linha
+è di tipo	é do tipo
+non c'è un controllo adatto; configura a mano questa funzione nel codice dell'interfaccia	não há um controle adequado; configure esta função manualmente no código da interface
+dal programma principale: con il suo pulsante, da sola, quei valori non ci sono (meglio usare	pelo programa principal: com seu botão, sozinha, esses valores não existem (melhor usar
+alcune domande di input() sono calcolate (per esempio f-string): i loro campi vengono usati nell'ordine in cui il programma le fa	algumas perguntas de input() são calculadas (por exemplo f-string): seus campos são usados na ordem em que o programa as faz
+il programma usa sys.exit: nell'interfaccia ferma il calcolo in corso, non chiude la finestra	o programa usa sys.exit: na interface ele para o cálculo em curso, não fecha a janela
+il programma non fa niente da solo e non ha funzioni da collegare: non c'è niente da mettere nell'interfaccia	o programa não faz nada sozinho e não tem funções para ligar: não há nada para pôr na interface
+progetto dell'interfaccia non valido	projeto de interface inválido
+colore non valido	cor inválida
+scrivilo come #RRGGBB)	escreva como #RRGGBB)
+disposizione sconosciuta	disposição desconhecida
+tipo di controllo sconosciuto	tipo de controle desconhecido
+per una scelta tra opzioni servono almeno due opzioni	uma escolha entre opções precisa de pelo menos duas opções
+una casella di spunta ha bisogno di due valori (spuntata, non spuntata), per esempio «s» e «n	uma caixa de seleção precisa de dois valores (marcada, desmarcada), por exemplo «s» e «n
+non si può collegare da sola	não pode ser ligada sozinha
+il parametro è di tipo	o parâmetro é do tipo
+non può dargli il valore giusto	não pode dar o valor certo
+non è un numero del tipo	não é um número do tipo
+l'interfaccia sarebbe vuota: mostra il pulsante del programma o almeno una funzione	a interface ficaria vazia: mostre o botão do programa ou pelo menos uma função
+Pagina web	Página web
+HTML, CSS e JavaScript (si apre nel browser)	HTML, CSS e JavaScript (abre no navegador)
+tkinter (incluso in Python)	tkinter (incluído no Python)
+Swing (incluso nel JDK)	Swing (incluído no JDK)
+Go non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio Fyne) da installare e configurare a mano	Go não tem uma biblioteca gráfica incluída: seria preciso uma biblioteca externa (por exemplo Fyne) a instalar e configurar manualmente
+Rust non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio egui o iced) da aggiungere al progetto con Cargo	Rust não tem uma biblioteca gráfica incluída: seria preciso uma biblioteca externa (por exemplo egui ou iced) a adicionar ao projeto com Cargo
+C e C++ non hanno una libreria grafica inclusa: servirebbe una libreria esterna (per esempio GTK o Qt) da installare e configurare a mano	C e C++ não têm uma biblioteca gráfica incluída: seria preciso uma biblioteca externa (por exemplo GTK ou Qt) a instalar e configurar manualmente
+per C# e Visual Basic (Windows Forms) l'interfaccia si genera quando il programma è convertito in quel linguaggio	para C# e Visual Basic (Windows Forms) a interface é gerada quando o programa é convertido para essa linguagem
+PHP gira sul server web: per un programma PHP usa l'interfaccia «Pagina web	PHP roda no servidor web: para um programa PHP use a interface «Página web
+manca il testo del programma	falta o texto do programa
+il documento è vuoto: scrivi o apri un programma	o documento está vazio: escreva ou abra um programa
+programma troppo grande (oltre 2 MB)	programa grande demais (mais de 2 MB)
+l'interfaccia grafica si genera dai programmi Python (.py), anche dopo averli convertiti	a interface gráfica é gerada a partir de programas Python (.py), mesmo depois de convertidos
+è un file	é um arquivo
+il JDK (javac) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori	o JDK (javac) não está instalado: a interface é criada mas não pode ser testada aqui; instale-o em CodeFlow → Instalar compiladores
+tipo di interfaccia sconosciuto	tipo de interface desconhecido
+non è installato: i file non sono stati controllati	não está instalado: os arquivos não foram verificados
+prova (carica il programma e i collegamenti, senza finestra)	teste (carrega o programa e as ligações, sem janela)
+salva prima il programma in una cartella: l'interfaccia va accanto a lui	salve primeiro o programa numa pasta: a interface fica ao lado dele
+non trovo un nome libero per la cartella dell'interfaccia	não encontro um nome livre para a pasta da interface
+la creazione dell'interfaccia	a criação da interface
+^  inizio riga   $  fine riga   \b  confine di parola	^  início da linha   $  fim da linha   \b  limite de palavra
+Data	Data
+Ora	Hora
+parametro	parâmetro

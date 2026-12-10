@@ -13,6 +13,11 @@ pub mod gen_html;
 pub mod gen_java;
 pub mod gen_js;
 pub mod gen_php;
+pub mod gui;
+pub mod gui_api;
+pub mod gui_java;
+pub mod gui_py;
+pub mod gui_web;
 pub mod infer;
 pub mod ir;
 pub mod java_rt;
@@ -524,3 +529,5 @@ pub fn api_run(p: &crate::actions::Params) -> Result<crate::actions::Reply, Stri
 
 #[cfg(test)]
 mod equivalence;
+#[cfg(test)]
+mod gui_tests;

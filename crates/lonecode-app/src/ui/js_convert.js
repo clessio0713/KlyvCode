@@ -110,7 +110,9 @@ function convReport(r, orig, nt, srcText) {
   if (r.status === "fail" && !r.code) kids.push(el("div", {className: "note", textContent: "Non è stato creato nessun file: il codice originale è intatto. Le righe indicate usano costrutti o librerie che il convertitore non sa ancora tradurre in modo corretto."}));
   const btns = [{label: "Chiudi", cls: "primary", value: null}];
   if (r.code) btns.unshift({label: "Mostra le differenze", value: "diff"});
+  if (r.code && r.from_ext === "py") btns.unshift({label: "Crea interfaccia grafica…", value: "gui"});
   dialog("Resoconto della conversione", kids, btns, {wide: true}).then(async (v) => {
+    if (v === "gui") { guiCreate(orig, r.to_ext); return; }
     if (v === "diff" || (CONV.last.diff && r.code && v !== "closed")) convDiff(srcText, nt ? nt.ta.value : r.code, r);
   });
   showOut(title + " — " + r.src_name + " → " + (r.code ? r.new_name : "nessun file") + (errs.length ? " · " + errs.length + " errori" : "") + (warns.length ? " · " + warns.length + " avvisi" : ""), r.status === "fail");

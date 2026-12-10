@@ -3906,3 +3906,123 @@ Repository ufficiale delle release	Official release repository
 la repository degli aggiornamenti è fissa (	the update repository is fixed (
 ) e non si può cambiare	) and cannot be changed
 Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	The check uses LoneCode's official GitHub repository: check the internet connection and try again
+^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
+CodeFlow: Crea interfaccia grafica	CodeFlow: Create graphical interface
+Crea interfaccia grafica	Create graphical interface
+Crea una finestra con campi e pulsanti collegati al programma Python aperto (pagina web, Python tkinter o Java Swing), con anteprima	Creates a window with fields and buttons connected to the open Python program (web page, Python tkinter or Java Swing), with preview
+Crea una finestra con campi e pulsanti collegati al programma aperto	Creates a window with fields and buttons connected to the open program
+Campo di testo	Text field
+Area di testo	Text area
+Numero intero	Whole number
+Numero decimale	Decimal number
+Elenco a discesa	Drop-down list
+Pulsanti di opzione	Radio buttons
+Casella di spunta	Checkbox
+Elenco (uno per riga)	List (one per line)
+Un valore per riga	One value per line
+Apri un programma Python nell'editor: l'interfaccia grafica si crea da lì	Open a Python program in the editor: the graphical interface is created from there
+L'interfaccia grafica si crea dai programmi Python (.py), anche dopo averli convertiti in un altro linguaggio	The graphical interface is created from Python programs (.py), also after converting them to another language
+Apri il programma Python originale e riprova	Open the original Python program and try again
+Il documento è vuoto: scrivi o apri un programma	The document is empty: write or open a program
+Il file ha blocchi ripiegati: espandili prima di creare l'interfaccia	The file has folded blocks: expand them before creating the interface
+Crea interfaccia grafica: analisi del programma	Create graphical interface: analyzing the program
+Tipo di interfaccia	Interface type
+non disponibile)	not available)
+Altri linguaggi	Other languages
+Disposizione	Layout
+Una colonna	One column
+Due colonne	Two columns
+Mostra il pulsante che esegue tutto il programma	Show the button that runs the whole program
+Titolo della finestra	Window title
+Sfondo	Background
+Pulsanti	Buttons
+Testo del pulsante del programma	Program button text
+Titolo del riquadro dei risultati	Results panel title
+opzioni, separate da virgole	options, separated by commas
+Valori chiesti dal programma (input)	Values requested by the program (input)
+Il programma non chiede valori con input()	The program doesn't ask for values with input()
+Tipo di controllo	Control type
+due valori: spuntata, non spuntata (es. s, n)	two values: checked, unchecked (e.g. y, n)
+Sposta su	Move up
+Sposta giù	Move down
+convertito con int()	converted with int()
+convertito con float()	converted with float()
+domanda calcolata	computed question
+dentro un ciclo	inside a loop
+Funzioni (un pulsante per funzione)	Functions (one button per function)
+Il programma non ha funzioni	The program has no functions
+) — riga	) — line
+Testo del pulsante	Button text
+Etichetta di	Label of
+Tipo di controllo di	Control type of
+valore iniziale	initial value
+Da configurare a mano	To configure by hand
+Analisi del programma	Program analyzis
+Valori chiesti (input)	Requested values (input)
+il programma principale	the main program
+fa qualcosa da solo	does something on its own
+definisce solo funzioni	only defines functions
+Chiamate tra funzioni	Calls between functions
+Errori che il programma può sollevare	Errors the program can raise
+Anteprima dell'interfaccia	Interface preview
+Anteprima della pagina vera: i pulsanti funzionano già	Preview of the real page: the buttons already work
+Anteprima nel browser con la stessa disposizione e gli stessi collegamenti; la finestra	Browser preview with the same layout and connections; the window
+ha l'aspetto del suo sistema	has the look of its own system
+I file vanno in una cartella nuova accanto al programma: il programma originale e i file che esistono già non vengono toccati	The files go into a new folder next to the program: the original program and existing files are not touched
+Crea l'interfaccia	Create the interface
+Correggi prima	Fix first
+Crea interfaccia grafica: creazione e controllo dei file	Create graphical interface: creating and checking the files
+INTERFACCIA CREATA E CONTROLLATA	INTERFACE CREATED AND CHECKED
+INTERFACCIA CREATA, MA IL CONTROLLO HA TROVATO ERRORI	INTERFACE CREATED, BUT THE CHECK FOUND ERRORS
+INTERFACCIA CREATA, NON CONTROLLATA	INTERFACE CREATED, NOT CHECKED
+File da avviare	File to start
+File creati	Files created
+Da sapere	Good to know
+Per provarla: apri il file da avviare e premi Esegui. Le pagine web si aprono nell'anteprima del browser	To try it: open the file to start and press Run. Web pages open in the browser preview
+Interfaccia grafica	Graphical interface
+Apri il file da avviare	Open the file to start
+Premi Esegui per avviare l'interfaccia	Press Run to start the interface
+il programma non si può analizzare (riga	the program can't be analyzed (line
+è di tipo	is of type
+non c'è un controllo adatto; configura a mano questa funzione nel codice dell'interfaccia	there is no suitable control; configure this function by hand in the interface code
+dal programma principale: con il suo pulsante, da sola, quei valori non ci sono (meglio usare	by the main program: with its own button, on its own, those values aren't there (better to use
+alcune domande di input() sono calcolate (per esempio f-string): i loro campi vengono usati nell'ordine in cui il programma le fa	some input() questions are computed (for example f-strings): their fields are used in the order the program asks them
+il programma usa sys.exit: nell'interfaccia ferma il calcolo in corso, non chiude la finestra	the program uses sys.exit: in the interface it stops the current calculation, it doesn't close the window
+il programma non fa niente da solo e non ha funzioni da collegare: non c'è niente da mettere nell'interfaccia	the program does nothing on its own and has no functions to connect: there's nothing to put in the interface
+progetto dell'interfaccia non valido	invalid interface project
+colore non valido	invalid color
+scrivilo come #RRGGBB)	write it as #RRGGBB)
+disposizione sconosciuta	unknown layout
+tipo di controllo sconosciuto	unknown control type
+per una scelta tra opzioni servono almeno due opzioni	a choice between options needs at least two options
+una casella di spunta ha bisogno di due valori (spuntata, non spuntata), per esempio «s» e «n	a checkbox needs two values (checked, unchecked), for example «y» and «n
+non si può collegare da sola	can't be connected on its own
+il parametro è di tipo	the parameter is of type
+non può dargli il valore giusto	can't give it the right value
+non è un numero del tipo	is not a number of type
+l'interfaccia sarebbe vuota: mostra il pulsante del programma o almeno una funzione	the interface would be empty: show the program button or at least one function
+Pagina web	Web page
+HTML, CSS e JavaScript (si apre nel browser)	HTML, CSS and JavaScript (opens in the browser)
+tkinter (incluso in Python)	tkinter (included in Python)
+Swing (incluso nel JDK)	Swing (included in the JDK)
+Go non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio Fyne) da installare e configurare a mano	Go has no built-in graphics library: an external library (for example Fyne) would have to be installed and configured by hand
+Rust non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio egui o iced) da aggiungere al progetto con Cargo	Rust has no built-in graphics library: an external library (for example egui or iced) would have to be added to the project with Cargo
+C e C++ non hanno una libreria grafica inclusa: servirebbe una libreria esterna (per esempio GTK o Qt) da installare e configurare a mano	C and C++ have no built-in graphics library: an external library (for example GTK or Qt) would have to be installed and configured by hand
+per C# e Visual Basic (Windows Forms) l'interfaccia si genera quando il programma è convertito in quel linguaggio	for C# and Visual Basic (Windows Forms) the interface is generated when the program is converted to that language
+PHP gira sul server web: per un programma PHP usa l'interfaccia «Pagina web	PHP runs on the web server: for a PHP program use the «Web page
+manca il testo del programma	the program text is missing
+il documento è vuoto: scrivi o apri un programma	the document is empty: write or open a program
+programma troppo grande (oltre 2 MB)	program too large (over 2 MB)
+l'interfaccia grafica si genera dai programmi Python (.py), anche dopo averli convertiti	the graphical interface is generated from Python programs (.py), also after converting them
+è un file	is a file
+il JDK (javac) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori	the JDK (javac) is not installed: the interface is created but can't be tested here; install it from CodeFlow → Install compilers
+tipo di interfaccia sconosciuto	unknown interface type
+non è installato: i file non sono stati controllati	is not installed: the files have not been checked
+prova (carica il programma e i collegamenti, senza finestra)	test (loads the program and the connections, without a window)
+salva prima il programma in una cartella: l'interfaccia va accanto a lui	save the program in a folder first: the interface goes next to it
+non trovo un nome libero per la cartella dell'interfaccia	can't find a free name for the interface folder
+la creazione dell'interfaccia	creating the interface
+^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
+Data	Date
+Ora	Time
+parametro	parameter

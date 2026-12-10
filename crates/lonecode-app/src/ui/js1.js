@@ -72,7 +72,7 @@ function dialog(title, content, buttons, opts) {
   return new Promise((res) => {
     const m = $("modal"); m.textContent = ""; m.hidden = false;
     const prev = document.activeElement;
-    const box = el("div", {className: "mbox" + (opts.wide ? " wide" : "")});
+    const box = el("div", {className: "mbox" + (opts.wide ? " wide" : "") + (opts.huge ? " huge" : "")});
     box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", title);
     box.appendChild(el("h3", {textContent: title}));
     box.appendChild(el("div", {className: "mbody"}, [].concat(content || [])));
@@ -96,7 +96,7 @@ function dialog(title, content, buttons, opts) {
     });
     function onkey(e) {
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(null); }
-      else if (e.key === "Enter" && !e.shiftKey && primary && e.target.tagName !== "TEXTAREA" && e.target.tagName !== "BUTTON" && e.target.tagName !== "SELECT") { e.preventDefault(); primary.click(); }
+      else if (e.key === "Enter" && !opts.noEnter && !e.shiftKey && primary && e.target.tagName !== "TEXTAREA" && e.target.tagName !== "BUTTON" && e.target.tagName !== "SELECT") { e.preventDefault(); primary.click(); }
     }
     document.addEventListener("keydown", onkey, true);
     m.onmousedown = (e) => { if (e.target === m) close(null); };

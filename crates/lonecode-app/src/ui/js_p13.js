@@ -167,6 +167,7 @@ function utiliBeginner(f) {
   f.appendChild(el("button", {className: "btn", textContent: "Calcolatrice, JSON, codifiche…", onclick: () => toolsDialog()}));
   f.appendChild(el("button", {className: "btn", textContent: "Riferimenti rapidi", onclick: () => toolsDialog("Riferimenti rapidi")}));
   f.appendChild(el("button", {className: "btn", textContent: "Converti codice…", title: "Riscrive il programma aperto in un altro linguaggio; l'originale resta com'è", onclick: () => convertCode()}));
+  f.appendChild(el("button", {className: "btn", textContent: "Crea interfaccia grafica…", title: "Crea una finestra con campi e pulsanti collegati al programma aperto", onclick: () => guiCreate()}));
   f.appendChild(el("div", {className: "note", textContent: "Modalità Beginner: Git, sicurezza, snapshot e strumenti avanzati sono nascosti. Per vederli: clic su «Beginner» in alto e scegli Developer o Education."}));
 }
 $("modeb").onclick = modeDialog; $("modeb").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); modeDialog(); } };

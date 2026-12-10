@@ -3906,3 +3906,123 @@ Repository ufficiale delle release	官方发布仓库
 la repository degli aggiornamenti è fissa (	更新仓库是固定的（
 ) e non si può cambiare	），无法更改
 Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	检查使用 LoneCode 的官方 GitHub 仓库：请检查网络连接后重试
+^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
+CodeFlow: Crea interfaccia grafica	CodeFlow：创建图形界面
+Crea interfaccia grafica	创建图形界面
+Crea una finestra con campi e pulsanti collegati al programma Python aperto (pagina web, Python tkinter o Java Swing), con anteprima	创建一个窗口，其字段和按钮连接到打开的 Python 程序（网页、Python tkinter 或 Java Swing），带预览
+Crea una finestra con campi e pulsanti collegati al programma aperto	创建一个窗口，其字段和按钮连接到打开的程序
+Campo di testo	文本框
+Area di testo	多行文本框
+Numero intero	整数
+Numero decimale	小数
+Elenco a discesa	下拉列表
+Pulsanti di opzione	单选按钮
+Casella di spunta	复选框
+Elenco (uno per riga)	列表（每行一个）
+Un valore per riga	每行一个值
+Apri un programma Python nell'editor: l'interfaccia grafica si crea da lì	请在编辑器中打开一个 Python 程序：图形界面从这里创建
+L'interfaccia grafica si crea dai programmi Python (.py), anche dopo averli convertiti in un altro linguaggio	图形界面由 Python 程序（.py）创建，转换为其他语言后也可以
+Apri il programma Python originale e riprova	请打开原始 Python 程序后重试
+Il documento è vuoto: scrivi o apri un programma	文档为空：请编写或打开一个程序
+Il file ha blocchi ripiegati: espandili prima di creare l'interfaccia	文件中有折叠的代码块：创建界面前请展开
+Crea interfaccia grafica: analisi del programma	创建图形界面：正在分析程序
+Tipo di interfaccia	界面类型
+non disponibile)	不可用）
+Altri linguaggi	其他语言
+Disposizione	布局
+Una colonna	单列
+Due colonne	两列
+Mostra il pulsante che esegue tutto il programma	显示运行整个程序的按钮
+Titolo della finestra	窗口标题
+Sfondo	背景
+Pulsanti	按钮
+Testo del pulsante del programma	程序按钮文字
+Titolo del riquadro dei risultati	结果区标题
+opzioni, separate da virgole	选项，用逗号分隔
+Valori chiesti dal programma (input)	程序请求的值（input）
+Il programma non chiede valori con input()	程序没有用 input() 请求值
+Tipo di controllo	控件类型
+due valori: spuntata, non spuntata (es. s, n)	两个值：勾选、未勾选（如 y, n）
+Sposta su	上移
+Sposta giù	下移
+convertito con int()	用 int() 转换
+convertito con float()	用 float() 转换
+domanda calcolata	计算得到的提示
+dentro un ciclo	在循环内
+Funzioni (un pulsante per funzione)	函数（每个函数一个按钮）
+Il programma non ha funzioni	程序没有函数
+) — riga	）— 第
+Testo del pulsante	按钮文字
+Etichetta di	标签：
+Tipo di controllo di	控件类型：
+valore iniziale	初始值
+Da configurare a mano	需手动配置
+Analisi del programma	程序分析
+Valori chiesti (input)	请求的值（input）
+il programma principale	主程序
+fa qualcosa da solo	会自行执行操作
+definisce solo funzioni	只定义函数
+Chiamate tra funzioni	函数之间的调用
+Errori che il programma può sollevare	程序可能引发的错误
+Anteprima dell'interfaccia	界面预览
+Anteprima della pagina vera: i pulsanti funzionano già	真实页面的预览：按钮已经可以使用
+Anteprima nel browser con la stessa disposizione e gli stessi collegamenti; la finestra	浏览器预览，布局和连接相同；窗口
+ha l'aspetto del suo sistema	使用其自身系统的外观
+I file vanno in una cartella nuova accanto al programma: il programma originale e i file che esistono già non vengono toccati	文件放在程序旁边的新文件夹中：原程序和已有文件不会被改动
+Crea l'interfaccia	创建界面
+Correggi prima	请先修正
+Crea interfaccia grafica: creazione e controllo dei file	创建图形界面：正在创建并检查文件
+INTERFACCIA CREATA E CONTROLLATA	界面已创建并检查
+INTERFACCIA CREATA, MA IL CONTROLLO HA TROVATO ERRORI	界面已创建，但检查发现错误
+INTERFACCIA CREATA, NON CONTROLLATA	界面已创建，未检查
+File da avviare	要启动的文件
+File creati	已创建的文件
+Da sapere	须知
+Per provarla: apri il file da avviare e premi Esegui. Le pagine web si aprono nell'anteprima del browser	试用方法：打开要启动的文件并按“运行”。网页会在浏览器预览中打开
+Interfaccia grafica	图形界面
+Apri il file da avviare	打开要启动的文件
+Premi Esegui per avviare l'interfaccia	按“运行”启动界面
+il programma non si può analizzare (riga	无法分析程序（第
+è di tipo	的类型是
+non c'è un controllo adatto; configura a mano questa funzione nel codice dell'interfaccia	没有合适的控件；请在界面代码中手动配置此函数
+dal programma principale: con il suo pulsante, da sola, quei valori non ci sono (meglio usare	由主程序计算：单独用它的按钮调用时这些值不存在（最好使用
+alcune domande di input() sono calcolate (per esempio f-string): i loro campi vengono usati nell'ordine in cui il programma le fa	有些 input() 提示是计算出来的（例如 f-string）：其字段按程序提问的顺序使用
+il programma usa sys.exit: nell'interfaccia ferma il calcolo in corso, non chiude la finestra	程序使用 sys.exit：在界面中它会停止当前计算，不会关闭窗口
+il programma non fa niente da solo e non ha funzioni da collegare: non c'è niente da mettere nell'interfaccia	程序本身不执行任何操作，也没有可连接的函数：界面中没有可放的内容
+progetto dell'interfaccia non valido	界面项目无效
+colore non valido	颜色无效
+scrivilo come #RRGGBB)	请写成 #RRGGBB）
+disposizione sconosciuta	未知布局
+tipo di controllo sconosciuto	未知控件类型
+per una scelta tra opzioni servono almeno due opzioni	选项选择至少需要两个选项
+una casella di spunta ha bisogno di due valori (spuntata, non spuntata), per esempio «s» e «n	复选框需要两个值（勾选、未勾选），例如「y」和「n
+non si può collegare da sola	无法单独连接
+il parametro è di tipo	参数类型为
+non può dargli il valore giusto	无法提供正确的值
+non è un numero del tipo	不是该类型的数字：
+l'interfaccia sarebbe vuota: mostra il pulsante del programma o almeno una funzione	界面将为空：请显示程序按钮或至少一个函数
+Pagina web	网页
+HTML, CSS e JavaScript (si apre nel browser)	HTML、CSS 和 JavaScript（在浏览器中打开）
+tkinter (incluso in Python)	tkinter（Python 自带）
+Swing (incluso nel JDK)	Swing（JDK 自带）
+Go non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio Fyne) da installare e configurare a mano	Go 没有内置图形库：需要手动安装和配置外部库（例如 Fyne）
+Rust non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio egui o iced) da aggiungere al progetto con Cargo	Rust 没有内置图形库：需要用 Cargo 向项目添加外部库（例如 egui 或 iced）
+C e C++ non hanno una libreria grafica inclusa: servirebbe una libreria esterna (per esempio GTK o Qt) da installare e configurare a mano	C 和 C++ 没有内置图形库：需要手动安装和配置外部库（例如 GTK 或 Qt）
+per C# e Visual Basic (Windows Forms) l'interfaccia si genera quando il programma è convertito in quel linguaggio	对于 C# 和 Visual Basic（Windows Forms），程序转换为该语言后才会生成界面
+PHP gira sul server web: per un programma PHP usa l'interfaccia «Pagina web	PHP 在 Web 服务器上运行：PHP 程序请使用「网页
+manca il testo del programma	缺少程序文本
+il documento è vuoto: scrivi o apri un programma	文档为空：请编写或打开一个程序
+programma troppo grande (oltre 2 MB)	程序太大（超过 2 MB）
+l'interfaccia grafica si genera dai programmi Python (.py), anche dopo averli convertiti	图形界面由 Python 程序（.py）生成，转换后也可以
+è un file	是一个文件：
+il JDK (javac) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori	未安装 JDK（javac）：界面会创建但无法在此测试；请通过 CodeFlow → 安装编译器 安装
+tipo di interfaccia sconosciuto	未知界面类型
+non è installato: i file non sono stati controllati	未安装：文件未检查
+prova (carica il programma e i collegamenti, senza finestra)	测试（加载程序和连接，不打开窗口）
+salva prima il programma in una cartella: l'interfaccia va accanto a lui	请先把程序保存到文件夹中：界面放在它旁边
+non trovo un nome libero per la cartella dell'interfaccia	找不到界面文件夹的可用名称
+la creazione dell'interfaccia	创建界面
+^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
+Data	日期
+Ora	时间
+parametro	参数

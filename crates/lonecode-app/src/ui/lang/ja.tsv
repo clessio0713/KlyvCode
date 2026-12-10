@@ -3906,3 +3906,123 @@ Repository ufficiale delle release	公式リリースのリポジトリ
 la repository degli aggiornamenti è fissa (	更新用リポジトリは固定です（
 ) e non si può cambiare	）。変更できません
 Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	確認には LoneCode の公式 GitHub リポジトリを使います。インターネット接続を確認して再試行してください
+^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
+CodeFlow: Crea interfaccia grafica	CodeFlow: GUI を作成
+Crea interfaccia grafica	GUI を作成
+Crea una finestra con campi e pulsanti collegati al programma Python aperto (pagina web, Python tkinter o Java Swing), con anteprima	開いている Python プログラムにつながる入力欄とボタンのウィンドウを作成します（Web ページ、Python tkinter、Java Swing）。プレビュー付き
+Crea una finestra con campi e pulsanti collegati al programma aperto	開いているプログラムにつながる入力欄とボタンのウィンドウを作成します
+Campo di testo	テキスト欄
+Area di testo	テキストエリア
+Numero intero	整数
+Numero decimale	小数
+Elenco a discesa	ドロップダウンリスト
+Pulsanti di opzione	ラジオボタン
+Casella di spunta	チェックボックス
+Elenco (uno per riga)	リスト（1 行に 1 つ）
+Un valore per riga	1 行に 1 つの値
+Apri un programma Python nell'editor: l'interfaccia grafica si crea da lì	エディターで Python プログラムを開いてください。GUI はそこから作成します
+L'interfaccia grafica si crea dai programmi Python (.py), anche dopo averli convertiti in un altro linguaggio	GUI は Python プログラム（.py）から作成します。別の言語に変換した後でも同じです
+Apri il programma Python originale e riprova	元の Python プログラムを開いて再試行してください
+Il documento è vuoto: scrivi o apri un programma	ドキュメントが空です。プログラムを書くか開いてください
+Il file ha blocchi ripiegati: espandili prima di creare l'interfaccia	折りたたまれたブロックがあります。GUI を作成する前に展開してください
+Crea interfaccia grafica: analisi del programma	GUI を作成: プログラムを解析中
+Tipo di interfaccia	インターフェースの種類
+non disponibile)	利用不可）
+Altri linguaggi	その他の言語
+Disposizione	レイアウト
+Una colonna	1 列
+Due colonne	2 列
+Mostra il pulsante che esegue tutto il programma	プログラム全体を実行するボタンを表示
+Titolo della finestra	ウィンドウのタイトル
+Sfondo	背景
+Pulsanti	ボタン
+Testo del pulsante del programma	プログラムボタンの文字
+Titolo del riquadro dei risultati	結果欄のタイトル
+opzioni, separate da virgole	選択肢（カンマ区切り）
+Valori chiesti dal programma (input)	プログラムが求める値（input）
+Il programma non chiede valori con input()	プログラムは input() で値を求めていません
+Tipo di controllo	コントロールの種類
+due valori: spuntata, non spuntata (es. s, n)	2 つの値：オン、オフ（例 y, n）
+Sposta su	上へ
+Sposta giù	下へ
+convertito con int()	int() で変換
+convertito con float()	float() で変換
+domanda calcolata	計算された質問
+dentro un ciclo	ループの中
+Funzioni (un pulsante per funzione)	関数（関数ごとに 1 つのボタン）
+Il programma non ha funzioni	プログラムに関数がありません
+) — riga	）— 行
+Testo del pulsante	ボタンの文字
+Etichetta di	ラベル:
+Tipo di controllo di	コントロールの種類:
+valore iniziale	初期値
+Da configurare a mano	手動で設定が必要
+Analisi del programma	プログラムの解析
+Valori chiesti (input)	求める値（input）
+il programma principale	メインプログラムは
+fa qualcosa da solo	単独で処理を行う
+definisce solo funzioni	関数を定義するだけ
+Chiamate tra funzioni	関数間の呼び出し
+Errori che il programma può sollevare	プログラムが発生させうるエラー
+Anteprima dell'interfaccia	インターフェースのプレビュー
+Anteprima della pagina vera: i pulsanti funzionano già	実際のページのプレビュー：ボタンはもう動作します
+Anteprima nel browser con la stessa disposizione e gli stessi collegamenti; la finestra	同じレイアウトとつながりのブラウザープレビュー。ウィンドウ
+ha l'aspetto del suo sistema	はそのシステムの見た目になります
+I file vanno in una cartella nuova accanto al programma: il programma originale e i file che esistono già non vengono toccati	ファイルはプログラムの隣の新しいフォルダーに作成されます。元のプログラムと既存のファイルは変更されません
+Crea l'interfaccia	インターフェースを作成
+Correggi prima	先に修正してください
+Crea interfaccia grafica: creazione e controllo dei file	GUI を作成: ファイルを作成して確認中
+INTERFACCIA CREATA E CONTROLLATA	インターフェースを作成し確認しました
+INTERFACCIA CREATA, MA IL CONTROLLO HA TROVATO ERRORI	インターフェースを作成しましたが、確認でエラーが見つかりました
+INTERFACCIA CREATA, NON CONTROLLATA	インターフェースを作成しました（未確認）
+File da avviare	起動するファイル
+File creati	作成したファイル
+Da sapere	知っておくこと
+Per provarla: apri il file da avviare e premi Esegui. Le pagine web si aprono nell'anteprima del browser	試すには：起動するファイルを開いて「実行」を押します。Web ページはブラウザーのプレビューで開きます
+Interfaccia grafica	グラフィカルインターフェース
+Apri il file da avviare	起動するファイルを開く
+Premi Esegui per avviare l'interfaccia	「実行」を押すとインターフェースが起動します
+il programma non si può analizzare (riga	プログラムを解析できません（行
+è di tipo	の型は
+non c'è un controllo adatto; configura a mano questa funzione nel codice dell'interfaccia	適したコントロールがありません。この関数はインターフェースのコードで手動で設定してください
+dal programma principale: con il suo pulsante, da sola, quei valori non ci sono (meglio usare	メインプログラムで計算されます。単独でボタンから呼ぶとその値はありません（代わりに
+alcune domande di input() sono calcolate (per esempio f-string): i loro campi vengono usati nell'ordine in cui il programma le fa	一部の input() の質問は計算されます（f 文字列など）。その欄はプログラムが尋ねる順に使われます
+il programma usa sys.exit: nell'interfaccia ferma il calcolo in corso, non chiude la finestra	プログラムは sys.exit を使います。インターフェースでは計算を止めるだけで、ウィンドウは閉じません
+il programma non fa niente da solo e non ha funzioni da collegare: non c'è niente da mettere nell'interfaccia	プログラムは単独で何もせず、つなぐ関数もありません。インターフェースに置くものがありません
+progetto dell'interfaccia non valido	インターフェースのプロジェクトが無効です
+colore non valido	無効な色
+scrivilo come #RRGGBB)	#RRGGBB の形式で）
+disposizione sconosciuta	不明なレイアウト
+tipo di controllo sconosciuto	不明なコントロールの種類
+per una scelta tra opzioni servono almeno due opzioni	選択肢は 2 つ以上必要です
+una casella di spunta ha bisogno di due valori (spuntata, non spuntata), per esempio «s» e «n	チェックボックスには 2 つの値（オン、オフ）が必要です。例：「y」と「n
+non si può collegare da sola	単独ではつなげません
+il parametro è di tipo	パラメーターの型は
+non può dargli il valore giusto	正しい値を渡せません
+non è un numero del tipo	はこの型の数値ではありません:
+l'interfaccia sarebbe vuota: mostra il pulsante del programma o almeno una funzione	インターフェースが空になります。プログラムのボタンか 1 つ以上の関数を表示してください
+Pagina web	Web ページ
+HTML, CSS e JavaScript (si apre nel browser)	HTML、CSS、JavaScript（ブラウザーで開きます）
+tkinter (incluso in Python)	tkinter（Python に付属）
+Swing (incluso nel JDK)	Swing（JDK に付属）
+Go non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio Fyne) da installare e configurare a mano	Go には標準のグラフィックライブラリがありません。外部ライブラリ（Fyne など）を手動でインストール・設定する必要があります
+Rust non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio egui o iced) da aggiungere al progetto con Cargo	Rust には標準のグラフィックライブラリがありません。外部ライブラリ（egui や iced など）を Cargo でプロジェクトに追加する必要があります
+C e C++ non hanno una libreria grafica inclusa: servirebbe una libreria esterna (per esempio GTK o Qt) da installare e configurare a mano	C と C++ には標準のグラフィックライブラリがありません。外部ライブラリ（GTK や Qt など）を手動でインストール・設定する必要があります
+per C# e Visual Basic (Windows Forms) l'interfaccia si genera quando il programma è convertito in quel linguaggio	C# と Visual Basic（Windows Forms）の GUI は、プログラムをその言語に変換したときに生成されます
+PHP gira sul server web: per un programma PHP usa l'interfaccia «Pagina web	PHP は Web サーバーで動きます。PHP プログラムには「Web ページ
+manca il testo del programma	プログラムのテキストがありません
+il documento è vuoto: scrivi o apri un programma	ドキュメントが空です。プログラムを書くか開いてください
+programma troppo grande (oltre 2 MB)	プログラムが大きすぎます（2 MB 超）
+l'interfaccia grafica si genera dai programmi Python (.py), anche dopo averli convertiti	GUI は Python プログラム（.py）から生成します。変換後でも同じです
+è un file	は次の形式のファイルです:
+il JDK (javac) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori	JDK（javac）がインストールされていません。GUI は作成できますがここでは試せません。CodeFlow → コンパイラーをインストール から入れてください
+tipo di interfaccia sconosciuto	不明なインターフェースの種類
+non è installato: i file non sono stati controllati	がインストールされていません。ファイルは確認されていません
+prova (carica il programma e i collegamenti, senza finestra)	テスト（ウィンドウなしでプログラムとつながりを読み込み）
+salva prima il programma in una cartella: l'interfaccia va accanto a lui	まずプログラムをフォルダーに保存してください。GUI はその隣に作成されます
+non trovo un nome libero per la cartella dell'interfaccia	インターフェースのフォルダーに使える名前が見つかりません
+la creazione dell'interfaccia	インターフェースの作成
+^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
+Data	日付
+Ora	時刻
+parametro	パラメーター

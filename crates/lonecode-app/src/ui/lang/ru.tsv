@@ -3906,3 +3906,123 @@ Repository ufficiale delle release	Официальный репозиторий
 la repository degli aggiornamenti è fissa (	репозиторий обновлений фиксирован (
 ) e non si può cambiare	) и не может быть изменён
 Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	Проверка использует официальный репозиторий LoneCode на GitHub: проверьте подключение к интернету и повторите
+^  inizio riga   $  fine riga   \b  confine di parola	^  начало строки   $  конец строки   \b  граница слова
+CodeFlow: Crea interfaccia grafica	CodeFlow: Создать графический интерфейс
+Crea interfaccia grafica	Создать графический интерфейс
+Crea una finestra con campi e pulsanti collegati al programma Python aperto (pagina web, Python tkinter o Java Swing), con anteprima	Создаёт окно с полями и кнопками, связанными с открытой программой Python (веб-страница, Python tkinter или Java Swing), с предпросмотром
+Crea una finestra con campi e pulsanti collegati al programma aperto	Создаёт окно с полями и кнопками, связанными с открытой программой
+Campo di testo	Текстовое поле
+Area di testo	Многострочное поле
+Numero intero	Целое число
+Numero decimale	Десятичное число
+Elenco a discesa	Выпадающий список
+Pulsanti di opzione	Переключатели
+Casella di spunta	Флажок
+Elenco (uno per riga)	Список (по одному в строке)
+Un valore per riga	Одно значение в строке
+Apri un programma Python nell'editor: l'interfaccia grafica si crea da lì	Откройте программу Python в редакторе: интерфейс создаётся из неё
+L'interfaccia grafica si crea dai programmi Python (.py), anche dopo averli convertiti in un altro linguaggio	Графический интерфейс создаётся из программ на Python (.py), в том числе после их конвертации в другой язык
+Apri il programma Python originale e riprova	Откройте исходную программу Python и повторите
+Il documento è vuoto: scrivi o apri un programma	Документ пуст: напишите или откройте программу
+Il file ha blocchi ripiegati: espandili prima di creare l'interfaccia	В файле есть свёрнутые блоки: разверните их перед созданием интерфейса
+Crea interfaccia grafica: analisi del programma	Создание интерфейса: анализ программы
+Tipo di interfaccia	Тип интерфейса
+non disponibile)	недоступно)
+Altri linguaggi	Другие языки
+Disposizione	Расположение
+Una colonna	Одна колонка
+Due colonne	Две колонки
+Mostra il pulsante che esegue tutto il programma	Показывать кнопку, запускающую всю программу
+Titolo della finestra	Заголовок окна
+Sfondo	Фон
+Pulsanti	Кнопки
+Testo del pulsante del programma	Текст кнопки программы
+Titolo del riquadro dei risultati	Заголовок панели результатов
+opzioni, separate da virgole	варианты через запятую
+Valori chiesti dal programma (input)	Значения, запрашиваемые программой (input)
+Il programma non chiede valori con input()	Программа не запрашивает значения через input()
+Tipo di controllo	Тип элемента
+due valori: spuntata, non spuntata (es. s, n)	два значения: отмечен, не отмечен (напр. д, н)
+Sposta su	Вверх
+Sposta giù	Вниз
+convertito con int()	преобразуется через int()
+convertito con float()	преобразуется через float()
+domanda calcolata	вычисляемый вопрос
+dentro un ciclo	внутри цикла
+Funzioni (un pulsante per funzione)	Функции (по кнопке на функцию)
+Il programma non ha funzioni	В программе нет функций
+) — riga	) — строка
+Testo del pulsante	Текст кнопки
+Etichetta di	Подпись для
+Tipo di controllo di	Тип элемента для
+valore iniziale	начальное значение
+Da configurare a mano	Нужно настроить вручную
+Analisi del programma	Анализ программы
+Valori chiesti (input)	Запрашиваемые значения (input)
+il programma principale	основная программа
+fa qualcosa da solo	что-то делает сама
+definisce solo funzioni	только определяет функции
+Chiamate tra funzioni	Вызовы между функциями
+Errori che il programma può sollevare	Ошибки, которые программа может вызвать
+Anteprima dell'interfaccia	Предпросмотр интерфейса
+Anteprima della pagina vera: i pulsanti funzionano già	Предпросмотр настоящей страницы: кнопки уже работают
+Anteprima nel browser con la stessa disposizione e gli stessi collegamenti; la finestra	Предпросмотр в браузере с тем же расположением и связями; окно
+ha l'aspetto del suo sistema	выглядит в стиле своей системы
+I file vanno in una cartella nuova accanto al programma: il programma originale e i file che esistono già non vengono toccati	Файлы помещаются в новую папку рядом с программой: исходная программа и существующие файлы не изменяются
+Crea l'interfaccia	Создать интерфейс
+Correggi prima	Сначала исправьте
+Crea interfaccia grafica: creazione e controllo dei file	Создание интерфейса: создание и проверка файлов
+INTERFACCIA CREATA E CONTROLLATA	ИНТЕРФЕЙС СОЗДАН И ПРОВЕРЕН
+INTERFACCIA CREATA, MA IL CONTROLLO HA TROVATO ERRORI	ИНТЕРФЕЙС СОЗДАН, НО ПРОВЕРКА НАШЛА ОШИБКИ
+INTERFACCIA CREATA, NON CONTROLLATA	ИНТЕРФЕЙС СОЗДАН, НЕ ПРОВЕРЕН
+File da avviare	Файл для запуска
+File creati	Созданные файлы
+Da sapere	Полезно знать
+Per provarla: apri il file da avviare e premi Esegui. Le pagine web si aprono nell'anteprima del browser	Чтобы попробовать: откройте файл для запуска и нажмите «Запустить». Веб-страницы открываются в предпросмотре браузера
+Interfaccia grafica	Графический интерфейс
+Apri il file da avviare	Открыть файл для запуска
+Premi Esegui per avviare l'interfaccia	Нажмите «Запустить», чтобы открыть интерфейс
+il programma non si può analizzare (riga	программу нельзя проанализировать (строка
+è di tipo	имеет тип
+non c'è un controllo adatto; configura a mano questa funzione nel codice dell'interfaccia	подходящего элемента нет; настройте эту функцию вручную в коде интерфейса
+dal programma principale: con il suo pulsante, da sola, quei valori non ci sono (meglio usare	основной программой: при вызове отдельной кнопкой этих значений нет (лучше использовать
+alcune domande di input() sono calcolate (per esempio f-string): i loro campi vengono usati nell'ordine in cui il programma le fa	некоторые вопросы input() вычисляются (например, f-строки): их поля используются в порядке, в котором программа их задаёт
+il programma usa sys.exit: nell'interfaccia ferma il calcolo in corso, non chiude la finestra	программа использует sys.exit: в интерфейсе он останавливает текущий расчёт, а не закрывает окно
+il programma non fa niente da solo e non ha funzioni da collegare: non c'è niente da mettere nell'interfaccia	программа сама ничего не делает и не имеет функций для подключения: в интерфейс нечего добавить
+progetto dell'interfaccia non valido	неверный проект интерфейса
+colore non valido	неверный цвет
+scrivilo come #RRGGBB)	запишите как #RRGGBB)
+disposizione sconosciuta	неизвестное расположение
+tipo di controllo sconosciuto	неизвестный тип элемента
+per una scelta tra opzioni servono almeno due opzioni	для выбора нужны как минимум два варианта
+una casella di spunta ha bisogno di due valori (spuntata, non spuntata), per esempio «s» e «n	флажку нужны два значения (отмечен, не отмечен), например «д» и «н
+non si può collegare da sola	нельзя подключить отдельно
+il parametro è di tipo	параметр имеет тип
+non può dargli il valore giusto	не может передать ему правильное значение
+non è un numero del tipo	не является числом типа
+l'interfaccia sarebbe vuota: mostra il pulsante del programma o almeno una funzione	интерфейс был бы пустым: покажите кнопку программы или хотя бы одну функцию
+Pagina web	Веб-страница
+HTML, CSS e JavaScript (si apre nel browser)	HTML, CSS и JavaScript (открывается в браузере)
+tkinter (incluso in Python)	tkinter (входит в Python)
+Swing (incluso nel JDK)	Swing (входит в JDK)
+Go non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio Fyne) da installare e configurare a mano	В Go нет встроенной графической библиотеки: нужна внешняя (например, Fyne), которую надо установить и настроить вручную
+Rust non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio egui o iced) da aggiungere al progetto con Cargo	В Rust нет встроенной графической библиотеки: нужна внешняя (например, egui или iced), которую надо добавить в проект через Cargo
+C e C++ non hanno una libreria grafica inclusa: servirebbe una libreria esterna (per esempio GTK o Qt) da installare e configurare a mano	В C и C++ нет встроенной графической библиотеки: нужна внешняя (например, GTK или Qt), которую надо установить и настроить вручную
+per C# e Visual Basic (Windows Forms) l'interfaccia si genera quando il programma è convertito in quel linguaggio	для C# и Visual Basic (Windows Forms) интерфейс создаётся, когда программа конвертирована в этот язык
+PHP gira sul server web: per un programma PHP usa l'interfaccia «Pagina web	PHP работает на веб-сервере: для программы PHP используйте интерфейс «Веб-страница
+manca il testo del programma	отсутствует текст программы
+il documento è vuoto: scrivi o apri un programma	документ пуст: напишите или откройте программу
+programma troppo grande (oltre 2 MB)	программа слишком большая (более 2 МБ)
+l'interfaccia grafica si genera dai programmi Python (.py), anche dopo averli convertiti	графический интерфейс создаётся из программ Python (.py), в том числе после конвертации
+è un file	— это файл
+il JDK (javac) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori	JDK (javac) не установлен: интерфейс создаётся, но проверить его здесь нельзя; установите его через CodeFlow → Установить компиляторы
+tipo di interfaccia sconosciuto	неизвестный тип интерфейса
+non è installato: i file non sono stati controllati	не установлен: файлы не проверены
+prova (carica il programma e i collegamenti, senza finestra)	проверка (загружает программу и связи, без окна)
+salva prima il programma in una cartella: l'interfaccia va accanto a lui	сначала сохраните программу в папке: интерфейс создаётся рядом с ней
+non trovo un nome libero per la cartella dell'interfaccia	не удаётся найти свободное имя для папки интерфейса
+la creazione dell'interfaccia	создание интерфейса
+^  inizio riga   $  fine riga   \b  confine di parola	^  начало строки   $  конец строки   \b  граница слова
+Data	Дата
+Ora	Время
+parametro	параметр
