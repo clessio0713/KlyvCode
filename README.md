@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.webp" alt="Logo di LoneCode" width="200"></p>
 
-LoneCode v.0.2.14
+LoneCode v.0.2.15
 Ambiente di sviluppo (IDE) per Windows, gratuito e open source, di Clessio Barone.
 
 LoneCode serve per scrivere, eseguire e correggere programmi in molti linguaggi, in un'unica finestra. È pensato sia per chi programma da tempo sia per studenti, docenti e principianti.

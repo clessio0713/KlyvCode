@@ -172,7 +172,7 @@ public static class Py
         if (a is System.Collections.IList x && b is System.Collections.IList y)
         {
             if (x.Count != y.Count) return false;
-            for (int i = 0; i < x.Count; i++) if (!Eq(x[i], y[i])) return false;
+            for (int j = 0; j < x.Count; j++) if (!Eq(x[j], y[j])) return false;
             return true;
         }
         if (a is IPyDict p && b is IPyDict q)
@@ -223,7 +223,7 @@ public static class Py
             s = Fixed(f, prec < 0 ? 6 : prec);
         }
         else s = Str(x);
-        int n = Len(s);
+        int n = (int)Len(s);
         if (n >= w) return s;
         if (zero && num && al == '\0')
             return s.StartsWith("-") ? "-" + new string('0', w - n) + s.Substring(1) : new string('0', w - n) + s;

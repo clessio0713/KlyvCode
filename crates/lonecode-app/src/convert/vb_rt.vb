@@ -96,7 +96,7 @@ Public Class PyDict(Of K, V)
         map.Clear()
     End Sub
     Public Sub Update(o As PyDict(Of K, V))
-        For Each p In o.Items()
+        For Each p As KeyValuePair(Of K, V) In o.Items()
             Me(p.Key) = p.Value
         Next
     End Sub
@@ -251,7 +251,7 @@ Public Module Py
             Dim p = DirectCast(a, IPyDict), q = DirectCast(b, IPyDict)
             If p.Count <> q.Count Then Return False
             Dim m = q.Pairs()
-            For Each kv In p.Pairs()
+            For Each kv As KeyValuePair(Of Object, Object) In p.Pairs()
                 If Not m.Any(Function(t) Eq(t.Key, kv.Key) AndAlso Eq(t.Value, kv.Value)) Then Return False
             Next
             Return True
@@ -441,7 +441,7 @@ Public Module Py
     Public Function Min(Of T)(l As List(Of T)) As T
         If l.Count = 0 Then Throw New PyExc("ValueError", "min() arg is an empty sequence")
         Dim m As T = l(0)
-        For Each x In l
+        For Each x As T In l
             If Cmp(x, m) < 0 Then m = x
         Next
         Return m
@@ -449,7 +449,7 @@ Public Module Py
     Public Function Max(Of T)(l As List(Of T)) As T
         If l.Count = 0 Then Throw New PyExc("ValueError", "max() arg is an empty sequence")
         Dim m As T = l(0)
-        For Each x In l
+        For Each x As T In l
             If Cmp(x, m) > 0 Then m = x
         Next
         Return m

@@ -379,6 +379,9 @@ fn dotnet_winforms_interfaces_are_generated() {
         std::fs::create_dir_all(&d).unwrap();
         let main = build(k, &d);
         let text = std::fs::read_to_string(d.join(&main)).unwrap();
+        if let Ok(out) = std::env::var("LC_SHOW_GUI") {
+            std::fs::write(format!("{out}/{}", Path::new(&main).file_name().unwrap().to_string_lossy()), &text).ok();
+        }
         // i controlli e i collegamenti ci sono tutti
         for needle in ["Come ti chiami? ", "Quanti anni hai: ", "Valore: ", "Libreria.media(", "Libreria.area(", "Libreria.prezzo_finale(", "Libreria.saluta(", "Programma.Run()", "Finestra", "System.Windows.Forms"] {
             assert!(text.contains(needle), "{k}: manca «{needle}»");

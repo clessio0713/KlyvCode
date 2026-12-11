@@ -101,7 +101,7 @@ pub fn file(sp: &Spec, m: &Module, info: &Info, name: &str, to: &str) -> Result<
         o.push_str(&format!("    const string TITOLO = {};\n", cs(&sp.title)));
         o.push_str(&format!("    const int LARGHEZZA = {}, ALTEZZA = {};\n", sp.width, sp.height));
         o.push_str(&format!("    const string SFONDO = {}, TESTO = {}, ACCENTO = {};\n", cs(&sp.bg), cs(&sp.fg), cs(&sp.accent)));
-        o.push_str(&format!("    const bool DUE_COLONNE = {};\n", sp.layout == "due"));
+        o.push_str(&format!("    static readonly bool DUE_COLONNE = {};\n", sp.layout == "due"));
         o.push_str(&format!("    const string ESEGUI = {};\n", run_label.as_deref().map(cs).unwrap_or_else(|| "null".into())));
         o.push_str(&format!("    const string USCITA = {};\n\n", cs(&sp.out_label)));
         o.push_str("    static readonly Campo[] CAMPI =\n    {\n");
@@ -293,7 +293,7 @@ const CS_WINDOW: &str = r##"
         if (CAMPI.Length > 0)
         {
             var (g, dentro) = Gruppo("Dati del programma");
-            foreach (var c in CAMPI) Controllo(dentro, c.Id, c.Etichetta, c.Tipo, c.Opzioni, "");
+            foreach (var c in CAMPI) Controllo(dentro, c.Id, c.Etichetta, c.Ripeti ? "lines" : c.Tipo, c.Opzioni, "");
             colonna.Controls.Add(g);
         }
         if (ESEGUI != null)
@@ -554,7 +554,7 @@ public record Funzione(string Nome, string Etichetta, string Pulsante, string Do
 /// La parte fissa della finestra in Visual Basic.
 const VB_WINDOW: &str = r##"
     Private ReadOnly leggi As New Dictionary(Of String, Func(Of Object))
-    Private uscita As TextBox
+    Private casellaUscita As TextBox
     Private errore As Label
     Private libreriaPronta As Boolean
 
@@ -592,8 +592,8 @@ const VB_WINDOW: &str = r##"
         If CAMPI.Length > 0 Then
             Dim dentro As FlowLayoutPanel = Nothing
             Dim g = Gruppo("Dati del programma", dentro)
-            For Each c In CAMPI
-                Controllo(dentro, c.Id, c.Etichetta, c.Tipo, c.Opzioni, "")
+            For Each c As Campo In CAMPI
+                Controllo(dentro, c.Id, c.Etichetta, If(c.Ripeti, "lines", c.Tipo), c.Opzioni, "")
             Next
             colonna.Controls.Add(g)
         End If
@@ -602,11 +602,11 @@ const VB_WINDOW: &str = r##"
             AddHandler b.Click, Sub(s, e) EseguiProgramma()
             colonna.Controls.Add(b)
         End If
-        For Each f In FUNZIONI
+        For Each f As Funzione In FUNZIONI
             Dim dentro As FlowLayoutPanel = Nothing
             Dim g = Gruppo(f.Etichetta, dentro)
             If f.Doc <> "" Then dentro.Controls.Add(New Label With {.Text = f.Doc, .AutoSize = True, .MaximumSize = New Size(LARGHEZZA - 60, 0), .ForeColor = Color.Gray})
-            For Each p In f.Parametri
+            For Each p As Parametro In f.Parametri
                 Controllo(dentro, f.Nome & "." & p.Nome, p.Etichetta, p.Tipo, p.Opzioni, p.Iniziale)
             Next
             Dim b = Pulsante(f.Pulsante)
@@ -622,8 +622,8 @@ const VB_WINDOW: &str = r##"
         destra.RowStyles.Add(New RowStyle(SizeType.Percent, 100))
         destra.RowStyles.Add(New RowStyle(SizeType.AutoSize))
         destra.Controls.Add(New Label With {.Text = USCITA, .AutoSize = True, .Font = New Font(Font, FontStyle.Bold)})
-        uscita = New TextBox With {.Multiline = True, .ReadOnly = True, .ScrollBars = ScrollBars.Both, .WordWrap = False, .Dock = DockStyle.Fill, .Font = New Font("Consolas", 10.0F), .BackColor = Color.White}
-        destra.Controls.Add(uscita)
+        casellaUscita = New TextBox With {.Multiline = True, .ReadOnly = True, .ScrollBars = ScrollBars.Both, .WordWrap = False, .Dock = DockStyle.Fill, .Font = New Font("Consolas", 10.0F), .BackColor = Color.White}
+        destra.Controls.Add(casellaUscita)
         errore = New Label With {.AutoSize = True, .ForeColor = Color.Firebrick, .MaximumSize = New Size(LARGHEZZA - 40, 0)}
         destra.Controls.Add(errore)
         radice.Controls.Add(colonna)
@@ -661,7 +661,7 @@ const VB_WINDOW: &str = r##"
             Case "radio"
                 Dim riga As New FlowLayoutPanel With {.AutoSize = True, .WrapContents = True}
                 Dim bottoni As New List(Of RadioButton)
-                For Each x In opzioni
+                For Each x As String In opzioni
                     Dim rb As New RadioButton With {.Text = x, .AutoSize = True, .Checked = (bottoni.Count = 0 OrElse x = iniziale)}
                     bottoni.Add(rb)
                     riga.Controls.Add(rb)
@@ -691,7 +691,7 @@ const VB_WINDOW: &str = r##"
     ' input() del programma: il valore arriva dal campo con la stessa domanda
     Function Ingressi() As Func(Of String, String)
         Dim code As New Dictionary(Of String, Queue(Of String))
-        For Each c In CAMPI
+        For Each c As Campo In CAMPI
             Dim q As New Queue(Of String)
             Dim v As Object = If(leggi.ContainsKey(c.Id), leggi(c.Id)(), CObj(""))
             If c.Ripeti Then
@@ -699,7 +699,7 @@ const VB_WINDOW: &str = r##"
                 While righe.Count > 0 AndAlso righe(righe.Count - 1) = ""
                     righe.RemoveAt(righe.Count - 1)
                 End While
-                For Each r In righe
+                For Each r As String In righe
                     q.Enqueue(r)
                 Next
             ElseIf c.Tipo = "checkbox" Then
@@ -744,7 +744,7 @@ const VB_WINDOW: &str = r##"
             Console.SetOut(prima)
             Py.InputHook = Nothing
         End Try
-        uscita.Text = buf.ToString().Replace(vbCrLf, vbLf).Replace(vbLf, vbCrLf)
+        casellaUscita.Text = buf.ToString().Replace(vbCrLf, vbLf).Replace(vbLf, vbCrLf)
         errore.Text = If(err, "")
     End Sub
 
@@ -781,7 +781,7 @@ const VB_WINDOW: &str = r##"
             Py.InputHook = Nothing
         End Try
         Dim scritto = buf.ToString()
-        If scritto <> "" Then uscita.AppendText(scritto.Replace(vbCrLf, vbLf).Replace(vbLf, vbCrLf))
+        If scritto <> "" Then casellaUscita.AppendText(scritto.Replace(vbCrLf, vbLf).Replace(vbLf, vbCrLf))
     End Sub
 
     ' testo del controllo → valore del tipo del parametro
