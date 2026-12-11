@@ -281,7 +281,7 @@ fn api_lists_targets_from_the_catalog_and_converts_verifies_and_compares() {
         .iter()
         .map(|x| x.get("name").unwrap().as_str().unwrap())
         .collect();
-    assert_eq!(names, ["JavaScript", "TypeScript", "HTML", "PHP", "Java", "Go", "Rust", "C"]);
+    assert_eq!(names, ["JavaScript", "TypeScript", "HTML", "PHP", "Java", "Go", "Rust", "C", "C#", "Visual Basic"]);
     let file = |i: usize| {
         t.get("targets")
             .unwrap()
@@ -648,4 +648,78 @@ fn python_to_c_programs_behave_the_same() {
     }
     let _ = std::fs::remove_dir_all(&dir);
     assert!(failures.is_empty(), "{} programmi diversi:\n\n{}", failures.len(), failures.join("\n\n"));
+}
+
+#[test]
+fn python_to_csharp_programs_behave_the_same() {
+    // la conversione si prova sempre; compilare ed eseguire serve .NET 10 (dotnet run su un file .cs)
+    for (name, src, _) in PROGRAMS {
+        let c = convert(src, "py", "cs", &Options::default());
+        assert_eq!(c.errors(), 0, "{name}: non convertito: {:?}", c.diags);
+        if let Ok(d) = std::env::var("LC_SHOW_CS") {
+            let i = PROGRAMS.iter().position(|p| p.0 == *name).unwrap_or(0);
+            std::fs::write(format!("{d}/p{i}.cs"), &c.code).ok();
+        }
+    }
+    let (Some(py), Some(dotnet)) = (lonecode_run::find_working("python3").or_else(|| lonecode_run::find_working("python")), lonecode_run::find_working("dotnet")) else {
+        return;
+    };
+    dotnet_programs(&py, &dotnet, "cs", "C#", crate::runner::csproj_for);
+}
+
+/// Prova i programmi convertiti in un linguaggio .NET (progetto minimo come quello di Esegui).
+fn dotnet_programs(py: &std::path::Path, dotnet: &std::path::Path, ext: &str, label: &str, proj: fn(&str, u32) -> String) {
+    let ver = lonecode_run::run(dotnet.to_str().unwrap(), &["--version"], &crate::runner::cfg(&std::env::temp_dir(), 60, None)).map(|o| o.stdout).unwrap_or_default();
+    let Some(major) = ver.trim().split('.').next().and_then(|m| m.parse::<u32>().ok()) else {
+        return;
+    };
+    let dir = std::env::temp_dir().join(format!("lc_conv_{ext}_{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut failures = Vec::new();
+    for (i, (name, src, input)) in PROGRAMS.iter().enumerate() {
+        let c = convert(src, "py", ext, &Options::default());
+        if c.errors() > 0 {
+            failures.push(format!("{name}: non convertito: {:?}", c.diags));
+            continue;
+        }
+        let pf = dir.join(format!("p{i}.py"));
+        let sub = dir.join(format!("p{i}"));
+        std::fs::create_dir_all(&sub).unwrap();
+        let cf = sub.join(format!("programma.{ext}"));
+        std::fs::write(&pf, src).unwrap();
+        std::fs::write(&cf, &c.code).unwrap();
+        let pj = sub.join(format!("programma.{ext}proj"));
+        std::fs::write(&pj, proj(cf.to_str().unwrap(), major)).unwrap();
+        let b = lonecode_run::run(dotnet.to_str().unwrap(), &["build", pj.to_str().unwrap(), "-o", sub.join("bin").to_str().unwrap(), "-v", "q"], &crate::runner::cfg(&sub, 300, None)).expect("dotnet build");
+        let body = c.code.split("supporto aggiunto da LoneCode").next().unwrap_or("").to_string();
+        if b.exit_code != Some(0) {
+            failures.push(format!("{name}: non compila:\n{}{}\n--- codice\n{}", b.stdout, b.stderr, numbered(&body)));
+            continue;
+        }
+        let dll = sub.join("bin").join("programma.dll");
+        let (po, pok) = run(py.to_str().unwrap(), &[pf.to_str().unwrap()], &dir, input);
+        let (co, cok) = run(dotnet.to_str().unwrap(), &[dll.to_str().unwrap()], &sub, input);
+        if po != co || pok != cok {
+            failures.push(format!("{name}:\n--- Python ({pok})\n{po}\n--- {label} ({cok})\n{co}\n--- codice\n{}", numbered(&body)));
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(failures.is_empty(), "{} programmi diversi:\n\n{}", failures.len(), failures.join("\n\n"));
+}
+
+#[test]
+fn python_to_visual_basic_programs_behave_the_same() {
+    // la conversione si prova sempre; compilare ed eseguire serve l'SDK .NET
+    for (name, src, _) in PROGRAMS {
+        let c = convert(src, "py", "vb", &Options::default());
+        assert_eq!(c.errors(), 0, "{name}: non convertito: {:?}", c.diags);
+        if let Ok(d) = std::env::var("LC_SHOW_VB") {
+            let i = PROGRAMS.iter().position(|p| p.0 == *name).unwrap_or(0);
+            std::fs::write(format!("{d}/p{i}.vb"), &c.code).ok();
+        }
+    }
+    let (Some(py), Some(dotnet)) = (lonecode_run::find_working("python3").or_else(|| lonecode_run::find_working("python")), lonecode_run::find_working("dotnet")) else {
+        return;
+    };
+    dotnet_programs(&py, &dotnet, "vb", "Visual Basic", crate::runner::vbproj_for);
 }

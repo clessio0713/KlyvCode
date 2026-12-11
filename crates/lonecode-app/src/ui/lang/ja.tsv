@@ -4146,3 +4146,62 @@ Aperta nel browser la pagina ufficiale di	ブラウザで公式ページを開�
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
 In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile	ファイルの最後にサポート関数（リスト、辞書、Python と同じ表示）があります。プログラムに必要なので削除しないでください。Rust 1.77 以降が必要です。None はオブジェクトに使えます（空の参照、is None）。数値・文字列・リストではまだ変換できません
 Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile	Python の例外は setjmp/longjmp を使います。try を含む関数の変数は volatile です。サポートの宣言はファイルの先頭に、関数は最後にあります。プログラムに必要なので削除しないでください。None はオブジェクトに使えます（空の参照、is None）。数値・文字列・リストではまだ変換できません
+^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
+il tipo non si può stabilire (per esempio una lista sempre vuota): C# ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	型を決められません（例えば常に空のリスト）。C# には型が必要です。次のような注釈を追加してください «x: list[int
+contiene valori di tipi diversi; in C# una variabile ha un solo tipo	異なる型の値を含みます。C# では変数の型は一つだけです
+condizione su un valore di tipo non noto: non convertibile in C#	型が不明な値の条件: C# に変換できません
+and»/«or» tra valori che non sono True/False: in C# non danno un valore; scrivi la condizione con un confronto	and»/«or» が True/False 以外の値の間にあります: C# では値になりません。比較で条件を書いてください
+di un'eccezione: in C# non ancora convertibile	（例外の）: まだ C# に変換できません
+random.seed(): C# usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): C# は Python と異なる生成器を使うため、同じシードでも乱数は異なります
+confronto a catena con un'espressione al centro: in C# viene calcolata due volte	中央に式がある連鎖比較: C# では 2 回計算されます
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in C# no; converti prima con float()	) が整数と小数の間: Python では結果の型が値で決まりますが C# では違います。先に float() で変換してください
+)»: non convertibile in C#	)»: C# に変換できません
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in C# il programma si ferma con KeyError	既定値なしの d.get(キー): キーがないと Python は None を返しますが、C# ではプログラムが KeyError で止まります
+non convertibile in C#	C# に変換できません
+assegnazione multipla da una lista: in C# scrivila una variabile per volta	リストからの多重代入: C# では変数ごとに書いてください
+una variabile intera diventa decimale: in C# una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	整数の変数が小数になります: C# では変数の型は一つだけです。小数で初期化してください（例: 0.0）
+non ancora convertibile in C#	まだ C# に変換できません
+con attributi o metodi: in C# non ancora convertibile (vanno bene le eccezioni con solo «pass»)	属性やメソッド付き: まだ C# に変換できません（«pass» だけの例外は大丈夫です）
+il tipo non si può stabilire (per esempio una lista sempre vuota): Visual Basic ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	型を決められません（例えば常に空のリスト）。Visual Basic には型が必要です。次のような注釈を追加してください «x: list[int
+contiene valori di tipi diversi; in Visual Basic una variabile ha un solo tipo	異なる型の値を含みます。Visual Basic では変数の型は一つだけです
+condizione su un valore di tipo non noto: non convertibile in Visual Basic	型が不明な値の条件: Visual Basic に変換できません
+and»/«or» tra valori che non sono True/False: in Visual Basic non danno un valore; scrivi la condizione con un confronto	and»/«or» が True/False 以外の値の間にあります: Visual Basic では値になりません。比較で条件を書いてください
+di un'eccezione: in Visual Basic non ancora convertibile	（例外の）: まだ Visual Basic に変換できません
+random.seed(): Visual Basic usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): Visual Basic は Python と異なる生成器を使うため、同じシードでも乱数は異なります
+confronto a catena con un'espressione al centro: in Visual Basic viene calcolata due volte	中央に式がある連鎖比較: Visual Basic では 2 回計算されます
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Visual Basic no; converti prima con float()	) が整数と小数の間: Python では結果の型が値で決まりますが Visual Basic では違います。先に float() で変換してください
+)»: non convertibile in Visual Basic	)»: Visual Basic に変換できません
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Visual Basic il programma si ferma con KeyError	既定値なしの d.get(キー): キーがないと Python は None を返しますが、Visual Basic ではプログラムが KeyError で止まります
+non convertibile in Visual Basic	Visual Basic に変換できません
+assegnazione multipla da una lista: in Visual Basic scrivila una variabile per volta	リストからの多重代入: Visual Basic では変数ごとに書いてください
+una variabile intera diventa decimale: in Visual Basic una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	整数の変数が小数になります: Visual Basic では変数の型は一つだけです。小数で初期化してください（例: 0.0）
+non ancora convertibile in Visual Basic	まだ Visual Basic に変換できません
+con attributi o metodi: in Visual Basic non ancora convertibile (vanno bene le eccezioni con solo «pass»)	属性やメソッド付き: まだ Visual Basic に変換できません（«pass» だけの例外は大丈夫です）
+è un nome già usato da C# o dal supporto: rinominato	は C# またはサポートコードがすでに使っている名前です。名前を変更:
+senza __str__: Python scrive anche il suo indirizzo in memoria, C# il nome della classe	__str__ なし: Python はメモリアドレスも書きますが、C# はクラス名を書きます
+random.randint → System.Random (numeri casuali diversi da quelli di Python)	random.randint → System.Random（Python とは異なる乱数）
+confronto con None di un numero: in C# non ancora convertibile	数値と None の比較: まだ C# に変換できません
+break/continue dentro finally: in C# non si può uscire da un finally	finally 内の break/continue: C# では finally から抜けられません
+return dentro finally: in C# non si può uscire da un finally	finally 内の return: C# では finally から抜けられません
+è un nome già usato da Visual Basic o dal supporto: rinominato	は Visual Basic またはサポートコードがすでに使っている名前です。名前を変更:
+in Visual Basic maiuscole e minuscole contano uguali e c'è già una classe o una funzione con questo nome: rinominato	Visual Basic では大文字と小文字が区別されず、同じ名前のクラスか関数がすでにあります。名前を変更:
+senza __str__: Python scrive anche il suo indirizzo in memoria, Visual Basic il nome della classe	__str__ なし: Python はメモリアドレスも書きますが、Visual Basic はクラス名を書きます
+confronto con None di un numero: in Visual Basic non ancora convertibile	数値と None の比較: まだ Visual Basic に変換できません
+break/continue dentro finally: in Visual Basic non si può uscire da un Finally	finally 内の break/continue: Visual Basic では Finally から抜けられません
+return dentro finally: in Visual Basic non si può uscire da un Finally	finally 内の return: Visual Basic では Finally から抜けられません
+Windows Forms (incluso in .NET, solo Windows)	Windows Forms（.NET に含まれる、Windows のみ）
+l'SDK .NET (dotnet) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori	.NET SDK (dotnet) がインストールされていません。インターフェースは作成されますがここでは試せません。CodeFlow → コンパイラのインストール からインストールしてください
+C# con Windows Forms	C# と Windows Forms
+Visual Basic con Windows Forms	Visual Basic と Windows Forms
+e premi Esegui: LoneCode crea il progetto Windows Forms e avvia la finestra	を開いて「実行」を押します。LoneCode が Windows Forms プロジェクトを作成してウィンドウを開きます
+Windows con l'SDK .NET 8 o più recente	Windows と .NET 8 以降の SDK
+il programma non si converte in	プログラムを次に変換できません:
+System.Math (incluso in .NET)	System.Math（.NET に含まれる）
+System.Random (incluso in .NET)	System.Random（.NET に含まれる）
+Environment.Exit (incluso in .NET)	Environment.Exit（.NET に含まれる）
+In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte	ファイルの最後にサポートクラス（Py、PyDict、PyExc）があります。プログラムに必要なので削除しないでください
+Serve .NET 8 o più recente (Esegui crea da solo il progetto .vbproj). Tutto il programma è nel modulo Programma: le variabili del programma sono campi del modulo, le classi del programma classi annidate	.NET 8 以降が必要です（実行が .vbproj プロジェクトを自動で作成します）。プログラム全体は Programma モジュールにあり、変数はモジュールのフィールド、クラスは入れ子のクラスです
+Visual Basic non distingue maiuscole e minuscole: una variabile con il nome di una classe o di una funzione (conto = Conto()) viene rinominata con _ in fondo. super().__init__(…) deve essere la prima istruzione di __init__ (diventa MyBase.New(…))	Visual Basic は大文字と小文字を区別しません。クラスや関数と同じ名前の変数（conto = Conto()）は末尾に _ を付けて名前を変えます。super().__init__(…) は __init__ の最初の文でなければなりません（MyBase.New(…) になります）
+Numeri interi: Visual Basic usa 64 bit (Long) e si ferma con OverflowError se un calcolo li supera; in Python non c'è limite. In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte	整数: Visual Basic は 64 ビット (Long) を使い、計算が超えると OverflowError で止まります。Python には上限がありません。ファイルの最後にサポートクラス（Py、PyDict、PyExc）があります。削除しないでください
+Serve .NET 8 o più recente; con .NET 10 il file si avvia da solo con «dotnet run nome.cs». Tutto il programma è nella classe statica Programma: le variabili del programma sono campi statici, le classi del programma classi annidate	.NET 8 以降が必要です。.NET 10 なら «dotnet run 名前.cs» でそのまま実行できます。プログラム全体は静的クラス Programma にあり、変数は静的フィールド、クラスは入れ子のクラスです
+Numeri interi: C# usa 64 bit (long); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. super().__init__(…) deve essere la prima istruzione di __init__ (diventa «: base(…)»); return e break dentro finally non sono permessi in C#	整数: C# は 64 ビット (long) を使います。掛け算が 2^63 を超えると OverflowError で止まります。Python には上限がありません。super().__init__(…) は __init__ の最初の文でなければなりません（«: base(…)» になります）。C# では finally 内の return と break は使えません

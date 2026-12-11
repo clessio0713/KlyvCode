@@ -4146,3 +4146,62 @@ Aperta nel browser la pagina ufficiale di	Aberta no navegador a página oficial 
 ^  inizio riga   $  fine riga   \b  confine di parola	^  início da linha   $  fim da linha   \b  limite de palavra
 In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile	No fim do ficheiro estão as funções de suporte (listas, dicionários, impressão como Python): o programa precisa delas, não as remova. É preciso Rust 1.77 ou mais recente; None serve para os objetos (referência vazia, is None); para números, textos e listas ainda não é convertível
 Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile	As exceções do Python usam setjmp/longjmp: as variáveis de uma função com try são volatile. As declarações do suporte estão no início do ficheiro, as suas funções no fim: o programa precisa delas, não as remova. None serve para os objetos (referência vazia, is None); para números, textos e listas ainda não é convertível
+^  inizio riga   $  fine riga   \b  confine di parola	^  início da linha   $  fim da linha   \b  limite de palavra
+il tipo non si può stabilire (per esempio una lista sempre vuota): C# ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	o tipo não pode ser determinado (por exemplo uma lista sempre vazia): o C# precisa de um tipo; adicione uma anotação como «x: list[int
+contiene valori di tipi diversi; in C# una variabile ha un solo tipo	contém valores de tipos diferentes; em C# uma variável tem um só tipo
+condizione su un valore di tipo non noto: non convertibile in C#	condição sobre um valor de tipo desconhecido: não convertível para C#
+and»/«or» tra valori che non sono True/False: in C# non danno un valore; scrivi la condizione con un confronto	and»/«or» entre valores que não são True/False: em C# não dão um valor; escreva a condição com uma comparação
+di un'eccezione: in C# non ancora convertibile	de uma exceção: ainda não convertível para C#
+random.seed(): C# usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): o C# usa um gerador diferente do Python, por isso os números aleatórios são diferentes mesmo com a mesma semente
+confronto a catena con un'espressione al centro: in C# viene calcolata due volte	comparação encadeada com uma expressão no meio: em C# é calculada duas vezes
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in C# no; converti prima con float()	) entre inteiros e decimais: em Python o tipo do resultado depende do valor, em C# não; converta antes com float()
+)»: non convertibile in C#	)»: não convertível para C#
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in C# il programma si ferma con KeyError	d.get(chave) sem valor predefinido: se a chave faltar o Python dá None, em C# o programa para com KeyError
+non convertibile in C#	não convertível para C#
+assegnazione multipla da una lista: in C# scrivila una variabile per volta	atribuição múltipla a partir de uma lista: em C# escreva-a uma variável de cada vez
+una variabile intera diventa decimale: in C# una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	uma variável inteira torna-se decimal: em C# uma variável tem um só tipo; inicialize-a com um decimal (por exemplo 0.0)
+non ancora convertibile in C#	ainda não convertível para C#
+con attributi o metodi: in C# non ancora convertibile (vanno bene le eccezioni con solo «pass»)	com atributos ou métodos: ainda não convertível para C# (servem as exceções só com «pass»)
+il tipo non si può stabilire (per esempio una lista sempre vuota): Visual Basic ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	o tipo não pode ser determinado (por exemplo uma lista sempre vazia): o Visual Basic precisa de um tipo; adicione uma anotação como «x: list[int
+contiene valori di tipi diversi; in Visual Basic una variabile ha un solo tipo	contém valores de tipos diferentes; em Visual Basic uma variável tem um só tipo
+condizione su un valore di tipo non noto: non convertibile in Visual Basic	condição sobre um valor de tipo desconhecido: não convertível para Visual Basic
+and»/«or» tra valori che non sono True/False: in Visual Basic non danno un valore; scrivi la condizione con un confronto	and»/«or» entre valores que não são True/False: em Visual Basic não dão um valor; escreva a condição com uma comparação
+di un'eccezione: in Visual Basic non ancora convertibile	de uma exceção: ainda não convertível para Visual Basic
+random.seed(): Visual Basic usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed(): o Visual Basic usa um gerador diferente do Python, por isso os números aleatórios são diferentes mesmo com a mesma semente
+confronto a catena con un'espressione al centro: in Visual Basic viene calcolata due volte	comparação encadeada com uma expressão no meio: em Visual Basic é calculada duas vezes
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Visual Basic no; converti prima con float()	) entre inteiros e decimais: em Python o tipo do resultado depende do valor, em Visual Basic não; converta antes com float()
+)»: non convertibile in Visual Basic	)»: não convertível para Visual Basic
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Visual Basic il programma si ferma con KeyError	d.get(chave) sem valor predefinido: se a chave faltar o Python dá None, em Visual Basic o programa para com KeyError
+non convertibile in Visual Basic	não convertível para Visual Basic
+assegnazione multipla da una lista: in Visual Basic scrivila una variabile per volta	atribuição múltipla a partir de uma lista: em Visual Basic escreva-a uma variável de cada vez
+una variabile intera diventa decimale: in Visual Basic una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	uma variável inteira torna-se decimal: em Visual Basic uma variável tem um só tipo; inicialize-a com um decimal (por exemplo 0.0)
+non ancora convertibile in Visual Basic	ainda não convertível para Visual Basic
+con attributi o metodi: in Visual Basic non ancora convertibile (vanno bene le eccezioni con solo «pass»)	com atributos ou métodos: ainda não convertível para Visual Basic (servem as exceções só com «pass»)
+è un nome già usato da C# o dal supporto: rinominato	é um nome já usado pelo C# ou pelo código de suporte: renomeado
+senza __str__: Python scrive anche il suo indirizzo in memoria, C# il nome della classe	sem __str__: o Python escreve também o seu endereço de memória, o C# o nome da classe
+random.randint → System.Random (numeri casuali diversi da quelli di Python)	random.randint → System.Random (números aleatórios diferentes dos do Python)
+confronto con None di un numero: in C# non ancora convertibile	comparação de um número com None: ainda não convertível para C#
+break/continue dentro finally: in C# non si può uscire da un finally	break/continue dentro de finally: em C# não se pode sair de um finally
+return dentro finally: in C# non si può uscire da un finally	return dentro de finally: em C# não se pode sair de um finally
+è un nome già usato da Visual Basic o dal supporto: rinominato	é um nome já usado pelo Visual Basic ou pelo código de suporte: renomeado
+in Visual Basic maiuscole e minuscole contano uguali e c'è già una classe o una funzione con questo nome: rinominato	em Visual Basic maiúsculas e minúsculas contam igual e já existe uma classe ou função com este nome: renomeado
+senza __str__: Python scrive anche il suo indirizzo in memoria, Visual Basic il nome della classe	sem __str__: o Python escreve também o seu endereço de memória, o Visual Basic o nome da classe
+confronto con None di un numero: in Visual Basic non ancora convertibile	comparação de um número com None: ainda não convertível para Visual Basic
+break/continue dentro finally: in Visual Basic non si può uscire da un Finally	break/continue dentro de finally: em Visual Basic não se pode sair de um Finally
+return dentro finally: in Visual Basic non si può uscire da un Finally	return dentro de finally: em Visual Basic não se pode sair de um Finally
+Windows Forms (incluso in .NET, solo Windows)	Windows Forms (incluído no .NET, só Windows)
+l'SDK .NET (dotnet) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori	o SDK .NET (dotnet) não está instalado: a interface é criada mas não pode ser testada aqui; instale-o em CodeFlow → Instalar compiladores
+C# con Windows Forms	C# com Windows Forms
+Visual Basic con Windows Forms	Visual Basic com Windows Forms
+e premi Esegui: LoneCode crea il progetto Windows Forms e avvia la finestra	e prima Executar: o LoneCode cria o projeto Windows Forms e abre a janela
+Windows con l'SDK .NET 8 o più recente	Windows com o SDK .NET 8 ou mais recente
+il programma non si converte in	o programa não se converte para
+System.Math (incluso in .NET)	System.Math (incluído no .NET)
+System.Random (incluso in .NET)	System.Random (incluído no .NET)
+Environment.Exit (incluso in .NET)	Environment.Exit (incluído no .NET)
+In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte	No fim do ficheiro estão as classes de suporte (Py, PyDict, PyExc): o programa precisa delas, não as remova
+Serve .NET 8 o più recente (Esegui crea da solo il progetto .vbproj). Tutto il programma è nel modulo Programma: le variabili del programma sono campi del modulo, le classi del programma classi annidate	Requer .NET 8 ou mais recente (Executar cria o projeto .vbproj sozinho). Todo o programa está no módulo Programma: as variáveis do programa são campos do módulo, as classes do programa classes aninhadas
+Visual Basic non distingue maiuscole e minuscole: una variabile con il nome di una classe o di una funzione (conto = Conto()) viene rinominata con _ in fondo. super().__init__(…) deve essere la prima istruzione di __init__ (diventa MyBase.New(…))	O Visual Basic não distingue maiúsculas e minúsculas: uma variável com o nome de uma classe ou função (conto = Conto()) é renomeada com _ no fim. super().__init__(…) deve ser a primeira instrução de __init__ (torna-se MyBase.New(…))
+Numeri interi: Visual Basic usa 64 bit (Long) e si ferma con OverflowError se un calcolo li supera; in Python non c'è limite. In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte	Números inteiros: o Visual Basic usa 64 bits (Long) e para com OverflowError se um cálculo os ultrapassar; em Python não há limite. No fim do ficheiro estão as classes de suporte (Py, PyDict, PyExc): o programa precisa delas, não as remova
+Serve .NET 8 o più recente; con .NET 10 il file si avvia da solo con «dotnet run nome.cs». Tutto il programma è nella classe statica Programma: le variabili del programma sono campi statici, le classi del programma classi annidate	Requer .NET 8 ou mais recente; com .NET 10 o ficheiro arranca sozinho com «dotnet run nome.cs». Todo o programa está na classe estática Programma: as variáveis do programa são campos estáticos, as classes do programa classes aninhadas
+Numeri interi: C# usa 64 bit (long); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. super().__init__(…) deve essere la prima istruzione di __init__ (diventa «: base(…)»); return e break dentro finally non sono permessi in C#	Números inteiros: o C# usa 64 bits (long); se uma multiplicação ultrapassar 2^63 o programa para com OverflowError; em Python não há limite. super().__init__(…) deve ser a primeira instrução de __init__ (torna-se «: base(…)»); return e break dentro de finally não são permitidos em C#

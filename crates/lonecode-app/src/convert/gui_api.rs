@@ -3,7 +3,7 @@
 //! programma: l'originale e i file che esistono già non vengono mai sovrascritti.
 
 use super::gui::{self, Spec};
-use super::{gui_java, gui_py, gui_web, verify};
+use super::{gui_dotnet, gui_java, gui_py, gui_web, verify};
 use crate::actions::{Params, Reply};
 use crate::server::json_str;
 use std::path::{Path, PathBuf};
@@ -13,6 +13,8 @@ pub const KINDS: &[(&str, &str, &str)] = &[
     ("web", "Pagina web", "HTML, CSS e JavaScript (si apre nel browser)"),
     ("py", "Python", "tkinter (incluso in Python)"),
     ("java", "Java", "Swing (incluso nel JDK)"),
+    ("cs", "C#", "Windows Forms (incluso in .NET, solo Windows)"),
+    ("vb", "Visual Basic", "Windows Forms (incluso in .NET, solo Windows)"),
 ];
 
 /// Linguaggi del Catalogo per cui l'interfaccia non si genera ancora in modo affidabile, con il motivo.
@@ -21,7 +23,6 @@ pub fn not_available(ext: &str) -> Option<&'static str> {
         "go" => "Go non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio Fyne) da installare e configurare a mano",
         "rs" => "Rust non ha una libreria grafica inclusa: servirebbe una libreria esterna (per esempio egui o iced) da aggiungere al progetto con Cargo",
         "c" | "cpp" => "C e C++ non hanno una libreria grafica inclusa: servirebbe una libreria esterna (per esempio GTK o Qt) da installare e configurare a mano",
-        "cs" | "vb" => "per C# e Visual Basic (Windows Forms) l'interfaccia si genera quando il programma è convertito in quel linguaggio",
         "php" => "PHP gira sul server web: per un programma PHP usa l'interfaccia «Pagina web»",
         _ => return None,
     })
@@ -100,10 +101,14 @@ pub fn api_analyze(p: &Params) -> Result<Reply, String> {
             "java" => gui_java::file(&sp, &m, &info, &class_of(&name), &name)
                 .err()
                 .or_else(|| lonecode_run::find_working("javac").is_none().then(|| "il JDK (javac) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori".to_string())),
+            "cs" | "vb" => gui_dotnet::file(&sp, &m, &info, &name, id)
+                .err()
+                .or_else(|| lonecode_run::find_working("dotnet").is_none().then(|| "l'SDK .NET (dotnet) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori".to_string())),
             _ => None,
         };
         let usable = match *id {
             "java" => why.as_deref().is_none_or(|w| w.starts_with("il JDK")),
+            "cs" | "vb" => why.as_deref().is_none_or(|w| w.starts_with("l'SDK .NET")),
             _ => why.is_none(),
         };
         kinds.push(format!(
@@ -116,6 +121,8 @@ pub fn api_analyze(p: &Params) -> Result<Reply, String> {
     let to = p.get("to").map(String::as_str).unwrap_or("");
     let suggested = match to {
         "java" => "java",
+        "cs" => "cs",
+        "vb" => "vb",
         "js" | "ts" | "html" | "php" => "web",
         _ => "py",
     };
@@ -124,7 +131,7 @@ pub fn api_analyze(p: &Params) -> Result<Reply, String> {
             r#"{{"spec":{},"kinds":[{}],"others":[{}],"suggested":"{suggested}","src_name":{}}}"#,
             gui::spec_json(&sp),
             kinds.join(","),
-            ["go", "rs", "c", "cpp", "cs", "vb", "php"]
+            ["go", "rs", "c", "cpp", "php"]
                 .iter()
                 .filter_map(|e| {
                     let l = crate::catalog::by_ext(e)?;
@@ -216,6 +223,21 @@ pub fn build_files(sp: &Spec, m: &super::ir::Module, info: &super::infer::Info, 
                 "Java con Swing",
                 format!("Apri interfaccia/{class}Gui.java e premi Esegui (oppure: java {class}Gui.java)."),
                 "Java (JDK) 17 o più recente",
+            )
+        }
+        "cs" | "vb" => {
+            let (lang, ext) = if kind == "cs" { ("C#", "cs") } else { ("Visual Basic", "vb") };
+            let c = super::convert(text, "py", ext, &super::Options::default());
+            if !c.code.is_empty() {
+                files.push((format!("convertito/{stem}.{ext}"), c.code));
+            }
+            let g = format!("{stem}Gui.{ext}");
+            files.push((format!("interfaccia/{g}"), gui_dotnet::file(sp, m, info, name, kind)?));
+            (
+                format!("interfaccia/{g}"),
+                if kind == "cs" { "C# con Windows Forms" } else { "Visual Basic con Windows Forms" },
+                format!("Apri interfaccia/{g} e premi Esegui: LoneCode crea il progetto Windows Forms e avvia la finestra ({lang})."),
+                "Windows con l'SDK .NET 8 o più recente",
             )
         }
         _ => return Err(format!("tipo di interfaccia sconosciuto: «{kind}»")),
@@ -390,6 +412,28 @@ pub fn check(dir: &Path, kind: &str, main: &str) -> verify::Check {
             let _ = std::fs::remove_dir_all(&tmp);
             verify::Check {
                 tool: format!("javac {g}"),
+                ..c
+            }
+        }
+        "cs" | "vb" => {
+            // si compila con un progetto Windows Forms (su Linux e macOS con EnableWindowsTargeting)
+            let g = Path::new(main).file_name().and_then(|s| s.to_str()).unwrap_or("");
+            let tmp = match verify::work_dir() {
+                Ok(t) => t,
+                Err(e) => return verify::Check { output: e, ..Default::default() },
+            };
+            let major = lonecode_run::find_working("dotnet")
+                .and_then(|d| lonecode_run::run(&d.to_string_lossy(), &["--version"], &crate::runner::cfg(&gdir, 60, None)).ok())
+                .and_then(|o| o.stdout.trim().split('.').next().and_then(|m| m.parse::<u32>().ok()))
+                .unwrap_or(8);
+            let src = gdir.join(g).to_string_lossy().into_owned();
+            let (pj, text) = if kind == "cs" { ("interfaccia.csproj", crate::runner::csproj_for(&src, major)) } else { ("interfaccia.vbproj", crate::runner::vbproj_for(&src, major)) };
+            let _ = std::fs::write(tmp.join(pj), text);
+            let out = tmp.join("bin").to_string_lossy().into_owned();
+            let c = run("dotnet", &["build", &tmp.join(pj).to_string_lossy(), "-o", &out, "-v", "q"], &tmp);
+            let _ = std::fs::remove_dir_all(&tmp);
+            verify::Check {
+                tool: format!("dotnet build ({g}, Windows Forms)"),
                 ..c
             }
         }

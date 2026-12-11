@@ -754,7 +754,16 @@ pub fn csproj_for(cs_file: &str, major: u32) -> String {
         .replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('"', "&quot;");
+    if uses_winforms(cs_file) {
+        // finestra Windows Forms (per esempio l'interfaccia creata da LoneCode)
+        return format!("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net{major}.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><EnableWindowsTargeting>true</EnableWindowsTargeting><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateDocumentationFile>false</GenerateDocumentationFile></PropertyGroup><ItemGroup><Compile Include=\"{esc}\" /></ItemGroup></Project>");
+    }
     format!("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net{major}.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateDocumentationFile>false</GenerateDocumentationFile></PropertyGroup><ItemGroup><Compile Include=\"{esc}\" /></ItemGroup></Project>")
+}
+
+/// Il sorgente usa Windows Forms (serve il progetto per Windows).
+fn uses_winforms(file: &str) -> bool {
+    std::fs::read_to_string(file).is_ok_and(|t| t.contains("using System.Windows.Forms;") || t.contains("Imports System.Windows.Forms"))
 }
 
 /// File di progetto minimo per compilare un singolo .vb con l'SDK .NET.
@@ -763,6 +772,9 @@ pub fn vbproj_for(vb_file: &str, major: u32) -> String {
         .replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('"', "&quot;");
+    if uses_winforms(vb_file) {
+        return format!("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net{major}.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><EnableWindowsTargeting>true</EnableWindowsTargeting><MyType>Empty</MyType><StartupObject>Interfaccia.Finestra</StartupObject><RootNamespace>Interfaccia</RootNamespace><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup><Compile Include=\"{esc}\" /></ItemGroup></Project>");
+    }
     format!("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net{major}.0</TargetFramework><RootNamespace>Programma</RootNamespace><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup><Compile Include=\"{esc}\" /></ItemGroup></Project>")
 }
 

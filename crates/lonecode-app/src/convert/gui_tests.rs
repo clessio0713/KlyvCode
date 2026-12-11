@@ -361,10 +361,28 @@ fn java_swing_interface_wiring() {
 #[ignore]
 fn dump_interfaces() {
     let Ok(out) = std::env::var("LONECODE_GUI_OUT") else { return };
-    for k in ["web", "py", "java"] {
+    for k in ["web", "py", "java", "cs", "vb"] {
         let d = Path::new(&out).join(k);
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         build(k, &d);
+    }
+}
+
+/// Windows Forms (C# e Visual Basic): i file si creano con tutti i controlli e i collegamenti;
+/// con l'SDK .NET si compilano anche (la finestra si apre solo su Windows).
+#[test]
+fn dotnet_winforms_interfaces_are_generated() {
+    for k in ["cs", "vb"] {
+        let d = std::env::temp_dir().join(format!("lc_gui_{k}_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let main = build(k, &d);
+        let text = std::fs::read_to_string(d.join(&main)).unwrap();
+        // i controlli e i collegamenti ci sono tutti
+        for needle in ["Come ti chiami? ", "Quanti anni hai: ", "Valore: ", "Libreria.media(", "Libreria.area(", "Libreria.prezzo_finale(", "Libreria.saluta(", "Programma.Run()", "Finestra", "System.Windows.Forms"] {
+            assert!(text.contains(needle), "{k}: manca «{needle}»");
+        }
+        let _ = std::fs::remove_dir_all(&d);
     }
 }

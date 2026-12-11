@@ -10,6 +10,8 @@
 use ir::Diag;
 
 pub mod gen_c;
+pub mod gen_cs;
+pub mod gen_vb;
 pub mod gen_go;
 pub mod gen_rust;
 pub mod gen_html;
@@ -18,6 +20,7 @@ pub mod gen_js;
 pub mod gen_php;
 pub mod gui;
 pub mod gui_api;
+pub mod gui_dotnet;
 pub mod gui_java;
 pub mod gui_py;
 pub mod gui_web;
@@ -54,7 +57,7 @@ impl Default for Options {
 /// Coppie di linguaggi che il motore sa convertire davvero (estensione di partenza →
 /// estensioni di destinazione). Un linguaggio compare qui solo quando il suo modulo
 /// è completo e verificato dai test.
-pub const PAIRS: &[(&str, &[&str])] = &[("py", &["js", "ts", "html", "php", "java", "go", "rs", "c"])];
+pub const PAIRS: &[(&str, &[&str])] = &[("py", &["js", "ts", "html", "php", "java", "go", "rs", "c", "cs", "vb"])];
 
 pub fn targets_for(ext: &str) -> &'static [&'static str] {
     let e = ext.to_ascii_lowercase();
@@ -182,6 +185,14 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
             let (c, d, ch) = gen_c::Gen::new(&info, opt).module(&m);
             (c, d, ch, Vec::new())
         }
+        "cs" => {
+            let (c, d, ch) = gen_cs::Gen::new(&info, opt).module(&m);
+            (c, d, ch, Vec::new())
+        }
+        "vb" => {
+            let (c, d, ch) = gen_vb::Gen::new(&info, opt).module(&m);
+            (c, d, ch, Vec::new())
+        }
         "php" => gen_php::Gen::new(&info, opt).module(&m),
         _ => unreachable!(),
     };
@@ -213,6 +224,12 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
             ("math", "c") => "math.h (inclusa in C; con GCC serve -lm)",
             ("random", "c") => "generatore di numeri casuali nel supporto (rand() di C è troppo semplice)",
             ("sys", "c") => "exit (incluso in C)",
+            ("math", "cs") => "System.Math (incluso in .NET)",
+            ("random", "cs") => "System.Random (incluso in .NET)",
+            ("sys", "cs") => "Environment.Exit (incluso in .NET)",
+            ("math", "vb") => "System.Math (incluso in .NET)",
+            ("random", "vb") => "System.Random (incluso in .NET)",
+            ("sys", "vb") => "Environment.Exit (incluso in .NET)",
             _ => "",
         };
         out.libs.push((l.clone(), to_lib.to_string()));
@@ -237,6 +254,16 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
             "Numeri interi: Go usa 64 bit (int64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite.".into(),
             "Le eccezioni di Python diventano panic/recover: try/except è una funzione con defer, break, continue e return dentro il try passano con un codice.".into(),
             "In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Go 1.21 o più recente.".into(),
+        ],
+        "vb" => vec![
+            "Serve .NET 8 o più recente (Esegui crea da solo il progetto .vbproj). Tutto il programma è nel modulo Programma: le variabili del programma sono campi del modulo, le classi del programma classi annidate.".into(),
+            "Visual Basic non distingue maiuscole e minuscole: una variabile con il nome di una classe o di una funzione (conto = Conto()) viene rinominata con _ in fondo. super().__init__(…) deve essere la prima istruzione di __init__ (diventa MyBase.New(…)).".into(),
+            "Numeri interi: Visual Basic usa 64 bit (Long) e si ferma con OverflowError se un calcolo li supera; in Python non c'è limite. In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte.".into(),
+        ],
+        "cs" => vec![
+            "Serve .NET 8 o più recente; con .NET 10 il file si avvia da solo con «dotnet run nome.cs». Tutto il programma è nella classe statica Programma: le variabili del programma sono campi statici, le classi del programma classi annidate.".into(),
+            "Numeri interi: C# usa 64 bit (long); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. super().__init__(…) deve essere la prima istruzione di __init__ (diventa «: base(…)»); return e break dentro finally non sono permessi in C#.".into(),
+            "In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte.".into(),
         ],
         "c" => vec![
             "Serve GCC o Clang (il programma usa le «statement expression» di GNU C); con GCC si compila con «gcc nome.c -lm». La memoria non viene liberata durante il programma: il sistema la recupera alla fine.".into(),
@@ -310,6 +337,8 @@ pub fn api_targets(p: &crate::actions::Params) -> Result<crate::actions::Reply, 
                 "go" => "go",
                 "rs" => "rustc",
                 "c" => "gcc",
+                "cs" => "dotnet",
+                "vb" => "dotnet",
                 "php" => "php",
                 "java" => "javac",
                 _ => "",

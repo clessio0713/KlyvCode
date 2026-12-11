@@ -62,6 +62,17 @@ pub fn compile(code: &str, to: &str, file_name: &str, dir: &Path) -> Check {
         "js" => ("node", vec!["--check".into(), file_name.into()]),
         "php" => ("php", vec!["-l".into(), file_name.into()]),
         "go" => ("go", vec!["build".into(), "-o".into(), "programma-go.bin".into(), file_name.into()]),
+        // .NET: un progetto minimo accanto al file, come fa Esegui
+        "cs" | "vb" => {
+            let major = lonecode_run::find_working("dotnet")
+                .and_then(|d| lonecode_run::run(&d.to_string_lossy(), &["--version"], &crate::runner::cfg(dir, 60, None)).ok())
+                .and_then(|o| o.stdout.trim().split('.').next().and_then(|m| m.parse::<u32>().ok()))
+                .unwrap_or(8);
+            let abs = f.to_string_lossy().into_owned();
+            let (pj, text) = if to == "cs" { ("programma.csproj", crate::runner::csproj_for(&abs, major)) } else { ("programma.vbproj", crate::runner::vbproj_for(&abs, major)) };
+            let _ = std::fs::write(dir.join(pj), text);
+            ("dotnet", vec!["build".into(), pj.into(), "-v".into(), "q".into()])
+        }
         "c" => ("gcc", vec!["-std=gnu11".into(), "-o".into(), "programma-c.bin".into(), file_name.into(), "-lm".into()]),
         "rs" => ("rustc", vec!["--edition".into(), "2021".into(), "-o".into(), "programma-rs.bin".into(), file_name.into()]),
         "ts" => (

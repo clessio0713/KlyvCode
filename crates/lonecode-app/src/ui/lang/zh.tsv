@@ -4146,3 +4146,62 @@ Aperta nel browser la pagina ufficiale di	已在浏览器中打开以下语言�
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
 In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile	文件末尾是支持函数（列表、字典、像 Python 一样打印）：程序需要它们，请勿删除。需要 Rust 1.77 或更高版本；None 可用于对象（空引用、is None）；数字、文本和列表暂不能转换
 Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile	Python 的异常使用 setjmp/longjmp：含 try 的函数中的变量是 volatile。支持代码的声明在文件开头，函数在末尾：程序需要它们，请勿删除。None 可用于对象（空引用、is None）；数字、文本和列表暂不能转换
+^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
+il tipo non si può stabilire (per esempio una lista sempre vuota): C# ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	无法确定类型（例如一个始终为空的列表）：C# 需要类型；请添加注解，例如 «x: list[int
+contiene valori di tipi diversi; in C# una variabile ha un solo tipo	包含不同类型的值；在 C# 中一个变量只有一种类型
+condizione su un valore di tipo non noto: non convertibile in C#	对未知类型值的条件：无法转换为 C#
+and»/«or» tra valori che non sono True/False: in C# non danno un valore; scrivi la condizione con un confronto	and»/«or» 用于非 True/False 的值：在 C# 中不会产生值；请用比较写出条件
+di un'eccezione: in C# non ancora convertibile	（异常的）：暂不能转换为 C#
+random.seed(): C# usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed()：C# 使用与 Python 不同的生成器，因此即使种子相同随机数也不同
+confronto a catena con un'espressione al centro: in C# viene calcolata due volte	中间带表达式的链式比较：在 C# 中会计算两次
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in C# no; converti prima con float()	) 在整数与小数之间：在 Python 中结果类型取决于值，在 C# 中不是；请先用 float() 转换
+)»: non convertibile in C#	)»：无法转换为 C#
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in C# il programma si ferma con KeyError	没有默认值的 d.get(键)：键不存在时 Python 返回 None，在 C# 中程序会以 KeyError 停止
+non convertibile in C#	无法转换为 C#
+assegnazione multipla da una lista: in C# scrivila una variabile per volta	从列表进行多重赋值：在 C# 中请逐个变量书写
+una variabile intera diventa decimale: in C# una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	整数变量变成了小数：在 C# 中变量只有一种类型；请用小数初始化（例如 0.0）
+non ancora convertibile in C#	暂不能转换为 C#
+con attributi o metodi: in C# non ancora convertibile (vanno bene le eccezioni con solo «pass»)	带有属性或方法：暂不能转换为 C#（只有 «pass» 的异常可以）
+il tipo non si può stabilire (per esempio una lista sempre vuota): Visual Basic ha bisogno di un tipo; aggiungi un'annotazione come «x: list[int	无法确定类型（例如一个始终为空的列表）：Visual Basic 需要类型；请添加注解，例如 «x: list[int
+contiene valori di tipi diversi; in Visual Basic una variabile ha un solo tipo	包含不同类型的值；在 Visual Basic 中一个变量只有一种类型
+condizione su un valore di tipo non noto: non convertibile in Visual Basic	对未知类型值的条件：无法转换为 Visual Basic
+and»/«or» tra valori che non sono True/False: in Visual Basic non danno un valore; scrivi la condizione con un confronto	and»/«or» 用于非 True/False 的值：在 Visual Basic 中不会产生值；请用比较写出条件
+di un'eccezione: in Visual Basic non ancora convertibile	（异常的）：暂不能转换为 Visual Basic
+random.seed(): Visual Basic usa un generatore diverso da Python, quindi i numeri casuali sono diversi anche con lo stesso seme	random.seed()：Visual Basic 使用与 Python 不同的生成器，因此即使种子相同随机数也不同
+confronto a catena con un'espressione al centro: in Visual Basic viene calcolata due volte	中间带表达式的链式比较：在 Visual Basic 中会计算两次
+) tra interi e decimali: in Python il tipo del risultato dipende dal valore, in Visual Basic no; converti prima con float()	) 在整数与小数之间：在 Python 中结果类型取决于值，在 Visual Basic 中不是；请先用 float() 转换
+)»: non convertibile in Visual Basic	)»：无法转换为 Visual Basic
+d.get(chiave) senza valore predefinito: se la chiave manca Python dà None, in Visual Basic il programma si ferma con KeyError	没有默认值的 d.get(键)：键不存在时 Python 返回 None，在 Visual Basic 中程序会以 KeyError 停止
+non convertibile in Visual Basic	无法转换为 Visual Basic
+assegnazione multipla da una lista: in Visual Basic scrivila una variabile per volta	从列表进行多重赋值：在 Visual Basic 中请逐个变量书写
+una variabile intera diventa decimale: in Visual Basic una variabile ha un solo tipo; inizializzala con un decimale (per esempio 0.0)	整数变量变成了小数：在 Visual Basic 中变量只有一种类型；请用小数初始化（例如 0.0）
+non ancora convertibile in Visual Basic	暂不能转换为 Visual Basic
+con attributi o metodi: in Visual Basic non ancora convertibile (vanno bene le eccezioni con solo «pass»)	带有属性或方法：暂不能转换为 Visual Basic（只有 «pass» 的异常可以）
+è un nome già usato da C# o dal supporto: rinominato	是 C# 或支持代码已使用的名称：已重命名为
+senza __str__: Python scrive anche il suo indirizzo in memoria, C# il nome della classe	没有 __str__：Python 还会写出其内存地址，C# 写类名
+random.randint → System.Random (numeri casuali diversi da quelli di Python)	random.randint → System.Random（随机数与 Python 不同）
+confronto con None di un numero: in C# non ancora convertibile	数字与 None 比较：暂不能转换为 C#
+break/continue dentro finally: in C# non si può uscire da un finally	finally 中的 break/continue：在 C# 中不能跳出 finally
+return dentro finally: in C# non si può uscire da un finally	finally 中的 return：在 C# 中不能跳出 finally
+è un nome già usato da Visual Basic o dal supporto: rinominato	是 Visual Basic 或支持代码已使用的名称：已重命名为
+in Visual Basic maiuscole e minuscole contano uguali e c'è già una classe o una funzione con questo nome: rinominato	在 Visual Basic 中大小写视为相同，且已有同名的类或函数：已重命名为
+senza __str__: Python scrive anche il suo indirizzo in memoria, Visual Basic il nome della classe	没有 __str__：Python 还会写出其内存地址，Visual Basic 写类名
+confronto con None di un numero: in Visual Basic non ancora convertibile	数字与 None 比较：暂不能转换为 Visual Basic
+break/continue dentro finally: in Visual Basic non si può uscire da un Finally	finally 中的 break/continue：在 Visual Basic 中不能跳出 Finally
+return dentro finally: in Visual Basic non si può uscire da un Finally	finally 中的 return：在 Visual Basic 中不能跳出 Finally
+Windows Forms (incluso in .NET, solo Windows)	Windows Forms（.NET 自带，仅限 Windows）
+l'SDK .NET (dotnet) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori	未安装 .NET SDK (dotnet)：界面会创建但无法在此测试；请从 CodeFlow → 安装编译器 安装
+C# con Windows Forms	C# 与 Windows Forms
+Visual Basic con Windows Forms	Visual Basic 与 Windows Forms
+e premi Esegui: LoneCode crea il progetto Windows Forms e avvia la finestra	然后按“运行”：LoneCode 会创建 Windows Forms 项目并打开窗口
+Windows con l'SDK .NET 8 o più recente	Windows 及 .NET 8 或更高版本的 SDK
+il programma non si converte in	程序无法转换为
+System.Math (incluso in .NET)	System.Math（.NET 自带）
+System.Random (incluso in .NET)	System.Random（.NET 自带）
+Environment.Exit (incluso in .NET)	Environment.Exit（.NET 自带）
+In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte	文件末尾是支持类（Py、PyDict、PyExc）：程序需要它们，请勿删除
+Serve .NET 8 o più recente (Esegui crea da solo il progetto .vbproj). Tutto il programma è nel modulo Programma: le variabili del programma sono campi del modulo, le classi del programma classi annidate	需要 .NET 8 或更高版本（“运行”会自动创建 .vbproj 项目）。整个程序在 Programma 模块中：程序变量是模块字段，程序的类是嵌套类
+Visual Basic non distingue maiuscole e minuscole: una variabile con il nome di una classe o di una funzione (conto = Conto()) viene rinominata con _ in fondo. super().__init__(…) deve essere la prima istruzione di __init__ (diventa MyBase.New(…))	Visual Basic 不区分大小写：与类或函数同名的变量（conto = Conto()）会在末尾加 _ 重命名。super().__init__(…) 必须是 __init__ 的第一条语句（变成 MyBase.New(…)）
+Numeri interi: Visual Basic usa 64 bit (Long) e si ferma con OverflowError se un calcolo li supera; in Python non c'è limite. In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte	整数：Visual Basic 使用 64 位 (Long)，计算超出时以 OverflowError 停止；Python 没有限制。文件末尾是支持类（Py、PyDict、PyExc）：程序需要它们，请勿删除
+Serve .NET 8 o più recente; con .NET 10 il file si avvia da solo con «dotnet run nome.cs». Tutto il programma è nella classe statica Programma: le variabili del programma sono campi statici, le classi del programma classi annidate	需要 .NET 8 或更高版本；使用 .NET 10 时可直接用 «dotnet run 名称.cs» 运行。整个程序在静态类 Programma 中：程序变量是静态字段，程序的类是嵌套类
+Numeri interi: C# usa 64 bit (long); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. super().__init__(…) deve essere la prima istruzione di __init__ (diventa «: base(…)»); return e break dentro finally non sono permessi in C#	整数：C# 使用 64 位 (long)；乘法超过 2^63 时程序以 OverflowError 停止；Python 没有限制。super().__init__(…) 必须是 __init__ 的第一条语句（变成 «: base(…)»）；C# 不允许在 finally 中使用 return 和 break
