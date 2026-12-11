@@ -42,6 +42,53 @@ macro_rules! l {
     };
 }
 
+/// Pagine ufficiali di download dei linguaggi che non sono in «Installa compilatori»
+/// (per quelli che ci sono vale l'indirizzo di `setup::CATALOG`).
+const EXTRA_DOWNLOADS: &[(&str, &str)] = &[
+    ("Scheme", "https://www.gnu.org/software/guile/download/"),
+    ("Vue", "https://vuejs.org/guide/quick-start.html"),
+    ("Svelte", "https://svelte.dev/docs/svelte/getting-started"),
+    ("Zsh", "https://www.zsh.org"),
+    ("Fish", "https://fishshell.com"),
+    ("Smali", "https://github.com/JesusFreke/smali/releases"),
+    ("PL/SQL", "https://www.oracle.com/database/technologies/appdev/plsql.html"),
+    ("Cypher", "https://neo4j.com/download/"),
+    ("Prisma", "https://www.prisma.io/docs/getting-started"),
+    ("SAS", "https://www.sas.com/en_us/software/on-demand-for-academics.html"),
+    ("Stata", "https://www.stata.com/order/"),
+    ("Mojo", "https://docs.modular.com/mojo/manual/get-started/"),
+    ("Nix", "https://nixos.org/download/"),
+];
+
+/// Pagina ufficiale da cui scaricare il linguaggio (None = non serve scaricare nulla:
+/// formati di testo, linguaggi già inclusi in Windows o nel browser).
+pub fn download_url(name: &str) -> Option<&'static str> {
+    if let Some(e) = crate::setup::CATALOG.iter().find(|e| e.covers.contains(&name)) {
+        return Some(e.manual);
+    }
+    EXTRA_DOWNLOADS.iter().find(|(n, _)| *n == name).map(|(_, u)| *u)
+}
+
+/// Apre la pagina di download nel browser predefinito (solo indirizzi del catalogo).
+pub fn open_download(name: &str) -> Result<String, String> {
+    let url = download_url(name).ok_or_else(|| format!("{name}: non c'è niente da scaricare, LoneCode apre questi file da solo"))?;
+    let (prog, args): (&str, Vec<&str>) = if cfg!(windows) {
+        ("explorer.exe", vec![url])
+    } else if cfg!(target_os = "macos") {
+        ("open", vec![url])
+    } else {
+        ("xdg-open", vec![url])
+    };
+    std::process::Command::new(prog)
+        .args(args)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .map_err(|e| format!("non riesco ad aprire il browser: {e}"))?;
+    Ok(format!("Aperta nel browser la pagina ufficiale di {name}: {url}"))
+}
+
 /// Estensioni che Windows esegue con il doppio clic (script di sistema): LoneCode
 /// non si registra mai in «Apri con» per queste, altrimenti Windows chiederebbe
 /// con quale app aprirle invece di eseguirle (successo con gli script .bat).
@@ -383,6 +430,21 @@ pub fn prefs_file() -> Option<std::path::PathBuf> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn every_language_with_a_tool_has_an_official_download_page() {
+        for l in LANGS {
+            let u = super::download_url(l.name);
+            if !l.tool.is_empty() {
+                assert!(u.is_some(), "{} senza pagina di download", l.name);
+            }
+            if let Some(u) = u {
+                assert!(u.starts_with("https://"), "{}: {u}", l.name);
+            }
+        }
+        assert_eq!(super::download_url("JSON"), None);
+        assert!(super::open_download("JSON").is_err());
+    }
+
     use super::*;
     use std::collections::HashSet;
 

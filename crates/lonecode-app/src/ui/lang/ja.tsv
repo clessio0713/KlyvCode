@@ -4134,3 +4134,12 @@ exit (incluso in C)	exit（C に含まれる）
 Serve GCC o Clang (il programma usa le «statement expression» di GNU C); con GCC si compila con «gcc nome.c -lm». La memoria non viene liberata durante il programma: il sistema la recupera alla fine	GCC か Clang が必要です（プログラムは GNU C の «statement expression» を使います）。GCC では «gcc 名前.c -lm» でコンパイルします。実行中はメモリを解放しません。終了時にシステムが回収します
 Numeri interi: C usa 64 bit (int64_t); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. Maiuscole e minuscole valgono per l'alfabeto inglese e le lettere accentate dell'Europa occidentale	整数: C は 64 ビット (int64_t) を使います。掛け算が 2^63 を超えると OverflowError で止まります。Python には上限がありません。大文字・小文字は英語のアルファベットと西ヨーロッパのアクセント付き文字に対応します
 Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None come valore non è ancora convertibile	Python の例外は setjmp/longjmp を使います。try を含む関数の変数は volatile です。サポートの宣言はファイルの先頭に、関数は最後にあります。プログラムに必要なので削除しないでください。値としての None はまだ変換できません
+^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
+il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug, gli strumenti necessari e permette di spostarlo in un'altra categoria. «Scarica» apre nel browser la pagina di download ufficiale del linguaggio: LoneCode non installa nulla da solo. Le categorie che crei e gli spostamenti restano salvati	コマンドが PATH にあります。«詳細» は各言語の拡張子、色、整形、実行、診断、デバッグ、必要なツールを表示し、別のカテゴリへ移動できます。«ダウンロード» は言語の公式ダウンロードページをブラウザで開きます。LoneCode は自分では何もインストールしません。作成したカテゴリと移動は保存されます
+quali strumenti servono e in che categoria sta	必要なツールと所属カテゴリ
+⤓ Scarica	⤓ ダウンロード
+Apre nel browser la pagina ufficiale di download	公式ダウンロードページをブラウザで開きます
+Non serve scaricare nulla: LoneCode apre questi file da solo	ダウンロード不要: LoneCode がこれらのファイルを自分で開きます
+Sposta in	移動先
+non c'è niente da scaricare, LoneCode apre questi file da solo	ダウンロードするものはありません。LoneCode がこれらのファイルを自分で開きます
+Aperta nel browser la pagina ufficiale di	ブラウザで公式ページを開きました:

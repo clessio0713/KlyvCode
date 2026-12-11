@@ -727,7 +727,7 @@ async function formCat(f) {
     el("button", {className: "btn", textContent: "+ Nuova categoria", onclick: async () => { const n = await askText("Nuova categoria", "Nome della categoria", ""); if (!n) return; try { await call("cat_add", {label: n}); formCat(f); } catch (e) { showMsg(e.message); } }}),
     el("button", {className: "btn", textContent: "Nuovo file…", onclick: () => newFileDialog()})
   ]));
-  f.appendChild(el("div", {className: "note", textContent: "«✓» = il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug e gli strumenti necessari. LoneCode non installa nulla da solo: se manca uno strumento, il link/winget è solo un suggerimento che decidi tu. Le categorie che crei e gli spostamenti restano salvati."}));
+  f.appendChild(el("div", {className: "note", textContent: "«✓» = il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug, gli strumenti necessari e permette di spostarlo in un'altra categoria. «Scarica» apre nel browser la pagina di download ufficiale del linguaggio: LoneCode non installa nulla da solo. Le categorie che crei e gli spostamenti restano salvati."}));
   const draw = () => {
     const o = $("out"); o.textContent = ""; const needle = q.value.trim().toLowerCase();
     CAT.cats.forEach((c) => {
@@ -743,10 +743,11 @@ async function formCat(f) {
         const row = el("div", {className: "row2"});
         row.appendChild(el("span", {className: "pv", textContent: l.found ? "✓" : l.tool ? "—" : " ", style: "width:14px;color:" + (l.found ? "var(--ok)" : "var(--muted)"), title: l.found ? "Strumento trovato: " + l.tool : l.tool ? "«" + l.tool + "» non trovato nel PATH" : "Nessuno strumento da cercare"}));
         row.appendChild(el("span", {className: "path", textContent: l.name + "   ." + l.ext + (l.more.length ? " (" + l.more.map((m) => "." + m).join(" ") + ")" : ""), onclick: () => newFileDialog(l.name), title: "Crea un nuovo file " + l.name}));
-        const mv = el("select", {className: "sm", title: "Sposta in un'altra categoria", style: "background:var(--bg);border:1px solid var(--line);border-radius:6px;max-width:130px"}, [el("option", {value: "", textContent: "Sposta…"})].concat(CAT.cats.filter((x) => x.id !== c.id).map((x) => el("option", {value: x.id, textContent: x.name}))));
-        mv.onchange = async () => { if (!mv.value) return; try { await call("cat_move", {lang: l.name, cat: mv.value}); formCat(f); } catch (e) { showMsg(e.message); } };
-        row.appendChild(el("button", {className: "btn sm", textContent: "Scheda", title: "Cosa sa fare LoneCode con " + l.name + " e quali strumenti servono", onclick: () => catInfoDialog(l.name)}));
-        row.appendChild(mv); o.appendChild(row);
+        row.appendChild(el("button", {className: "btn sm", textContent: "Scheda", title: "Cosa sa fare LoneCode con " + l.name + ", quali strumenti servono e in che categoria sta", onclick: () => catInfoDialog(l.name)}));
+        // a destra: scarica il linguaggio dalla sua fonte ufficiale (si apre nel browser)
+        const dl = el("button", {className: "btn sm", textContent: "⤓ Scarica", style: "min-width:92px", disabled: !l.dl, title: l.dl ? "Apre nel browser la pagina ufficiale di download: " + l.dl : "Non serve scaricare nulla: LoneCode apre questi file da solo"});
+        if (l.dl) dl.onclick = async () => { const r = await api("cat_download", {lang: l.name}); doneMsg(r); if (!r.ok) showMsg(r.error); };
+        row.appendChild(dl); o.appendChild(row);
       });
     });
   };

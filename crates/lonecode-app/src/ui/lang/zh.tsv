@@ -4134,3 +4134,12 @@ exit (incluso in C)	exit（C 自带）
 Serve GCC o Clang (il programma usa le «statement expression» di GNU C); con GCC si compila con «gcc nome.c -lm». La memoria non viene liberata durante il programma: il sistema la recupera alla fine	需要 GCC 或 Clang（程序使用 GNU C 的 «statement expression»）；使用 GCC 时用 «gcc 名称.c -lm» 编译。程序运行期间不释放内存：系统在结束时回收
 Numeri interi: C usa 64 bit (int64_t); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. Maiuscole e minuscole valgono per l'alfabeto inglese e le lettere accentate dell'Europa occidentale	整数：C 使用 64 位 (int64_t)；如果乘法超过 2^63，程序会以 OverflowError 停止；Python 没有限制。大小写转换适用于英文字母和西欧带重音的字母
 Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None come valore non è ancora convertibile	Python 的异常使用 setjmp/longjmp：含 try 的函数中的变量是 volatile。支持代码的声明在文件开头，函数在末尾：程序需要它们，请勿删除。None 作为值暂不能转换
+^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
+il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug, gli strumenti necessari e permette di spostarlo in un'altra categoria. «Scarica» apre nel browser la pagina di download ufficiale del linguaggio: LoneCode non installa nulla da solo. Le categorie che crei e gli spostamenti restano salvati	命令在 PATH 中。«详情» 显示每种语言的扩展名、颜色、格式化、运行、诊断、调试、所需工具，并可将其移到其他类别。«下载» 在浏览器中打开该语言的官方下载页面：LoneCode 不会自行安装任何东西。你创建的类别和移动都会保存
+quali strumenti servono e in che categoria sta	需要哪些工具以及属于哪个类别
+⤓ Scarica	⤓ 下载
+Apre nel browser la pagina ufficiale di download	在浏览器中打开官方下载页面
+Non serve scaricare nulla: LoneCode apre questi file da solo	无需下载：LoneCode 可直接打开这些文件
+Sposta in	移到
+non c'è niente da scaricare, LoneCode apre questi file da solo	没有需要下载的内容，LoneCode 可直接打开这些文件
+Aperta nel browser la pagina ufficiale di	已在浏览器中打开以下语言的官方页面：

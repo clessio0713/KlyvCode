@@ -50,6 +50,13 @@ async function catInfoDialog(name) {
   c.tools.forEach((x) => box.appendChild(el("div", {}, [el("span", {textContent: (x.found ? "✓ " : "✗ ") + x.name, style: x.found ? "color:var(--ok)" : "color:var(--err2)"}), el("small", {className: "note", textContent: x.found ? "  " + x.path : "  non trovato nel PATH"})])));
   const missing = c.tools.some((x) => !x.found);
   if (missing && (c.winget || c.manual)) box.appendChild(el("div", {className: "note", textContent: "Per installarlo: «Compilatori e interpreti» → " + c.install_name + (c.winget ? " (winget " + c.winget + ")" : "") + (c.manual ? " · oppure " + c.manual : "") + ". Non viene installato nulla senza la tua conferma."}));
+  // spostare il linguaggio in un'altra categoria (prima era un menu nella riga del catalogo)
+  const me = typeof CAT !== "undefined" && CAT.langs ? CAT.langs.find((x) => x.name === c.name) : null;
+  if (me) {
+    const mv = el("select", {className: "sm", style: "background:var(--bg);border:1px solid var(--line);border-radius:6px"}, CAT.cats.map((x) => el("option", {value: x.id, textContent: x.name, selected: x.id === me.cat})));
+    mv.onchange = async () => { try { await call("cat_move", {lang: c.name, cat: mv.value}); me.cat = mv.value; toast(c.name + " → " + mv.options[mv.selectedIndex].textContent); if (tool.id === "cat") buildForm(); } catch (e) { showMsg(e.message); } };
+    box.appendChild(el("div", {className: "row2", style: "margin-top:8px"}, [el("b", {textContent: "Sposta in", style: "min-width:150px"}), mv]));
+  }
   const v = await dialog("Catalogo linguaggi — " + c.name, [box], [{label: "Chiudi", value: null}].concat(missing ? [{label: "Compilatori e interpreti…", value: "comp"}] : []).concat([{label: "Nuovo file " + c.name + "…", cls: "primary", value: "new"}]), {wide: true});
   if (v === "new") newFileDialog(c.name); else if (v === "comp") compilersDialog();
 }

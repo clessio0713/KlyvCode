@@ -100,6 +100,7 @@ pub fn handle(name: &str, p: &Params) -> Option<Res> {
         "cat_add" => cat_edit(|pr| pr.add_category(arg(p, "label")?).map(|_| ())),
         "cat_rename" => cat_edit(|pr| pr.rename_category(arg(p, "id")?, arg(p, "label")?)),
         "cat_delete" => cat_edit(|pr| pr.delete_category(arg(p, "id")?).map(|_| ())),
+        "cat_download" => (|| catalog::open_download(arg(p, "lang")?).map(|text| Reply { text }))(),
         "cat_move" => cat_edit(|pr| pr.move_lang(arg(p, "lang")?, arg(p, "cat")?)),
         "snap_list" => snap_list(p),
         "snap_compare" => snap_compare(p),
@@ -414,13 +415,14 @@ fn cat_list() -> Res {
             let found = !l.tool.is_empty() && lonecode_run::find_in_path(l.tool).is_some();
             let more: Vec<String> = l.more.iter().map(|m| json_str(m)).collect();
             format!(
-                r#"{{"name":{},"ext":{},"more":[{}],"cat":{},"tool":{},"found":{}}}"#,
+                r#"{{"name":{},"ext":{},"more":[{}],"cat":{},"tool":{},"found":{},"dl":{}}}"#,
                 json_str(l.name),
                 json_str(l.ext),
                 more.join(","),
                 json_str(&prefs.cat_of(l)),
                 json_str(l.tool),
-                b(found)
+                b(found),
+                json_str(catalog::download_url(l.name).unwrap_or(""))
             )
         })
         .collect();

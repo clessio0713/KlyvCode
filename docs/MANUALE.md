@@ -186,7 +186,7 @@ Limiti: l'interfaccia si genera dai programmi Python (anche dopo averli converti
 
 **CodeFlow → Altri strumenti → Strumenti** (o palette): calcolatrice, convertitore di unità, JSON (controlla, formatta, CSV), XML, SQL, codifiche (Base64, URL, HTML, hash, UUID, date), generatore di classi e strutture, riferimenti rapidi di Python, JavaScript, C, Rust, Git, SQL ed espressioni regolari. «Prendi dall'editor» e «Inserisci nell'editor» lavorano sul testo selezionato. Tutto funziona senza rete e senza eseguire codice.
 
-Altri strumenti: **Dipendenze del progetto** (elenco, installa, aggiorna, aggiungi con il gestore ufficiale), **Catalogo linguaggi** (scheda in basso: oltre 70 linguaggi, per ciascuno la scheda con cosa serve e cosa manca).
+Altri strumenti: **Dipendenze del progetto** (elenco, installa, aggiorna, aggiungi con il gestore ufficiale), **Catalogo linguaggi** (scheda in basso: oltre 70 linguaggi, per ciascuno la scheda con cosa serve e cosa manca e la scelta della categoria; a destra di ogni linguaggio il tasto **⤓ Scarica** apre nel browser la pagina di download ufficiale, ed è spento per i formati che non hanno bisogno di nulla, come JSON o Markdown).
 
 ## Laboratorio didattico
 
