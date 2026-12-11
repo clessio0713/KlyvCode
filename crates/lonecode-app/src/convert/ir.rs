@@ -40,6 +40,8 @@ impl Ty {
             (Dict(a, b), Dict(c, d)) => Dict(Box::new(a.join(c)), Box::new(b.join(d))),
             // oggetti di classi parenti: la classe base comune
             (Obj(a), Obj(b)) => common_base(a, b).map(Obj).unwrap_or(Mixed),
+            // un oggetto o None (self.prossimo = None): il riferimento può essere vuoto
+            (Obj(a), None) | (None, Obj(a)) => Obj(a.clone()),
             _ => Mixed,
         }
     }

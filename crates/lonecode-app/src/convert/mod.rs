@@ -241,12 +241,12 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
         "c" => vec![
             "Serve GCC o Clang (il programma usa le «statement expression» di GNU C); con GCC si compila con «gcc nome.c -lm». La memoria non viene liberata durante il programma: il sistema la recupera alla fine.".into(),
             "Numeri interi: C usa 64 bit (int64_t); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. Maiuscole e minuscole valgono per l'alfabeto inglese e le lettere accentate dell'Europa occidentale.".into(),
-            "Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None come valore non è ancora convertibile.".into(),
+            "Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile.".into(),
         ],
         "rs" => vec![
             "Numeri interi: Rust usa 64 bit (i64); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError invece di dare un risultato sbagliato; in Python non c'è limite.".into(),
             "Le eccezioni di Python diventano panic: try/except è catch_unwind su una chiusura, break, continue e return dentro il try passano con un codice. Le variabili del programma sono thread_local!.".into(),
-            "In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None come valore non è ancora convertibile.".into(),
+            "In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile.".into(),
         ],
         "java" => vec![
             "Numeri interi: Java usa 64 bit; se un calcolo supera 2^63 il programma si ferma con un errore (OverflowError) invece di dare un risultato sbagliato; in Python non c'è limite.".into(),

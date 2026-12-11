@@ -294,6 +294,8 @@ impl<'a> Gen<'a> {
 
     fn coerce(&mut self, e: &Expr, want: &Ty) -> String {
         match (&e.k, want) {
+            // None dove serve un oggetto: il puntatore vuoto
+            (E::None, Ty::Obj(c)) if !self.is_exc(c) => return "NULL".into(),
             (E::List(v) | E::Tuple(v), Ty::List(et)) if v.is_empty() => {
                 let d = self.desc(et);
                 return format!("py_list_new({d})");
@@ -549,7 +551,7 @@ impl<'a> Gen<'a> {
                 }
                 let s = self.expr(o);
                 let f = self.id(n);
-                format!("({s})->{f}")
+                if s == "self" { format!("self->{f}") } else { format!("PY_NN({s})->{f}") }
             }
             E::Index(o, i) => {
                 let s = self.expr(o);
@@ -762,6 +764,11 @@ impl<'a> Gen<'a> {
             CmpOp::Eq | CmpOp::Ne | CmpOp::Is | CmpOp::IsNot => {
                 let neg = matches!(op, CmpOp::Ne | CmpOp::IsNot);
                 if matches!(b.k, E::None) || matches!(a.k, E::None) {
+                    let x = if matches!(a.k, E::None) { b } else { a };
+                    if matches!(&x.ty, Ty::Obj(c) if !self.is_exc(c)) {
+                        let s = self.expr(x);
+                        return format!("(({s}) {} NULL)", if neg { "!=" } else { "==" });
+                    }
                     self.err(a.line, "confronto con None: in C non ancora convertibile");
                     return "false".into();
                 }
@@ -1244,7 +1251,11 @@ impl<'a> Gen<'a> {
             Target::Attr(o, f) => {
                 let s = self.expr(o);
                 let f = self.id(f);
-                self.line(format!("({s})->{f} = {val};"));
+                if s == "self" {
+                    self.line(format!("self->{f} = {val};"));
+                } else {
+                    self.line(format!("PY_NN({s})->{f} = {val};"));
+                }
             }
             Target::Index(o, i) => {
                 let s = self.expr(o);
@@ -1871,6 +1882,7 @@ impl<'a> Gen<'a> {
             let header = format!("{rt} {name}_{mn}({})", Self::params_str(Some(&name), &ps));
             self.protos.push(format!("{header};"));
             self.line(format!("{header} {{"));
+            self.line("    PY_NN(self);");
             for c in &classes {
                 if let Some(imp) = self.impl_of(&c.name, m) {
                     let ii = self.id(&imp);
@@ -1887,6 +1899,7 @@ impl<'a> Gen<'a> {
         self.protos.push(format!("{header};"));
         self.line(format!("{header} {{"));
         self.line(format!("    {name} *o = p;"));
+        self.line("    if (!o) return \"None\";");
         if names.iter().any(|m| m == "__str__") {
             self.line(format!("    if ({}) return {name}_str_(o);", classes.iter().filter(|c| self.has_method(&c.name, "__str__")).map(|c| format!("!strcmp(o->cls_, \"{}\")", c.name)).collect::<Vec<_>>().join(" || ")));
         }

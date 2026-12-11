@@ -281,6 +281,11 @@ impl<'a> Gen<'a> {
     }
     fn coerce(&mut self, e: &Expr, want: &Ty) -> String {
         match (&e.k, want) {
+            // None dove serve un oggetto: il riferimento vuoto della famiglia
+            (E::None, Ty::Obj(c)) if !self.is_exc(c) => {
+                let r = self.root(c);
+                return format!("{}(None)", self.id(&r));
+            }
             (E::List(v) | E::Tuple(v), Ty::List(_)) if v.is_empty() => {
                 let t = self.rty(want, e.line, "lista");
                 return format!("{}::new(vec![])", t.replacen("List<", "List::<", 1));
@@ -730,6 +735,11 @@ impl<'a> Gen<'a> {
             CmpOp::Eq | CmpOp::Ne | CmpOp::Is | CmpOp::IsNot => {
                 let neg = matches!(op, CmpOp::Ne | CmpOp::IsNot);
                 if matches!(b.k, E::None) || matches!(a.k, E::None) {
+                    let x = if matches!(a.k, E::None) { b } else { a };
+                    if matches!(&x.ty, Ty::Obj(c) if !self.is_exc(c)) {
+                        let s = self.recv(x);
+                        return format!("{}{s}.is_none_()", if neg { "!" } else { "" });
+                    }
                     self.err(a.line, "confronto con None: in Rust non ancora convertibile");
                     return "false".into();
                 }
@@ -1733,19 +1743,28 @@ impl<'a> Gen<'a> {
         self.line("}");
         self.line("");
         self.line("#[derive(Clone, Default)]");
-        self.line(format!("pub struct {name}(Rc<RefCell<{name}D>>);"));
+        self.line(format!("pub struct {name}(Option<Rc<RefCell<{name}D>>>); // None = riferimento vuoto (None di Python)"));
         self.line("");
         self.line(format!("impl {name} {{"));
         self.ind += 1;
+        self.line(format!("fn d(&self) -> &Rc<RefCell<{name}D>> {{"));
+        self.line("    match &self.0 {");
+        self.line("        Some(r) => r,");
+        self.line("        None => py_raise(\"AttributeError\", \"'NoneType' object has no attribute\"),");
+        self.line("    }");
+        self.line("}");
+        self.line("fn is_none_(&self) -> bool {");
+        self.line("    self.0.is_none()");
+        self.line("}");
         self.line("fn cls_(&self) -> &'static str {");
-        self.line("    self.0.borrow().cls_");
+        self.line("    self.d().borrow().cls_");
         self.line("}");
         for (id, rt) in &fl {
             self.line(format!("fn get_{id}(&self) -> {rt} {{"));
-            self.line(format!("    self.0.borrow().{id}.clone()"));
+            self.line(format!("    self.d().borrow().{id}.clone()"));
             self.line("}");
             self.line(format!("fn set_{id}(&self, v: {rt}) {{"));
-            self.line(format!("    self.0.borrow_mut().{id} = v;"));
+            self.line(format!("    self.d().borrow_mut().{id} = v;"));
             self.line("}");
         }
         // costruttori: creano l'oggetto e chiamano __init__ (anche quello ereditato)
@@ -1761,7 +1780,7 @@ impl<'a> Gen<'a> {
                 None => (String::new(), String::new()),
             };
             self.line(format!("fn new_{cn}({ps}) -> {name} {{"));
-            self.line(format!("    let o = {name}(Rc::new(RefCell::new({name}D {{ cls_: \"{}\", ..Default::default() }})));", c.name));
+            self.line(format!("    let o = {name}(Some(Rc::new(RefCell::new({name}D {{ cls_: \"{}\", ..Default::default() }}))));", c.name));
             if let Some(imp) = self.impl_of(&c.name, "__init__") {
                 let ii = self.id(&imp);
                 self.line(format!("    o.{ii}__init_({call});"));
@@ -1807,6 +1826,9 @@ impl<'a> Gen<'a> {
         self.line("");
         self.line(format!("impl PyV for {name} {{"));
         self.line("    fn py_r(&self) -> String {");
+        self.line("        if self.is_none_() {");
+        self.line("            return \"None\".into();");
+        self.line("        }");
         if names.iter().any(|m| m == "__str__") {
             self.line("        match self.cls_() {");
             for c in &classes {
@@ -1821,7 +1843,10 @@ impl<'a> Gen<'a> {
         }
         self.line("    }");
         self.line("    fn py_eq_(&self, o: &Self) -> bool {");
-        self.line("        Rc::ptr_eq(&self.0, &o.0)");
+        self.line("        match (&self.0, &o.0) {");
+        self.line("            (Some(a), Some(b)) => Rc::ptr_eq(a, b),");
+        self.line("            (a, b) => a.is_none() && b.is_none(),");
+        self.line("        }");
         self.line("    }");
         self.line("}");
         self.line("");

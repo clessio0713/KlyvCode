@@ -440,7 +440,8 @@ impl<'a> Gen<'a> {
             E::Float(f) => float_lit(*f),
             E::Str(s) => js_str(s),
             E::Bool(b) => b.to_string(),
-            E::None => "null".into(),
+            // in TypeScript un oggetto che può essere None: null! (il tipo resta quello della classe)
+            E::None => if self.ts { "null!".into() } else { "null".into() },
             E::FStr(parts) => {
                 let mut o = String::from("`");
                 for p in parts {

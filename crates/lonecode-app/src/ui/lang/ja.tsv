@@ -4143,3 +4143,6 @@ Non serve scaricare nulla: LoneCode apre questi file da solo	ダウンロード�
 Sposta in	移動先
 non c'è niente da scaricare, LoneCode apre questi file da solo	ダウンロードするものはありません。LoneCode がこれらのファイルを自分で開きます
 Aperta nel browser la pagina ufficiale di	ブラウザで公式ページを開きました:
+^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
+In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile	ファイルの最後にサポート関数（リスト、辞書、Python と同じ表示）があります。プログラムに必要なので削除しないでください。Rust 1.77 以降が必要です。None はオブジェクトに使えます（空の参照、is None）。数値・文字列・リストではまだ変換できません
+Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile	Python の例外は setjmp/longjmp を使います。try を含む関数の変数は volatile です。サポートの宣言はファイルの先頭に、関数は最後にあります。プログラムに必要なので削除しないでください。None はオブジェクトに使えます（空の参照、is None）。数値・文字列・リストではまだ変換できません

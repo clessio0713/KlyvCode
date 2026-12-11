@@ -32,6 +32,9 @@ extern const PyT T_i, T_f, T_b, T_s, T_e;
 extern PyTry *py_tries;
 extern PyExc *py_exc_cur;
 
+/// oggetto usato con . : se è None (NULL) l'errore è AttributeError, come in Python
+#define PY_NN(p) ({ __typeof__(p) py_p_ = (p); if (!py_p_) py_raise("AttributeError", "'NoneType' object has no attribute"); py_p_; })
+
 static inline Val py_vi(int64_t x) { Val v; v.i = x; return v; }
 static inline Val py_vf(double x) { Val v; v.f = x; return v; }
 static inline Val py_vb(bool x) { Val v; v.i = 0; v.b = x; return v; }
