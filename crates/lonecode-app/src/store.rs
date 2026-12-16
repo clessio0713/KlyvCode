@@ -56,12 +56,18 @@ pub fn dir() -> Option<PathBuf> {
         .map(PathBuf::from)
         .or_else(|| std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from))
         .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))?;
-    static MIGRATED: std::sync::Once = std::sync::Once::new();
-    MIGRATED.call_once(|| {
-        let _ = migrate_from_lonecode(&base);
-    });
+    // migrazione fallita (per esempio un file bloccato da LoneCode ancora aperto): per questo
+    // avvio si usano i dati di LoneCode, così non si parte da zero, e al prossimo avvio si riprova
+    static FAILED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if *FAILED.get_or_init(|| migrate_from_lonecode(&base).is_err()) {
+        return Some(base.join("LoneCode"));
+    }
     Some(base.join("KlyvCode"))
 }
+
+/// File di una sessione in corso, non impostazioni: copiarli farebbe consegnare i file
+/// al vecchio LoneCode ancora aperto (instance.txt) o bloccherebbe la copia (profilo finestra).
+const RUNTIME: &[&str] = &["instance.txt", "instance.lock", "indirizzo.txt", "finestra"];
 
 /// Prima apertura di KlyvCode dopo LoneCode: copia `<base>\LoneCode` in
 /// `<base>\KlyvCode`. La copia va prima in una cartella temporanea, si verifica
@@ -76,7 +82,7 @@ pub fn migrate_from_lonecode(base: &Path) -> Result<bool, String> {
     }
     let tmp = base.join("KlyvCode.migrazione");
     let _ = fs::remove_dir_all(&tmp);
-    let res = copy_tree(&old, &tmp).and_then(|n| {
+    let res = copy_tree(&old, &tmp, RUNTIME).and_then(|n| {
         let check = tree_sizes(&old)?;
         if check != tree_sizes(&tmp)? || check.len() != n {
             return Err("la copia non corrisponde all'originale".into());
@@ -99,15 +105,18 @@ pub fn migrate_from_lonecode(base: &Path) -> Result<bool, String> {
     res.map(|_| true)
 }
 
-fn copy_tree(from: &Path, to: &Path) -> Result<usize, String> {
+fn copy_tree(from: &Path, to: &Path, skip: &[&str]) -> Result<usize, String> {
     fs::create_dir_all(to).map_err(|e| format!("{}: {e}", to.display()))?;
     let mut n = 0;
     for e in fs::read_dir(from).map_err(|e| format!("{}: {e}", from.display()))? {
         let e = e.map_err(|e| e.to_string())?;
+        if skip.iter().any(|s| e.file_name() == *s) {
+            continue;
+        }
         let t = e.file_type().map_err(|e| e.to_string())?;
         let dest = to.join(e.file_name());
         if t.is_dir() {
-            n += copy_tree(&e.path(), &dest)?;
+            n += copy_tree(&e.path(), &dest, &[])?;
         } else if t.is_file() {
             fs::copy(e.path(), &dest).map_err(|er| format!("{}: {er}", e.path().display()))?;
             n += 1;
@@ -138,6 +147,7 @@ fn tree_sizes(root: &Path) -> Result<std::collections::BTreeMap<PathBuf, u64>, S
     }
     let mut out = std::collections::BTreeMap::new();
     walk(root, root, &mut out)?;
+    out.retain(|p, _| !p.components().next().is_some_and(|c| RUNTIME.iter().any(|r| c.as_os_str() == *r)));
     Ok(out)
 }
 
@@ -232,10 +242,14 @@ mod tests {
         assert!(!migrate_from_lonecode(&b).unwrap(), "nessuna cartella vecchia");
         write_atomic(&b.join("LoneCode/impostazioni.txt"), b"tema=scuro").unwrap();
         write_atomic(&b.join("LoneCode/cronologia/x/1.txt"), b"abc").unwrap();
+        write_atomic(&b.join("LoneCode/instance.txt"), b"port=1\ntoken=x\n").unwrap();
+        write_atomic(&b.join("LoneCode/finestra/Default/Cookies"), b"x").unwrap();
         assert!(migrate_from_lonecode(&b).unwrap());
         assert_eq!(fs::read(b.join("KlyvCode/impostazioni.txt")).unwrap(), b"tema=scuro");
         assert_eq!(fs::read(b.join("KlyvCode/cronologia/x/1.txt")).unwrap(), b"abc");
         assert!(b.join("KlyvCode/migrato-da-LoneCode.txt").is_file());
+        assert!(!b.join("KlyvCode/instance.txt").exists(), "niente file della sessione di LoneCode");
+        assert!(!b.join("KlyvCode/finestra").exists());
         assert!(b.join("LoneCode/impostazioni.txt").is_file(), "originale intatto");
         assert!(!b.join("KlyvCode.migrazione").exists());
         // seconda volta: KlyvCode esiste già, non si sovrascrive nulla
