@@ -4205,3 +4205,686 @@ Visual Basic non distingue maiuscole e minuscole: una variabile con il nome di u
 Numeri interi: Visual Basic usa 64 bit (Long) e si ferma con OverflowError se un calcolo li supera; in Python non c'è limite. In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte	Integers: Visual Basic uses 64 bits (Long) and stops with OverflowError if a calculation exceeds them; Python has no limit. At the end of the file are the support classes (Py, PyDict, PyExc): the program needs them, don't remove them
 Serve .NET 8 o più recente; con .NET 10 il file si avvia da solo con «dotnet run nome.cs». Tutto il programma è nella classe statica Programma: le variabili del programma sono campi statici, le classi del programma classi annidate	Requires .NET 8 or newer; with .NET 10 the file runs by itself with «dotnet run name.cs». The whole program is in the static class Programma: the program's variables are static fields, the program's classes nested classes
 Numeri interi: C# usa 64 bit (long); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. super().__init__(…) deve essere la prima istruzione di __init__ (diventa «: base(…)»); return e break dentro finally non sono permessi in C#	Integers: C# uses 64 bits (long); if a multiplication exceeds 2^63 the program stops with OverflowError; Python has no limit. super().__init__(…) must be the first statement of __init__ (it becomes «: base(…)»); return and break inside finally aren't allowed in C#
+Spiega il codice	Explain the code
+Analizza il codice	Analyze the code
+Trova errori	Find bugs
+Suggerisci correzioni	Suggest fixes
+Genera una funzione (descrivila sotto)	Generate a function (describe it below)
+Crea la documentazione	Create the documentation
+Genera i test	Generate tests
+Aiuto con un errore (incolla l'errore sotto)	Help with an error (paste the error below)
+Domanda libera	Free question
+AI accesa: scegli e configura un provider	AI on: choose and configure a provider
+Usa l'intelligenza artificiale	Use artificial intelligence
+Accesa	On
+Spenta (consigliato se non ti serve)	Off (recommended if you don't need it)
+il primo attivo)	the first active one)
+Provider predefinito	Default provider
+Provider usato dall'assistente	Provider used by the assistant
+Si può cambiare a ogni richiesta	Can be changed for each request
+Ricerca degli agenti installati	Looking for installed agents
+installato	installed
+Apri nella cartella del progetto	Open in the project folder
+Pagina ufficiale	Official page
+Registro e privacy	Log and privacy
+Registro delle richieste	Request log
+Registro AI (senza contenuto)	AI log (without content)
+Nessuna richiesta	No requests
+nome del modello	model name
+Chiave	Key
+Nessuna chiave necessaria	No key needed
+Attivo	Active
+Chiavi e informazioni	Keys and information
+Indirizzo del servizio	Service address
+Scegli dall'elenco del servizio	Choose from the service's list
+Il servizio non ha restituito modelli	The service returned no models
+Modelli di	Models of
+Incolla la chiave API	Paste the API key
+Chiave API	API key
+Salva cifrata	Save encrypted
+Salva cifrata (solo Windows)	Save encrypted (Windows only)
+Solo per questa sessione	Only for this session
+Togliere la chiave di	Remove the key of
+se c'è, resta: è del sistema	if set, stays: it belongs to the system
+Stato della chiave	Key status
+Oppure imposta la variabile d'ambiente	Or set the environment variable
+LoneCode la legge e basta)	LoneCode only reads it)
+Prova	Test
+Prova la connessione	Test the connection
+Verrà inviata a	Will be sent to
+Invia la prova	Send the test
+risponde	replies
+Una sola richiesta minima	A single minimal request
+Assistente AI (facoltativo)	AI assistant (optional)
+L'intelligenza artificiale è spenta	Artificial intelligence is off
+Nessun provider AI è attivo	No AI provider is active
+Apri le impostazioni AI	Open the AI settings
+nessun confronto)	no comparison)
+Tutto il file aperto	The whole open file
+Niente codice	No code
+sconosciuto	unknown
+Richiesta	Request
+ISTRUZIONI	INSTRUCTIONS
+TESTO	TEXT
+caratteri verranno inviati a	characters will be sent to
+e a	and to
+Niente parte finché non premi «Invia	Nothing is sent until you press «Send
+Gestori di pacchetti	Package managers
+File principali	Main files
+Cartelle	Folders
+Auto-Detect non riuscito	Auto-Detect failed
+In attesa della risposta	Waiting for the reply
+Risposta	Reply
+Confronta con	Compare with
+Cosa fare	What to do
+Cosa verrà inviato (anteprima esatta)	What will be sent (exact preview)
+AI (facoltativa): assistente	AI (optional): assistant
+AI (facoltativa): impostazioni e provider	AI (optional): settings and providers
+AI (facoltativa)	AI (optional)
+Che cos'è la programmazione	What programming is
+elenco di istruzioni per il computer	list of instructions for the computer
+Istruzione	Statement
+un ordine singolo, di solito una riga	a single order, usually one line
+Eseguire	Run
+far fare al computer le istruzioni	make the computer carry out the instructions
+Che cosa sono i linguaggi di programmazione	What programming languages are
+Pannello in basso → scheda «Catalogo	Bottom panel → «Catalog
+Voler imparare tanti linguaggi insieme	Wanting to learn many languages at once
+le regole con cui si scrive il codice	the rules for writing code
+Sintassi	Syntax
+come si scrive (parole, simboli, ordine)	how it is written (words, symbols, order)
+Che cos'è un file di codice	What a code file is
+la linguetta con il nome del file aperto	the tab with the name of the open file
+Che cosa sono le estensioni dei file	What file extensions are
+Estensione	Extension
+le lettere dopo l'ultimo punto del nome	the letters after the last dot of the name
+Che cos'è un progetto	What a project is
+Campo della cartella, in alto a sinistra	Folder field, top left
+Salvare i file sparsi sul Desktop	Saving files scattered on the Desktop
+contenitore di file	container of files
+Come è fatto LoneCode	How LoneCode is laid out
+Tutta la finestra	The whole window
+A sinistra: la cartella di lavoro e i file	Left: the working folder and the files
+Al centro: l'editor, dove scrivi	Center: the editor, where you write
+Scorciatoia: Ctrl+Maiusc+P	Shortcut: Ctrl+Shift+P
+apre questa guida in qualunque momento	opens this guide at any time
+Perdersi tra i pulsanti	Getting lost among the buttons
+Come creare il primo file	How to create your first file
+Creare un file di codice nella tua cartella	Create a code file in your folder
+Premi «+ Nuovo file	Press «+ New file
+Nessuna cartella scelta	No folder chosen
+Prima scrivi la cartella e premi «Vai	First type the folder and press «Go
+Nome con caratteri strani (/ : * ?)	Name with odd characters (/ : * ?)
+Usa solo lettere, numeri, - e _	Use only letters, numbers, - and _
+Come scegliere un linguaggio	How to choose a language
+Voglio fare calcoli e piccoli giochi → Python	I want to do calculations and small games → Python
+Voglio un sito → HTML + CSS + JavaScript	I want a website → HTML + CSS + JavaScript
+Scegliere un linguaggio non installato	Choosing a language that isn't installed
+Come scrivere il primo programma	How to write your first program
+Scrivere ed eseguire un programma che saluta	Write and run a program that says hello
+Editor al centro	Editor in the center
+Salva con «Salva» (o Ctrl+S)	Save with «Save» (or Ctrl+S)
+Vedi il saluto scritto nel terminale in basso	You see the greeting in the terminal below
+Virgolette non chiuse	Unclosed quotes
+Ogni " aperta va chiusa	Every opened " must be closed
+Print con la P maiuscola	Print with a capital P
+Come salvare il lavoro	How to save your work
+Non perdere le modifiche	Don't lose your changes
+Pulsante «Salva» in alto	«Save» button at the top
+Premi «Salva» oppure Ctrl+S	Press «Save» or Ctrl+S
+Chiudere senza salvare	Closing without saving
+Come aprire un progetto	How to open a project
+Riprendere un lavoro già iniziato	Resume work already started
+Scrivi la cartella del progetto e premi «Vai	Type the project folder and press «Go
+Cartella sbagliata	Wrong folder
+Controlla il percorso nel campo in alto	Check the path in the field at the top
+Come eseguire un programma	How to run a program
+Pulsante «▶ Esegui» in alto	«▶ Run» button at the top
+Apri il file da eseguire	Open the file to run
+Vedi l'output del programma nel terminale	You see the program's output in the terminal
+Comando non trovato	Command not found
+Il programma non finisce mai	The program never ends
+Come interpretare gli errori	How to read errors
+Capire cosa dice un messaggio di errore	Understand what an error message says
+Pannello laterale → «Problemi	Side panel → «Problems
+Sai trovare la riga e il motivo dell'errore	You can find the line and the cause of the error
+Leggere solo la prima riga del messaggio	Reading only the first line of the message
+In Python la parte più utile è l'ultima riga	In Python the most useful part is the last line
+Errore di sintassi	Syntax error
+il codice è scritto male (manca qualcosa)	the code is badly written (something is missing)
+Errore in esecuzione	Runtime error
+Come correggere errori semplici	How to fix simple errors
+Risolvere gli errori più comuni da solo	Solve the most common errors yourself
+Editor e pannello «Problemi	Editor and «Problems» panel
+Correggi, salva ed esegui di nuovo	Fix, save and run again
+Il programma parte senza errori	The program starts without errors
+Correggere a caso	Fixing at random
+Cambia una cosa alla volta e riprova	Change one thing at a time and try again
+Come utilizzare gli esempi	How to use the examples
+Partire da programmi già pronti e commentati	Start from ready-made, commented programs
+Apri «Comandi» e cerca «esempi	Open «Commands» and search «examples
+Hai un esempio funzionante da modificare	You have a working example to modify
+Nessuna cartella di lavoro	No working folder
+Scegli prima la cartella in alto a sinistra	First choose the folder at the top left
+Apri gli esempi	Open the examples
+Passare da Beginner a Developer	Moving from Beginner to Developer
+Sbloccare gradualmente gli strumenti avanzati	Unlock the advanced tools gradually
+Passare a Developer troppo presto	Switching to Developer too early
+Puoi tornare a Beginner in qualsiasi momento	You can go back to Beginner at any time
+Accedere a Education	Signing in to Education
+Pannello laterale → «Classe	Side panel → «Class
+Server non raggiungibile	Server not reachable
+Password dimenticata	Forgotten password
+tutti	everyone
+Muoversi in Education	Finding your way in Education
+Sapere dove sono lezioni, esercizi e classe	Know where lessons, exercises and class are
+Sai passare tra esercizi, classe e materiali	You can move between exercises, class and materials
+Non vedo le schede	I can't see the tabs
+Argomenti, lezioni e materiale di studio	Topics, lessons and study material
+Trovare spiegazioni ed esempi per studiare	Find explanations and examples to study
+Palette dei comandi e Universal Developer Hub	Command palette and Universal Developer Hub
+Cercare tutto su internet	Searching everything on the internet
+Gli esempi locali funzionano anche senza rete	The local examples also work offline
+studenti	students
+Percorsi didattici (raccolte di esercizi)	Learning paths (exercise collections)
+Seguire un percorso di esercizi in ordine	Follow a path of exercises in order
+Pannello laterale → «Laboratorio	Side panel → «Lab
+Apri il Laboratorio	Open the Lab
+La raccolta non si apre	The collection doesn't open
+Crea la raccolta di esempio	Create the sample collection
+Svolgere un esercizio	Doing an exercise
+Risolvere un esercizio del Laboratorio	Solve a Lab exercise
+Laboratorio → esercizio → «Apri / inizia	Lab → exercise → «Open / start
+Scrivi la soluzione nell'editor e salva	Write the solution in the editor and save
+Il tuo programma è pronto da verificare	Your program is ready to be checked
+Cancellare il codice di partenza per errore	Deleting the starter code by mistake
+Verificare le risposte	Checking the answers
+Controllare se la soluzione è giusta	Check whether the solution is right
+Laboratorio → «Verifica	Lab → «Check
+Vedi quali casi sono superati e il punteggio	You see which cases passed and the score
+Output quasi giusto ma non accettato	Output almost right but not accepted
+Spiegazioni e suggerimenti	Explanations and hints
+Ricevere aiuto quando sei bloccato	Get help when you're stuck
+Usare tutti i suggerimenti subito	Using all the hints right away
+Controllare i progressi	Checking your progress
+Vedere a che punto sei	See where you are
+Laboratorio (punteggio) e Classe (risultati)	Lab (score) and Class (results)
+Risultati diversi su un altro PC	Different results on another PC
+Studenti: consegnare un compito	Students: handing in an assignment
+Mandare la soluzione al docente	Send the solution to the teacher
+Nella scheda Classe apri il compito assegnato	In the Class tab open the assigned task
+Consegnare il file sbagliato	Handing in the wrong file
+Docenti: classi, compiti e correzioni	Teachers: classes, assignments and grading
+Organizzare il lavoro della classe	Organize the class's work
+Studenti che non vedono il compito	Students who can't see the assignment
+Aprire Developer	Opening Developer
+Usare l'ambiente completo per programmatori	Use the full environment for programmers
+Etichetta della modalità, in alto	Mode label, at the top
+Clic sulla modalità e scegli «Developer	Click the mode and choose «Developer
+Sei in modalità Developer	You're in Developer mode
+Strumenti nascosti	Hidden tools
+Creare e aprire file	Creating and opening files
+Lavorare su file singoli o multipli	Work on single or multiple files
+In alto a sinistra e palette	Top left and palette
+Hai i file che ti servono aperti in schede	You have the files you need open in tabs
+Aprire un file binario come testo	Opening a binary file as text
+Usa il Visualizzatore esadecimale	Use the Hex viewer
+Riconoscimento dei linguaggi e Catalogo	Language recognition and Catalog
+Sapere come LoneCode riconosce i formati	Know how LoneCode recognizes formats
+Piede della finestra (linguaggio) e Catalogo	Window footer (language) and Catalog
+Linguaggio sbagliato	Wrong language
+Editor, modifica e salvataggio	Editor, editing and saving
+Usare le funzioni principali dell'editor	Use the editor's main features
+Modifichi e salvi in modo veloce e sicuro	You edit and save quickly and safely
+Modifiche esterne al file	Changes made outside to the file
+Formattazione e validazione	Formatting and validation
+Rendere il codice ordinato e controllarlo	Make the code tidy and check it
+Il codice è ordinato e sai se è valido	The code is tidy and you know whether it's valid
+Formatter non installato	Formatter not installed
+Convertire codice tra linguaggi	Converting code between languages
+Apri il file Python da convertire	Open the Python file to convert
+Apri la palette e cerca «Converti codice	Open the palette and search «Convert code
+Pulsante «Strumenti» in alto (Ctrl+Alt+U)	«Tools» button at the top (Ctrl+Alt+U)
+Premi «Strumenti» in alto	Press «Tools» at the top
+Lo strumento modifica il file	Does the tool change the file
+Apri il Hub	Open the Hub
+Strumenti JSON, XML e YAML	JSON, XML and YAML tools
+Formattare, validare e convertire dati	Format, validate and convert data
+Apri il Hub e cerca «json», «xml» o «yaml	Open the Hub and search «json», «xml» or «yaml
+I dati sono validi, ordinati o convertiti	The data are valid, tidy or converted
+JSON con la virgola finale	JSON with a trailing comma
+Provare e vedere pagine web	Try and view web pages
+Vedi la pagina funzionare	You see the page working
+Script che non parte	Script that doesn't start
+API e SQL	APIs and SQL
+Provare servizi web e lavorare con le query	Try web services and work with queries
+Richiesta bloccata	Request blocked
+Devi dare il permesso per quell'indirizzo	You must give permission for that address
+Git e repository (CodeFlow)	Git and repositories (CodeFlow)
+Gestire versioni e repository	Manage versions and repositories
+Pannello in basso → scheda «CodeFlow	Bottom panel → «CodeFlow» tab
+Apri CodeFlow nel pannello in basso	Open CodeFlow in the bottom panel
+Le tue modifiche sono registrate in Git	Your changes are recorded in Git
+Push rifiutato	Push rejected
+Vedere, installare e aggiornare le librerie	View, install and update libraries
+Palette → «Progetto: dipendenze	Palette → «Project: dependencies
+Apri la palette e cerca «dipendenze	Open the palette and search «dependencies
+Installare senza internet	Installing without internet
+Apri le dipendenze	Open the dependencies
+Eseguire comandi nella cartella del progetto	Run commands in the project folder
+Palette → «Terminale: nuovo» (Ctrl+Alt+T)	Palette → «Terminal: new» (Ctrl+Alt+T)
+Esegui comandi senza uscire da LoneCode	You run commands without leaving LoneCode
+Programmi a schermo intero (vim, top)	Full-screen programs (vim, top)
+Compilazione e distribuzione	Building and distribution
+Hai il programma compilato	You have the compiled program
+Compilatore mancante	Missing compiler
+Il Catalogo indica cosa installare	The Catalog says what to install
+Esecuzione e configurazioni	Running and configurations
+Eseguire con argomenti, cartella e variabili	Run with arguments, folder and variables
+F5 esegue il file aperto; Maiusc+F5 ferma	F5 runs the open file; Shift+F5 stops
+Esecuzione che non termina	Run that never ends
+Fermare il programma e guardare le variabili	Stop the program and look at the variables
+F9 mette un breakpoint sulla riga del cursore	F9 sets a breakpoint on the cursor line
+Breakpoint ignorato	Breakpoint ignored
+Eseguire i test del progetto	Run the project's tests
+Pannello laterale → «Test	Side panel → «Tests
+Sai quali test passano e quali no	You know which tests pass and which don't
+Nessun test trovato	No tests found
+Controlla i nomi (es. test_*.py per pytest)	Check the names (e.g. test_*.py for pytest)
+Generare README e documentazione	Generate README and documentation
+Palette → «Documentazione	Palette → «Documentation
+Hai la documentazione del codice	You have the code's documentation
+README già esistente	README already exists
+Non viene sovrascritto senza conferma	It isn't overwritten without confirmation
+Pannello in basso → «Sicurezza	Bottom panel → «Security
+Vedi i problemi di sicurezza del progetto	You see the project's security problems
+Falso allarme	False alarm
+Sapere cosa fanno oggi le estensioni	Know what extensions do today
+Pannello laterale → «Estensioni	Side panel → «Extensions
+Aspettarsi che un'estensione funzioni	Expecting an extension to work
+Capire subito com'è fatto un progetto	Understand right away how a project is built
+Apri il Hub e scegli «LoneCode Auto-Detect	Open the Hub and choose «LoneCode Auto-Detect
+Conosci la struttura del progetto	You know the project's structure
+Progetto enorme	Huge project
+L'analisi si ferma a 20 000 file e lo dice	The analyzis stops at 20,000 files and says so
+Apri Auto-Detect	Open Auto-Detect
+Accendere l'AI e collegare un provider	Turning on AI and connecting a provider
+Usare un assistente AI, se lo desideri	Use an AI assistant, if you want
+Impostazioni → Intelligenza artificiale	Settings → Artificial intelligence
+Apri le Impostazioni	Open the Settings
+Chiave non valida	Invalid key
+Ollama non risponde	Ollama doesn't respond
+Usare l'assistente AI	Using the AI assistant
+Farsi spiegare, analizzare o generare codice	Have code explained, analyzed or generated
+Palette → «AI (facoltativa): assistente	Palette → «AI (optional): assistant
+Hai la risposta dell'AI accanto al tuo codice	You have the AI's reply next to your code
+Risposta sbagliata	Wrong answer
+Usare un agente completo sul progetto	Use a full agent on the project
+Agente non trovato	Agent not found
+Installalo e riavvia LoneCode	Install it and restart LoneCode
+Fai una domanda: «Come creo un file Python	Ask a question: «How do I create a Python file
+Cerca nella guida	Search the guide
+Tutorial preferiti	Favourite tutorials
+Guide	Guide
+tutorial completati su	tutorials completed out of
+dal passo	from step
+Sei collegato come	You're signed in as
+i tutorial segnati	the tutorials marked
+sono quelli per te	are the ones for you
+Ottimo lavoro	Great work
+Passa a Education	Switch to Education
+Modalità Education	Education mode
+Passa a Developer	Switch to Developer
+Modalità Developer	Developer mode
+per i	for
+Preferito	Favourite
+Dove si trova	Where it is
+Passaggi	Steps
+Esempio pratico	Practical example
+Risultato atteso	Expected result
+Errori comuni e soluzioni	Common mistakes and solutions
+semplice	simple
+Parole tecniche	Technical terms
+▶ Avvia il tutorial guidato	▶ Start the guided tutorial
+Segna come da rifare	Mark as to redo
+Risultati per	Results for
+Nessun tutorial trovato per	No tutorials found for
+Impostazioni della guida	Guide settings
+passo	step
+Indietro	Back
+Tutorial completato	Tutorial completed
+Mostra esempio	Show example
+Segnato come completato	Marked as completed
+Termina tutorial	End tutorial
+Tutorial interrotto: lo riprendi dalla guida	Tutorial stopped: resume it from the guide
+Semplice (solo i passaggi)	Simple (steps only)
+Dettagliato (con approfondimenti)	Detailed (with more depth)
+Centro assistenza	Help center
+Apri la guida	Open the guide
+Guida della modalità attuale	Guide for the current mode
+Livello delle spiegazioni	Level of explanations
+Semplice, normale o dettagliato	Simple, normal or detailed
+Suggerimenti discreti	Discreet hints
+Ricomincia il percorso	Restart the path
+Azzerare i progressi della sezione	Reset the progress of the section
+Progressi separati per sezione	Separate progress for each section
+Progressi	Progress
+Apri il tutorial	Open the tutorial
+Suggerimento: c'è un tutorial sulla Sicurezza	Hint: there's a tutorial on Security
+Suggerimento: c'è un tutorial sui test	Hint: there's a tutorial on tests
+Suggerimento: c'è un tutorial sul debugger	Hint: there's a tutorial on the debugger
+LoneCode Guide: centro assistenza e tutorial	LoneCode Guide: help center and tutorials
+LoneCode Guide: guida della modalità attuale	LoneCode Guide: guide for the current mode
+Formattare e validare	Format and validate
+Dati e conversioni	Data and conversions
+Testo e confronto	Text and comparison
+Web e API	Web and APIs
+Colori e design	Colors and design
+File e progetto	Files and project
+Calcolo e riferimenti	Calculation and references
+nessuno (calcolo locale)	none (local calculation)
+Nuovo file con il risultato	New file with the result
+Indirizzo non valido	Invalid address
+Permesso di rete	Network permission
+Questo strumento vuole collegarsi a	This tool wants to connect to
+Solo questa volta	Only this time
+Permetti	Allow
+in questa sessione	in this session
+Seleziona il testo e premi Ctrl+C	Select the text and press Ctrl+C
+Il testo selezionato, o tutto il file aperto	The selected text, or the whole open file
+Clic per copiare	Click to copy
+Convertitore di unità	Unit converter
+Lunghezze, masse, temperature, dati, tempi	Lengths, masses, temperatures, data, times
+JSON: formatta e valida	JSON: format and validate
+XML: formatta e valida	XML: format and validate
+SQL: formatta e controlla	SQL: format and check
+Controlla la sintassi di base	Check the basic syntax
+Nessun problema trovato in	No problems found in
+Generatore di classi e strutture	Class and struct generator
+Tester di espressioni regolari	Regular expression tester
+Testo su cui provare	Text to test on
+gruppi	groups
+nomi	names
+Sostituito	Replaced
+corrispondenze	matches
+Espressione	Expression
+Confronta due testi	Compare two texts
+Testo originale	Original text
+Testo modificato	Modified text
+I due testi sono uguali	The two texts are the same
+righe tolte	lines removed
+righe aggiunte	lines added
+originale	original
+Apri in Confronta (pannello)	Open in Compare (panel)
+YAML: formatta, valida e converti	YAML: format, validate and convert
+YAML valido	Valid YAML
+JSON Schema: genera	JSON Schema: generate
+Incolla un esempio di JSON	Paste a JSON example
+Genera lo schema	Generate the schema
+JSON: differenze	JSON: differences
+JSON originale	Original JSON
+JSON modificato	Modified JSON
+differenze  (+ aggiunto, - tolto, ~ cambiato)	differences  (+ added, - removed, ~ changed)
+JSONPath: prova	JSONPath: test
+Nome della tabella	Table name
+Tabella	Table
+Basi numeriche	Number bases
+Decimale	Decimal
+Esadecimale	Hexadecimal
+Binario	Binary
+Ottale	Octal
+Convertitore di timestamp	Timestamp converter
+Timestamp o data (vuoto = adesso)	Timestamp or date (empty = now)
+Rispetto ad adesso	Compared to now
+adesso	now
+minuti	minutes
+Espressioni cron	Cron expressions
+minuto ora giorno mese giorno-settimana	minute hour day month weekday
+Prossime esecuzioni (ora locale)	Next runs (local time)
+Client HTTP (API Studio)	HTTP client (API Studio)
+curl (incluso in Windows 10/11)	curl (included in Windows 10/11)
+cURL ↔ codice	cURL ↔ code
+Incolla un comando curl	Paste a curl command
+curl (riscritto)	curl (rewritten)
+Apri nel Client HTTP	Open in the HTTP client
+URL: analizza e codifica	URL: parse and encode
+Indirizzo completo	Full address
+Protocollo	Protocol
+predefinita)	default)
+Frammento	Fragment
+Origine	Origin
+Testo da codificare o decodificare	Text to encode or decode
+Codifica componente	Encode component
+Decodifica	Decode
+Codifica non valida	Invalid encoding
+Codifica indirizzo intero	Encode full address
+Playground HTML, CSS e JavaScript	HTML, CSS and JavaScript playground
+Salva come pagina nel progetto	Save as a page in the project
+Ispettore SVG	SVG inspector
+Incolla l'SVG	Paste the SVG
+SVG non valido	Invalid SVG
+contiene attributi on… (eventi JavaScript)	contains on… attributes (JavaScript events)
+collega risorse esterne	links external resources
+Larghezza	Width
+non indicata)	not given)
+Altezza	Height
+nessuno)	none)
+Elementi	Elements
+Attenzione	Warning
+l'anteprima come immagine non li esegue)	the image preview doesn't run them)
+Nessun elemento attivo: SVG statico	No active elements: static SVG
+Tipi MIME	MIME types
+Da estensione a tipo MIME e viceversa	From extension to MIME type and back
+Estensione (png) o tipo (image/)	Extension (png) or type (image/)
+Decodifica JWT	JWT decoder
+nessuno: il token resta sul computer	none: the token stays on the computer
+Incolla il token JWT	Paste the JWT token
+Segreto per verificare la firma (facoltativo)	Secret to verify the signature (optional)
+INTESTAZIONE	HEADER
+CONTENUTO	PAYLOAD
+SCADUTO	EXPIRED
+Non ancora valido (nbf nel futuro)	Not yet valid (nbf in the future)
+Non scaduto	Not expired
+Nessuna scadenza (exp)	No expiry (exp)
+Firma VALIDA con questo segreto	Signature VALID with this secret
+Firma NON valida con questo segreto	Signature NOT valid with this secret
+Hash e HMAC	Hash and HMAC
+Chiave HMAC (facoltativa)	HMAC key (optional)
+Chiavi SSH	SSH keys
+Commento (di solito la tua email)	Comment (usually your email)
+Tipo	Type
+Genera la coppia di chiavi	Generate the key pair
+Scegli la cartella	Choose the folder
+Verranno creati due file nuovi in	Two new files will be created in
+chiave PRIVATA: non darla a nessuno)	PRIVATE key: don't give it to anyone)
+Genera	Generate
+Creata. Chiave privata	Created. Private key
+la pubblica è qui sotto	the public one is below
+Generatore di UUID	UUID generator
+v4 casuale	v4 random
+v7 ordinato nel tempo	v7 time-ordered
+MAIUSCOLE	UPPERCASE
+senza trattini	without hyphens
+Versione	Version
+Dati di prova	Mock data
+Un campo per riga: nome: tipo	One field per line: name: type
+Seme (stesso seme = stessi dati)	Seed (same seed = same data)
+Righe	Rows
+Seme	Seed
+Comandi Git	Git commands
+Cerca (es. annulla, ramo, remoto)	Search (e.g. undo, branch, remote)
+Crea .gitignore nel progetto	Create .gitignore in the project
+Scegli prima una cartella di lavoro	First choose a working folder
+gitignore creato	gitignore created
+Selettore di colori	Color picker
+clic per copiare)	click to copy)
+Tonalità (luminosità 10%–90%)	Shades (lightness 10%–90%)
+Controllo del contrasto	Contrast checker
+Testo grande di prova	Large sample text
+Rapporto	Ratio
+AA testo normale (≥ 4.5)	AA normal text (≥ 4.5)
+AA testo grande (≥ 3)	AA large text (≥ 3)
+AAA testo normale (≥ 7)	AAA normal text (≥ 7)
+AAA testo grande (≥ 4.5)	AAA large text (≥ 4.5)
+Elementi grafici e controlli (≥ 3)	Graphics and controls (≥ 3)
+Codice in immagine	Code to image
+Estensione per i colori	Extension for the colors
+numeri di riga	line numbers
+pixel (salvata a doppia risoluzione)	pixels (saved at double resolution)
+Colori come	Colors as
+Carattere	Font
+Salva PNG nel progetto	Save PNG in the project
+Salva immagine	Save image
+Un file esistente non viene sovrascritto	An existing file is never overwritten
+Immagine salvata	Image saved
+Copia l'immagine	Copy the image
+Immagine copiata	Image copied
+Visualizzatore esadecimale	Hex viewer
+file: solo lettura	file: read only
+Percorso del file	File path
+file vuoto)	empty file)
+◀ Precedenti	◀ Previous
+Successivi ▶	Next ▶
+file: solo lettura della cartella di lavoro	file: read-only access to the working folder
+Formatta e minifica CSS, HTML, JavaScript	Format and minify CSS, HTML, JavaScript
+Incolla il codice	Paste the code
+CSS → formattato	CSS → formatted
+CSS → compatto	CSS → compact
+HTML → compatto	HTML → compact
+JavaScript → senza commenti (sicuro)	JavaScript → without comments (safe)
+Intestazioni, una per riga: Nome: valore	Headers, one per line: Name: value
+Nessuna	None
+Basic (utente e password)	Basic (user and password)
+Chiave API in un'intestazione	API key in a header
+Token / password / chiave	Token / password / key
+Nessun corpo	No body
+Modulo (x-www-form-urlencoded)	Form (x-www-form-urlencoded)
+Corpo della richiesta	Request body
+Variabili GraphQL (JSON)	GraphQL variables (JSON)
+segui i reindirizzamenti	follow redirects
+Variabili GraphQL: JSON non valido	GraphQL variables: invalid JSON
+Nessuna richiesta inviata	No requests sent
+Togli dalla raccolta	Remove from the collection
+Invio in corso	Sending
+TRONCATA a 5 MB	TRUNCATED at 5 MB
+Parametri e intestazioni	Parameters and headers
+Autenticazione	Authentication
+Corpo	Body
+Codice della richiesta	Request code
+Raccolte	Collections
+Salva nella raccolta	Save to the collection
+Raccolta	Collection
+Nome della richiesta	Request name
+Leggi le operazioni	Read the operations
+operazioni	operations
+Analisi in corso	Analyzing
+file esaminati	files examined
+fermato a 20 000)	stopped at 20,000)
+nessun file modificato, niente installato	no files changed, nothing installed
+Framework e librerie principali	Main frameworks and libraries
+Build e distribuzione	Build and distribution
+Debugger disponibili in LoneCode	Debuggers available in LoneCode
+Dipendenze dichiarate	Declared dependencies
+Comandi del progetto	Project commands
+Analizza la cartella di lavoro	Analyze the working folder
+è disattivato: riattivalo da Hub → Moduli	is disabled: re-enable it from Hub → Modules
+Cerca uno strumento	Search for a tool
+⌂ Tutti gli strumenti	⌂ All tools
+↺ Recenti	↺ Recent
+☰ Cronologia	☰ History
+⚙ Moduli	⚙ Modules
+strumenti per	tools for
+Aggiungi ai preferiti	Add to favorites
+permessi	permissions
+richiede	requires
+Errore dello strumento	Tool error
+Preferiti	Favourites
+Usati di recente	Recently used
+Nessuno strumento usato finora	No tools used so far
+Svuota la cronologia	Clear the history
+Ancora niente qui	Nothing here yet
+Recenti	Recent
+Moduli del Hub	Hub modules
+Prova tutti i moduli	Test all modules
+Prove in corso	Tests running
+moduli superati	modules passed
+non superati	failed
+Revoca i permessi di rete della sessione	Revoke this session's network permissions
+Permessi di rete revocati	Network permissions revoked
+Modulo	Module
+Permessi	Permissions
+Guida	Guide
+Universal Developer Hub (tutti gli strumenti)	Universal Developer Hub (all tools)
+Strumento	Tool
+Guida e tutorial	Guide and tutorials
+Espressione non valida	Invalid expression
+Un JSONPath comincia con $	A JSONPath starts with $
+Parentesi [ non chiusa	Unclosed bracket [
+Selettore non valido	Invalid selector
+Carattere inatteso	Unexpected character
+Filtro non supportato	Unsupported filter
+rientro inatteso	unexpected indentation
+rientro o struttura non valida	invalid indentation or structure
+stringa tra virgolette non valida	invalid quoted string
+apice non chiuso	unclosed apostrophe
+commento /* non chiuso	unclosed /* comment
+parentesi «(» non chiuse	unclosed «(» brackets
+parola SQL non riconosciuta	unrecognized SQL word
+WHERE senza FROM	WHERE without FROM
+INSERT senza INTO	INSERT without INTO
+UPDATE senza SET	UPDATE without SET
+Nessuna colonna	No columns
+Il comando deve cominciare con curl	The command must start with curl
+Manca il valore dopo	Missing value after
+Nessun indirizzo nel comando	No address in the command
+Linguaggio sconosciuto	Unknown language
+Riga non valida	Invalid line
+Scrivi almeno un campo	Write at least one field
+Valore non valido	Invalid value
+fuori dall'intervallo	out of range
+Passo non valido	Invalid step
+Specifica non leggibile: serve JSON o YAML	Unreadable specification: JSON or YAML needed
+Crea un repository nella cartella	Create a repository in the folder
+Copia un repository remoto	Copies a remote repository
+Stato dei file (modificati, preparati, nuovi)	File status (modified, staged, new)
+Prepara un file per il commit	Stages a file for the commit
+Prepara tutte le modifiche	Stages all changes
+Registra le modifiche preparate	Records the staged changes
+Cronologia compatta con i rami	Compact history with branches
+Modifiche non ancora preparate	Changes not yet staged
+Modifiche preparate per il commit	Changes staged for the commit
+Dettagli di un commit	Details of a commit
+Elenco dei rami	List of branches
+Crea un ramo	Creates a branch
+Passa a un ramo	Switches to a branch
+Crea un ramo e ci passa	Creates a branch and switches to it
+Unisce un ramo in quello attuale	Merges a branch into the current one
+Elimina un ramo già unito	Deletes an already merged branch
+Elenco dei repository remoti	List of remote repositories
+Collega un repository remoto	Links a remote repository
+Scarica le novità senza unirle	Downloads updates without merging
+Scarica e unisce le novità del ramo	Downloads and merges the branch's updates
+Pubblica i commit sul remoto	Publishes the commits to the remote
+Pubblica un ramo nuovo e lo collega	Publishes a new branch and links it
+Mette da parte le modifiche	Puts the changes aside
+Riprende le modifiche messe da parte	Brings back the changes put aside
+Toglie un file dalla preparazione	Unstages a file
+Annulla l'ultimo commit tenendo le modifiche	Undoes the last commit keeping the changes
+Riporta tutto a un commit: PERDE le modifiche	Resets everything to a commit: LOSES the changes
+Etichetta la versione corrente	Tags the current version
+Pubblica le etichette	Publishes the tags
+Chi ha scritto ogni riga	Who wrote each line
+Copia un commit nel ramo attuale	Copies a commit into the current branch
+Imposta il nome per i commit	Sets the name for commits
+Imposta l'email per i commit	Sets the email for commits
+Cerca il commit che ha introdotto un errore	Finds the commit that introduced a bug
+Cronologia delle modifiche di un file	History of a file's changes
+Numero di commit per autore	Number of commits per author
+Scarica i sottomoduli	Downloads the submodules
+creato	created
+riga	line
+registrati	recorded
+eventi	events
+richieste	requests
+nessuno	none
+▶ Aggiorna l'anteprima	▶ Refresh the preview

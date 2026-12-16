@@ -121,6 +121,11 @@ pub const BUILTIN: &[(&str, &[&str])] = &[
     ("Terraform (HCL)", &["db"]),
     ("Nix", &["db"]),
     ("Dockerfile", &["db"]),
+    ("Makefile", &["systems"]),
+    ("CMake", &["systems"]),
+    ("Gitignore", &["db"]),
+    ("ENV (variabili d'ambiente)", &["db"]),
+    ("Testo", &["db"]),
 ];
 
 pub fn cats_of(lang: &Lang) -> &'static [&'static str] {

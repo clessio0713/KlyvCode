@@ -69,9 +69,13 @@ const PAGE: &str = concat!(
     include_str!("ui/js_p8.js"),
     include_str!("ui/js_p9.js"),
     include_str!("ui/js_p12.js"),
+    include_str!("ui/js_tools2.js"),
+    include_str!("ui/js_hub.js"),
     include_str!("ui/js_p13.js"),
     include_str!("ui/js_p14.js"),
     include_str!("ui/js_edu.js"),
+    include_str!("ui/js_ai.js"),
+    include_str!("ui/js_guide.js"),
     include_str!("ui/js_p15.js"),
     include_str!("ui/js_p16.js"),
     include_str!("ui/js_p17.js"),
@@ -485,6 +489,10 @@ fn api(name: &str, r: &Req, app: &App, own: &[String; 2]) -> Resp {
                 res
             } else if let Some(res) = crate::api2::handle(name, &params) {
                 res
+            } else if let Some(res) = crate::ai::api(name, &params) {
+                res
+            } else if let Some(res) = crate::devtools::api(name, &params) {
+                res
             } else if name == "perf_info" {
                 Ok(actions::Reply {
                     text: crate::perf::json(),
@@ -767,14 +775,16 @@ mod page_tests {
             eprintln!("node assente: test saltato");
             return;
         };
-        let t = concat!(env!("CARGO_MANIFEST_DIR"), "/tests_js/strumenti.test.js");
-        let o = std::process::Command::new(node).arg(t).output().unwrap();
-        let out = String::from_utf8_lossy(&o.stdout);
-        assert!(
-            o.status.success() && !out.contains("FALLITO"),
-            "{out}{}",
-            String::from_utf8_lossy(&o.stderr)
-        );
+        for f in ["strumenti.test.js", "hub.test.js"] {
+            let t = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests_js").join(f);
+            let o = std::process::Command::new(&node).arg(t).output().unwrap();
+            let out = String::from_utf8_lossy(&o.stdout);
+            assert!(
+                o.status.success() && !out.contains("FALLITO"),
+                "{f}: {out}{}",
+                String::from_utf8_lossy(&o.stderr)
+            );
+        }
     }
 
     /// Il JavaScript sta in un solo <script>: un «</script>» dentro una stringa lo
@@ -788,6 +798,10 @@ mod page_tests {
             9
         );
         assert_eq!(PAGE.matches("</script>").count(), 10);
+        // «<!--» seguito da «<script» dentro lo script mette il browser nello stato «double escaped»:
+        // il JavaScript verrebbe letto male. Nel codice l'apertura si scrive spezzata ("<scr" + "ipt").
+        let js = &PAGE[PAGE.find("<script>\n").unwrap() + 9..];
+        assert!(!js.to_ascii_lowercase().contains("<script"), "«<script» scritto per intero nel JavaScript della pagina");
         let open = PAGE.find("<script>\n").unwrap();
         assert!(
             !PAGE[..open].contains("<script>"),
@@ -834,7 +848,7 @@ mod page_tests {
             .flat_map(|p| p.split('"').next().unwrap_or("").split(' '))
             .collect();
         covered.extend(["xslt", "sass"]);
-        let plain = ["csv", "tsv", "rst", "adoc", "asciidoc"];
+        let plain = ["csv", "tsv", "rst", "adoc", "asciidoc", "txt"];
         let mut missing = Vec::new();
         for l in crate::catalog::LANGS {
             for e in std::iter::once(&l.ext).chain(l.more.iter()) {
@@ -848,7 +862,7 @@ mod page_tests {
 
     #[test]
     fn every_dom_id_used_by_js_exists() {
-        let created = ["dyn", "pvframe", "pvpage", "pvlog"];
+        let created = ["dyn", "pvframe", "pvpage", "pvlog", "lcgtip"];
         let mut missing = Vec::new();
         for part in PAGE.split("$(\"").skip(1) {
             let id = part.split('"').next().unwrap_or("");

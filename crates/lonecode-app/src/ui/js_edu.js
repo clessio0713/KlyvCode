@@ -118,7 +118,7 @@ function eduStartSync() { clearInterval(EDU.timer); EDU.timer = setInterval(eduS
 function rEdu(b) {
   if (!EDU.info) { b.appendChild(el("div", {className: "note", textContent: "Caricamento…"})); eduRefresh().then(() => { renderRight(); if (eduUser()) eduStartSync(); }); return; }
   const i = EDU.info, u = eduUser();
-  b.appendChild(el("div", {className: "grp", textContent: "Education"}));
+  b.appendChild(el("div", {className: "grp", style: "display:flex;align-items:center;gap:8px"}, ["Education", typeof helpQ === "function" ? helpQ("education", "Education Guide: accesso, compiti, consegne, funzioni per studenti e docenti") : ""]));
   if (i.queued) b.appendChild(el("div", {className: "note", textContent: "In attesa di invio: " + i.queued + " (partono da sole quando il server risponde)."}));
   if (i.failed && i.failed.length) {
     b.appendChild(el("div", {className: "note", textContent: "Non accettate dal server: " + i.failed.map((f) => ({submit: "consegna", msg_send: "messaggio", grade: "correzione"}[f.action] || f.action || "") + ": " + (f.error || "")).join("; ")}));

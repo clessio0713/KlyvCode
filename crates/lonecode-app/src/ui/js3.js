@@ -114,8 +114,10 @@ async function runTask(t) {
 }
 async function rExt(b) {
   b.appendChild(el("div", {className: "note", textContent: "Le estensioni sono elencate e controllate (manifesto), ma NON vengono eseguite: manca ancora il motore isolato (WebAssembly) per farle girare in sicurezza."}));
+  const tok = (rExt.n = (rExt.n || 0) + 1);
   try {
     const r = await callJ("ext_list");
+    if (tok !== rExt.n) return;   // nel frattempo il pannello è stato ridisegnato: niente doppioni
     b.appendChild(el("div", {className: "note", textContent: "Cartella: " + r.dir}));
     if (!r.items.length) b.appendChild(el("div", {className: "note", textContent: "Nessuna estensione installata."}));
     r.items.forEach((x) => b.appendChild(el("div", {className: "item", title: x.valid ? x.permissions : x.error}, [el("span", {textContent: x.valid ? x.name + " " + x.version : x.folder + " (manifesto non valido)"}), el("small", {textContent: x.valid ? "non attiva" : "errore"})])));
@@ -212,6 +214,9 @@ const CMDS = [
   ["help", "Aiuto: scorciatoie e limiti noti", "", helpDialog], ["manual", "Aiuto: manuale di LoneCode", "F1", () => manualDialog()],
   ["docfn", "Documentazione: documenta la funzione sotto il cursore", "Ctrl+Alt+D", docFunction], ["docproj", "Documentazione: genera la documentazione del progetto…", "", docProject], ["docreadme", "Documentazione: crea README.md del progetto", "", docReadme]
 ];
+if (typeof hubPaletteCmds === "function") CMDS.push(...hubPaletteCmds());
+if (typeof guidePaletteCmds === "function") CMDS.push(...guidePaletteCmds());
+if (typeof aiPaletteCmds === "function") CMDS.push(...aiPaletteCmds());
 let KEYMAP = {};
 function keyStr(e) {
   const k = e.key; if (["Control", "Shift", "Alt", "Meta"].includes(k)) return "";

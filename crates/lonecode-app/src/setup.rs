@@ -158,6 +158,11 @@ pub const OTHERS: &[(&str, &str)] = &[
     ("AsciiDoc", "non serve un compilatore"),
     ("SVG", "non serve un compilatore: lo disegna il browser"),
     ("Properties", "non serve un compilatore"),
+    ("Makefile", "lo esegue make (incluso negli strumenti di compilazione C/C++, per esempio MSYS2 o Visual Studio)"),
+    ("CMake", "si usa con CMake (cmake.org) insieme a un compilatore C/C++"),
+    ("Gitignore", "file di configurazione di Git: non si esegue"),
+    ("ENV (variabili d'ambiente)", "file di configurazione: non si esegue"),
+    ("Testo", "testo semplice: non si esegue"),
     ("Nix", "non esiste per Windows: usalo con WSL"),
 ];
 

@@ -4205,3 +4205,686 @@ Visual Basic non distingue maiuscole e minuscole: una variabile con il nome di u
 Numeri interi: Visual Basic usa 64 bit (Long) e si ferma con OverflowError se un calcolo li supera; in Python non c'è limite. In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte	整数：Visual Basic 使用 64 位 (Long)，计算超出时以 OverflowError 停止；Python 没有限制。文件末尾是支持类（Py、PyDict、PyExc）：程序需要它们，请勿删除
 Serve .NET 8 o più recente; con .NET 10 il file si avvia da solo con «dotnet run nome.cs». Tutto il programma è nella classe statica Programma: le variabili del programma sono campi statici, le classi del programma classi annidate	需要 .NET 8 或更高版本；使用 .NET 10 时可直接用 «dotnet run 名称.cs» 运行。整个程序在静态类 Programma 中：程序变量是静态字段，程序的类是嵌套类
 Numeri interi: C# usa 64 bit (long); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. super().__init__(…) deve essere la prima istruzione di __init__ (diventa «: base(…)»); return e break dentro finally non sono permessi in C#	整数：C# 使用 64 位 (long)；乘法超过 2^63 时程序以 OverflowError 停止；Python 没有限制。super().__init__(…) 必须是 __init__ 的第一条语句（变成 «: base(…)»）；C# 不允许在 finally 中使用 return 和 break
+Spiega il codice	解释代码
+Analizza il codice	分析代码
+Trova errori	查找错误
+Suggerisci correzioni	建议修复
+Genera una funzione (descrivila sotto)	生成函数（在下方描述）
+Crea la documentazione	生成文档
+Genera i test	生成测试
+Aiuto con un errore (incolla l'errore sotto)	错误帮助（在下方粘贴错误）
+Domanda libera	自由提问
+AI accesa: scegli e configura un provider	AI 已开启：请选择并配置提供商
+Usa l'intelligenza artificiale	使用人工智能
+Accesa	已开启
+Spenta (consigliato se non ti serve)	已关闭（不需要时建议关闭）
+il primo attivo)	第一个已启用的)
+Provider predefinito	默认提供商
+Provider usato dall'assistente	助手使用的提供商
+Si può cambiare a ogni richiesta	每次请求都可更改
+Ricerca degli agenti installati	正在查找已安装的代理
+installato	已安装
+Apri nella cartella del progetto	在项目文件夹中打开
+Pagina ufficiale	官方页面
+Registro e privacy	日志与隐私
+Registro delle richieste	请求日志
+Registro AI (senza contenuto)	AI 日志（不含内容）
+Nessuna richiesta	没有请求
+nome del modello	模型名称
+Chiave	密钥
+Nessuna chiave necessaria	无需密钥
+Attivo	已启用
+Chiavi e informazioni	密钥与信息
+Indirizzo del servizio	服务地址
+Scegli dall'elenco del servizio	从服务列表中选择
+Il servizio non ha restituito modelli	服务未返回任何模型
+Modelli di	模型：
+Incolla la chiave API	粘贴 API 密钥
+Chiave API	API 密钥
+Salva cifrata	加密保存
+Salva cifrata (solo Windows)	加密保存（仅限 Windows）
+Solo per questa sessione	仅限本次会话
+Togliere la chiave di	移除以下密钥：
+se c'è, resta: è del sistema	如存在则保留：它属于系统
+Stato della chiave	密钥状态
+Oppure imposta la variabile d'ambiente	或设置环境变量
+LoneCode la legge e basta)	LoneCode 只读取它)
+Prova	测试
+Prova la connessione	测试连接
+Verrà inviata a	将发送到
+Invia la prova	发送测试
+risponde	回复
+Una sola richiesta minima	仅一个最小请求
+Assistente AI (facoltativo)	AI 助手（可选）
+L'intelligenza artificiale è spenta	人工智能已关闭
+Nessun provider AI è attivo	没有启用的 AI 提供商
+Apri le impostazioni AI	打开 AI 设置
+nessun confronto)	不比较)
+Tutto il file aperto	整个打开的文件
+Niente codice	不含代码
+sconosciuto	未知
+Richiesta	请求
+ISTRUZIONI	指令
+TESTO	文本
+caratteri verranno inviati a	个字符将发送到
+e a	以及
+Niente parte finché non premi «Invia	在您按下「发送
+Gestori di pacchetti	包管理器
+File principali	主要文件
+Cartelle	文件夹
+Auto-Detect non riuscito	Auto-Detect 失败
+In attesa della risposta	等待回复
+Risposta	回复
+Confronta con	对比
+Cosa fare	要做什么
+Cosa verrà inviato (anteprima esatta)	将发送的内容（精确预览）
+AI (facoltativa): assistente	AI（可选）：助手
+AI (facoltativa): impostazioni e provider	AI（可选）：设置与提供商
+AI (facoltativa)	AI（可选）
+Che cos'è la programmazione	什么是编程
+elenco di istruzioni per il computer	给计算机的指令列表
+Istruzione	语句
+un ordine singolo, di solito una riga	单条命令，通常是一行
+Eseguire	运行
+far fare al computer le istruzioni	让计算机执行指令
+Che cosa sono i linguaggi di programmazione	什么是编程语言
+Pannello in basso → scheda «Catalogo	底部面板 → 「目录
+Voler imparare tanti linguaggi insieme	想同时学很多语言
+le regole con cui si scrive il codice	编写代码的规则
+Sintassi	语法
+come si scrive (parole, simboli, ordine)	写法（单词、符号、顺序）
+Che cos'è un file di codice	什么是代码文件
+la linguetta con il nome del file aperto	带有打开文件名的标签
+Che cosa sono le estensioni dei file	什么是文件扩展名
+Estensione	扩展名
+le lettere dopo l'ultimo punto del nome	名称中最后一个点后面的字母
+Che cos'è un progetto	什么是项目
+Campo della cartella, in alto a sinistra	左上的文件夹栏
+Salvare i file sparsi sul Desktop	把文件随意保存在桌面上
+contenitore di file	文件的容器
+Come è fatto LoneCode	LoneCode 的布局
+Tutta la finestra	整个窗口
+A sinistra: la cartella di lavoro e i file	左侧：工作文件夹和文件
+Al centro: l'editor, dove scrivi	中间：编辑器，在这里编写
+Scorciatoia: Ctrl+Maiusc+P	快捷键：Ctrl+Shift+P
+apre questa guida in qualunque momento	随时打开本指南
+Perdersi tra i pulsanti	在按钮中迷失
+Come creare il primo file	如何创建第一个文件
+Creare un file di codice nella tua cartella	在你的文件夹中创建代码文件
+Premi «+ Nuovo file	按「+ 新建文件
+Nessuna cartella scelta	未选择文件夹
+Prima scrivi la cartella e premi «Vai	先输入文件夹再按「转到
+Nome con caratteri strani (/ : * ?)	名称含有奇怪字符（/ : * ?）
+Usa solo lettere, numeri, - e _	只使用字母、数字、- 和 _
+Come scegliere un linguaggio	如何选择语言
+Voglio fare calcoli e piccoli giochi → Python	想做计算和小游戏 → Python
+Voglio un sito → HTML + CSS + JavaScript	想做网站 → HTML + CSS + JavaScript
+Scegliere un linguaggio non installato	选择未安装的语言
+Come scrivere il primo programma	如何编写第一个程序
+Scrivere ed eseguire un programma che saluta	编写并运行一个打招呼的程序
+Editor al centro	中间的编辑器
+Salva con «Salva» (o Ctrl+S)	用「保存」保存（或 Ctrl+S）
+Vedi il saluto scritto nel terminale in basso	在下方终端看到问候语
+Virgolette non chiuse	引号未闭合
+Ogni " aperta va chiusa	每个打开的 " 都要闭合
+Print con la P maiuscola	首字母大写的 Print
+Come salvare il lavoro	如何保存工作
+Non perdere le modifiche	不丢失修改
+Pulsante «Salva» in alto	顶部的「保存」按钮
+Premi «Salva» oppure Ctrl+S	按「保存」或 Ctrl+S
+Chiudere senza salvare	不保存就关闭
+Come aprire un progetto	如何打开项目
+Riprendere un lavoro già iniziato	继续已开始的工作
+Scrivi la cartella del progetto e premi «Vai	输入项目文件夹并按「转到
+Cartella sbagliata	文件夹错误
+Controlla il percorso nel campo in alto	检查顶部栏中的路径
+Come eseguire un programma	如何运行程序
+Pulsante «▶ Esegui» in alto	顶部的「▶ 运行」按钮
+Apri il file da eseguire	打开要运行的文件
+Vedi l'output del programma nel terminale	在终端中看到程序输出
+Comando non trovato	找不到命令
+Il programma non finisce mai	程序一直不结束
+Come interpretare gli errori	如何理解错误
+Capire cosa dice un messaggio di errore	理解错误信息的含义
+Pannello laterale → «Problemi	侧边面板 → 「问题
+Sai trovare la riga e il motivo dell'errore	你能找到错误所在行及原因
+Leggere solo la prima riga del messaggio	只读信息的第一行
+In Python la parte più utile è l'ultima riga	在 Python 中最有用的是最后一行
+Errore di sintassi	语法错误
+il codice è scritto male (manca qualcosa)	代码写错了（缺少了什么）
+Errore in esecuzione	运行时错误
+Come correggere errori semplici	如何修正简单错误
+Risolvere gli errori più comuni da solo	自己解决最常见的错误
+Editor e pannello «Problemi	编辑器和「问题」面板
+Correggi, salva ed esegui di nuovo	修改、保存后再次运行
+Il programma parte senza errori	程序运行无错误
+Correggere a caso	随意修改
+Cambia una cosa alla volta e riprova	一次只改一处再试
+Come utilizzare gli esempi	如何使用示例
+Partire da programmi già pronti e commentati	从现成的带注释程序开始
+Apri «Comandi» e cerca «esempi	打开「命令」并搜索「示例
+Hai un esempio funzionante da modificare	你有一个可运行的示例可以修改
+Nessuna cartella di lavoro	没有工作文件夹
+Scegli prima la cartella in alto a sinistra	先在左上角选择文件夹
+Apri gli esempi	打开示例
+Passare da Beginner a Developer	从 Beginner 进阶到 Developer
+Sbloccare gradualmente gli strumenti avanzati	逐步解锁高级工具
+Passare a Developer troppo presto	过早切换到 Developer
+Puoi tornare a Beginner in qualsiasi momento	随时可以回到 Beginner
+Accedere a Education	登录 Education
+Pannello laterale → «Classe	侧边面板 → 「班级
+Server non raggiungibile	无法连接服务器
+Password dimenticata	忘记密码
+tutti	所有人
+Muoversi in Education	在 Education 中导航
+Sapere dove sono lezioni, esercizi e classe	知道课程、练习和班级在哪里
+Sai passare tra esercizi, classe e materiali	你能在练习、班级和资料之间切换
+Non vedo le schede	看不到标签页
+Argomenti, lezioni e materiale di studio	主题、课程与学习资料
+Trovare spiegazioni ed esempi per studiare	找到学习用的讲解和示例
+Palette dei comandi e Universal Developer Hub	命令面板和 Universal Developer Hub
+Cercare tutto su internet	什么都上网搜
+Gli esempi locali funzionano anche senza rete	本地示例离线也能用
+studenti	学生
+Percorsi didattici (raccolte di esercizi)	学习路径（练习合集）
+Seguire un percorso di esercizi in ordine	按顺序完成一组练习
+Pannello laterale → «Laboratorio	侧边面板 → 「实验室
+Apri il Laboratorio	打开实验室
+La raccolta non si apre	合集打不开
+Crea la raccolta di esempio	创建示例合集
+Svolgere un esercizio	完成一道练习
+Risolvere un esercizio del Laboratorio	完成一道实验室练习
+Laboratorio → esercizio → «Apri / inizia	实验室 → 练习 → 「打开 / 开始
+Scrivi la soluzione nell'editor e salva	在编辑器中写出答案并保存
+Il tuo programma è pronto da verificare	你的程序已可以检查
+Cancellare il codice di partenza per errore	误删初始代码
+Verificare le risposte	检查答案
+Controllare se la soluzione è giusta	检查答案是否正确
+Laboratorio → «Verifica	实验室 → 「检查
+Vedi quali casi sono superati e il punteggio	看到通过了哪些用例以及得分
+Output quasi giusto ma non accettato	输出几乎正确但未通过
+Spiegazioni e suggerimenti	讲解与提示
+Ricevere aiuto quando sei bloccato	卡住时获得帮助
+Usare tutti i suggerimenti subito	立刻用完所有提示
+Controllare i progressi	查看进度
+Vedere a che punto sei	看看你进行到哪里了
+Laboratorio (punteggio) e Classe (risultati)	实验室（得分）和班级（结果）
+Risultati diversi su un altro PC	在另一台电脑上结果不同
+Studenti: consegnare un compito	学生：提交作业
+Mandare la soluzione al docente	把答案交给老师
+Nella scheda Classe apri il compito assegnato	在班级标签页中打开布置的作业
+Consegnare il file sbagliato	提交了错误的文件
+Docenti: classi, compiti e correzioni	教师：班级、作业与批改
+Organizzare il lavoro della classe	组织班级的学习
+Studenti che non vedono il compito	学生看不到作业
+Aprire Developer	打开 Developer
+Usare l'ambiente completo per programmatori	使用面向程序员的完整环境
+Etichetta della modalità, in alto	顶部的模式标签
+Clic sulla modalità e scegli «Developer	点击模式并选择「Developer
+Sei in modalità Developer	你处于 Developer 模式
+Strumenti nascosti	工具被隐藏
+Creare e aprire file	创建和打开文件
+Lavorare su file singoli o multipli	处理单个或多个文件
+In alto a sinistra e palette	左上角和命令面板
+Hai i file che ti servono aperti in schede	需要的文件都在标签页中打开了
+Aprire un file binario come testo	把二进制文件当文本打开
+Usa il Visualizzatore esadecimale	使用十六进制查看器
+Riconoscimento dei linguaggi e Catalogo	语言识别与目录
+Sapere come LoneCode riconosce i formati	了解 LoneCode 如何识别格式
+Piede della finestra (linguaggio) e Catalogo	窗口底栏（语言）和目录
+Linguaggio sbagliato	语言不对
+Editor, modifica e salvataggio	编辑器、编辑与保存
+Usare le funzioni principali dell'editor	使用编辑器的主要功能
+Modifichi e salvi in modo veloce e sicuro	快速安全地编辑和保存
+Modifiche esterne al file	文件被外部修改
+Formattazione e validazione	格式化与校验
+Rendere il codice ordinato e controllarlo	整理并检查代码
+Il codice è ordinato e sai se è valido	代码整齐且你知道它是否有效
+Formatter non installato	未安装格式化工具
+Convertire codice tra linguaggi	在语言之间转换代码
+Apri il file Python da convertire	打开要转换的 Python 文件
+Apri la palette e cerca «Converti codice	打开命令面板并搜索「转换代码
+Pulsante «Strumenti» in alto (Ctrl+Alt+U)	顶部的「工具」按钮（Ctrl+Alt+U）
+Premi «Strumenti» in alto	按顶部的「工具」
+Lo strumento modifica il file	工具会修改文件吗
+Apri il Hub	打开 Hub
+Strumenti JSON, XML e YAML	JSON、XML 和 YAML 工具
+Formattare, validare e convertire dati	格式化、校验和转换数据
+Apri il Hub e cerca «json», «xml» o «yaml	打开 Hub 并搜索「json」「xml」或「yaml
+I dati sono validi, ordinati o convertiti	数据有效、整齐或已转换
+JSON con la virgola finale	带尾随逗号的 JSON
+Provare e vedere pagine web	试用和查看网页
+Vedi la pagina funzionare	看到网页正常运行
+Script che non parte	脚本不运行
+API e SQL	API 与 SQL
+Provare servizi web e lavorare con le query	试用 Web 服务并处理查询
+Richiesta bloccata	请求被阻止
+Devi dare il permesso per quell'indirizzo	你需要允许该地址
+Git e repository (CodeFlow)	Git 与仓库（CodeFlow）
+Gestire versioni e repository	管理版本和仓库
+Pannello in basso → scheda «CodeFlow	底部面板 → 「CodeFlow」标签
+Apri CodeFlow nel pannello in basso	在底部面板打开 CodeFlow
+Le tue modifiche sono registrate in Git	你的修改已记录到 Git
+Push rifiutato	推送被拒绝
+Vedere, installare e aggiornare le librerie	查看、安装和更新库
+Palette → «Progetto: dipendenze	命令面板 → 「项目：依赖
+Apri la palette e cerca «dipendenze	打开命令面板并搜索「依赖
+Installare senza internet	没有网络时安装
+Apri le dipendenze	打开依赖
+Eseguire comandi nella cartella del progetto	在项目文件夹中运行命令
+Palette → «Terminale: nuovo» (Ctrl+Alt+T)	命令面板 → 「终端：新建」（Ctrl+Alt+T）
+Esegui comandi senza uscire da LoneCode	无需离开 LoneCode 即可运行命令
+Programmi a schermo intero (vim, top)	全屏程序（vim、top）
+Compilazione e distribuzione	编译与发布
+Hai il programma compilato	你得到了编译好的程序
+Compilatore mancante	缺少编译器
+Il Catalogo indica cosa installare	目录会提示要安装什么
+Esecuzione e configurazioni	运行与配置
+Eseguire con argomenti, cartella e variabili	带参数、文件夹和变量运行
+F5 esegue il file aperto; Maiusc+F5 ferma	F5 运行打开的文件；Shift+F5 停止
+Esecuzione che non termina	运行不结束
+Fermare il programma e guardare le variabili	暂停程序并查看变量
+F9 mette un breakpoint sulla riga del cursore	F9 在光标所在行设置断点
+Breakpoint ignorato	断点被忽略
+Eseguire i test del progetto	运行项目的测试
+Pannello laterale → «Test	侧边面板 → 「测试
+Sai quali test passano e quali no	你知道哪些测试通过、哪些没通过
+Nessun test trovato	未找到测试
+Controlla i nomi (es. test_*.py per pytest)	检查名称（如 pytest 用 test_*.py）
+Generare README e documentazione	生成 README 和文档
+Palette → «Documentazione	命令面板 → 「文档
+Hai la documentazione del codice	你得到了代码文档
+README già esistente	README 已存在
+Non viene sovrascritto senza conferma	未经确认不会覆盖
+Pannello in basso → «Sicurezza	底部面板 → 「安全
+Vedi i problemi di sicurezza del progetto	看到项目的安全问题
+Falso allarme	误报
+Sapere cosa fanno oggi le estensioni	了解扩展目前能做什么
+Pannello laterale → «Estensioni	侧边面板 → 「扩展
+Aspettarsi che un'estensione funzioni	期待扩展能运行
+Capire subito com'è fatto un progetto	立刻了解项目的结构
+Apri il Hub e scegli «LoneCode Auto-Detect	打开 Hub 并选择「LoneCode Auto-Detect
+Conosci la struttura del progetto	你了解了项目结构
+Progetto enorme	超大项目
+L'analisi si ferma a 20 000 file e lo dice	分析在 20 000 个文件处停止并提示
+Apri Auto-Detect	打开 Auto-Detect
+Accendere l'AI e collegare un provider	开启 AI 并连接提供商
+Usare un assistente AI, se lo desideri	如果需要，使用 AI 助手
+Impostazioni → Intelligenza artificiale	设置 → 人工智能
+Apri le Impostazioni	打开设置
+Chiave non valida	密钥无效
+Ollama non risponde	Ollama 没有响应
+Usare l'assistente AI	使用 AI 助手
+Farsi spiegare, analizzare o generare codice	让 AI 解释、分析或生成代码
+Palette → «AI (facoltativa): assistente	命令面板 → 「AI（可选）：助手
+Hai la risposta dell'AI accanto al tuo codice	AI 的回复就在你的代码旁边
+Risposta sbagliata	回答错误
+Usare un agente completo sul progetto	在项目上使用完整代理
+Agente non trovato	未找到代理
+Installalo e riavvia LoneCode	安装后重启 LoneCode
+Fai una domanda: «Come creo un file Python	提一个问题：「如何创建 Python 文件
+Cerca nella guida	在指南中搜索
+Tutorial preferiti	收藏的教程
+Guide	指南
+tutorial completati su	个教程已完成，共
+dal passo	从第几步
+Sei collegato come	你的登录身份是
+i tutorial segnati	标记为
+sono quelli per te	的教程适合你
+Ottimo lavoro	干得好
+Passa a Education	切换到 Education
+Modalità Education	Education 模式
+Passa a Developer	切换到 Developer
+Modalità Developer	Developer 模式
+per i	适合
+Preferito	收藏
+Dove si trova	位置
+Passaggi	步骤
+Esempio pratico	实例
+Risultato atteso	预期结果
+Errori comuni e soluzioni	常见错误与解决办法
+semplice	简单
+Parole tecniche	技术术语
+▶ Avvia il tutorial guidato	▶ 开始引导教程
+Segna come da rifare	标记为需重做
+Risultati per	搜索结果：
+Nessun tutorial trovato per	未找到相关教程：
+Impostazioni della guida	指南设置
+passo	步骤
+Indietro	上一步
+Tutorial completato	教程已完成
+Mostra esempio	显示示例
+Segnato come completato	已标记为完成
+Termina tutorial	结束教程
+Tutorial interrotto: lo riprendi dalla guida	教程已中断：可在指南中继续
+Semplice (solo i passaggi)	简单（仅步骤）
+Dettagliato (con approfondimenti)	详细（含深入说明）
+Centro assistenza	帮助中心
+Apri la guida	打开指南
+Guida della modalità attuale	当前模式的指南
+Livello delle spiegazioni	讲解详细程度
+Semplice, normale o dettagliato	简单、普通或详细
+Suggerimenti discreti	低调提示
+Ricomincia il percorso	重新开始路径
+Azzerare i progressi della sezione	重置该部分的进度
+Progressi separati per sezione	各部分分别记录进度
+Progressi	进度
+Apri il tutorial	打开教程
+Suggerimento: c'è un tutorial sulla Sicurezza	提示：有一个关于安全的教程
+Suggerimento: c'è un tutorial sui test	提示：有一个关于测试的教程
+Suggerimento: c'è un tutorial sul debugger	提示：有一个关于调试器的教程
+LoneCode Guide: centro assistenza e tutorial	LoneCode Guide：帮助中心与教程
+LoneCode Guide: guida della modalità attuale	LoneCode Guide：当前模式的指南
+Formattare e validare	格式化与校验
+Dati e conversioni	数据与转换
+Testo e confronto	文本与比较
+Web e API	Web 与 API
+Colori e design	颜色与设计
+File e progetto	文件与项目
+Calcolo e riferimenti	计算与参考
+nessuno (calcolo locale)	无（本地计算）
+Nuovo file con il risultato	用结果新建文件
+Indirizzo non valido	地址无效
+Permesso di rete	网络权限
+Questo strumento vuole collegarsi a	此工具想要连接到
+Solo questa volta	仅此一次
+Permetti	允许
+in questa sessione	在本次会话中
+Seleziona il testo e premi Ctrl+C	选中文本并按 Ctrl+C
+Il testo selezionato, o tutto il file aperto	选中的文本，或整个打开的文件
+Clic per copiare	点击复制
+Convertitore di unità	单位换算
+Lunghezze, masse, temperature, dati, tempi	长度、质量、温度、数据、时间
+JSON: formatta e valida	JSON：格式化与校验
+XML: formatta e valida	XML：格式化与校验
+SQL: formatta e controlla	SQL：格式化与检查
+Controlla la sintassi di base	检查基本语法
+Nessun problema trovato in	未发现问题：
+Generatore di classi e strutture	类与结构体生成器
+Tester di espressioni regolari	正则表达式测试器
+Testo su cui provare	用于测试的文本
+gruppi	分组
+nomi	名称
+Sostituito	已替换
+corrispondenze	个匹配
+Espressione	表达式
+Confronta due testi	比较两段文本
+Testo originale	原始文本
+Testo modificato	修改后的文本
+I due testi sono uguali	两段文本相同
+righe tolte	行被删除
+righe aggiunte	行被添加
+originale	原始
+Apri in Confronta (pannello)	在「比较」中打开（面板）
+YAML: formatta, valida e converti	YAML：格式化、校验与转换
+YAML valido	YAML 有效
+JSON Schema: genera	JSON Schema：生成
+Incolla un esempio di JSON	粘贴一个 JSON 示例
+Genera lo schema	生成架构
+JSON: differenze	JSON：差异
+JSON originale	原始 JSON
+JSON modificato	修改后的 JSON
+differenze  (+ aggiunto, - tolto, ~ cambiato)	处差异（+ 新增，- 删除，~ 修改）
+JSONPath: prova	JSONPath：测试
+Nome della tabella	表名
+Tabella	表
+Basi numeriche	进制转换
+Decimale	十进制
+Esadecimale	十六进制
+Binario	二进制
+Ottale	八进制
+Convertitore di timestamp	时间戳转换器
+Timestamp o data (vuoto = adesso)	时间戳或日期（空 = 现在）
+Rispetto ad adesso	相对现在
+adesso	现在
+minuti	分钟
+Espressioni cron	Cron 表达式
+minuto ora giorno mese giorno-settimana	分 时 日 月 星期
+Prossime esecuzioni (ora locale)	接下来的运行时间（本地时间）
+Client HTTP (API Studio)	HTTP 客户端（API Studio）
+curl (incluso in Windows 10/11)	curl（Windows 10/11 自带）
+cURL ↔ codice	cURL ↔ 代码
+Incolla un comando curl	粘贴 curl 命令
+curl (riscritto)	curl（重写）
+Apri nel Client HTTP	在 HTTP 客户端中打开
+URL: analizza e codifica	URL：解析与编码
+Indirizzo completo	完整地址
+Protocollo	协议
+predefinita)	默认)
+Frammento	片段
+Origine	来源
+Testo da codificare o decodificare	要编码或解码的文本
+Codifica componente	编码组件
+Decodifica	解码
+Codifica non valida	编码无效
+Codifica indirizzo intero	编码整个地址
+Playground HTML, CSS e JavaScript	HTML、CSS 和 JavaScript 演练场
+Salva come pagina nel progetto	另存为项目中的页面
+Ispettore SVG	SVG 检查器
+Incolla l'SVG	粘贴 SVG
+SVG non valido	SVG 无效
+contiene attributi on… (eventi JavaScript)	包含 on… 属性（JavaScript 事件）
+collega risorse esterne	链接外部资源
+Larghezza	宽度
+non indicata)	未指定)
+Altezza	高度
+nessuno)	无)
+Elementi	元素
+Attenzione	注意
+l'anteprima come immagine non li esegue)	以图片方式预览不会执行它们)
+Nessun elemento attivo: SVG statico	没有活动元素：静态 SVG
+Tipi MIME	MIME 类型
+Da estensione a tipo MIME e viceversa	扩展名与 MIME 类型互查
+Estensione (png) o tipo (image/)	扩展名（png）或类型（image/）
+Decodifica JWT	JWT 解码
+nessuno: il token resta sul computer	无：令牌留在本机
+Incolla il token JWT	粘贴 JWT 令牌
+Segreto per verificare la firma (facoltativo)	用于验证签名的密钥（可选）
+INTESTAZIONE	头部
+CONTENUTO	内容
+SCADUTO	已过期
+Non ancora valido (nbf nel futuro)	尚未生效（nbf 在未来）
+Non scaduto	未过期
+Nessuna scadenza (exp)	无过期时间（exp）
+Firma VALIDA con questo segreto	使用该密钥签名有效
+Firma NON valida con questo segreto	使用该密钥签名无效
+Hash e HMAC	哈希与 HMAC
+Chiave HMAC (facoltativa)	HMAC 密钥（可选）
+Chiavi SSH	SSH 密钥
+Commento (di solito la tua email)	注释（通常为你的邮箱）
+Tipo	类型
+Genera la coppia di chiavi	生成密钥对
+Scegli la cartella	选择文件夹
+Verranno creati due file nuovi in	将在以下位置创建两个新文件：
+chiave PRIVATA: non darla a nessuno)	私钥：不要给任何人)
+Genera	生成
+Creata. Chiave privata	已创建。私钥
+la pubblica è qui sotto	公钥在下方
+Generatore di UUID	UUID 生成器
+v4 casuale	v4 随机
+v7 ordinato nel tempo	v7 按时间排序
+MAIUSCOLE	大写
+senza trattini	不带连字符
+Versione	版本
+Dati di prova	模拟数据
+Un campo per riga: nome: tipo	每行一个字段：名称: 类型
+Seme (stesso seme = stessi dati)	种子（相同种子 = 相同数据）
+Righe	行数
+Seme	种子
+Comandi Git	Git 命令
+Cerca (es. annulla, ramo, remoto)	搜索（如 撤销、分支、远程）
+Crea .gitignore nel progetto	在项目中创建 .gitignore
+Scegli prima una cartella di lavoro	请先选择工作文件夹
+gitignore creato	gitignore 已创建
+Selettore di colori	颜色选择器
+clic per copiare)	点击复制)
+Tonalità (luminosità 10%–90%)	色调（亮度 10%–90%）
+Controllo del contrasto	对比度检查
+Testo grande di prova	大号示例文字
+Rapporto	比率
+AA testo normale (≥ 4.5)	AA 普通文字（≥ 4.5）
+AA testo grande (≥ 3)	AA 大号文字（≥ 3）
+AAA testo normale (≥ 7)	AAA 普通文字（≥ 7）
+AAA testo grande (≥ 4.5)	AAA 大号文字（≥ 4.5）
+Elementi grafici e controlli (≥ 3)	图形元素与控件（≥ 3）
+Codice in immagine	代码转图片
+Estensione per i colori	用于配色的扩展名
+numeri di riga	行号
+pixel (salvata a doppia risoluzione)	像素（以双倍分辨率保存）
+Colori come	配色依据
+Carattere	字体
+Salva PNG nel progetto	在项目中保存 PNG
+Salva immagine	保存图片
+Un file esistente non viene sovrascritto	不会覆盖已有文件
+Immagine salvata	图片已保存
+Copia l'immagine	复制图片
+Immagine copiata	图片已复制
+Visualizzatore esadecimale	十六进制查看器
+file: solo lettura	文件：只读
+Percorso del file	文件路径
+file vuoto)	空文件)
+◀ Precedenti	◀ 上一页
+Successivi ▶	下一页 ▶
+file: solo lettura della cartella di lavoro	文件：只读取工作文件夹
+Formatta e minifica CSS, HTML, JavaScript	格式化与压缩 CSS、HTML、JavaScript
+Incolla il codice	粘贴代码
+CSS → formattato	CSS → 格式化
+CSS → compatto	CSS → 压缩
+HTML → compatto	HTML → 压缩
+JavaScript → senza commenti (sicuro)	JavaScript → 去除注释（安全）
+Intestazioni, una per riga: Nome: valore	请求头，每行一个：名称: 值
+Nessuna	无
+Basic (utente e password)	Basic（用户名和密码）
+Chiave API in un'intestazione	请求头中的 API 密钥
+Token / password / chiave	令牌 / 密码 / 密钥
+Nessun corpo	无正文
+Modulo (x-www-form-urlencoded)	表单（x-www-form-urlencoded）
+Corpo della richiesta	请求正文
+Variabili GraphQL (JSON)	GraphQL 变量（JSON）
+segui i reindirizzamenti	跟随重定向
+Variabili GraphQL: JSON non valido	GraphQL 变量：JSON 无效
+Nessuna richiesta inviata	尚未发送请求
+Togli dalla raccolta	从合集中移除
+Invio in corso	正在发送
+TRONCATA a 5 MB	已截断至 5 MB
+Parametri e intestazioni	参数与请求头
+Autenticazione	身份验证
+Corpo	正文
+Codice della richiesta	请求代码
+Raccolte	合集
+Salva nella raccolta	保存到合集
+Raccolta	合集
+Nome della richiesta	请求名称
+Leggi le operazioni	读取操作
+operazioni	个操作
+Analisi in corso	正在分析
+file esaminati	个文件已检查
+fermato a 20 000)	在 20 000 处停止)
+nessun file modificato, niente installato	未修改任何文件，未安装任何东西
+Framework e librerie principali	主要框架和库
+Build e distribuzione	构建与发布
+Debugger disponibili in LoneCode	LoneCode 中可用的调试器
+Dipendenze dichiarate	已声明的依赖
+Comandi del progetto	项目命令
+Analizza la cartella di lavoro	分析工作文件夹
+è disattivato: riattivalo da Hub → Moduli	已停用：请在 Hub → 模块 中重新启用
+Cerca uno strumento	搜索工具
+⌂ Tutti gli strumenti	⌂ 全部工具
+↺ Recenti	↺ 最近使用
+☰ Cronologia	☰ 历史
+⚙ Moduli	⚙ 模块
+strumenti per	个工具匹配
+Aggiungi ai preferiti	添加到收藏
+permessi	权限
+richiede	需要
+Errore dello strumento	工具错误
+Preferiti	收藏
+Usati di recente	最近使用
+Nessuno strumento usato finora	尚未使用任何工具
+Svuota la cronologia	清空历史
+Ancora niente qui	这里还没有内容
+Recenti	最近
+Moduli del Hub	Hub 模块
+Prova tutti i moduli	测试所有模块
+Prove in corso	正在测试
+moduli superati	个模块通过
+non superati	未通过
+Revoca i permessi di rete della sessione	撤销本次会话的网络权限
+Permessi di rete revocati	网络权限已撤销
+Modulo	模块
+Permessi	权限
+Guida	指南
+Universal Developer Hub (tutti gli strumenti)	Universal Developer Hub（全部工具）
+Strumento	工具
+Guida e tutorial	指南与教程
+Espressione non valida	表达式无效
+Un JSONPath comincia con $	JSONPath 以 $ 开头
+Parentesi [ non chiusa	括号 [ 未闭合
+Selettore non valido	选择器无效
+Carattere inatteso	意外的字符
+Filtro non supportato	不支持的过滤器
+rientro inatteso	意外的缩进
+rientro o struttura non valida	缩进或结构无效
+stringa tra virgolette non valida	带引号的字符串无效
+apice non chiuso	单引号未闭合
+commento /* non chiuso	注释 /* 未闭合
+parentesi «(» non chiuse	个「(」未闭合
+parola SQL non riconosciuta	无法识别的 SQL 关键字
+WHERE senza FROM	WHERE 缺少 FROM
+INSERT senza INTO	INSERT 缺少 INTO
+UPDATE senza SET	UPDATE 缺少 SET
+Nessuna colonna	没有列
+Il comando deve cominciare con curl	命令必须以 curl 开头
+Manca il valore dopo	缺少以下参数的值：
+Nessun indirizzo nel comando	命令中没有地址
+Linguaggio sconosciuto	未知语言
+Riga non valida	无效的行
+Scrivi almeno un campo	至少写一个字段
+Valore non valido	值无效
+fuori dall'intervallo	超出范围
+Passo non valido	步长无效
+Specifica non leggibile: serve JSON o YAML	规范无法读取：需要 JSON 或 YAML
+Crea un repository nella cartella	在文件夹中创建仓库
+Copia un repository remoto	复制远程仓库
+Stato dei file (modificati, preparati, nuovi)	文件状态（已修改、已暂存、新文件）
+Prepara un file per il commit	暂存一个文件用于提交
+Prepara tutte le modifiche	暂存所有修改
+Registra le modifiche preparate	提交已暂存的修改
+Cronologia compatta con i rami	带分支的精简历史
+Modifiche non ancora preparate	尚未暂存的修改
+Modifiche preparate per il commit	已暂存待提交的修改
+Dettagli di un commit	提交详情
+Elenco dei rami	分支列表
+Crea un ramo	创建分支
+Passa a un ramo	切换到分支
+Crea un ramo e ci passa	创建分支并切换过去
+Unisce un ramo in quello attuale	将分支合并到当前分支
+Elimina un ramo già unito	删除已合并的分支
+Elenco dei repository remoti	远程仓库列表
+Collega un repository remoto	关联远程仓库
+Scarica le novità senza unirle	下载更新但不合并
+Scarica e unisce le novità del ramo	下载并合并分支的更新
+Pubblica i commit sul remoto	将提交推送到远程
+Pubblica un ramo nuovo e lo collega	推送新分支并建立关联
+Mette da parte le modifiche	暂存（stash）修改
+Riprende le modifiche messe da parte	恢复已暂存（stash）的修改
+Toglie un file dalla preparazione	取消暂存文件
+Annulla l'ultimo commit tenendo le modifiche	撤销最后一次提交但保留修改
+Riporta tutto a un commit: PERDE le modifiche	将一切重置到某个提交：会丢失修改
+Etichetta la versione corrente	为当前版本打标签
+Pubblica le etichette	推送标签
+Chi ha scritto ogni riga	每一行的作者
+Copia un commit nel ramo attuale	将某个提交复制到当前分支
+Imposta il nome per i commit	设置提交用的名字
+Imposta l'email per i commit	设置提交用的邮箱
+Cerca il commit che ha introdotto un errore	查找引入错误的提交
+Cronologia delle modifiche di un file	文件的修改历史
+Numero di commit per autore	每位作者的提交数
+Scarica i sottomoduli	下载子模块
+creato	已创建
+riga	行
+registrati	已记录
+eventi	个事件
+richieste	个请求
+nessuno	无
+▶ Aggiorna l'anteprima	▶ 刷新预览

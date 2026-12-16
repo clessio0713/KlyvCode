@@ -115,6 +115,7 @@ async function labExport() {
 function rLab(b) {
   $("rside").classList.add("wide");
   if (!LAB.c) {
+    b.appendChild(el("div", {className: "grp", style: "display:flex;align-items:center;gap:8px"}, ["Laboratorio", typeof helpQ === "function" ? helpQ("e-paths", "Guida: percorsi, esercizi e verifica delle risposte") : ""]));
     b.appendChild(el("div", {className: "note", textContent: "Laboratorio: raccolte di esercizi con verifica automatica. Lo studente scrive il programma, LoneCode lo esegue con gli input del docente e confronta l'output."}));
     b.appendChild(el("button", {className: "btn primary", textContent: "Apri raccolta…", onclick: labPick}));
     b.appendChild(el("button", {className: "btn", textContent: "Crea la raccolta di esempio (Python)", onclick: labSample}));
@@ -122,7 +123,7 @@ function rLab(b) {
     return;
   }
   const c = LAB.c, tot = c.exercises.reduce((s, e) => s + e.points, 0), got = c.exercises.reduce((s, e, i) => s + ((labProg(i) || {}).best || 0), 0);
-  b.appendChild(el("div", {className: "grp", textContent: c.title || labKey()}));
+  b.appendChild(el("div", {className: "grp", style: "display:flex;align-items:center;gap:8px"}, [c.title || labKey(), typeof helpQ === "function" ? helpQ("e-exercise", "Guida: svolgere e verificare gli esercizi") : ""]));
   if (c.author) b.appendChild(el("div", {className: "note", textContent: "Docente: " + c.author}));
   const stIn = txt("Il tuo nome (per i risultati)", labStudent()); stIn.onchange = () => setSetting("labStudent", stIn.value.trim()); b.appendChild(el("label", {className: "fld"}, ["Studente", stIn]));
   b.appendChild(el("div", {className: "note", textContent: "Punteggio: " + (Math.round(got * 100) / 100) + " / " + tot + " · superati " + c.exercises.filter((e, i) => (labProg(i) || {}).done).length + " su " + c.exercises.length}));

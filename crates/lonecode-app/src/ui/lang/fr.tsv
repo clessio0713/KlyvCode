@@ -4205,3 +4205,686 @@ Visual Basic non distingue maiuscole e minuscole: una variabile con il nome di u
 Numeri interi: Visual Basic usa 64 bit (Long) e si ferma con OverflowError se un calcolo li supera; in Python non c'è limite. In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte	Nombres entiers : Visual Basic utilise 64 bits (Long) et s'arrête avec OverflowError si un calcul les dépasse ; en Python il n'y a pas de limite. À la fin du fichier se trouvent les classes de support (Py, PyDict, PyExc) : le programme en a besoin, ne les supprimez pas
 Serve .NET 8 o più recente; con .NET 10 il file si avvia da solo con «dotnet run nome.cs». Tutto il programma è nella classe statica Programma: le variabili del programma sono campi statici, le classi del programma classi annidate	Nécessite .NET 8 ou plus récent ; avec .NET 10 le fichier se lance seul avec «dotnet run nom.cs». Tout le programme est dans la classe statique Programma : les variables du programme sont des champs statiques, les classes du programme des classes imbriquées
 Numeri interi: C# usa 64 bit (long); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. super().__init__(…) deve essere la prima istruzione di __init__ (diventa «: base(…)»); return e break dentro finally non sono permessi in C#	Nombres entiers : C# utilise 64 bits (long) ; si une multiplication dépasse 2^63 le programme s'arrête avec OverflowError ; en Python il n'y a pas de limite. super().__init__(…) doit être la première instruction de __init__ (devient «: base(…)») ; return et break dans finally ne sont pas permis en C#
+Spiega il codice	Expliquer le code
+Analizza il codice	Analyser le code
+Trova errori	Trouver les erreurs
+Suggerisci correzioni	Suggérer des corrections
+Genera una funzione (descrivila sotto)	Générer une fonction (décrivez-la ci-dessous)
+Crea la documentazione	Créer la documentation
+Genera i test	Générer les tests
+Aiuto con un errore (incolla l'errore sotto)	Aide sur une erreur (collez l'erreur ci-dessous)
+Domanda libera	Question libre
+AI accesa: scegli e configura un provider	IA activée : choisissez et configurez un fournisseur
+Usa l'intelligenza artificiale	Utiliser l'intelligence artificielle
+Accesa	Activée
+Spenta (consigliato se non ti serve)	Désactivée (conseillé si vous n'en avez pas besoin)
+il primo attivo)	le premier actif)
+Provider predefinito	Fournisseur par défaut
+Provider usato dall'assistente	Fournisseur utilisé par l'assistant
+Si può cambiare a ogni richiesta	Modifiable à chaque requête
+Ricerca degli agenti installati	Recherche des agents installés
+installato	installé
+Apri nella cartella del progetto	Ouvrir dans le dossier du projet
+Pagina ufficiale	Page officielle
+Registro e privacy	Journal et confidentialité
+Registro delle richieste	Journal des requêtes
+Registro AI (senza contenuto)	Journal IA (sans contenu)
+Nessuna richiesta	Aucune requête
+nome del modello	nom du modèle
+Chiave	Clé
+Nessuna chiave necessaria	Aucune clé nécessaire
+Attivo	Actif
+Chiavi e informazioni	Clés et informations
+Indirizzo del servizio	Adresse du service
+Scegli dall'elenco del servizio	Choisir dans la liste du service
+Il servizio non ha restituito modelli	Le service n'a renvoyé aucun modèle
+Modelli di	Modèles de
+Incolla la chiave API	Collez la clé API
+Chiave API	Clé API
+Salva cifrata	Enregistrer chiffrée
+Salva cifrata (solo Windows)	Enregistrer chiffrée (Windows uniquement)
+Solo per questa sessione	Pour cette session uniquement
+Togliere la chiave di	Retirer la clé de
+se c'è, resta: è del sistema	si elle existe, reste : elle appartient au système
+Stato della chiave	État de la clé
+Oppure imposta la variabile d'ambiente	Ou définissez la variable d'environnement
+LoneCode la legge e basta)	LoneCode se contente de la lire)
+Prova	Tester
+Prova la connessione	Tester la connexion
+Verrà inviata a	Sera envoyée à
+Invia la prova	Envoyer le test
+risponde	répond
+Una sola richiesta minima	Une seule requête minimale
+Assistente AI (facoltativo)	Assistant IA (facultatif)
+L'intelligenza artificiale è spenta	L'intelligence artificielle est désactivée
+Nessun provider AI è attivo	Aucun fournisseur d'IA n'est actif
+Apri le impostazioni AI	Ouvrir les réglages IA
+nessun confronto)	aucune comparaison)
+Tutto il file aperto	Tout le fichier ouvert
+Niente codice	Aucun code
+sconosciuto	inconnu
+Richiesta	Requête
+ISTRUZIONI	INSTRUCTIONS
+TESTO	TEXTE
+caratteri verranno inviati a	caractères seront envoyés à
+e a	et à
+Niente parte finché non premi «Invia	Rien n'est envoyé tant que vous n'appuyez pas sur «Envoyer
+Gestori di pacchetti	Gestionnaires de paquets
+File principali	Fichiers principaux
+Cartelle	Dossiers
+Auto-Detect non riuscito	Échec d'Auto-Detect
+In attesa della risposta	En attente de la réponse
+Risposta	Réponse
+Confronta con	Comparer avec
+Cosa fare	Que faire
+Cosa verrà inviato (anteprima esatta)	Ce qui sera envoyé (aperçu exact)
+AI (facoltativa): assistente	IA (facultative) : assistant
+AI (facoltativa): impostazioni e provider	IA (facultative) : réglages et fournisseurs
+AI (facoltativa)	IA (facultative)
+Che cos'è la programmazione	Qu'est-ce que la programmation
+elenco di istruzioni per il computer	liste d'instructions pour l'ordinateur
+Istruzione	Instruction
+un ordine singolo, di solito una riga	un ordre unique, en général une ligne
+Eseguire	Exécuter
+far fare al computer le istruzioni	faire exécuter les instructions par l'ordinateur
+Che cosa sono i linguaggi di programmazione	Que sont les langages de programmation
+Pannello in basso → scheda «Catalogo	Panneau du bas → onglet «Catalogue
+Voler imparare tanti linguaggi insieme	Vouloir apprendre beaucoup de langages à la fois
+le regole con cui si scrive il codice	les règles d'écriture du code
+Sintassi	Syntaxe
+come si scrive (parole, simboli, ordine)	comment on l'écrit (mots, symboles, ordre)
+Che cos'è un file di codice	Qu'est-ce qu'un fichier de code
+la linguetta con il nome del file aperto	l'onglet avec le nom du fichier ouvert
+Che cosa sono le estensioni dei file	Que sont les extensions de fichier
+Estensione	Extension
+le lettere dopo l'ultimo punto del nome	les lettres après le dernier point du nom
+Che cos'è un progetto	Qu'est-ce qu'un projet
+Campo della cartella, in alto a sinistra	Champ du dossier, en haut à gauche
+Salvare i file sparsi sul Desktop	Enregistrer des fichiers éparpillés sur le Bureau
+contenitore di file	conteneur de fichiers
+Come è fatto LoneCode	Comment LoneCode est organisé
+Tutta la finestra	Toute la fenêtre
+A sinistra: la cartella di lavoro e i file	À gauche : le dossier de travail et les fichiers
+Al centro: l'editor, dove scrivi	Au centre : l'éditeur, où vous écrivez
+Scorciatoia: Ctrl+Maiusc+P	Raccourci : Ctrl+Maj+P
+apre questa guida in qualunque momento	ouvre ce guide à tout moment
+Perdersi tra i pulsanti	Se perdre parmi les boutons
+Come creare il primo file	Comment créer le premier fichier
+Creare un file di codice nella tua cartella	Créer un fichier de code dans votre dossier
+Premi «+ Nuovo file	Appuyez sur «+ Nouveau fichier
+Nessuna cartella scelta	Aucun dossier choisi
+Prima scrivi la cartella e premi «Vai	Écrivez d'abord le dossier puis appuyez sur «Aller
+Nome con caratteri strani (/ : * ?)	Nom avec des caractères spéciaux (/ : * ?)
+Usa solo lettere, numeri, - e _	Utilisez seulement lettres, chiffres, - et _
+Come scegliere un linguaggio	Comment choisir un langage
+Voglio fare calcoli e piccoli giochi → Python	Je veux faire des calculs et de petits jeux → Python
+Voglio un sito → HTML + CSS + JavaScript	Je veux un site → HTML + CSS + JavaScript
+Scegliere un linguaggio non installato	Choisir un langage non installé
+Come scrivere il primo programma	Comment écrire le premier programme
+Scrivere ed eseguire un programma che saluta	Écrire et exécuter un programme qui salue
+Editor al centro	Éditeur au centre
+Salva con «Salva» (o Ctrl+S)	Enregistrez avec «Enregistrer» (ou Ctrl+S)
+Vedi il saluto scritto nel terminale in basso	Vous voyez le salut dans le terminal en bas
+Virgolette non chiuse	Guillemets non fermés
+Ogni " aperta va chiusa	Chaque " ouvert doit être fermé
+Print con la P maiuscola	Print avec un P majuscule
+Come salvare il lavoro	Comment enregistrer le travail
+Non perdere le modifiche	Ne pas perdre les modifications
+Pulsante «Salva» in alto	Bouton «Enregistrer» en haut
+Premi «Salva» oppure Ctrl+S	Appuyez sur «Enregistrer» ou Ctrl+S
+Chiudere senza salvare	Fermer sans enregistrer
+Come aprire un progetto	Comment ouvrir un projet
+Riprendere un lavoro già iniziato	Reprendre un travail déjà commencé
+Scrivi la cartella del progetto e premi «Vai	Écrivez le dossier du projet et appuyez sur «Aller
+Cartella sbagliata	Mauvais dossier
+Controlla il percorso nel campo in alto	Vérifiez le chemin dans le champ en haut
+Come eseguire un programma	Comment exécuter un programme
+Pulsante «▶ Esegui» in alto	Bouton «▶ Exécuter» en haut
+Apri il file da eseguire	Ouvrez le fichier à exécuter
+Vedi l'output del programma nel terminale	Vous voyez la sortie du programme dans le terminal
+Comando non trovato	Commande introuvable
+Il programma non finisce mai	Le programme ne se termine jamais
+Come interpretare gli errori	Comment interpréter les erreurs
+Capire cosa dice un messaggio di errore	Comprendre ce que dit un message d'erreur
+Pannello laterale → «Problemi	Panneau latéral → «Problèmes
+Sai trovare la riga e il motivo dell'errore	Vous savez trouver la ligne et la cause de l'erreur
+Leggere solo la prima riga del messaggio	Lire seulement la première ligne du message
+In Python la parte più utile è l'ultima riga	En Python la partie la plus utile est la dernière ligne
+Errore di sintassi	Erreur de syntaxe
+il codice è scritto male (manca qualcosa)	le code est mal écrit (il manque quelque chose)
+Errore in esecuzione	Erreur d'exécution
+Come correggere errori semplici	Comment corriger des erreurs simples
+Risolvere gli errori più comuni da solo	Résoudre seul les erreurs les plus courantes
+Editor e pannello «Problemi	Éditeur et panneau «Problèmes
+Correggi, salva ed esegui di nuovo	Corrigez, enregistrez et exécutez à nouveau
+Il programma parte senza errori	Le programme démarre sans erreurs
+Correggere a caso	Corriger au hasard
+Cambia una cosa alla volta e riprova	Changez une chose à la fois et réessayez
+Come utilizzare gli esempi	Comment utiliser les exemples
+Partire da programmi già pronti e commentati	Partir de programmes prêts et commentés
+Apri «Comandi» e cerca «esempi	Ouvrez «Commandes» et cherchez «exemples
+Hai un esempio funzionante da modificare	Vous avez un exemple fonctionnel à modifier
+Nessuna cartella di lavoro	Aucun dossier de travail
+Scegli prima la cartella in alto a sinistra	Choisissez d'abord le dossier en haut à gauche
+Apri gli esempi	Ouvrir les exemples
+Passare da Beginner a Developer	Passer de Beginner à Developer
+Sbloccare gradualmente gli strumenti avanzati	Débloquer progressivement les outils avancés
+Passare a Developer troppo presto	Passer à Developer trop tôt
+Puoi tornare a Beginner in qualsiasi momento	Vous pouvez revenir à Beginner à tout moment
+Accedere a Education	Accéder à Education
+Pannello laterale → «Classe	Panneau latéral → «Classe
+Server non raggiungibile	Serveur injoignable
+Password dimenticata	Mot de passe oublié
+tutti	tous
+Muoversi in Education	Se déplacer dans Education
+Sapere dove sono lezioni, esercizi e classe	Savoir où sont leçons, exercices et classe
+Sai passare tra esercizi, classe e materiali	Vous savez passer entre exercices, classe et supports
+Non vedo le schede	Je ne vois pas les onglets
+Argomenti, lezioni e materiale di studio	Sujets, leçons et supports d'étude
+Trovare spiegazioni ed esempi per studiare	Trouver des explications et des exemples pour étudier
+Palette dei comandi e Universal Developer Hub	Palette de commandes et Universal Developer Hub
+Cercare tutto su internet	Tout chercher sur internet
+Gli esempi locali funzionano anche senza rete	Les exemples locaux fonctionnent aussi sans réseau
+studenti	élèves
+Percorsi didattici (raccolte di esercizi)	Parcours pédagogiques (recueils d'exercices)
+Seguire un percorso di esercizi in ordine	Suivre un parcours d'exercices dans l'ordre
+Pannello laterale → «Laboratorio	Panneau latéral → «Laboratoire
+Apri il Laboratorio	Ouvrez le Laboratoire
+La raccolta non si apre	Le recueil ne s'ouvre pas
+Crea la raccolta di esempio	Créer le recueil d'exemple
+Svolgere un esercizio	Faire un exercice
+Risolvere un esercizio del Laboratorio	Résoudre un exercice du Laboratoire
+Laboratorio → esercizio → «Apri / inizia	Laboratoire → exercice → «Ouvrir / commencer
+Scrivi la soluzione nell'editor e salva	Écrivez la solution dans l'éditeur et enregistrez
+Il tuo programma è pronto da verificare	Votre programme est prêt à être vérifié
+Cancellare il codice di partenza per errore	Effacer le code de départ par erreur
+Verificare le risposte	Vérifier les réponses
+Controllare se la soluzione è giusta	Vérifier si la solution est juste
+Laboratorio → «Verifica	Laboratoire → «Vérifier
+Vedi quali casi sono superati e il punteggio	Vous voyez les cas réussis et le score
+Output quasi giusto ma non accettato	Sortie presque juste mais refusée
+Spiegazioni e suggerimenti	Explications et indices
+Ricevere aiuto quando sei bloccato	Recevoir de l'aide quand vous êtes bloqué
+Usare tutti i suggerimenti subito	Utiliser tous les indices tout de suite
+Controllare i progressi	Suivre les progrès
+Vedere a che punto sei	Voir où vous en êtes
+Laboratorio (punteggio) e Classe (risultati)	Laboratoire (score) et Classe (résultats)
+Risultati diversi su un altro PC	Résultats différents sur un autre PC
+Studenti: consegnare un compito	Élèves : rendre un devoir
+Mandare la soluzione al docente	Envoyer la solution à l'enseignant
+Nella scheda Classe apri il compito assegnato	Dans l'onglet Classe ouvrez le devoir assigné
+Consegnare il file sbagliato	Rendre le mauvais fichier
+Docenti: classi, compiti e correzioni	Enseignants : classes, devoirs et corrections
+Organizzare il lavoro della classe	Organiser le travail de la classe
+Studenti che non vedono il compito	Élèves qui ne voient pas le devoir
+Aprire Developer	Ouvrir Developer
+Usare l'ambiente completo per programmatori	Utiliser l'environnement complet pour programmeurs
+Etichetta della modalità, in alto	Étiquette du mode, en haut
+Clic sulla modalità e scegli «Developer	Cliquez sur le mode et choisissez «Developer
+Sei in modalità Developer	Vous êtes en mode Developer
+Strumenti nascosti	Outils masqués
+Creare e aprire file	Créer et ouvrir des fichiers
+Lavorare su file singoli o multipli	Travailler sur un ou plusieurs fichiers
+In alto a sinistra e palette	En haut à gauche et palette
+Hai i file che ti servono aperti in schede	Vous avez les fichiers utiles ouverts en onglets
+Aprire un file binario come testo	Ouvrir un fichier binaire comme texte
+Usa il Visualizzatore esadecimale	Utilisez la Visionneuse hexadécimale
+Riconoscimento dei linguaggi e Catalogo	Reconnaissance des langages et Catalogue
+Sapere come LoneCode riconosce i formati	Savoir comment LoneCode reconnaît les formats
+Piede della finestra (linguaggio) e Catalogo	Pied de fenêtre (langage) et Catalogue
+Linguaggio sbagliato	Mauvais langage
+Editor, modifica e salvataggio	Éditeur, modification et enregistrement
+Usare le funzioni principali dell'editor	Utiliser les fonctions principales de l'éditeur
+Modifichi e salvi in modo veloce e sicuro	Vous modifiez et enregistrez vite et en sécurité
+Modifiche esterne al file	Modifications externes du fichier
+Formattazione e validazione	Formatage et validation
+Rendere il codice ordinato e controllarlo	Rendre le code propre et le vérifier
+Il codice è ordinato e sai se è valido	Le code est propre et vous savez s'il est valide
+Formatter non installato	Formateur non installé
+Convertire codice tra linguaggi	Convertir du code entre langages
+Apri il file Python da convertire	Ouvrez le fichier Python à convertir
+Apri la palette e cerca «Converti codice	Ouvrez la palette et cherchez «Convertir le code
+Pulsante «Strumenti» in alto (Ctrl+Alt+U)	Bouton «Outils» en haut (Ctrl+Alt+U)
+Premi «Strumenti» in alto	Appuyez sur «Outils» en haut
+Lo strumento modifica il file	L'outil modifie-t-il le fichier
+Apri il Hub	Ouvrir le Hub
+Strumenti JSON, XML e YAML	Outils JSON, XML et YAML
+Formattare, validare e convertire dati	Formater, valider et convertir des données
+Apri il Hub e cerca «json», «xml» o «yaml	Ouvrez le Hub et cherchez «json», «xml» ou «yaml
+I dati sono validi, ordinati o convertiti	Les données sont valides, propres ou converties
+JSON con la virgola finale	JSON avec une virgule finale
+Provare e vedere pagine web	Essayer et voir des pages web
+Vedi la pagina funzionare	Vous voyez la page fonctionner
+Script che non parte	Script qui ne démarre pas
+API e SQL	API et SQL
+Provare servizi web e lavorare con le query	Tester des services web et travailler avec des requêtes
+Richiesta bloccata	Requête bloquée
+Devi dare il permesso per quell'indirizzo	Vous devez autoriser cette adresse
+Git e repository (CodeFlow)	Git et dépôts (CodeFlow)
+Gestire versioni e repository	Gérer les versions et les dépôts
+Pannello in basso → scheda «CodeFlow	Panneau du bas → onglet «CodeFlow
+Apri CodeFlow nel pannello in basso	Ouvrez CodeFlow dans le panneau du bas
+Le tue modifiche sono registrate in Git	Vos modifications sont enregistrées dans Git
+Push rifiutato	Push refusé
+Vedere, installare e aggiornare le librerie	Voir, installer et mettre à jour les bibliothèques
+Palette → «Progetto: dipendenze	Palette → «Projet : dépendances
+Apri la palette e cerca «dipendenze	Ouvrez la palette et cherchez «dépendances
+Installare senza internet	Installer sans internet
+Apri le dipendenze	Ouvrir les dépendances
+Eseguire comandi nella cartella del progetto	Exécuter des commandes dans le dossier du projet
+Palette → «Terminale: nuovo» (Ctrl+Alt+T)	Palette → «Terminal : nouveau» (Ctrl+Alt+T)
+Esegui comandi senza uscire da LoneCode	Vous exécutez des commandes sans quitter LoneCode
+Programmi a schermo intero (vim, top)	Programmes plein écran (vim, top)
+Compilazione e distribuzione	Compilation et distribution
+Hai il programma compilato	Vous avez le programme compilé
+Compilatore mancante	Compilateur manquant
+Il Catalogo indica cosa installare	Le Catalogue indique quoi installer
+Esecuzione e configurazioni	Exécution et configurations
+Eseguire con argomenti, cartella e variabili	Exécuter avec arguments, dossier et variables
+F5 esegue il file aperto; Maiusc+F5 ferma	F5 exécute le fichier ouvert ; Maj+F5 arrête
+Esecuzione che non termina	Exécution qui ne se termine pas
+Fermare il programma e guardare le variabili	Arrêter le programme et regarder les variables
+F9 mette un breakpoint sulla riga del cursore	F9 place un point d'arrêt sur la ligne du curseur
+Breakpoint ignorato	Point d'arrêt ignoré
+Eseguire i test del progetto	Exécuter les tests du projet
+Pannello laterale → «Test	Panneau latéral → «Tests
+Sai quali test passano e quali no	Vous savez quels tests passent ou non
+Nessun test trovato	Aucun test trouvé
+Controlla i nomi (es. test_*.py per pytest)	Vérifiez les noms (ex. test_*.py pour pytest)
+Generare README e documentazione	Générer README et documentation
+Palette → «Documentazione	Palette → «Documentation
+Hai la documentazione del codice	Vous avez la documentation du code
+README già esistente	README déjà existant
+Non viene sovrascritto senza conferma	Il n'est pas écrasé sans confirmation
+Pannello in basso → «Sicurezza	Panneau du bas → «Sécurité
+Vedi i problemi di sicurezza del progetto	Vous voyez les problèmes de sécurité du projet
+Falso allarme	Fausse alerte
+Sapere cosa fanno oggi le estensioni	Savoir ce que font les extensions aujourd'hui
+Pannello laterale → «Estensioni	Panneau latéral → «Extensions
+Aspettarsi che un'estensione funzioni	S'attendre à ce qu'une extension fonctionne
+Capire subito com'è fatto un progetto	Comprendre tout de suite comment est fait un projet
+Apri il Hub e scegli «LoneCode Auto-Detect	Ouvrez le Hub et choisissez «LoneCode Auto-Detect
+Conosci la struttura del progetto	Vous connaissez la structure du projet
+Progetto enorme	Projet énorme
+L'analisi si ferma a 20 000 file e lo dice	L'analyse s'arrête à 20 000 fichiers et le signale
+Apri Auto-Detect	Ouvrir Auto-Detect
+Accendere l'AI e collegare un provider	Activer l'IA et connecter un fournisseur
+Usare un assistente AI, se lo desideri	Utiliser un assistant IA, si vous le souhaitez
+Impostazioni → Intelligenza artificiale	Réglages → Intelligence artificielle
+Apri le Impostazioni	Ouvrez les Réglages
+Chiave non valida	Clé non valide
+Ollama non risponde	Ollama ne répond pas
+Usare l'assistente AI	Utiliser l'assistant IA
+Farsi spiegare, analizzare o generare codice	Faire expliquer, analyser ou générer du code
+Palette → «AI (facoltativa): assistente	Palette → «IA (facultative) : assistant
+Hai la risposta dell'AI accanto al tuo codice	Vous avez la réponse de l'IA à côté de votre code
+Risposta sbagliata	Réponse erronée
+Usare un agente completo sul progetto	Utiliser un agent complet sur le projet
+Agente non trovato	Agent introuvable
+Installalo e riavvia LoneCode	Installez-le et redémarrez LoneCode
+Fai una domanda: «Come creo un file Python	Posez une question : «Comment créer un fichier Python
+Cerca nella guida	Chercher dans le guide
+Tutorial preferiti	Tutoriels favoris
+Guide	Guide
+tutorial completati su	tutoriels terminés sur
+dal passo	à partir de l'étape
+Sei collegato come	Vous êtes connecté en tant que
+i tutorial segnati	les tutoriels marqués
+sono quelli per te	sont ceux pour vous
+Ottimo lavoro	Excellent travail
+Passa a Education	Passer à Education
+Modalità Education	Mode Education
+Passa a Developer	Passer à Developer
+Modalità Developer	Mode Developer
+per i	pour les
+Preferito	Favori
+Dove si trova	Où se trouve
+Passaggi	Étapes
+Esempio pratico	Exemple pratique
+Risultato atteso	Résultat attendu
+Errori comuni e soluzioni	Erreurs fréquentes et solutions
+semplice	simple
+Parole tecniche	Termes techniques
+▶ Avvia il tutorial guidato	▶ Lancer le tutoriel guidé
+Segna come da rifare	Marquer à refaire
+Risultati per	Résultats pour
+Nessun tutorial trovato per	Aucun tutoriel trouvé pour
+Impostazioni della guida	Réglages du guide
+passo	étape
+Indietro	Retour
+Tutorial completato	Tutoriel terminé
+Mostra esempio	Afficher l'exemple
+Segnato come completato	Marqué comme terminé
+Termina tutorial	Terminer le tutoriel
+Tutorial interrotto: lo riprendi dalla guida	Tutoriel interrompu : reprenez-le depuis le guide
+Semplice (solo i passaggi)	Simple (étapes uniquement)
+Dettagliato (con approfondimenti)	Détaillé (avec approfondissements)
+Centro assistenza	Centre d'aide
+Apri la guida	Ouvrir le guide
+Guida della modalità attuale	Guide du mode actuel
+Livello delle spiegazioni	Niveau des explications
+Semplice, normale o dettagliato	Simple, normal ou détaillé
+Suggerimenti discreti	Suggestions discrètes
+Ricomincia il percorso	Recommencer le parcours
+Azzerare i progressi della sezione	Réinitialiser les progrès de la section
+Progressi separati per sezione	Progrès séparés par section
+Progressi	Progrès
+Apri il tutorial	Ouvrir le tutoriel
+Suggerimento: c'è un tutorial sulla Sicurezza	Astuce : il existe un tutoriel sur la Sécurité
+Suggerimento: c'è un tutorial sui test	Astuce : il existe un tutoriel sur les tests
+Suggerimento: c'è un tutorial sul debugger	Astuce : il existe un tutoriel sur le débogueur
+LoneCode Guide: centro assistenza e tutorial	LoneCode Guide : centre d'aide et tutoriels
+LoneCode Guide: guida della modalità attuale	LoneCode Guide : guide du mode actuel
+Formattare e validare	Formater et valider
+Dati e conversioni	Données et conversions
+Testo e confronto	Texte et comparaison
+Web e API	Web et API
+Colori e design	Couleurs et design
+File e progetto	Fichiers et projet
+Calcolo e riferimenti	Calcul et références
+nessuno (calcolo locale)	aucun (calcul local)
+Nuovo file con il risultato	Nouveau fichier avec le résultat
+Indirizzo non valido	Adresse non valide
+Permesso di rete	Autorisation réseau
+Questo strumento vuole collegarsi a	Cet outil veut se connecter à
+Solo questa volta	Seulement cette fois
+Permetti	Autoriser
+in questa sessione	pendant cette session
+Seleziona il testo e premi Ctrl+C	Sélectionnez le texte et appuyez sur Ctrl+C
+Il testo selezionato, o tutto il file aperto	Le texte sélectionné, ou tout le fichier ouvert
+Clic per copiare	Cliquer pour copier
+Convertitore di unità	Convertisseur d'unités
+Lunghezze, masse, temperature, dati, tempi	Longueurs, masses, températures, données, durées
+JSON: formatta e valida	JSON : formater et valider
+XML: formatta e valida	XML : formater et valider
+SQL: formatta e controlla	SQL : formater et vérifier
+Controlla la sintassi di base	Vérifier la syntaxe de base
+Nessun problema trovato in	Aucun problème trouvé dans
+Generatore di classi e strutture	Générateur de classes et structures
+Tester di espressioni regolari	Testeur d'expressions régulières
+Testo su cui provare	Texte sur lequel tester
+gruppi	groupes
+nomi	noms
+Sostituito	Remplacé
+corrispondenze	correspondances
+Espressione	Expression
+Confronta due testi	Comparer deux textes
+Testo originale	Texte original
+Testo modificato	Texte modifié
+I due testi sono uguali	Les deux textes sont identiques
+righe tolte	lignes supprimées
+righe aggiunte	lignes ajoutées
+originale	original
+Apri in Confronta (pannello)	Ouvrir dans Comparer (panneau)
+YAML: formatta, valida e converti	YAML : formater, valider et convertir
+YAML valido	YAML valide
+JSON Schema: genera	JSON Schema : générer
+Incolla un esempio di JSON	Collez un exemple de JSON
+Genera lo schema	Générer le schéma
+JSON: differenze	JSON : différences
+JSON originale	JSON original
+JSON modificato	JSON modifié
+differenze  (+ aggiunto, - tolto, ~ cambiato)	différences  (+ ajouté, - supprimé, ~ modifié)
+JSONPath: prova	JSONPath : tester
+Nome della tabella	Nom de la table
+Tabella	Table
+Basi numeriche	Bases numériques
+Decimale	Décimal
+Esadecimale	Hexadécimal
+Binario	Binaire
+Ottale	Octal
+Convertitore di timestamp	Convertisseur de timestamp
+Timestamp o data (vuoto = adesso)	Timestamp ou date (vide = maintenant)
+Rispetto ad adesso	Par rapport à maintenant
+adesso	maintenant
+minuti	minutes
+Espressioni cron	Expressions cron
+minuto ora giorno mese giorno-settimana	minute heure jour mois jour-semaine
+Prossime esecuzioni (ora locale)	Prochaines exécutions (heure locale)
+Client HTTP (API Studio)	Client HTTP (API Studio)
+curl (incluso in Windows 10/11)	curl (inclus dans Windows 10/11)
+cURL ↔ codice	cURL ↔ code
+Incolla un comando curl	Collez une commande curl
+curl (riscritto)	curl (réécrit)
+Apri nel Client HTTP	Ouvrir dans le client HTTP
+URL: analizza e codifica	URL : analyser et encoder
+Indirizzo completo	Adresse complète
+Protocollo	Protocole
+predefinita)	par défaut)
+Frammento	Fragment
+Origine	Origine
+Testo da codificare o decodificare	Texte à encoder ou décoder
+Codifica componente	Encoder le composant
+Decodifica	Décoder
+Codifica non valida	Encodage non valide
+Codifica indirizzo intero	Encoder l'adresse entière
+Playground HTML, CSS e JavaScript	Bac à sable HTML, CSS et JavaScript
+Salva come pagina nel progetto	Enregistrer comme page dans le projet
+Ispettore SVG	Inspecteur SVG
+Incolla l'SVG	Collez le SVG
+SVG non valido	SVG non valide
+contiene attributi on… (eventi JavaScript)	contient des attributs on… (événements JavaScript)
+collega risorse esterne	lie des ressources externes
+Larghezza	Largeur
+non indicata)	non indiqué)
+Altezza	Hauteur
+nessuno)	aucun)
+Elementi	Éléments
+Attenzione	Attention
+l'anteprima come immagine non li esegue)	l'aperçu en image ne les exécute pas)
+Nessun elemento attivo: SVG statico	Aucun élément actif : SVG statique
+Tipi MIME	Types MIME
+Da estensione a tipo MIME e viceversa	De l'extension au type MIME et inversement
+Estensione (png) o tipo (image/)	Extension (png) ou type (image/)
+Decodifica JWT	Décodeur JWT
+nessuno: il token resta sul computer	aucun : le jeton reste sur l'ordinateur
+Incolla il token JWT	Collez le jeton JWT
+Segreto per verificare la firma (facoltativo)	Secret pour vérifier la signature (facultatif)
+INTESTAZIONE	EN-TÊTE
+CONTENUTO	CONTENU
+SCADUTO	EXPIRÉ
+Non ancora valido (nbf nel futuro)	Pas encore valide (nbf dans le futur)
+Non scaduto	Non expiré
+Nessuna scadenza (exp)	Pas d'expiration (exp)
+Firma VALIDA con questo segreto	Signature VALIDE avec ce secret
+Firma NON valida con questo segreto	Signature NON valide avec ce secret
+Hash e HMAC	Hash et HMAC
+Chiave HMAC (facoltativa)	Clé HMAC (facultative)
+Chiavi SSH	Clés SSH
+Commento (di solito la tua email)	Commentaire (en général votre e-mail)
+Tipo	Type
+Genera la coppia di chiavi	Générer la paire de clés
+Scegli la cartella	Choisissez le dossier
+Verranno creati due file nuovi in	Deux nouveaux fichiers seront créés dans
+chiave PRIVATA: non darla a nessuno)	clé PRIVÉE : ne la donnez à personne)
+Genera	Générer
+Creata. Chiave privata	Créée. Clé privée
+la pubblica è qui sotto	la publique est ci-dessous
+Generatore di UUID	Générateur d'UUID
+v4 casuale	v4 aléatoire
+v7 ordinato nel tempo	v7 ordonné dans le temps
+MAIUSCOLE	MAJUSCULES
+senza trattini	sans tirets
+Versione	Version
+Dati di prova	Données de test
+Un campo per riga: nome: tipo	Un champ par ligne : nom : type
+Seme (stesso seme = stessi dati)	Graine (même graine = mêmes données)
+Righe	Lignes
+Seme	Graine
+Comandi Git	Commandes Git
+Cerca (es. annulla, ramo, remoto)	Chercher (ex. annuler, branche, distant)
+Crea .gitignore nel progetto	Créer .gitignore dans le projet
+Scegli prima una cartella di lavoro	Choisissez d'abord un dossier de travail
+gitignore creato	gitignore créé
+Selettore di colori	Sélecteur de couleurs
+clic per copiare)	cliquer pour copier)
+Tonalità (luminosità 10%–90%)	Nuances (luminosité 10 %–90 %)
+Controllo del contrasto	Vérificateur de contraste
+Testo grande di prova	Grand texte d'essai
+Rapporto	Rapport
+AA testo normale (≥ 4.5)	AA texte normal (≥ 4,5)
+AA testo grande (≥ 3)	AA grand texte (≥ 3)
+AAA testo normale (≥ 7)	AAA texte normal (≥ 7)
+AAA testo grande (≥ 4.5)	AAA grand texte (≥ 4,5)
+Elementi grafici e controlli (≥ 3)	Éléments graphiques et contrôles (≥ 3)
+Codice in immagine	Code en image
+Estensione per i colori	Extension pour les couleurs
+numeri di riga	numéros de ligne
+pixel (salvata a doppia risoluzione)	pixels (enregistrée en double résolution)
+Colori come	Couleurs comme
+Carattere	Police
+Salva PNG nel progetto	Enregistrer le PNG dans le projet
+Salva immagine	Enregistrer l'image
+Un file esistente non viene sovrascritto	Un fichier existant n'est jamais écrasé
+Immagine salvata	Image enregistrée
+Copia l'immagine	Copier l'image
+Immagine copiata	Image copiée
+Visualizzatore esadecimale	Visionneuse hexadécimale
+file: solo lettura	fichier : lecture seule
+Percorso del file	Chemin du fichier
+file vuoto)	fichier vide)
+◀ Precedenti	◀ Précédents
+Successivi ▶	Suivants ▶
+file: solo lettura della cartella di lavoro	fichier : lecture seule du dossier de travail
+Formatta e minifica CSS, HTML, JavaScript	Formater et minifier CSS, HTML, JavaScript
+Incolla il codice	Collez le code
+CSS → formattato	CSS → formaté
+CSS → compatto	CSS → compact
+HTML → compatto	HTML → compact
+JavaScript → senza commenti (sicuro)	JavaScript → sans commentaires (sûr)
+Intestazioni, una per riga: Nome: valore	En-têtes, un par ligne : Nom : valeur
+Nessuna	Aucune
+Basic (utente e password)	Basic (utilisateur et mot de passe)
+Chiave API in un'intestazione	Clé API dans un en-tête
+Token / password / chiave	Jeton / mot de passe / clé
+Nessun corpo	Pas de corps
+Modulo (x-www-form-urlencoded)	Formulaire (x-www-form-urlencoded)
+Corpo della richiesta	Corps de la requête
+Variabili GraphQL (JSON)	Variables GraphQL (JSON)
+segui i reindirizzamenti	suivre les redirections
+Variabili GraphQL: JSON non valido	Variables GraphQL : JSON non valide
+Nessuna richiesta inviata	Aucune requête envoyée
+Togli dalla raccolta	Retirer de la collection
+Invio in corso	Envoi en cours
+TRONCATA a 5 MB	TRONQUÉE à 5 Mo
+Parametri e intestazioni	Paramètres et en-têtes
+Autenticazione	Authentification
+Corpo	Corps
+Codice della richiesta	Code de la requête
+Raccolte	Collections
+Salva nella raccolta	Enregistrer dans la collection
+Raccolta	Collection
+Nome della richiesta	Nom de la requête
+Leggi le operazioni	Lire les opérations
+operazioni	opérations
+Analisi in corso	Analyse en cours
+file esaminati	fichiers examinés
+fermato a 20 000)	arrêté à 20 000)
+nessun file modificato, niente installato	aucun fichier modifié, rien d'installé
+Framework e librerie principali	Frameworks et bibliothèques principaux
+Build e distribuzione	Build et distribution
+Debugger disponibili in LoneCode	Débogueurs disponibles dans LoneCode
+Dipendenze dichiarate	Dépendances déclarées
+Comandi del progetto	Commandes du projet
+Analizza la cartella di lavoro	Analyser le dossier de travail
+è disattivato: riattivalo da Hub → Moduli	est désactivé : réactivez-le depuis Hub → Modules
+Cerca uno strumento	Chercher un outil
+⌂ Tutti gli strumenti	⌂ Tous les outils
+↺ Recenti	↺ Récents
+☰ Cronologia	☰ Historique
+⚙ Moduli	⚙ Modules
+strumenti per	outils pour
+Aggiungi ai preferiti	Ajouter aux favoris
+permessi	autorisations
+richiede	nécessite
+Errore dello strumento	Erreur de l'outil
+Preferiti	Favoris
+Usati di recente	Utilisés récemment
+Nessuno strumento usato finora	Aucun outil utilisé jusqu'ici
+Svuota la cronologia	Vider l'historique
+Ancora niente qui	Rien ici pour l'instant
+Recenti	Récents
+Moduli del Hub	Modules du Hub
+Prova tutti i moduli	Tester tous les modules
+Prove in corso	Tests en cours
+moduli superati	modules réussis
+non superati	échoués
+Revoca i permessi di rete della sessione	Révoquer les autorisations réseau de la session
+Permessi di rete revocati	Autorisations réseau révoquées
+Modulo	Module
+Permessi	Autorisations
+Guida	Guide
+Universal Developer Hub (tutti gli strumenti)	Universal Developer Hub (tous les outils)
+Strumento	Outil
+Guida e tutorial	Guide et tutoriels
+Espressione non valida	Expression non valide
+Un JSONPath comincia con $	Un JSONPath commence par $
+Parentesi [ non chiusa	Crochet [ non fermé
+Selettore non valido	Sélecteur non valide
+Carattere inatteso	Caractère inattendu
+Filtro non supportato	Filtre non pris en charge
+rientro inatteso	indentation inattendue
+rientro o struttura non valida	indentation ou structure non valide
+stringa tra virgolette non valida	chaîne entre guillemets non valide
+apice non chiuso	apostrophe non fermée
+commento /* non chiuso	commentaire /* non fermé
+parentesi «(» non chiuse	parenthèses «(» non fermées
+parola SQL non riconosciuta	mot SQL non reconnu
+WHERE senza FROM	WHERE sans FROM
+INSERT senza INTO	INSERT sans INTO
+UPDATE senza SET	UPDATE sans SET
+Nessuna colonna	Aucune colonne
+Il comando deve cominciare con curl	La commande doit commencer par curl
+Manca il valore dopo	Valeur manquante après
+Nessun indirizzo nel comando	Aucune adresse dans la commande
+Linguaggio sconosciuto	Langage inconnu
+Riga non valida	Ligne non valide
+Scrivi almeno un campo	Écrivez au moins un champ
+Valore non valido	Valeur non valide
+fuori dall'intervallo	hors de l'intervalle
+Passo non valido	Pas non valide
+Specifica non leggibile: serve JSON o YAML	Spécification illisible : JSON ou YAML requis
+Crea un repository nella cartella	Crée un dépôt dans le dossier
+Copia un repository remoto	Copie un dépôt distant
+Stato dei file (modificati, preparati, nuovi)	État des fichiers (modifiés, indexés, nouveaux)
+Prepara un file per il commit	Indexe un fichier pour le commit
+Prepara tutte le modifiche	Indexe toutes les modifications
+Registra le modifiche preparate	Enregistre les modifications indexées
+Cronologia compatta con i rami	Historique compact avec les branches
+Modifiche non ancora preparate	Modifications pas encore indexées
+Modifiche preparate per il commit	Modifications indexées pour le commit
+Dettagli di un commit	Détails d'un commit
+Elenco dei rami	Liste des branches
+Crea un ramo	Crée une branche
+Passa a un ramo	Passe à une branche
+Crea un ramo e ci passa	Crée une branche et s'y place
+Unisce un ramo in quello attuale	Fusionne une branche dans la branche courante
+Elimina un ramo già unito	Supprime une branche déjà fusionnée
+Elenco dei repository remoti	Liste des dépôts distants
+Collega un repository remoto	Relie un dépôt distant
+Scarica le novità senza unirle	Récupère les nouveautés sans les fusionner
+Scarica e unisce le novità del ramo	Récupère et fusionne les nouveautés de la branche
+Pubblica i commit sul remoto	Publie les commits sur le distant
+Pubblica un ramo nuovo e lo collega	Publie une nouvelle branche et la relie
+Mette da parte le modifiche	Met les modifications de côté
+Riprende le modifiche messe da parte	Reprend les modifications mises de côté
+Toglie un file dalla preparazione	Retire un fichier de l'index
+Annulla l'ultimo commit tenendo le modifiche	Annule le dernier commit en gardant les modifications
+Riporta tutto a un commit: PERDE le modifiche	Ramène tout à un commit : PERD les modifications
+Etichetta la versione corrente	Étiquette la version courante
+Pubblica le etichette	Publie les étiquettes
+Chi ha scritto ogni riga	Qui a écrit chaque ligne
+Copia un commit nel ramo attuale	Copie un commit dans la branche courante
+Imposta il nome per i commit	Définit le nom pour les commits
+Imposta l'email per i commit	Définit l'e-mail pour les commits
+Cerca il commit che ha introdotto un errore	Cherche le commit qui a introduit une erreur
+Cronologia delle modifiche di un file	Historique des modifications d'un fichier
+Numero di commit per autore	Nombre de commits par auteur
+Scarica i sottomoduli	Récupère les sous-modules
+creato	créé
+riga	ligne
+registrati	enregistrés
+eventi	événements
+richieste	requêtes
+nessuno	aucun
+▶ Aggiorna l'anteprima	▶ Actualiser l'aperçu

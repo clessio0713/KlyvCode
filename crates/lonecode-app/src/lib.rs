@@ -1,6 +1,7 @@
 //! LoneCode: azioni condivise tra riga di comando e applicazione, e server locale.
 
 pub mod account;
+pub mod ai;
 pub mod actions;
 pub mod api2;
 pub mod catalog;
@@ -10,6 +11,7 @@ pub mod compilers;
 pub mod convert;
 pub mod cross;
 pub mod deplist;
+pub mod devtools;
 pub mod docgen;
 pub mod edu;
 pub mod fileio;

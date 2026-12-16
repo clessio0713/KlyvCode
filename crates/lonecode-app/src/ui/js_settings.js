@@ -342,7 +342,7 @@ async function scSysInfo() {
 }
 
 /* ---------------------------------------------------------------- pagine */
-function settingsDialog() {
+function settingsDialog(startPage) {
   const content = el("div", {className: "sc"});
   const nav = el("div", {className: "scnav"});
   const body = el("div", {className: "scbody"});
@@ -534,11 +534,13 @@ function settingsDialog() {
   });
 
   /* --- AI --- */
-  page("ai", "AI", "✦", "Funzioni AI: stato reale nell'architettura attuale", (p) => {
-    p.appendChild(scSec("Intelligenza artificiale", [
-      scRow("Stato", el("span", {className: "note", textContent: "Non disponibile in questa versione"}), "LoneCode non contiene funzioni AI"),
-      el("div", {className: "scnote", textContent: "Non esistono provider, modelli o prompt collegati: per non simulare nulla, qui non ci sono campi che sembrano funzionare e non fanno niente. Il correttore e le spiegazioni degli errori sono locali e non usano servizi esterni. Se in futuro arriverà un servizio AI, la configurazione starà in questa categoria, con la chiave salvata solo sul computer."})
-    ]));
+  page("ai", "Intelligenza artificiale", "✦", "Facoltativa: spenta finché non la accendi. Provider, modelli, chiavi e agenti", (p) => {
+    if (typeof aiSettingsPage === "function") aiSettingsPage(p);
+  });
+
+  /* --- Guida e tutorial --- */
+  page("guida", "Guida e tutorial", "?", "LoneCode Guide: tutorial passo passo per Developer, Education e Beginner", (p) => {
+    if (typeof guideSettingsPage === "function") guideSettingsPage(p);
   });
 
   /* --- Estensioni --- */
@@ -578,7 +580,7 @@ function settingsDialog() {
     p.appendChild(el("div", {className: "scnote", textContent: "LoneCode salva le preferenze nella cartella di LoneCode e le ricarica all'avvio. Se un valore manca o è danneggiato, usa il valore predefinito senza fermarsi."}));
   });
 
-  show("generali");
+  show(typeof startPage === "string" && tabs[startPage] ? startPage : "generali");
   search.oninput = () => {
     const q = search.value.trim().toLowerCase();
     results.textContent = "";

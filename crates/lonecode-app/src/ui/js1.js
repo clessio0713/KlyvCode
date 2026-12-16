@@ -41,7 +41,15 @@ const join = (d, n) => d + (d.endsWith("\\") || d.endsWith("/") ? "" : sepOf(d))
 const baseName = (p) => p.split(/[\\/]/).pop();
 const dirOf = (p) => { const i = Math.max(p.lastIndexOf("/"), p.lastIndexOf("\\")); return i > 0 ? p.slice(0, i) : (i === 0 ? p.slice(0, 1) : ""); };
 const escH = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-function extOf(p) { const b = baseName(p || ""); const k = b.lastIndexOf("."); return k > 0 ? b.slice(k + 1).toLowerCase() : ""; }
+/* file di progetto senza estensione (o con un nome fisso): riconosciuti dal nome */
+const SPECIAL_NAMES = {dockerfile: "dockerfile", containerfile: "dockerfile", makefile: "makefile", gnumakefile: "makefile", "cmakelists.txt": "cmake", ".gitignore": "gitignore", ".dockerignore": "gitignore", ".npmignore": "gitignore", ".gitattributes": "gitignore", ".editorconfig": "ini", ".env": "env"};
+function extOf(p) {
+  const b = baseName(p || ""), lb = b.toLowerCase();
+  if (SPECIAL_NAMES[lb]) return SPECIAL_NAMES[lb];
+  if (/^\.env\.[\w.-]+$/.test(lb)) return "env";
+  if (/^dockerfile\.[\w-]+$/.test(lb)) return "dockerfile";
+  const k = b.lastIndexOf("."); return k > 0 ? b.slice(k + 1).toLowerCase() : "";
+}
 function el(tag, props, kids) {
   const e = document.createElement(tag); Object.assign(e, props || {});
   (kids || []).forEach((k) => e.appendChild(typeof k === "string" ? document.createTextNode(k) : k));
@@ -219,6 +227,9 @@ const LANGS = (() => {
   add("ipynb", {kw: new Set(["true", "false", "null"]), line: [], block: null, q: "\""});
   add("md markdown", {kw: new Set(), line: ["#"], block: ["```", "```"], q: "`"});
   add("dockerfile", {kw: new Set("FROM RUN CMD COPY ADD ENV ARG WORKDIR EXPOSE ENTRYPOINT USER VOLUME LABEL HEALTHCHECK SHELL STOPSIGNAL ONBUILD AS".split(" ")), line: ["#"], block: null, q: "\"'"});
+  add("makefile mk", {kw: new Set("ifeq ifneq ifdef ifndef else endif include define endef export override .PHONY all clean install".split(" ")), line: ["#"], block: null, q: "\"'"});
+  add("cmake", {kw: ci("cmake_minimum_required project add_executable add_library target_link_libraries target_include_directories set if else elseif endif foreach endforeach function endfunction macro endmacro find_package include install option message add_subdirectory"), ci: true, line: ["#"], block: null, q: "\""});
+  add("gitignore env", {kw: new Set(), line: ["#"], block: null, q: "\"'"});
   m.xslt = m.xml; m.sass = m.scss;
   return m;
 })();

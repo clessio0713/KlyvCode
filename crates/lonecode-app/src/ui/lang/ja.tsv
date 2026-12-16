@@ -4205,3 +4205,686 @@ Visual Basic non distingue maiuscole e minuscole: una variabile con il nome di u
 Numeri interi: Visual Basic usa 64 bit (Long) e si ferma con OverflowError se un calcolo li supera; in Python non c'è limite. In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte	整数: Visual Basic は 64 ビット (Long) を使い、計算が超えると OverflowError で止まります。Python には上限がありません。ファイルの最後にサポートクラス（Py、PyDict、PyExc）があります。削除しないでください
 Serve .NET 8 o più recente; con .NET 10 il file si avvia da solo con «dotnet run nome.cs». Tutto il programma è nella classe statica Programma: le variabili del programma sono campi statici, le classi del programma classi annidate	.NET 8 以降が必要です。.NET 10 なら «dotnet run 名前.cs» でそのまま実行できます。プログラム全体は静的クラス Programma にあり、変数は静的フィールド、クラスは入れ子のクラスです
 Numeri interi: C# usa 64 bit (long); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. super().__init__(…) deve essere la prima istruzione di __init__ (diventa «: base(…)»); return e break dentro finally non sono permessi in C#	整数: C# は 64 ビット (long) を使います。掛け算が 2^63 を超えると OverflowError で止まります。Python には上限がありません。super().__init__(…) は __init__ の最初の文でなければなりません（«: base(…)» になります）。C# では finally 内の return と break は使えません
+Spiega il codice	コードを説明
+Analizza il codice	コードを分析
+Trova errori	エラーを探す
+Suggerisci correzioni	修正を提案
+Genera una funzione (descrivila sotto)	関数を生成（下に説明を書く）
+Crea la documentazione	ドキュメントを作成
+Genera i test	テストを生成
+Aiuto con un errore (incolla l'errore sotto)	エラーの相談（下にエラーを貼り付け）
+Domanda libera	自由な質問
+AI accesa: scegli e configura un provider	AI オン: プロバイダーを選んで設定してください
+Usa l'intelligenza artificiale	AI を使う
+Accesa	オン
+Spenta (consigliato se non ti serve)	オフ（不要ならおすすめ）
+il primo attivo)	最初の有効なもの)
+Provider predefinito	既定のプロバイダー
+Provider usato dall'assistente	アシスタントが使うプロバイダー
+Si può cambiare a ogni richiesta	リクエストごとに変更できます
+Ricerca degli agenti installati	インストール済みエージェントを検索中
+installato	インストール済み
+Apri nella cartella del progetto	プロジェクトフォルダーで開く
+Pagina ufficiale	公式ページ
+Registro e privacy	ログとプライバシー
+Registro delle richieste	リクエストログ
+Registro AI (senza contenuto)	AI ログ（内容なし）
+Nessuna richiesta	リクエストなし
+nome del modello	モデル名
+Chiave	キー
+Nessuna chiave necessaria	キーは不要
+Attivo	有効
+Chiavi e informazioni	キーと情報
+Indirizzo del servizio	サービスのアドレス
+Scegli dall'elenco del servizio	サービスの一覧から選ぶ
+Il servizio non ha restituito modelli	サービスからモデルが返されませんでした
+Modelli di	モデル:
+Incolla la chiave API	API キーを貼り付け
+Chiave API	API キー
+Salva cifrata	暗号化して保存
+Salva cifrata (solo Windows)	暗号化して保存（Windows のみ）
+Solo per questa sessione	このセッションのみ
+Togliere la chiave di	次のキーを削除:
+se c'è, resta: è del sistema	設定済みならそのまま残ります（システムのものです）
+Stato della chiave	キーの状態
+Oppure imposta la variabile d'ambiente	または環境変数を設定
+LoneCode la legge e basta)	LoneCode は読むだけです)
+Prova	テスト
+Prova la connessione	接続をテスト
+Verrà inviata a	送信先:
+Invia la prova	テストを送信
+risponde	の返答
+Una sola richiesta minima	最小限のリクエスト 1 件
+Assistente AI (facoltativo)	AI アシスタント（任意）
+L'intelligenza artificiale è spenta	AI はオフです
+Nessun provider AI è attivo	有効な AI プロバイダーがありません
+Apri le impostazioni AI	AI 設定を開く
+nessun confronto)	比較なし)
+Tutto il file aperto	開いているファイル全体
+Niente codice	コードなし
+sconosciuto	不明
+Richiesta	リクエスト
+ISTRUZIONI	指示
+TESTO	テキスト
+caratteri verranno inviati a	文字が次に送信されます:
+e a	と
+Niente parte finché non premi «Invia	「送信
+Gestori di pacchetti	パッケージマネージャー
+File principali	主なファイル
+Cartelle	フォルダー
+Auto-Detect non riuscito	Auto-Detect に失敗しました
+In attesa della risposta	応答を待っています
+Risposta	応答
+Confronta con	比較対象
+Cosa fare	実行する内容
+Cosa verrà inviato (anteprima esatta)	送信される内容（正確なプレビュー）
+AI (facoltativa): assistente	AI（任意）: アシスタント
+AI (facoltativa): impostazioni e provider	AI（任意）: 設定とプロバイダー
+AI (facoltativa)	AI（任意）
+Che cos'è la programmazione	プログラミングとは
+elenco di istruzioni per il computer	コンピューターへの命令のリスト
+Istruzione	命令
+un ordine singolo, di solito una riga	ひとつの命令、ふつうは 1 行
+Eseguire	実行する
+far fare al computer le istruzioni	コンピューターに命令を実行させること
+Che cosa sono i linguaggi di programmazione	プログラミング言語とは
+Pannello in basso → scheda «Catalogo	下部パネル → 「カタログ
+Voler imparare tanti linguaggi insieme	多くの言語を同時に学ぼうとする
+le regole con cui si scrive il codice	コードを書くルール
+Sintassi	構文
+come si scrive (parole, simboli, ordine)	書き方（単語・記号・順序）
+Che cos'è un file di codice	コードファイルとは
+la linguetta con il nome del file aperto	開いているファイル名のタブ
+Che cosa sono le estensioni dei file	ファイル拡張子とは
+Estensione	拡張子
+le lettere dopo l'ultimo punto del nome	名前の最後の点の後の文字
+Che cos'è un progetto	プロジェクトとは
+Campo della cartella, in alto a sinistra	左上のフォルダー欄
+Salvare i file sparsi sul Desktop	ファイルをデスクトップに散らかして保存する
+contenitore di file	ファイルの入れ物
+Come è fatto LoneCode	LoneCode の画面構成
+Tutta la finestra	ウィンドウ全体
+A sinistra: la cartella di lavoro e i file	左: 作業フォルダーとファイル
+Al centro: l'editor, dove scrivi	中央: 書くためのエディター
+Scorciatoia: Ctrl+Maiusc+P	ショートカット: Ctrl+Shift+P
+apre questa guida in qualunque momento	いつでもこのガイドを開きます
+Perdersi tra i pulsanti	ボタンの多さに迷う
+Come creare il primo file	最初のファイルの作り方
+Creare un file di codice nella tua cartella	フォルダーにコードファイルを作る
+Premi «+ Nuovo file	「+ 新規ファイル
+Nessuna cartella scelta	フォルダーが選ばれていません
+Prima scrivi la cartella e premi «Vai	まずフォルダーを入力して「移動
+Nome con caratteri strani (/ : * ?)	変な文字を含む名前 (/ : * ?)
+Usa solo lettere, numeri, - e _	文字・数字・- と _ だけを使う
+Come scegliere un linguaggio	言語の選び方
+Voglio fare calcoli e piccoli giochi → Python	計算や小さなゲームを作りたい → Python
+Voglio un sito → HTML + CSS + JavaScript	サイトを作りたい → HTML + CSS + JavaScript
+Scegliere un linguaggio non installato	インストールされていない言語を選ぶ
+Come scrivere il primo programma	最初のプログラムの書き方
+Scrivere ed eseguire un programma che saluta	あいさつするプログラムを書いて実行する
+Editor al centro	中央のエディター
+Salva con «Salva» (o Ctrl+S)	「保存」で保存（または Ctrl+S）
+Vedi il saluto scritto nel terminale in basso	下のターミナルにあいさつが表示されます
+Virgolette non chiuse	閉じていない引用符
+Ogni " aperta va chiusa	開いた " は必ず閉じる
+Print con la P maiuscola	大文字の P で Print と書く
+Come salvare il lavoro	作業の保存方法
+Non perdere le modifiche	変更を失わない
+Pulsante «Salva» in alto	上部の「保存」ボタン
+Premi «Salva» oppure Ctrl+S	「保存」か Ctrl+S を押す
+Chiudere senza salvare	保存せずに閉じる
+Come aprire un progetto	プロジェクトの開き方
+Riprendere un lavoro già iniziato	始めた作業を再開する
+Scrivi la cartella del progetto e premi «Vai	プロジェクトのフォルダーを入力して「移動
+Cartella sbagliata	フォルダーが違う
+Controlla il percorso nel campo in alto	上の欄のパスを確認する
+Come eseguire un programma	プログラムの実行方法
+Pulsante «▶ Esegui» in alto	上部の「▶ 実行」ボタン
+Apri il file da eseguire	実行するファイルを開く
+Vedi l'output del programma nel terminale	ターミナルにプログラムの出力が表示されます
+Comando non trovato	コマンドが見つかりません
+Il programma non finisce mai	プログラムが終わらない
+Come interpretare gli errori	エラーの読み方
+Capire cosa dice un messaggio di errore	エラーメッセージの意味を理解する
+Pannello laterale → «Problemi	サイドパネル → 「問題
+Sai trovare la riga e il motivo dell'errore	エラーの行と原因を見つけられます
+Leggere solo la prima riga del messaggio	メッセージの 1 行目だけ読む
+In Python la parte più utile è l'ultima riga	Python では最後の行がいちばん役立ちます
+Errore di sintassi	構文エラー
+il codice è scritto male (manca qualcosa)	コードの書き方が間違っている（何かが足りない）
+Errore in esecuzione	実行時エラー
+Come correggere errori semplici	簡単なエラーの直し方
+Risolvere gli errori più comuni da solo	よくあるエラーを自分で解決する
+Editor e pannello «Problemi	エディターと「問題」パネル
+Correggi, salva ed esegui di nuovo	直して保存し、もう一度実行
+Il programma parte senza errori	プログラムがエラーなしで動きます
+Correggere a caso	当てずっぽうで直す
+Cambia una cosa alla volta e riprova	一度にひとつだけ変えて試す
+Come utilizzare gli esempi	サンプルの使い方
+Partire da programmi già pronti e commentati	コメント付きの完成プログラムから始める
+Apri «Comandi» e cerca «esempi	「コマンド」を開いて「サンプル
+Hai un esempio funzionante da modificare	変更できる動くサンプルがあります
+Nessuna cartella di lavoro	作業フォルダーがありません
+Scegli prima la cartella in alto a sinistra	まず左上でフォルダーを選ぶ
+Apri gli esempi	サンプルを開く
+Passare da Beginner a Developer	Beginner から Developer へ
+Sbloccare gradualmente gli strumenti avanzati	高度なツールを少しずつ使えるようにする
+Passare a Developer troppo presto	早すぎる Developer への切り替え
+Puoi tornare a Beginner in qualsiasi momento	いつでも Beginner に戻れます
+Accedere a Education	Education にログイン
+Pannello laterale → «Classe	サイドパネル → 「クラス
+Server non raggiungibile	サーバーに接続できません
+Password dimenticata	パスワードを忘れた
+tutti	全員
+Muoversi in Education	Education の使い方
+Sapere dove sono lezioni, esercizi e classe	レッスン・演習・クラスの場所を知る
+Sai passare tra esercizi, classe e materiali	演習・クラス・教材を行き来できます
+Non vedo le schede	タブが見えない
+Argomenti, lezioni e materiale di studio	トピック・レッスン・学習教材
+Trovare spiegazioni ed esempi per studiare	学習用の説明と例を見つける
+Palette dei comandi e Universal Developer Hub	コマンドパレットと Universal Developer Hub
+Cercare tutto su internet	何でもインターネットで探す
+Gli esempi locali funzionano anche senza rete	ローカルのサンプルはオフラインでも動きます
+studenti	生徒
+Percorsi didattici (raccolte di esercizi)	学習コース（演習集）
+Seguire un percorso di esercizi in ordine	演習を順番に進める
+Pannello laterale → «Laboratorio	サイドパネル → 「ラボ
+Apri il Laboratorio	ラボを開く
+La raccolta non si apre	演習集が開かない
+Crea la raccolta di esempio	サンプルの演習集を作る
+Svolgere un esercizio	演習に取り組む
+Risolvere un esercizio del Laboratorio	ラボの演習を解く
+Laboratorio → esercizio → «Apri / inizia	ラボ → 演習 → 「開く / 開始
+Scrivi la soluzione nell'editor e salva	エディターで解答を書いて保存
+Il tuo programma è pronto da verificare	プログラムを確認する準備ができました
+Cancellare il codice di partenza per errore	最初のコードをうっかり消す
+Verificare le risposte	解答を確認する
+Controllare se la soluzione è giusta	解答が正しいか確かめる
+Laboratorio → «Verifica	ラボ → 「確認
+Vedi quali casi sono superati e il punteggio	合格したケースと得点が表示されます
+Output quasi giusto ma non accettato	出力はほぼ正しいのに不合格
+Spiegazioni e suggerimenti	説明とヒント
+Ricevere aiuto quando sei bloccato	行き詰まったときに助けを得る
+Usare tutti i suggerimenti subito	すぐに全部のヒントを使う
+Controllare i progressi	進捗を確認する
+Vedere a che punto sei	今どこまで進んだか見る
+Laboratorio (punteggio) e Classe (risultati)	ラボ（得点）とクラス（結果）
+Risultati diversi su un altro PC	別の PC で結果が違う
+Studenti: consegnare un compito	生徒: 課題を提出する
+Mandare la soluzione al docente	解答を先生に送る
+Nella scheda Classe apri il compito assegnato	クラスタブで出された課題を開く
+Consegnare il file sbagliato	違うファイルを提出する
+Docenti: classi, compiti e correzioni	先生: クラス・課題・採点
+Organizzare il lavoro della classe	クラスの作業を整理する
+Studenti che non vedono il compito	生徒に課題が見えない
+Aprire Developer	Developer を開く
+Usare l'ambiente completo per programmatori	プログラマー向けの全機能を使う
+Etichetta della modalità, in alto	上部のモード表示
+Clic sulla modalità e scegli «Developer	モードをクリックして「Developer
+Sei in modalità Developer	Developer モードです
+Strumenti nascosti	ツールが隠れている
+Creare e aprire file	ファイルの作成と開き方
+Lavorare su file singoli o multipli	1 つまたは複数のファイルで作業する
+In alto a sinistra e palette	左上とパレット
+Hai i file che ti servono aperti in schede	必要なファイルがタブで開いています
+Aprire un file binario come testo	バイナリファイルをテキストとして開く
+Usa il Visualizzatore esadecimale	16 進ビューアーを使う
+Riconoscimento dei linguaggi e Catalogo	言語の認識とカタログ
+Sapere come LoneCode riconosce i formati	LoneCode が形式を見分ける仕組みを知る
+Piede della finestra (linguaggio) e Catalogo	ウィンドウ下部（言語）とカタログ
+Linguaggio sbagliato	言語が違う
+Editor, modifica e salvataggio	エディター・編集・保存
+Usare le funzioni principali dell'editor	エディターの主な機能を使う
+Modifichi e salvi in modo veloce e sicuro	すばやく安全に編集・保存できます
+Modifiche esterne al file	外部でのファイル変更
+Formattazione e validazione	整形と検証
+Rendere il codice ordinato e controllarlo	コードを整えて確認する
+Il codice è ordinato e sai se è valido	コードが整い、正しいかどうかわかります
+Formatter non installato	フォーマッターが未インストール
+Convertire codice tra linguaggi	言語間のコード変換
+Apri il file Python da convertire	変換する Python ファイルを開く
+Apri la palette e cerca «Converti codice	パレットを開いて「コードを変換
+Pulsante «Strumenti» in alto (Ctrl+Alt+U)	上部の「ツール」ボタン（Ctrl+Alt+U）
+Premi «Strumenti» in alto	上部の「ツール」を押す
+Lo strumento modifica il file	ツールはファイルを変更しますか
+Apri il Hub	Hub を開く
+Strumenti JSON, XML e YAML	JSON・XML・YAML ツール
+Formattare, validare e convertire dati	データの整形・検証・変換
+Apri il Hub e cerca «json», «xml» o «yaml	Hub を開いて「json」「xml」「yaml
+I dati sono validi, ordinati o convertiti	データが正しく、整い、変換されます
+JSON con la virgola finale	末尾にカンマがある JSON
+Provare e vedere pagine web	ウェブページを試して見る
+Vedi la pagina funzionare	ページが動くのが見えます
+Script che non parte	スクリプトが動かない
+API e SQL	API と SQL
+Provare servizi web e lavorare con le query	ウェブサービスを試し、クエリを扱う
+Richiesta bloccata	リクエストがブロックされた
+Devi dare il permesso per quell'indirizzo	そのアドレスを許可する必要があります
+Git e repository (CodeFlow)	Git とリポジトリ（CodeFlow）
+Gestire versioni e repository	バージョンとリポジトリを管理する
+Pannello in basso → scheda «CodeFlow	下部パネル → 「CodeFlow」タブ
+Apri CodeFlow nel pannello in basso	下部パネルで CodeFlow を開く
+Le tue modifiche sono registrate in Git	変更が Git に記録されました
+Push rifiutato	プッシュが拒否された
+Vedere, installare e aggiornare le librerie	ライブラリの確認・インストール・更新
+Palette → «Progetto: dipendenze	パレット → 「プロジェクト: 依存関係
+Apri la palette e cerca «dipendenze	パレットを開いて「依存関係
+Installare senza internet	インターネットなしでインストール
+Apri le dipendenze	依存関係を開く
+Eseguire comandi nella cartella del progetto	プロジェクトフォルダーでコマンドを実行
+Palette → «Terminale: nuovo» (Ctrl+Alt+T)	パレット → 「ターミナル: 新規」（Ctrl+Alt+T）
+Esegui comandi senza uscire da LoneCode	LoneCode を離れずにコマンドを実行できます
+Programmi a schermo intero (vim, top)	全画面プログラム（vim、top）
+Compilazione e distribuzione	ビルドと配布
+Hai il programma compilato	コンパイル済みのプログラムができました
+Compilatore mancante	コンパイラーがない
+Il Catalogo indica cosa installare	カタログにインストールすべきものが表示されます
+Esecuzione e configurazioni	実行と構成
+Eseguire con argomenti, cartella e variabili	引数・フォルダー・変数付きで実行
+F5 esegue il file aperto; Maiusc+F5 ferma	F5 で開いているファイルを実行、Shift+F5 で停止
+Esecuzione che non termina	終わらない実行
+Fermare il programma e guardare le variabili	プログラムを止めて変数を見る
+F9 mette un breakpoint sulla riga del cursore	F9 でカーソル行にブレークポイント
+Breakpoint ignorato	ブレークポイントが無視された
+Eseguire i test del progetto	プロジェクトのテストを実行
+Pannello laterale → «Test	サイドパネル → 「テスト
+Sai quali test passano e quali no	どのテストが通り、どれが通らないかわかります
+Nessun test trovato	テストが見つかりません
+Controlla i nomi (es. test_*.py per pytest)	名前を確認（例: pytest は test_*.py）
+Generare README e documentazione	README とドキュメントを生成
+Palette → «Documentazione	パレット → 「ドキュメント
+Hai la documentazione del codice	コードのドキュメントができました
+README già esistente	README がすでにある
+Non viene sovrascritto senza conferma	確認なしに上書きされません
+Pannello in basso → «Sicurezza	下部パネル → 「セキュリティ
+Vedi i problemi di sicurezza del progetto	プロジェクトのセキュリティ問題が表示されます
+Falso allarme	誤検知
+Sapere cosa fanno oggi le estensioni	拡張機能が今できることを知る
+Pannello laterale → «Estensioni	サイドパネル → 「拡張機能
+Aspettarsi che un'estensione funzioni	拡張機能が動くと思う
+Capire subito com'è fatto un progetto	プロジェクトの構成をすぐ理解する
+Apri il Hub e scegli «LoneCode Auto-Detect	Hub を開いて「LoneCode Auto-Detect
+Conosci la struttura del progetto	プロジェクトの構造がわかります
+Progetto enorme	巨大なプロジェクト
+L'analisi si ferma a 20 000 file e lo dice	解析は 20,000 ファイルで止まり、そう表示します
+Apri Auto-Detect	Auto-Detect を開く
+Accendere l'AI e collegare un provider	AI をオンにしてプロバイダーに接続
+Usare un assistente AI, se lo desideri	希望すれば AI アシスタントを使う
+Impostazioni → Intelligenza artificiale	設定 → 人工知能
+Apri le Impostazioni	設定を開く
+Chiave non valida	無効なキー
+Ollama non risponde	Ollama が応答しない
+Usare l'assistente AI	AI アシスタントを使う
+Farsi spiegare, analizzare o generare codice	コードの説明・分析・生成をしてもらう
+Palette → «AI (facoltativa): assistente	パレット → 「AI（任意）: アシスタント
+Hai la risposta dell'AI accanto al tuo codice	コードの横に AI の回答があります
+Risposta sbagliata	間違った回答
+Usare un agente completo sul progetto	プロジェクトで完全なエージェントを使う
+Agente non trovato	エージェントが見つかりません
+Installalo e riavvia LoneCode	インストールして LoneCode を再起動
+Fai una domanda: «Come creo un file Python	質問をどうぞ: 「Python ファイルの作り方
+Cerca nella guida	ガイドを検索
+Tutorial preferiti	お気に入りのチュートリアル
+Guide	ガイド
+tutorial completati su	件のチュートリアル完了 / 全
+dal passo	ステップから
+Sei collegato come	ログイン中:
+i tutorial segnati	印の付いたチュートリアル
+sono quelli per te	があなた向けです
+Ottimo lavoro	よくできました
+Passa a Education	Education に切り替え
+Modalità Education	Education モード
+Passa a Developer	Developer に切り替え
+Modalità Developer	Developer モード
+per i	対象:
+Preferito	お気に入り
+Dove si trova	場所
+Passaggi	手順
+Esempio pratico	実例
+Risultato atteso	期待される結果
+Errori comuni e soluzioni	よくある間違いと解決策
+semplice	シンプル
+Parole tecniche	専門用語
+▶ Avvia il tutorial guidato	▶ ガイド付きチュートリアルを開始
+Segna come da rifare	やり直しとしてマーク
+Risultati per	検索結果:
+Nessun tutorial trovato per	該当するチュートリアルはありません:
+Impostazioni della guida	ガイドの設定
+passo	ステップ
+Indietro	戻る
+Tutorial completato	チュートリアル完了
+Mostra esempio	例を表示
+Segnato come completato	完了としてマーク
+Termina tutorial	チュートリアルを終了
+Tutorial interrotto: lo riprendi dalla guida	チュートリアルを中断しました。ガイドから再開できます
+Semplice (solo i passaggi)	シンプル（手順のみ）
+Dettagliato (con approfondimenti)	詳細（補足説明付き）
+Centro assistenza	ヘルプセンター
+Apri la guida	ガイドを開く
+Guida della modalità attuale	現在のモードのガイド
+Livello delle spiegazioni	説明の詳しさ
+Semplice, normale o dettagliato	シンプル・標準・詳細
+Suggerimenti discreti	控えめなヒント
+Ricomincia il percorso	コースを最初から
+Azzerare i progressi della sezione	このセクションの進捗をリセット
+Progressi separati per sezione	セクションごとに別々の進捗
+Progressi	進捗
+Apri il tutorial	チュートリアルを開く
+Suggerimento: c'è un tutorial sulla Sicurezza	ヒント: セキュリティのチュートリアルがあります
+Suggerimento: c'è un tutorial sui test	ヒント: テストのチュートリアルがあります
+Suggerimento: c'è un tutorial sul debugger	ヒント: デバッガーのチュートリアルがあります
+LoneCode Guide: centro assistenza e tutorial	LoneCode Guide: ヘルプセンターとチュートリアル
+LoneCode Guide: guida della modalità attuale	LoneCode Guide: 現在のモードのガイド
+Formattare e validare	整形と検証
+Dati e conversioni	データと変換
+Testo e confronto	テキストと比較
+Web e API	Web と API
+Colori e design	色とデザイン
+File e progetto	ファイルとプロジェクト
+Calcolo e riferimenti	計算とリファレンス
+nessuno (calcolo locale)	なし（ローカル計算）
+Nuovo file con il risultato	結果を新規ファイルに
+Indirizzo non valido	無効なアドレス
+Permesso di rete	ネットワーク許可
+Questo strumento vuole collegarsi a	このツールが接続しようとしています:
+Solo questa volta	今回だけ
+Permetti	許可
+in questa sessione	このセッション中
+Seleziona il testo e premi Ctrl+C	テキストを選んで Ctrl+C
+Il testo selezionato, o tutto il file aperto	選択したテキスト、または開いているファイル全体
+Clic per copiare	クリックでコピー
+Convertitore di unità	単位換算
+Lunghezze, masse, temperature, dati, tempi	長さ・質量・温度・データ・時間
+JSON: formatta e valida	JSON: 整形と検証
+XML: formatta e valida	XML: 整形と検証
+SQL: formatta e controlla	SQL: 整形とチェック
+Controlla la sintassi di base	基本構文をチェック
+Nessun problema trovato in	問題は見つかりませんでした:
+Generatore di classi e strutture	クラス・構造体ジェネレーター
+Tester di espressioni regolari	正規表現テスター
+Testo su cui provare	テスト用のテキスト
+gruppi	グループ
+nomi	名前
+Sostituito	置換後
+corrispondenze	件の一致
+Espressione	式
+Confronta due testi	2 つのテキストを比較
+Testo originale	元のテキスト
+Testo modificato	変更後のテキスト
+I due testi sono uguali	2 つのテキストは同じです
+righe tolte	行削除
+righe aggiunte	行追加
+originale	元
+Apri in Confronta (pannello)	「比較」で開く（パネル）
+YAML: formatta, valida e converti	YAML: 整形・検証・変換
+YAML valido	有効な YAML
+JSON Schema: genera	JSON Schema: 生成
+Incolla un esempio di JSON	JSON の例を貼り付け
+Genera lo schema	スキーマを生成
+JSON: differenze	JSON: 差分
+JSON originale	元の JSON
+JSON modificato	変更後の JSON
+differenze  (+ aggiunto, - tolto, ~ cambiato)	件の差分（+ 追加、- 削除、~ 変更）
+JSONPath: prova	JSONPath: テスト
+Nome della tabella	テーブル名
+Tabella	テーブル
+Basi numeriche	基数変換
+Decimale	10 進数
+Esadecimale	16 進数
+Binario	2 進数
+Ottale	8 進数
+Convertitore di timestamp	タイムスタンプ変換
+Timestamp o data (vuoto = adesso)	タイムスタンプか日付（空 = 現在）
+Rispetto ad adesso	現在との差
+adesso	現在
+minuti	分
+Espressioni cron	cron 式
+minuto ora giorno mese giorno-settimana	分 時 日 月 曜日
+Prossime esecuzioni (ora locale)	次回の実行（現地時間）
+Client HTTP (API Studio)	HTTP クライアント（API Studio）
+curl (incluso in Windows 10/11)	curl（Windows 10/11 に同梱）
+cURL ↔ codice	cURL ↔ コード
+Incolla un comando curl	curl コマンドを貼り付け
+curl (riscritto)	curl（書き直し）
+Apri nel Client HTTP	HTTP クライアントで開く
+URL: analizza e codifica	URL: 解析とエンコード
+Indirizzo completo	完全なアドレス
+Protocollo	プロトコル
+predefinita)	既定)
+Frammento	フラグメント
+Origine	オリジン
+Testo da codificare o decodificare	エンコード／デコードするテキスト
+Codifica componente	コンポーネントをエンコード
+Decodifica	デコード
+Codifica non valida	無効なエンコード
+Codifica indirizzo intero	アドレス全体をエンコード
+Playground HTML, CSS e JavaScript	HTML・CSS・JavaScript プレイグラウンド
+Salva come pagina nel progetto	プロジェクトにページとして保存
+Ispettore SVG	SVG インスペクター
+Incolla l'SVG	SVG を貼り付け
+SVG non valido	無効な SVG
+contiene attributi on… (eventi JavaScript)	on… 属性（JavaScript イベント）を含みます
+collega risorse esterne	外部リソースを参照しています
+Larghezza	幅
+non indicata)	指定なし)
+Altezza	高さ
+nessuno)	なし)
+Elementi	要素
+Attenzione	注意
+l'anteprima come immagine non li esegue)	画像プレビューでは実行されません)
+Nessun elemento attivo: SVG statico	アクティブな要素なし: 静的 SVG
+Tipi MIME	MIME タイプ
+Da estensione a tipo MIME e viceversa	拡張子と MIME タイプの相互変換
+Estensione (png) o tipo (image/)	拡張子（png）またはタイプ（image/）
+Decodifica JWT	JWT デコーダー
+nessuno: il token resta sul computer	なし: トークンはコンピューター内に残ります
+Incolla il token JWT	JWT トークンを貼り付け
+Segreto per verificare la firma (facoltativo)	署名検証用のシークレット（任意）
+INTESTAZIONE	ヘッダー
+CONTENUTO	ペイロード
+SCADUTO	期限切れ
+Non ancora valido (nbf nel futuro)	まだ有効ではありません（nbf が未来）
+Non scaduto	期限内
+Nessuna scadenza (exp)	有効期限なし（exp）
+Firma VALIDA con questo segreto	このシークレットで署名は有効です
+Firma NON valida con questo segreto	このシークレットでは署名が無効です
+Hash e HMAC	ハッシュと HMAC
+Chiave HMAC (facoltativa)	HMAC キー（任意）
+Chiavi SSH	SSH キー
+Commento (di solito la tua email)	コメント（ふつうはメールアドレス）
+Tipo	種類
+Genera la coppia di chiavi	鍵ペアを生成
+Scegli la cartella	フォルダーを選ぶ
+Verranno creati due file nuovi in	次の場所に新しいファイルが 2 つ作成されます:
+chiave PRIVATA: non darla a nessuno)	秘密鍵: 誰にも渡さないこと)
+Genera	生成
+Creata. Chiave privata	作成しました。秘密鍵
+la pubblica è qui sotto	公開鍵は下にあります
+Generatore di UUID	UUID ジェネレーター
+v4 casuale	v4 ランダム
+v7 ordinato nel tempo	v7 時系列順
+MAIUSCOLE	大文字
+senza trattini	ハイフンなし
+Versione	バージョン
+Dati di prova	テストデータ
+Un campo per riga: nome: tipo	1 行に 1 フィールド: 名前: 型
+Seme (stesso seme = stessi dati)	シード（同じシード = 同じデータ）
+Righe	行数
+Seme	シード
+Comandi Git	Git コマンド
+Cerca (es. annulla, ramo, remoto)	検索（例: 取り消し、ブランチ、リモート）
+Crea .gitignore nel progetto	プロジェクトに .gitignore を作成
+Scegli prima una cartella di lavoro	まず作業フォルダーを選んでください
+gitignore creato	gitignore を作成しました
+Selettore di colori	カラーピッカー
+clic per copiare)	クリックでコピー)
+Tonalità (luminosità 10%–90%)	色合い（明度 10%〜90%）
+Controllo del contrasto	コントラストチェック
+Testo grande di prova	大きいサンプル文字
+Rapporto	比
+AA testo normale (≥ 4.5)	AA 通常テキスト（≥ 4.5）
+AA testo grande (≥ 3)	AA 大きいテキスト（≥ 3）
+AAA testo normale (≥ 7)	AAA 通常テキスト（≥ 7）
+AAA testo grande (≥ 4.5)	AAA 大きいテキスト（≥ 4.5）
+Elementi grafici e controlli (≥ 3)	グラフィックとコントロール（≥ 3）
+Codice in immagine	コードを画像に
+Estensione per i colori	色分けの拡張子
+numeri di riga	行番号
+pixel (salvata a doppia risoluzione)	ピクセル（2 倍の解像度で保存）
+Colori come	色分け:
+Carattere	フォント
+Salva PNG nel progetto	プロジェクトに PNG を保存
+Salva immagine	画像を保存
+Un file esistente non viene sovrascritto	既存のファイルは上書きされません
+Immagine salvata	画像を保存しました
+Copia l'immagine	画像をコピー
+Immagine copiata	画像をコピーしました
+Visualizzatore esadecimale	16 進ビューアー
+file: solo lettura	ファイル: 読み取り専用
+Percorso del file	ファイルのパス
+file vuoto)	空のファイル)
+◀ Precedenti	◀ 前へ
+Successivi ▶	次へ ▶
+file: solo lettura della cartella di lavoro	ファイル: 作業フォルダーの読み取りのみ
+Formatta e minifica CSS, HTML, JavaScript	CSS・HTML・JavaScript の整形と圧縮
+Incolla il codice	コードを貼り付け
+CSS → formattato	CSS → 整形
+CSS → compatto	CSS → 圧縮
+HTML → compatto	HTML → 圧縮
+JavaScript → senza commenti (sicuro)	JavaScript → コメントなし（安全）
+Intestazioni, una per riga: Nome: valore	ヘッダー（1 行に 1 つ）: 名前: 値
+Nessuna	なし
+Basic (utente e password)	Basic（ユーザーとパスワード）
+Chiave API in un'intestazione	ヘッダー内の API キー
+Token / password / chiave	トークン / パスワード / キー
+Nessun corpo	ボディなし
+Modulo (x-www-form-urlencoded)	フォーム（x-www-form-urlencoded）
+Corpo della richiesta	リクエストボディ
+Variabili GraphQL (JSON)	GraphQL 変数（JSON）
+segui i reindirizzamenti	リダイレクトに従う
+Variabili GraphQL: JSON non valido	GraphQL 変数: 無効な JSON
+Nessuna richiesta inviata	送信したリクエストはありません
+Togli dalla raccolta	コレクションから削除
+Invio in corso	送信中
+TRONCATA a 5 MB	5 MB で切り捨て
+Parametri e intestazioni	パラメーターとヘッダー
+Autenticazione	認証
+Corpo	ボディ
+Codice della richiesta	リクエストのコード
+Raccolte	コレクション
+Salva nella raccolta	コレクションに保存
+Raccolta	コレクション
+Nome della richiesta	リクエスト名
+Leggi le operazioni	操作を読み込む
+operazioni	件の操作
+Analisi in corso	解析中
+file esaminati	ファイルを調べました
+fermato a 20 000)	20,000 で停止)
+nessun file modificato, niente installato	ファイルの変更なし、インストールなし
+Framework e librerie principali	主なフレームワークとライブラリ
+Build e distribuzione	ビルドと配布
+Debugger disponibili in LoneCode	LoneCode で使えるデバッガー
+Dipendenze dichiarate	宣言された依存関係
+Comandi del progetto	プロジェクトのコマンド
+Analizza la cartella di lavoro	作業フォルダーを解析
+è disattivato: riattivalo da Hub → Moduli	は無効です。Hub → モジュール で有効にしてください
+Cerca uno strumento	ツールを検索
+⌂ Tutti gli strumenti	⌂ すべてのツール
+↺ Recenti	↺ 最近
+☰ Cronologia	☰ 履歴
+⚙ Moduli	⚙ モジュール
+strumenti per	件のツール:
+Aggiungi ai preferiti	お気に入りに追加
+permessi	権限
+richiede	必要
+Errore dello strumento	ツールのエラー
+Preferiti	お気に入り
+Usati di recente	最近使ったもの
+Nessuno strumento usato finora	まだツールは使われていません
+Svuota la cronologia	履歴を消去
+Ancora niente qui	まだ何もありません
+Recenti	最近
+Moduli del Hub	Hub のモジュール
+Prova tutti i moduli	すべてのモジュールをテスト
+Prove in corso	テスト中
+moduli superati	モジュール合格
+non superati	不合格
+Revoca i permessi di rete della sessione	このセッションのネットワーク許可を取り消す
+Permessi di rete revocati	ネットワーク許可を取り消しました
+Modulo	モジュール
+Permessi	権限
+Guida	ガイド
+Universal Developer Hub (tutti gli strumenti)	Universal Developer Hub（すべてのツール）
+Strumento	ツール
+Guida e tutorial	ガイドとチュートリアル
+Espressione non valida	無効な式
+Un JSONPath comincia con $	JSONPath は $ で始まります
+Parentesi [ non chiusa	閉じていない [
+Selettore non valido	無効なセレクター
+Carattere inatteso	予期しない文字
+Filtro non supportato	未対応のフィルター
+rientro inatteso	予期しないインデント
+rientro o struttura non valida	インデントまたは構造が無効です
+stringa tra virgolette non valida	引用符付き文字列が無効です
+apice non chiuso	閉じていないアポストロフィ
+commento /* non chiuso	閉じていない /* コメント
+parentesi «(» non chiuse	閉じていない「(」
+parola SQL non riconosciuta	認識できない SQL の語
+WHERE senza FROM	FROM のない WHERE
+INSERT senza INTO	INTO のない INSERT
+UPDATE senza SET	SET のない UPDATE
+Nessuna colonna	列がありません
+Il comando deve cominciare con curl	コマンドは curl で始める必要があります
+Manca il valore dopo	次の値がありません:
+Nessun indirizzo nel comando	コマンドにアドレスがありません
+Linguaggio sconosciuto	不明な言語
+Riga non valida	無効な行
+Scrivi almeno un campo	少なくとも 1 つのフィールドを書いてください
+Valore non valido	無効な値
+fuori dall'intervallo	範囲外
+Passo non valido	無効なステップ
+Specifica non leggibile: serve JSON o YAML	仕様を読めません: JSON か YAML が必要です
+Crea un repository nella cartella	フォルダーにリポジトリを作成
+Copia un repository remoto	リモートリポジトリをコピー
+Stato dei file (modificati, preparati, nuovi)	ファイルの状態（変更・ステージ済み・新規）
+Prepara un file per il commit	ファイルをコミット用にステージ
+Prepara tutte le modifiche	すべての変更をステージ
+Registra le modifiche preparate	ステージした変更を記録
+Cronologia compatta con i rami	ブランチ付きの簡潔な履歴
+Modifiche non ancora preparate	まだステージしていない変更
+Modifiche preparate per il commit	コミット用にステージした変更
+Dettagli di un commit	コミットの詳細
+Elenco dei rami	ブランチ一覧
+Crea un ramo	ブランチを作成
+Passa a un ramo	ブランチを切り替え
+Crea un ramo e ci passa	ブランチを作成して切り替え
+Unisce un ramo in quello attuale	ブランチを現在のブランチにマージ
+Elimina un ramo già unito	マージ済みのブランチを削除
+Elenco dei repository remoti	リモートリポジトリ一覧
+Collega un repository remoto	リモートリポジトリを登録
+Scarica le novità senza unirle	更新を取得（マージしない）
+Scarica e unisce le novità del ramo	ブランチの更新を取得してマージ
+Pubblica i commit sul remoto	コミットをリモートに公開
+Pubblica un ramo nuovo e lo collega	新しいブランチを公開して関連付け
+Mette da parte le modifiche	変更を退避
+Riprende le modifiche messe da parte	退避した変更を戻す
+Toglie un file dalla preparazione	ファイルのステージを解除
+Annulla l'ultimo commit tenendo le modifiche	変更を残して最後のコミットを取り消す
+Riporta tutto a un commit: PERDE le modifiche	すべてをコミットに戻す: 変更は失われます
+Etichetta la versione corrente	現在のバージョンにタグ付け
+Pubblica le etichette	タグを公開
+Chi ha scritto ogni riga	各行の作者
+Copia un commit nel ramo attuale	コミットを現在のブランチにコピー
+Imposta il nome per i commit	コミット用の名前を設定
+Imposta l'email per i commit	コミット用のメールを設定
+Cerca il commit che ha introdotto un errore	バグを持ち込んだコミットを探す
+Cronologia delle modifiche di un file	ファイルの変更履歴
+Numero di commit per autore	作者ごとのコミット数
+Scarica i sottomoduli	サブモジュールを取得
+creato	作成済み
+riga	行
+registrati	記録済み
+eventi	件のイベント
+richieste	件のリクエスト
+nessuno	なし
+▶ Aggiorna l'anteprima	▶ プレビューを更新

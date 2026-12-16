@@ -235,7 +235,10 @@ function toEditor(text) {
     toast("Sostituito il testo preso dall'editor (Ctrl+Z annulla).");
   } else { replaceRange(a, a.selectionStart, a.selectionEnd, text); toast("Inserito al cursore (Ctrl+Z annulla)."); }
 }
+/* gli strumenti stanno nel Universal Developer Hub: i vecchi comandi aprono lì lo strumento giusto */
+const TOOL2_IDS = {"Calcolatrice": "calc", "Unità": "units", "JSON": "json", "XML": "xml", "SQL": "sqlfmt", "Testo e codifiche": "enc", "Generatore di codice": "gen", "Riferimenti rapidi": "ref"};
 async function toolsDialog(which) {
+  if (typeof hubOpen === "function") { hubOpen(which ? TOOL2_IDS[which] : null); return; }
   if (which) TOOL2_LAST = which;
   const tabsRow = el("div", {className: "row", style: "flex-wrap:wrap;gap:4px"}), body = el("div", {style: "margin-top:8px"});
   const draw = () => { tabsRow.textContent = ""; TOOLS2.forEach((n) => tabsRow.appendChild(el("button", {className: "btn sm" + (n === TOOL2_LAST ? " primary" : ""), textContent: n, onclick: () => { TOOL2_LAST = n; draw(); }}))); body.textContent = ""; TOOL_UI[TOOL2_LAST](body); };
@@ -243,7 +246,7 @@ async function toolsDialog(which) {
   await dialog("Strumenti", [tabsRow, body], [{label: "Chiudi", value: null}], {wide: true});
 }
 /* blocco ingresso → pulsanti → uscita, con «Prendi dall'editor», «Copia», «Inserisci nell'editor» */
-function ioBlock(b, ph, actions, note) {
+function ioBlock(b, ph, actions, note, ext) {
   const inp = el("textarea", {placeholder: ph, spellcheck: false, style: "width:100%;min-height:120px;font-family:Consolas,monospace;font-size:12.5px"});
   const out = el("textarea", {readOnly: true, spellcheck: false, style: "width:100%;min-height:120px;font-family:Consolas,monospace;font-size:12.5px"});
   const msg = el("div", {className: "note"});
@@ -253,7 +256,7 @@ function ioBlock(b, ph, actions, note) {
   const row = el("div", {className: "row", style: "flex-wrap:wrap;gap:4px;margin:6px 0"});
   actions.forEach(([label, fn]) => row.appendChild(el("button", {className: "btn sm", textContent: label, onclick: async () => { try { set(await fn(inp.value), false); } catch (e) { set(e.message, true); } }})));
   b.appendChild(row); b.appendChild(out); b.appendChild(msg);
-  b.appendChild(el("div", {className: "row"}, [el("button", {className: "btn sm", textContent: "Copia", onclick: async () => { try { await navigator.clipboard.writeText(out.value); toast("Copiato."); } catch (e) { out.select(); toast("Seleziona e premi Ctrl+C."); } }}), el("button", {className: "btn sm", textContent: "Inserisci nell'editor", onclick: () => { if (out.value) toEditor(out.value); }})]));
+  b.appendChild(el("div", {className: "row"}, [el("button", {className: "btn sm", textContent: "Copia", onclick: async () => { try { await navigator.clipboard.writeText(out.value); toast("Copiato."); } catch (e) { out.select(); toast("Seleziona e premi Ctrl+C."); } }}), el("button", {className: "btn sm", textContent: "Inserisci nell'editor", title: "Sostituisce il testo preso dall'editor (se non è cambiato), altrimenti inserisce al cursore", onclick: () => { if (out.value) toEditor(out.value); }}), el("button", {className: "btn sm", textContent: "Nuovo file con il risultato", onclick: () => { if (out.value && typeof hubNewFile === "function") hubNewFile(out.value, ext); }})]));
   if (note) b.appendChild(el("div", {className: "note", textContent: note}));
   return {inp, out};
 }

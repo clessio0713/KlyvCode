@@ -4205,3 +4205,686 @@ Visual Basic non distingue maiuscole e minuscole: una variabile con il nome di u
 Numeri interi: Visual Basic usa 64 bit (Long) e si ferma con OverflowError se un calcolo li supera; in Python non c'è limite. In fondo al file ci sono le classi di supporto (Py, PyDict, PyExc): servono al programma, non vanno tolte	Целые числа: Visual Basic использует 64 бита (Long) и останавливается с OverflowError, если вычисление их превышает; в Python ограничения нет. В конце файла — вспомогательные классы (Py, PyDict, PyExc): они нужны программе, не удаляйте их
 Serve .NET 8 o più recente; con .NET 10 il file si avvia da solo con «dotnet run nome.cs». Tutto il programma è nella classe statica Programma: le variabili del programma sono campi statici, le classi del programma classi annidate	Нужен .NET 8 или новее; с .NET 10 файл запускается сам командой «dotnet run имя.cs». Вся программа — в статическом классе Programma: переменные программы — статические поля, классы программы — вложенные классы
 Numeri interi: C# usa 64 bit (long); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. super().__init__(…) deve essere la prima istruzione di __init__ (diventa «: base(…)»); return e break dentro finally non sono permessi in C#	Целые числа: C# использует 64 бита (long); если умножение превышает 2^63, программа останавливается с OverflowError; в Python ограничения нет. super().__init__(…) должен быть первой инструкцией __init__ (становится «: base(…)»); return и break внутри finally в C# запрещены
+Spiega il codice	Объяснить код
+Analizza il codice	Анализировать код
+Trova errori	Найти ошибки
+Suggerisci correzioni	Предложить исправления
+Genera una funzione (descrivila sotto)	Создать функцию (опишите ниже)
+Crea la documentazione	Создать документацию
+Genera i test	Создать тесты
+Aiuto con un errore (incolla l'errore sotto)	Помощь с ошибкой (вставьте ошибку ниже)
+Domanda libera	Свободный вопрос
+AI accesa: scegli e configura un provider	ИИ включён: выберите и настройте провайдера
+Usa l'intelligenza artificiale	Использовать искусственный интеллект
+Accesa	Включён
+Spenta (consigliato se non ti serve)	Выключен (рекомендуется, если не нужен)
+il primo attivo)	первый активный)
+Provider predefinito	Провайдер по умолчанию
+Provider usato dall'assistente	Провайдер для ассистента
+Si può cambiare a ogni richiesta	Можно менять при каждом запросе
+Ricerca degli agenti installati	Поиск установленных агентов
+installato	установлен
+Apri nella cartella del progetto	Открыть в папке проекта
+Pagina ufficiale	Официальная страница
+Registro e privacy	Журнал и конфиденциальность
+Registro delle richieste	Журнал запросов
+Registro AI (senza contenuto)	Журнал ИИ (без содержимого)
+Nessuna richiesta	Запросов нет
+nome del modello	имя модели
+Chiave	Ключ
+Nessuna chiave necessaria	Ключ не нужен
+Attivo	Активен
+Chiavi e informazioni	Ключи и информация
+Indirizzo del servizio	Адрес сервиса
+Scegli dall'elenco del servizio	Выбрать из списка сервиса
+Il servizio non ha restituito modelli	Сервис не вернул модели
+Modelli di	Модели
+Incolla la chiave API	Вставьте ключ API
+Chiave API	Ключ API
+Salva cifrata	Сохранить в зашифрованном виде
+Salva cifrata (solo Windows)	Сохранить зашифрованно (только Windows)
+Solo per questa sessione	Только на этот сеанс
+Togliere la chiave di	Удалить ключ
+se c'è, resta: è del sistema	если есть, остаётся: она системная
+Stato della chiave	Состояние ключа
+Oppure imposta la variabile d'ambiente	Или задайте переменную окружения
+LoneCode la legge e basta)	LoneCode только читает её)
+Prova	Проверить
+Prova la connessione	Проверить соединение
+Verrà inviata a	Будет отправлено
+Invia la prova	Отправить тест
+risponde	отвечает
+Una sola richiesta minima	Один минимальный запрос
+Assistente AI (facoltativo)	ИИ-ассистент (необязательно)
+L'intelligenza artificiale è spenta	Искусственный интеллект выключен
+Nessun provider AI è attivo	Нет активного провайдера ИИ
+Apri le impostazioni AI	Открыть настройки ИИ
+nessun confronto)	без сравнения)
+Tutto il file aperto	Весь открытый файл
+Niente codice	Без кода
+sconosciuto	неизвестно
+Richiesta	Запрос
+ISTRUZIONI	ИНСТРУКЦИИ
+TESTO	ТЕКСТ
+caratteri verranno inviati a	символов будет отправлено
+e a	и
+Niente parte finché non premi «Invia	Ничего не отправляется, пока вы не нажмёте «Отправить
+Gestori di pacchetti	Менеджеры пакетов
+File principali	Основные файлы
+Cartelle	Папки
+Auto-Detect non riuscito	Auto-Detect не удался
+In attesa della risposta	Ожидание ответа
+Risposta	Ответ
+Confronta con	Сравнить с
+Cosa fare	Что сделать
+Cosa verrà inviato (anteprima esatta)	Что будет отправлено (точный просмотр)
+AI (facoltativa): assistente	ИИ (необязательно): ассистент
+AI (facoltativa): impostazioni e provider	ИИ (необязательно): настройки и провайдеры
+AI (facoltativa)	ИИ (необязательно)
+Che cos'è la programmazione	Что такое программирование
+elenco di istruzioni per il computer	список инструкций для компьютера
+Istruzione	Инструкция
+un ordine singolo, di solito una riga	одна команда, обычно одна строка
+Eseguire	Выполнить
+far fare al computer le istruzioni	заставить компьютер выполнить инструкции
+Che cosa sono i linguaggi di programmazione	Что такое языки программирования
+Pannello in basso → scheda «Catalogo	Нижняя панель → вкладка «Каталог
+Voler imparare tanti linguaggi insieme	Хотеть выучить много языков сразу
+le regole con cui si scrive il codice	правила написания кода
+Sintassi	Синтаксис
+come si scrive (parole, simboli, ordine)	как пишется (слова, символы, порядок)
+Che cos'è un file di codice	Что такое файл с кодом
+la linguetta con il nome del file aperto	вкладка с именем открытого файла
+Che cosa sono le estensioni dei file	Что такое расширения файлов
+Estensione	Расширение
+le lettere dopo l'ultimo punto del nome	буквы после последней точки в имени
+Che cos'è un progetto	Что такое проект
+Campo della cartella, in alto a sinistra	Поле папки, слева вверху
+Salvare i file sparsi sul Desktop	Сохранять файлы где попало на рабочем столе
+contenitore di file	контейнер для файлов
+Come è fatto LoneCode	Как устроен LoneCode
+Tutta la finestra	Всё окно
+A sinistra: la cartella di lavoro e i file	Слева: рабочая папка и файлы
+Al centro: l'editor, dove scrivi	В центре: редактор, где вы пишете
+Scorciatoia: Ctrl+Maiusc+P	Сочетание: Ctrl+Shift+P
+apre questa guida in qualunque momento	открывает это руководство в любой момент
+Perdersi tra i pulsanti	Запутаться в кнопках
+Come creare il primo file	Как создать первый файл
+Creare un file di codice nella tua cartella	Создать файл с кодом в вашей папке
+Premi «+ Nuovo file	Нажмите «+ Новый файл
+Nessuna cartella scelta	Папка не выбрана
+Prima scrivi la cartella e premi «Vai	Сначала введите папку и нажмите «Перейти
+Nome con caratteri strani (/ : * ?)	Имя со странными символами (/ : * ?)
+Usa solo lettere, numeri, - e _	Используйте только буквы, цифры, - и _
+Come scegliere un linguaggio	Как выбрать язык
+Voglio fare calcoli e piccoli giochi → Python	Хочу считать и делать маленькие игры → Python
+Voglio un sito → HTML + CSS + JavaScript	Хочу сайт → HTML + CSS + JavaScript
+Scegliere un linguaggio non installato	Выбрать неустановленный язык
+Come scrivere il primo programma	Как написать первую программу
+Scrivere ed eseguire un programma che saluta	Написать и запустить программу-приветствие
+Editor al centro	Редактор в центре
+Salva con «Salva» (o Ctrl+S)	Сохраните кнопкой «Сохранить» (или Ctrl+S)
+Vedi il saluto scritto nel terminale in basso	Вы видите приветствие в терминале внизу
+Virgolette non chiuse	Незакрытые кавычки
+Ogni " aperta va chiusa	Каждую открытую " нужно закрыть
+Print con la P maiuscola	Print с заглавной P
+Come salvare il lavoro	Как сохранить работу
+Non perdere le modifiche	Не потерять изменения
+Pulsante «Salva» in alto	Кнопка «Сохранить» вверху
+Premi «Salva» oppure Ctrl+S	Нажмите «Сохранить» или Ctrl+S
+Chiudere senza salvare	Закрыть без сохранения
+Come aprire un progetto	Как открыть проект
+Riprendere un lavoro già iniziato	Продолжить начатую работу
+Scrivi la cartella del progetto e premi «Vai	Введите папку проекта и нажмите «Перейти
+Cartella sbagliata	Неверная папка
+Controlla il percorso nel campo in alto	Проверьте путь в поле вверху
+Come eseguire un programma	Как запустить программу
+Pulsante «▶ Esegui» in alto	Кнопка «▶ Запустить» вверху
+Apri il file da eseguire	Откройте файл для запуска
+Vedi l'output del programma nel terminale	Вы видите вывод программы в терминале
+Comando non trovato	Команда не найдена
+Il programma non finisce mai	Программа не заканчивается
+Come interpretare gli errori	Как понимать ошибки
+Capire cosa dice un messaggio di errore	Понять, что говорит сообщение об ошибке
+Pannello laterale → «Problemi	Боковая панель → «Проблемы
+Sai trovare la riga e il motivo dell'errore	Вы умеете найти строку и причину ошибки
+Leggere solo la prima riga del messaggio	Читать только первую строку сообщения
+In Python la parte più utile è l'ultima riga	В Python самая полезная часть — последняя строка
+Errore di sintassi	Синтаксическая ошибка
+il codice è scritto male (manca qualcosa)	код написан неправильно (чего-то не хватает)
+Errore in esecuzione	Ошибка выполнения
+Come correggere errori semplici	Как исправлять простые ошибки
+Risolvere gli errori più comuni da solo	Самостоятельно исправлять частые ошибки
+Editor e pannello «Problemi	Редактор и панель «Проблемы
+Correggi, salva ed esegui di nuovo	Исправьте, сохраните и запустите снова
+Il programma parte senza errori	Программа запускается без ошибок
+Correggere a caso	Исправлять наугад
+Cambia una cosa alla volta e riprova	Меняйте по одному и пробуйте снова
+Come utilizzare gli esempi	Как пользоваться примерами
+Partire da programmi già pronti e commentati	Начать с готовых программ с комментариями
+Apri «Comandi» e cerca «esempi	Откройте «Команды» и найдите «примеры
+Hai un esempio funzionante da modificare	У вас есть рабочий пример для изменения
+Nessuna cartella di lavoro	Нет рабочей папки
+Scegli prima la cartella in alto a sinistra	Сначала выберите папку слева вверху
+Apri gli esempi	Открыть примеры
+Passare da Beginner a Developer	Переход с Beginner на Developer
+Sbloccare gradualmente gli strumenti avanzati	Постепенно открывать продвинутые инструменты
+Passare a Developer troppo presto	Слишком рано перейти на Developer
+Puoi tornare a Beginner in qualsiasi momento	Можно вернуться к Beginner в любой момент
+Accedere a Education	Вход в Education
+Pannello laterale → «Classe	Боковая панель → «Класс
+Server non raggiungibile	Сервер недоступен
+Password dimenticata	Забытый пароль
+tutti	все
+Muoversi in Education	Навигация в Education
+Sapere dove sono lezioni, esercizi e classe	Знать, где уроки, упражнения и класс
+Sai passare tra esercizi, classe e materiali	Вы умеете переходить между упражнениями, классом и материалами
+Non vedo le schede	Не вижу вкладок
+Argomenti, lezioni e materiale di studio	Темы, уроки и учебные материалы
+Trovare spiegazioni ed esempi per studiare	Найти объяснения и примеры для учёбы
+Palette dei comandi e Universal Developer Hub	Палитра команд и Universal Developer Hub
+Cercare tutto su internet	Искать всё в интернете
+Gli esempi locali funzionano anche senza rete	Локальные примеры работают и без сети
+studenti	ученики
+Percorsi didattici (raccolte di esercizi)	Учебные маршруты (сборники упражнений)
+Seguire un percorso di esercizi in ordine	Проходить упражнения по порядку
+Pannello laterale → «Laboratorio	Боковая панель → «Лаборатория
+Apri il Laboratorio	Откройте Лабораторию
+La raccolta non si apre	Сборник не открывается
+Crea la raccolta di esempio	Создать пример сборника
+Svolgere un esercizio	Выполнить упражнение
+Risolvere un esercizio del Laboratorio	Решить упражнение Лаборатории
+Laboratorio → esercizio → «Apri / inizia	Лаборатория → упражнение → «Открыть / начать
+Scrivi la soluzione nell'editor e salva	Напишите решение в редакторе и сохраните
+Il tuo programma è pronto da verificare	Ваша программа готова к проверке
+Cancellare il codice di partenza per errore	Случайно удалить стартовый код
+Verificare le risposte	Проверка ответов
+Controllare se la soluzione è giusta	Проверить, верно ли решение
+Laboratorio → «Verifica	Лаборатория → «Проверить
+Vedi quali casi sono superati e il punteggio	Вы видите пройденные случаи и баллы
+Output quasi giusto ma non accettato	Вывод почти верный, но не принят
+Spiegazioni e suggerimenti	Объяснения и подсказки
+Ricevere aiuto quando sei bloccato	Получить помощь, если застряли
+Usare tutti i suggerimenti subito	Сразу использовать все подсказки
+Controllare i progressi	Проверка прогресса
+Vedere a che punto sei	Узнать, где вы сейчас
+Laboratorio (punteggio) e Classe (risultati)	Лаборатория (баллы) и Класс (результаты)
+Risultati diversi su un altro PC	Другие результаты на другом ПК
+Studenti: consegnare un compito	Ученики: сдать задание
+Mandare la soluzione al docente	Отправить решение учителю
+Nella scheda Classe apri il compito assegnato	Во вкладке «Класс» откройте назначенное задание
+Consegnare il file sbagliato	Сдать не тот файл
+Docenti: classi, compiti e correzioni	Учителя: классы, задания и проверка
+Organizzare il lavoro della classe	Организовать работу класса
+Studenti che non vedono il compito	Ученики не видят задание
+Aprire Developer	Открыть Developer
+Usare l'ambiente completo per programmatori	Использовать полную среду для программистов
+Etichetta della modalità, in alto	Метка режима вверху
+Clic sulla modalità e scegli «Developer	Нажмите на режим и выберите «Developer
+Sei in modalità Developer	Вы в режиме Developer
+Strumenti nascosti	Скрытые инструменты
+Creare e aprire file	Создание и открытие файлов
+Lavorare su file singoli o multipli	Работать с одним или несколькими файлами
+In alto a sinistra e palette	Слева вверху и палитра
+Hai i file che ti servono aperti in schede	Нужные файлы открыты во вкладках
+Aprire un file binario come testo	Открыть двоичный файл как текст
+Usa il Visualizzatore esadecimale	Используйте шестнадцатеричный просмотрщик
+Riconoscimento dei linguaggi e Catalogo	Распознавание языков и Каталог
+Sapere come LoneCode riconosce i formati	Знать, как LoneCode распознаёт форматы
+Piede della finestra (linguaggio) e Catalogo	Нижняя строка окна (язык) и Каталог
+Linguaggio sbagliato	Неверный язык
+Editor, modifica e salvataggio	Редактор, правка и сохранение
+Usare le funzioni principali dell'editor	Пользоваться основными функциями редактора
+Modifichi e salvi in modo veloce e sicuro	Вы быстро и безопасно правите и сохраняете
+Modifiche esterne al file	Внешние изменения файла
+Formattazione e validazione	Форматирование и проверка
+Rendere il codice ordinato e controllarlo	Привести код в порядок и проверить
+Il codice è ordinato e sai se è valido	Код аккуратен, и вы знаете, корректен ли он
+Formatter non installato	Форматер не установлен
+Convertire codice tra linguaggi	Конвертация кода между языками
+Apri il file Python da convertire	Откройте файл Python для конвертации
+Apri la palette e cerca «Converti codice	Откройте палитру и найдите «Конвертировать код
+Pulsante «Strumenti» in alto (Ctrl+Alt+U)	Кнопка «Инструменты» вверху (Ctrl+Alt+U)
+Premi «Strumenti» in alto	Нажмите «Инструменты» вверху
+Lo strumento modifica il file	Инструмент меняет файл
+Apri il Hub	Открыть Hub
+Strumenti JSON, XML e YAML	Инструменты JSON, XML и YAML
+Formattare, validare e convertire dati	Форматировать, проверять и конвертировать данные
+Apri il Hub e cerca «json», «xml» o «yaml	Откройте Hub и найдите «json», «xml» или «yaml
+I dati sono validi, ordinati o convertiti	Данные корректны, упорядочены или конвертированы
+JSON con la virgola finale	JSON с лишней запятой в конце
+Provare e vedere pagine web	Пробовать и смотреть веб-страницы
+Vedi la pagina funzionare	Вы видите работающую страницу
+Script che non parte	Скрипт не запускается
+API e SQL	API и SQL
+Provare servizi web e lavorare con le query	Пробовать веб-сервисы и работать с запросами
+Richiesta bloccata	Запрос заблокирован
+Devi dare il permesso per quell'indirizzo	Нужно разрешить этот адрес
+Git e repository (CodeFlow)	Git и репозитории (CodeFlow)
+Gestire versioni e repository	Управлять версиями и репозиториями
+Pannello in basso → scheda «CodeFlow	Нижняя панель → вкладка «CodeFlow
+Apri CodeFlow nel pannello in basso	Откройте CodeFlow в нижней панели
+Le tue modifiche sono registrate in Git	Ваши изменения записаны в Git
+Push rifiutato	Push отклонён
+Vedere, installare e aggiornare le librerie	Просматривать, устанавливать и обновлять библиотеки
+Palette → «Progetto: dipendenze	Палитра → «Проект: зависимости
+Apri la palette e cerca «dipendenze	Откройте палитру и найдите «зависимости
+Installare senza internet	Установка без интернета
+Apri le dipendenze	Открыть зависимости
+Eseguire comandi nella cartella del progetto	Выполнять команды в папке проекта
+Palette → «Terminale: nuovo» (Ctrl+Alt+T)	Палитра → «Терминал: новый» (Ctrl+Alt+T)
+Esegui comandi senza uscire da LoneCode	Вы выполняете команды, не выходя из LoneCode
+Programmi a schermo intero (vim, top)	Полноэкранные программы (vim, top)
+Compilazione e distribuzione	Сборка и распространение
+Hai il programma compilato	У вас есть скомпилированная программа
+Compilatore mancante	Нет компилятора
+Il Catalogo indica cosa installare	Каталог подскажет, что установить
+Esecuzione e configurazioni	Запуск и конфигурации
+Eseguire con argomenti, cartella e variabili	Запуск с аргументами, папкой и переменными
+F5 esegue il file aperto; Maiusc+F5 ferma	F5 запускает открытый файл; Shift+F5 останавливает
+Esecuzione che non termina	Запуск не завершается
+Fermare il programma e guardare le variabili	Остановить программу и посмотреть переменные
+F9 mette un breakpoint sulla riga del cursore	F9 ставит точку останова на строке курсора
+Breakpoint ignorato	Точка останова пропущена
+Eseguire i test del progetto	Запустить тесты проекта
+Pannello laterale → «Test	Боковая панель → «Тесты
+Sai quali test passano e quali no	Вы знаете, какие тесты проходят, а какие нет
+Nessun test trovato	Тесты не найдены
+Controlla i nomi (es. test_*.py per pytest)	Проверьте имена (напр. test_*.py для pytest)
+Generare README e documentazione	Создать README и документацию
+Palette → «Documentazione	Палитра → «Документация
+Hai la documentazione del codice	У вас есть документация кода
+README già esistente	README уже существует
+Non viene sovrascritto senza conferma	Не перезаписывается без подтверждения
+Pannello in basso → «Sicurezza	Нижняя панель → «Безопасность
+Vedi i problemi di sicurezza del progetto	Вы видите проблемы безопасности проекта
+Falso allarme	Ложная тревога
+Sapere cosa fanno oggi le estensioni	Знать, что сейчас делают расширения
+Pannello laterale → «Estensioni	Боковая панель → «Расширения
+Aspettarsi che un'estensione funzioni	Ожидать, что расширение заработает
+Capire subito com'è fatto un progetto	Сразу понять, как устроен проект
+Apri il Hub e scegli «LoneCode Auto-Detect	Откройте Hub и выберите «LoneCode Auto-Detect
+Conosci la struttura del progetto	Вы знаете структуру проекта
+Progetto enorme	Огромный проект
+L'analisi si ferma a 20 000 file e lo dice	Анализ останавливается на 20 000 файлов и сообщает об этом
+Apri Auto-Detect	Открыть Auto-Detect
+Accendere l'AI e collegare un provider	Включить ИИ и подключить провайдера
+Usare un assistente AI, se lo desideri	Использовать ИИ-ассистента, если хотите
+Impostazioni → Intelligenza artificiale	Настройки → Искусственный интеллект
+Apri le Impostazioni	Откройте Настройки
+Chiave non valida	Неверный ключ
+Ollama non risponde	Ollama не отвечает
+Usare l'assistente AI	Пользоваться ИИ-ассистентом
+Farsi spiegare, analizzare o generare codice	Попросить объяснить, проанализировать или создать код
+Palette → «AI (facoltativa): assistente	Палитра → «ИИ (необязательно): ассистент
+Hai la risposta dell'AI accanto al tuo codice	Ответ ИИ рядом с вашим кодом
+Risposta sbagliata	Неверный ответ
+Usare un agente completo sul progetto	Использовать полноценного агента в проекте
+Agente non trovato	Агент не найден
+Installalo e riavvia LoneCode	Установите его и перезапустите LoneCode
+Fai una domanda: «Come creo un file Python	Задайте вопрос: «Как создать файл Python
+Cerca nella guida	Поиск по руководству
+Tutorial preferiti	Избранные руководства
+Guide	Руководство
+tutorial completati su	руководств пройдено из
+dal passo	с шага
+Sei collegato come	Вы вошли как
+i tutorial segnati	отмеченные руководства
+sono quelli per te	предназначены для вас
+Ottimo lavoro	Отличная работа
+Passa a Education	Перейти на Education
+Modalità Education	Режим Education
+Passa a Developer	Перейти на Developer
+Modalità Developer	Режим Developer
+per i	для
+Preferito	Избранное
+Dove si trova	Где находится
+Passaggi	Шаги
+Esempio pratico	Практический пример
+Risultato atteso	Ожидаемый результат
+Errori comuni e soluzioni	Частые ошибки и решения
+semplice	простой
+Parole tecniche	Технические термины
+▶ Avvia il tutorial guidato	▶ Начать интерактивное руководство
+Segna come da rifare	Отметить как непройденное
+Risultati per	Результаты для
+Nessun tutorial trovato per	Не найдено руководств для
+Impostazioni della guida	Настройки руководства
+passo	шаг
+Indietro	Назад
+Tutorial completato	Руководство пройдено
+Mostra esempio	Показать пример
+Segnato come completato	Отмечено как пройденное
+Termina tutorial	Завершить руководство
+Tutorial interrotto: lo riprendi dalla guida	Руководство прервано: продолжите из справки
+Semplice (solo i passaggi)	Простой (только шаги)
+Dettagliato (con approfondimenti)	Подробный (с пояснениями)
+Centro assistenza	Справочный центр
+Apri la guida	Открыть руководство
+Guida della modalità attuale	Руководство для текущего режима
+Livello delle spiegazioni	Уровень объяснений
+Semplice, normale o dettagliato	Простой, обычный или подробный
+Suggerimenti discreti	Ненавязчивые подсказки
+Ricomincia il percorso	Начать маршрут заново
+Azzerare i progressi della sezione	Сбросить прогресс раздела
+Progressi separati per sezione	Отдельный прогресс для каждого раздела
+Progressi	Прогресс
+Apri il tutorial	Открыть руководство
+Suggerimento: c'è un tutorial sulla Sicurezza	Подсказка: есть руководство по безопасности
+Suggerimento: c'è un tutorial sui test	Подсказка: есть руководство по тестам
+Suggerimento: c'è un tutorial sul debugger	Подсказка: есть руководство по отладчику
+LoneCode Guide: centro assistenza e tutorial	LoneCode Guide: справочный центр и руководства
+LoneCode Guide: guida della modalità attuale	LoneCode Guide: руководство текущего режима
+Formattare e validare	Форматирование и проверка
+Dati e conversioni	Данные и преобразования
+Testo e confronto	Текст и сравнение
+Web e API	Веб и API
+Colori e design	Цвета и дизайн
+File e progetto	Файлы и проект
+Calcolo e riferimenti	Вычисления и справка
+nessuno (calcolo locale)	нет (локальный расчёт)
+Nuovo file con il risultato	Новый файл с результатом
+Indirizzo non valido	Неверный адрес
+Permesso di rete	Разрешение на сеть
+Questo strumento vuole collegarsi a	Этот инструмент хочет подключиться к
+Solo questa volta	Только сейчас
+Permetti	Разрешить
+in questa sessione	в этом сеансе
+Seleziona il testo e premi Ctrl+C	Выделите текст и нажмите Ctrl+C
+Il testo selezionato, o tutto il file aperto	Выделенный текст или весь открытый файл
+Clic per copiare	Нажмите, чтобы скопировать
+Convertitore di unità	Конвертер единиц
+Lunghezze, masse, temperature, dati, tempi	Длины, массы, температуры, данные, время
+JSON: formatta e valida	JSON: форматирование и проверка
+XML: formatta e valida	XML: форматирование и проверка
+SQL: formatta e controlla	SQL: форматирование и проверка
+Controlla la sintassi di base	Проверить базовый синтаксис
+Nessun problema trovato in	Проблем не найдено в
+Generatore di classi e strutture	Генератор классов и структур
+Tester di espressioni regolari	Тестер регулярных выражений
+Testo su cui provare	Текст для проверки
+gruppi	группы
+nomi	имена
+Sostituito	Заменено
+corrispondenze	совпадений
+Espressione	Выражение
+Confronta due testi	Сравнить два текста
+Testo originale	Исходный текст
+Testo modificato	Изменённый текст
+I due testi sono uguali	Тексты одинаковы
+righe tolte	строк удалено
+righe aggiunte	строк добавлено
+originale	исходный
+Apri in Confronta (pannello)	Открыть в «Сравнить» (панель)
+YAML: formatta, valida e converti	YAML: форматирование, проверка и конвертация
+YAML valido	Корректный YAML
+JSON Schema: genera	JSON Schema: создать
+Incolla un esempio di JSON	Вставьте пример JSON
+Genera lo schema	Создать схему
+JSON: differenze	JSON: различия
+JSON originale	Исходный JSON
+JSON modificato	Изменённый JSON
+differenze  (+ aggiunto, - tolto, ~ cambiato)	различий  (+ добавлено, - удалено, ~ изменено)
+JSONPath: prova	JSONPath: проверка
+Nome della tabella	Имя таблицы
+Tabella	Таблица
+Basi numeriche	Системы счисления
+Decimale	Десятичное
+Esadecimale	Шестнадцатеричное
+Binario	Двоичное
+Ottale	Восьмеричное
+Convertitore di timestamp	Конвертер меток времени
+Timestamp o data (vuoto = adesso)	Метка времени или дата (пусто = сейчас)
+Rispetto ad adesso	Относительно текущего момента
+adesso	сейчас
+minuti	минут
+Espressioni cron	Выражения cron
+minuto ora giorno mese giorno-settimana	минута час день месяц день-недели
+Prossime esecuzioni (ora locale)	Следующие запуски (местное время)
+Client HTTP (API Studio)	HTTP-клиент (API Studio)
+curl (incluso in Windows 10/11)	curl (входит в Windows 10/11)
+cURL ↔ codice	cURL ↔ код
+Incolla un comando curl	Вставьте команду curl
+curl (riscritto)	curl (переписанный)
+Apri nel Client HTTP	Открыть в HTTP-клиенте
+URL: analizza e codifica	URL: разбор и кодирование
+Indirizzo completo	Полный адрес
+Protocollo	Протокол
+predefinita)	по умолчанию)
+Frammento	Фрагмент
+Origine	Источник
+Testo da codificare o decodificare	Текст для кодирования или декодирования
+Codifica componente	Кодировать компонент
+Decodifica	Декодировать
+Codifica non valida	Неверная кодировка
+Codifica indirizzo intero	Кодировать весь адрес
+Playground HTML, CSS e JavaScript	Песочница HTML, CSS и JavaScript
+Salva come pagina nel progetto	Сохранить как страницу в проекте
+Ispettore SVG	Инспектор SVG
+Incolla l'SVG	Вставьте SVG
+SVG non valido	Неверный SVG
+contiene attributi on… (eventi JavaScript)	содержит атрибуты on… (события JavaScript)
+collega risorse esterne	подключает внешние ресурсы
+Larghezza	Ширина
+non indicata)	не указано)
+Altezza	Высота
+nessuno)	нет)
+Elementi	Элементы
+Attenzione	Внимание
+l'anteprima come immagine non li esegue)	предпросмотр в виде изображения их не выполняет)
+Nessun elemento attivo: SVG statico	Нет активных элементов: статичный SVG
+Tipi MIME	Типы MIME
+Da estensione a tipo MIME e viceversa	От расширения к типу MIME и обратно
+Estensione (png) o tipo (image/)	Расширение (png) или тип (image/)
+Decodifica JWT	Декодер JWT
+nessuno: il token resta sul computer	нет: токен остаётся на компьютере
+Incolla il token JWT	Вставьте токен JWT
+Segreto per verificare la firma (facoltativo)	Секрет для проверки подписи (необязательно)
+INTESTAZIONE	ЗАГОЛОВОК
+CONTENUTO	СОДЕРЖИМОЕ
+SCADUTO	ИСТЁК
+Non ancora valido (nbf nel futuro)	Ещё не действителен (nbf в будущем)
+Non scaduto	Не истёк
+Nessuna scadenza (exp)	Без срока действия (exp)
+Firma VALIDA con questo segreto	Подпись ВЕРНА с этим секретом
+Firma NON valida con questo segreto	Подпись НЕ верна с этим секретом
+Hash e HMAC	Хеш и HMAC
+Chiave HMAC (facoltativa)	Ключ HMAC (необязательно)
+Chiavi SSH	Ключи SSH
+Commento (di solito la tua email)	Комментарий (обычно ваш email)
+Tipo	Тип
+Genera la coppia di chiavi	Создать пару ключей
+Scegli la cartella	Выберите папку
+Verranno creati due file nuovi in	Будут созданы два новых файла в
+chiave PRIVATA: non darla a nessuno)	ЗАКРЫТЫЙ ключ: никому не передавайте)
+Genera	Создать
+Creata. Chiave privata	Создано. Закрытый ключ
+la pubblica è qui sotto	открытый ключ ниже
+Generatore di UUID	Генератор UUID
+v4 casuale	v4 случайный
+v7 ordinato nel tempo	v7 упорядоченный по времени
+MAIUSCOLE	ПРОПИСНЫЕ
+senza trattini	без дефисов
+Versione	Версия
+Dati di prova	Тестовые данные
+Un campo per riga: nome: tipo	Одно поле в строке: имя: тип
+Seme (stesso seme = stessi dati)	Зерно (то же зерно = те же данные)
+Righe	Строки
+Seme	Зерно
+Comandi Git	Команды Git
+Cerca (es. annulla, ramo, remoto)	Поиск (напр. отмена, ветка, удалённый)
+Crea .gitignore nel progetto	Создать .gitignore в проекте
+Scegli prima una cartella di lavoro	Сначала выберите рабочую папку
+gitignore creato	gitignore создан
+Selettore di colori	Выбор цвета
+clic per copiare)	нажмите, чтобы скопировать)
+Tonalità (luminosità 10%–90%)	Оттенки (яркость 10%–90%)
+Controllo del contrasto	Проверка контраста
+Testo grande di prova	Крупный пример текста
+Rapporto	Соотношение
+AA testo normale (≥ 4.5)	AA обычный текст (≥ 4,5)
+AA testo grande (≥ 3)	AA крупный текст (≥ 3)
+AAA testo normale (≥ 7)	AAA обычный текст (≥ 7)
+AAA testo grande (≥ 4.5)	AAA крупный текст (≥ 4,5)
+Elementi grafici e controlli (≥ 3)	Графика и элементы управления (≥ 3)
+Codice in immagine	Код в изображение
+Estensione per i colori	Расширение для цветов
+numeri di riga	номера строк
+pixel (salvata a doppia risoluzione)	пикселей (сохраняется в двойном разрешении)
+Colori come	Цвета как
+Carattere	Шрифт
+Salva PNG nel progetto	Сохранить PNG в проекте
+Salva immagine	Сохранить изображение
+Un file esistente non viene sovrascritto	Существующий файл не перезаписывается
+Immagine salvata	Изображение сохранено
+Copia l'immagine	Скопировать изображение
+Immagine copiata	Изображение скопировано
+Visualizzatore esadecimale	Шестнадцатеричный просмотрщик
+file: solo lettura	файл: только чтение
+Percorso del file	Путь к файлу
+file vuoto)	пустой файл)
+◀ Precedenti	◀ Предыдущие
+Successivi ▶	Следующие ▶
+file: solo lettura della cartella di lavoro	файл: только чтение рабочей папки
+Formatta e minifica CSS, HTML, JavaScript	Форматирование и минификация CSS, HTML, JavaScript
+Incolla il codice	Вставьте код
+CSS → formattato	CSS → отформатированный
+CSS → compatto	CSS → компактный
+HTML → compatto	HTML → компактный
+JavaScript → senza commenti (sicuro)	JavaScript → без комментариев (безопасно)
+Intestazioni, una per riga: Nome: valore	Заголовки, по одному в строке: Имя: значение
+Nessuna	Нет
+Basic (utente e password)	Basic (пользователь и пароль)
+Chiave API in un'intestazione	Ключ API в заголовке
+Token / password / chiave	Токен / пароль / ключ
+Nessun corpo	Без тела
+Modulo (x-www-form-urlencoded)	Форма (x-www-form-urlencoded)
+Corpo della richiesta	Тело запроса
+Variabili GraphQL (JSON)	Переменные GraphQL (JSON)
+segui i reindirizzamenti	следовать перенаправлениям
+Variabili GraphQL: JSON non valido	Переменные GraphQL: неверный JSON
+Nessuna richiesta inviata	Запросы не отправлялись
+Togli dalla raccolta	Убрать из коллекции
+Invio in corso	Отправка
+TRONCATA a 5 MB	ОБРЕЗАНО до 5 МБ
+Parametri e intestazioni	Параметры и заголовки
+Autenticazione	Аутентификация
+Corpo	Тело
+Codice della richiesta	Код запроса
+Raccolte	Коллекции
+Salva nella raccolta	Сохранить в коллекцию
+Raccolta	Коллекция
+Nome della richiesta	Имя запроса
+Leggi le operazioni	Прочитать операции
+operazioni	операций
+Analisi in corso	Идёт анализ
+file esaminati	файлов просмотрено
+fermato a 20 000)	остановлено на 20 000)
+nessun file modificato, niente installato	файлы не изменены, ничего не установлено
+Framework e librerie principali	Основные фреймворки и библиотеки
+Build e distribuzione	Сборка и распространение
+Debugger disponibili in LoneCode	Отладчики, доступные в LoneCode
+Dipendenze dichiarate	Объявленные зависимости
+Comandi del progetto	Команды проекта
+Analizza la cartella di lavoro	Проанализировать рабочую папку
+è disattivato: riattivalo da Hub → Moduli	отключён: включите его в Hub → Модули
+Cerca uno strumento	Найти инструмент
+⌂ Tutti gli strumenti	⌂ Все инструменты
+↺ Recenti	↺ Недавние
+☰ Cronologia	☰ История
+⚙ Moduli	⚙ Модули
+strumenti per	инструментов для
+Aggiungi ai preferiti	Добавить в избранное
+permessi	разрешения
+richiede	требует
+Errore dello strumento	Ошибка инструмента
+Preferiti	Избранное
+Usati di recente	Недавно использованные
+Nessuno strumento usato finora	Инструменты ещё не использовались
+Svuota la cronologia	Очистить историю
+Ancora niente qui	Здесь пока пусто
+Recenti	Недавние
+Moduli del Hub	Модули Hub
+Prova tutti i moduli	Проверить все модули
+Prove in corso	Идут проверки
+moduli superati	модулей пройдено
+non superati	не пройдено
+Revoca i permessi di rete della sessione	Отозвать сетевые разрешения сеанса
+Permessi di rete revocati	Сетевые разрешения отозваны
+Modulo	Модуль
+Permessi	Разрешения
+Guida	Руководство
+Universal Developer Hub (tutti gli strumenti)	Universal Developer Hub (все инструменты)
+Strumento	Инструмент
+Guida e tutorial	Руководство и уроки
+Espressione non valida	Неверное выражение
+Un JSONPath comincia con $	JSONPath начинается с $
+Parentesi [ non chiusa	Незакрытая скобка [
+Selettore non valido	Неверный селектор
+Carattere inatteso	Неожиданный символ
+Filtro non supportato	Фильтр не поддерживается
+rientro inatteso	неожиданный отступ
+rientro o struttura non valida	неверный отступ или структура
+stringa tra virgolette non valida	неверная строка в кавычках
+apice non chiuso	незакрытый апостроф
+commento /* non chiuso	незакрытый комментарий /*
+parentesi «(» non chiuse	незакрытые скобки «(»
+parola SQL non riconosciuta	нераспознанное слово SQL
+WHERE senza FROM	WHERE без FROM
+INSERT senza INTO	INSERT без INTO
+UPDATE senza SET	UPDATE без SET
+Nessuna colonna	Нет столбцов
+Il comando deve cominciare con curl	Команда должна начинаться с curl
+Manca il valore dopo	Нет значения после
+Nessun indirizzo nel comando	В команде нет адреса
+Linguaggio sconosciuto	Неизвестный язык
+Riga non valida	Неверная строка
+Scrivi almeno un campo	Укажите хотя бы одно поле
+Valore non valido	Неверное значение
+fuori dall'intervallo	вне диапазона
+Passo non valido	Неверный шаг
+Specifica non leggibile: serve JSON o YAML	Спецификация не читается: нужен JSON или YAML
+Crea un repository nella cartella	Создаёт репозиторий в папке
+Copia un repository remoto	Копирует удалённый репозиторий
+Stato dei file (modificati, preparati, nuovi)	Состояние файлов (изменённые, подготовленные, новые)
+Prepara un file per il commit	Подготавливает файл к коммиту
+Prepara tutte le modifiche	Подготавливает все изменения
+Registra le modifiche preparate	Фиксирует подготовленные изменения
+Cronologia compatta con i rami	Краткая история с ветками
+Modifiche non ancora preparate	Ещё не подготовленные изменения
+Modifiche preparate per il commit	Изменения, подготовленные к коммиту
+Dettagli di un commit	Подробности коммита
+Elenco dei rami	Список веток
+Crea un ramo	Создаёт ветку
+Passa a un ramo	Переключает на ветку
+Crea un ramo e ci passa	Создаёт ветку и переключается на неё
+Unisce un ramo in quello attuale	Сливает ветку с текущей
+Elimina un ramo già unito	Удаляет уже слитую ветку
+Elenco dei repository remoti	Список удалённых репозиториев
+Collega un repository remoto	Подключает удалённый репозиторий
+Scarica le novità senza unirle	Загружает изменения без слияния
+Scarica e unisce le novità del ramo	Загружает и сливает изменения ветки
+Pubblica i commit sul remoto	Отправляет коммиты на удалённый сервер
+Pubblica un ramo nuovo e lo collega	Публикует новую ветку и связывает её
+Mette da parte le modifiche	Откладывает изменения
+Riprende le modifiche messe da parte	Возвращает отложенные изменения
+Toglie un file dalla preparazione	Убирает файл из подготовленных
+Annulla l'ultimo commit tenendo le modifiche	Отменяет последний коммит, сохраняя изменения
+Riporta tutto a un commit: PERDE le modifiche	Возвращает всё к коммиту: изменения ТЕРЯЮТСЯ
+Etichetta la versione corrente	Помечает текущую версию
+Pubblica le etichette	Публикует теги
+Chi ha scritto ogni riga	Кто написал каждую строку
+Copia un commit nel ramo attuale	Копирует коммит в текущую ветку
+Imposta il nome per i commit	Задаёт имя для коммитов
+Imposta l'email per i commit	Задаёт email для коммитов
+Cerca il commit che ha introdotto un errore	Ищет коммит, внёсший ошибку
+Cronologia delle modifiche di un file	История изменений файла
+Numero di commit per autore	Число коммитов по авторам
+Scarica i sottomoduli	Загружает подмодули
+creato	создано
+riga	строка
+registrati	записано
+eventi	событий
+richieste	запросов
+nessuno	нет
+▶ Aggiorna l'anteprima	▶ Обновить предпросмотр

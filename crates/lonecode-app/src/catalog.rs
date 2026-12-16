@@ -49,6 +49,9 @@ const EXTRA_DOWNLOADS: &[(&str, &str)] = &[
     ("Vue", "https://vuejs.org/guide/quick-start.html"),
     ("Svelte", "https://svelte.dev/docs/svelte/getting-started"),
     ("Zsh", "https://www.zsh.org"),
+    ("Makefile", "https://www.gnu.org/software/make/"),
+    ("CMake", "https://cmake.org/download/"),
+    ("Gitignore", "https://git-scm.com/downloads"),
     ("Fish", "https://fishshell.com"),
     ("Smali", "https://github.com/JesusFreke/smali/releases"),
     ("PL/SQL", "https://www.oracle.com/database/technologies/appdev/plsql.html"),
@@ -205,6 +208,11 @@ pub const LANGS: &[Lang] = &[
     l!("Terraform (HCL)", "tf", ["hcl"], "markup", "terraform"),
     l!("Nix", "nix", [], "markup", "nix"),
     l!("Dockerfile", "dockerfile", [], "markup", "docker"),
+    l!("Makefile", "makefile", ["mk"], "markup", "make"),
+    l!("CMake", "cmake", [], "markup", "cmake"),
+    l!("Gitignore", "gitignore", [], "markup", "git"),
+    l!("ENV (variabili d'ambiente)", "env", [], "markup", ""),
+    l!("Testo", "txt", [], "markup", ""),
 ];
 
 /// Linguaggio di un file in base all'estensione (senza punto, qualsiasi maiuscola).
@@ -610,6 +618,7 @@ mod tests {
                         || t.contains(&format!("EXTS={e} "))
                         || t.contains(&format!("({e} "))
                         || t.contains(&format!(" {e})"))
+                        || t.contains(&format!(" {e}\""))
                 };
                 assert!(
                     listed(reg),

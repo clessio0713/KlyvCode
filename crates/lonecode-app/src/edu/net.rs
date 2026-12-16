@@ -342,7 +342,7 @@ pub fn base_dir() -> Result<PathBuf, String> {
 // --- token protetto
 
 #[cfg(windows)]
-mod protect {
+pub(crate) mod protect {
     #[repr(C)]
     struct Blob {
         len: u32,
@@ -430,7 +430,7 @@ mod protect {
     }
 }
 #[cfg(not(windows))]
-mod protect {
+pub(crate) mod protect {
     pub fn seal(b: &[u8]) -> Result<Vec<u8>, String> {
         Ok(b.to_vec())
     }

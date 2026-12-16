@@ -188,6 +188,42 @@ Limiti: l'interfaccia si genera dai programmi Python (anche dopo averli converti
 
 Altri strumenti: **Dipendenze del progetto** (elenco, installa, aggiorna, aggiungi con il gestore ufficiale), **Catalogo linguaggi** (scheda in basso: oltre 70 linguaggi, per ciascuno la scheda con cosa serve e cosa manca e la scelta della categoria; a destra di ogni linguaggio il tasto **⤓ Scarica** apre nel browser la pagina di download ufficiale, ed è spento per i formati che non hanno bisogno di nulla, come JSON o Markdown).
 
+## Universal Developer Hub (dalla v.0.2.16)
+
+Pulsante **Strumenti** in alto (o Ctrl+Alt+U, o la palette: «Strumento: …» per ognuno). Il Hub raccoglie 37 strumenti in una sola finestra con ricerca, categorie, **preferiti** (stella), **recenti** e **cronologia**. Tutti lavorano sul computer; quelli che usano la rete lo dicono e chiedono il permesso per ogni indirizzo (valido per la sessione, revocabile da Hub → Moduli).
+
+- **Formattare e validare:** JSON, XML, SQL (formatta e controlla), YAML (formatta, valida, YAML ↔ JSON), minificatore e formattatore CSS/HTML/JavaScript.
+- **Dati e conversioni:** JSON Schema (genera da un esempio), differenze tra due JSON, JSONPath, CSV/JSON → SQL (CREATE TABLE + INSERT), basi numeriche, timestamp, codifiche, convertitore di unità, generatore di classi e strutture, dati di prova (con seme ripetibile).
+- **Testo e confronto:** tester di espressioni regolari (gruppi, nomi, sostituzione), confronto di due testi riga per riga.
+- **Web e API (API Studio):** client HTTP con metodi, parametri, intestazioni, autenticazione (Bearer, Basic, chiave), corpo JSON/testo/modulo/GraphQL, risposta con stato, tempi e intestazioni, cronologia, raccolte (senza salvare token o password), importazione delle operazioni da OpenAPI/Swagger e generazione del codice (fetch, axios, Python, curl). La richiesta parte solo con **Invia** e la tua conferma. Poi: cURL ↔ codice, URL (analizza e codifica), Playground HTML/CSS/JavaScript in un riquadro isolato con console, ispettore SVG, tipi MIME.
+- **Sicurezza:** decodifica JWT (scadenza e verifica della firma HMAC con il segreto, tutto in locale), hash e HMAC (MD5, SHA-1, SHA-256, SHA-384, SHA-512), chiavi SSH (ed25519 o RSA 4096 con lo `ssh-keygen` ufficiale; non sovrascrive mai file esistenti), UUID v4 e v7.
+- **Colori e design:** selettore di colori (HEX, RGB, HSL, tonalità), controllo del contrasto WCAG (AA/AAA), codice in immagine (PNG salvato come file nuovo).
+- **File e progetto:** visualizzatore esadecimale (solo lettura, a pagine di 64 KB), **LoneCode Auto-Detect** (analizza la cartella di lavoro e dice linguaggi, framework, gestori di pacchetti, test, comandi, build, file principali, debugger disponibili e dipendenze; non modifica né installa niente), comandi Git spiegati, `.gitignore` pronti (crea il file solo se non esiste).
+
+Ogni risultato ha **Copia**, **Inserisci nell'editor** (il file diventa da salvare: niente viene scritto da solo) e **Nuovo file con il risultato**. «Prendi dall'editor» usa il testo selezionato o tutto il file aperto.
+
+**Hub → Moduli**: ogni strumento è un modulo con nome, categoria, descrizione, versione, dipendenze e permessi; si può spegnere e riaccendere, e **Prova** / **Prova tutti i moduli** eseguono le sue prove interne.
+
+## Intelligenza artificiale (facoltativa, dalla v.0.2.16)
+
+L'intelligenza artificiale è **spenta** finché non la accendi in **Impostazioni → Intelligenza artificiale**. Da spenta non parte nessuna richiesta e nessuna finestra la propone: tutto il resto di LoneCode funziona uguale.
+
+- **Servizi (modelli via API):** Anthropic Claude, OpenAI (ChatGPT/Codex), Google Gemini, Mistral, DeepSeek, qualsiasi servizio compatibile OpenAI (indirizzo a scelta) e **Ollama** per i modelli locali (nessun dato esce dal computer). Per ciascuno: attiva, modello (anche l'elenco letto dal servizio), chiave, **Prova la connessione**, **Disconnetti**.
+- **Chiavi:** salvate cifrate con la protezione di Windows (DPAPI) solo per il tuo utente, oppure solo per la sessione, oppure lette da una variabile d'ambiente. Non compaiono mai nelle impostazioni, nel registro o nelle risposte del programma.
+- **Agenti (programmi a riga di comando):** Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI. LoneCode non li installa e non li comanda: li apre in una finestra del terminale nella cartella di lavoro, se ci sono, dopo la tua conferma. La differenza: un modello via API risponde a una domanda; un agente lavora da solo sui file.
+- **Assistente IA** (palette): spiega, commenta, trova errori, propone test, documenta, converte, ottimizza, riassume il progetto e altro. Prima dell'invio mostra **esattamente** cosa parte e verso quale servizio; puoi confrontare due servizi fianco a fianco. Il codice ricevuto non viene mai eseguito né scritto da solo: lo copi, lo inserisci o ne fai un file nuovo.
+- **Registro:** `ai-registro.txt` annota data, servizio, modello e dimensione delle richieste, mai il contenuto.
+
+## LoneCode Guide (dalla v.0.2.16)
+
+«LoneCode Guide – Il tuo assistente per imparare a utilizzare LoneCode». Si apre con il pulsante **?** in alto (apre la guida della modalità in uso), con i **?** di Education e del Laboratorio, da **Impostazioni → Guida e tutorial** o dalla palette.
+
+- Quattro sezioni: **Beginner** (16 tutorial: i 15 argomenti di base, dal primo file al terminale, più «Passare a Developer»), **Education** (10, per studenti e per docenti), **Developer** (21: Hub, API Studio, conversioni, debug, Git, Auto-Detect…), **Intelligenza artificiale** (3).
+- Ogni tutorial ha titolo, scopo, dove si trova, passaggi, esempio, risultato atteso, errori comuni e soluzioni. **Avvia il tutorial** evidenzia la parte vera dell'interfaccia a ogni passo, con **Indietro**, **Avanti**, **Ripeti**, **Mostra esempio**, **Ho capito** e **Termina**.
+- **Cerca** risponde a domande scritte normalmente («Come apro un progetto?»).
+- Progressi separati per sezione, **Riprendi** dal punto lasciato, preferiti, livello (principiante, intermedio, esperto) e suggerimenti contestuali discreti, che compaiono una sola volta e si spengono dalle impostazioni della guida.
+- La guida funziona senza intelligenza artificiale; se l'IA è accesa, può rispondere anche a domande libere (sempre con l'anteprima della richiesta).
+
 ## Laboratorio didattico
 
 Pannello **Laboratorio** a destra. Gli esercizi stanno in una raccolta (file `.lclab.json`).
@@ -248,6 +284,8 @@ Pannello **Classe** a destra (anche dalla palette: «Education: classe, compiti 
 - Il debugger visuale funziona con Python; per JavaScript (Node.js), C, C++ e Rust c'è il debugger normale, senza passo indietro. TypeScript, Go, Java, C# e PHP non hanno ancora un debugger integrato.
 - Il Correttore e i diagrammi di flusso guardano un file alla volta: non vedono gli errori che dipendono da altri file (per quelli usa «Controlla il file aperto»).
 - Le estensioni vengono elencate e verificate, ma non ancora eseguite.
+- Hub: il client HTTP non gestisce WebSocket; YAML e JSONPath coprono le forme più usate (niente ancore, tag o più documenti in YAML); il minificatore JavaScript toglie solo commenti e spazi sicuri.
+- Intelligenza artificiale: GitHub Copilot si usa solo come agente a riga di comando (non ha un'API pubblica per i modelli); la chiave si salva cifrata solo su Windows.
 - La collaborazione in rete non c'è: raccolte di esercizi, risultati e documentazione si scambiano come file.
 - File molto grandi (oltre 100.000 righe) si aprono e si colorano, ma la scrittura è più lenta: per questi file conviene il Cerca e il Vai alla riga. «Aiuto: diagnostica interna» mostra i tempi misurati.
 - Alcune funzioni hanno bisogno di programmi esterni (compilatori, git, gdb, formattatori): la scheda del Catalogo dice cosa manca e come installarlo.
