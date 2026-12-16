@@ -4888,3 +4888,524 @@ eventi	events
 richieste	requests
 nessuno	none
 ▶ Aggiorna l'anteprima	▶ Refresh the preview
+Database e prestazioni	Database and performance
+manca il programma)	program missing)
+es. Negozio locale	e.g. Local shop
+Percorso del file .db / .sqlite	Path of the .db / .sqlite file
+predefinita	default
+utente	user
+nome del database	database name
+lascia vuoto per non cambiarla	leave empty to keep it
+Solo per questa sessione (in memoria)	Only for this session (in memory)
+Salvata cifrata (DPAPI, account di Windows)	Saved encrypted (DPAPI, Windows account)
+File del database	Database file
+Il file deve esistere: LoneCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura	The file must exist: LoneCode never creates databases by mistake. Read queries open the file read-only
+Dove tenerla	Where to keep it
+La password non finisce mai nella riga di comando né nel file delle connessioni: passa al programma ufficiale come variabile d'ambiente	The password never goes on the command line or into the connections file: it reaches the official program as an environment variable
+Programma usato	Program used
+Modifica la connessione	Edit the connection
+Nuova connessione	New connection
+Scrivi una query SQL (Ctrl+Invio per eseguire)	Write an SQL query (Ctrl+Enter to run)
+Connessione	Connection
+Nessuna connessione: creane una	No connections: create one
+Imposta la password	Set the password
+Togli la password	Remove the password
+salvata	saved
+sessione	session
+Password tolta	Password removed
+Togli la connessione	Remove the connection
+Togliere la connessione	Remove the connection
+Si toglie solo la voce	Only the entry
+da LoneCode (e la sua password). Il database non viene toccato	is removed from LoneCode (with its password). The database is not touched
+Manca il programma per questo tipo di database (vedi «Modifica»)	The program for this type of database is missing (see «Edit»)
+Tabelle e viste	Tables and views
+Nessuna tabella	No tables
+Colonne e prime 200 righe	Columns and first 200 rows
+vista	view
+Relazioni (chiavi esterne)	Relations (foreign keys)
+Relazioni	Relations
+Nessuna chiave esterna dichiarata	No foreign keys declared
+colonne	columns
+Prime righe	First rows
+Scegli o crea una connessione	Choose or create a connection
+Modificare il database	Modify the database
+Questa query può modificare dati o struttura di	This query can change the data or structure of
+Non si può annullare da LoneCode	It can't be undone from LoneCode
+righe (mostrate le prime 1000)	rows (first 1000 shown)
+sola lettura	read only
+righe modificate	rows changed
+comando di modifica eseguito	change command run
+Esporta i risultati	Export the results
+Nome del file (nella cartella di lavoro)	File name (in the working folder)
+Si esportano tutte le righe della query (fino a un milione). Un file esistente non viene sovrascritto	All rows of the query are exported (up to one million). An existing file is never overwritten
+righe esportate in	rows exported to
+Esegui la query	Run the query
+Esporta CSV	Export CSV
+Esporta JSON	Export JSON
+Query in un file nuovo	Query in a new file
+Le query di sola lettura (SELECT, WITH, EXPLAIN, SHOW…) girano in modalità di sola lettura del database. Tutto il resto chiede conferma prima di partire	Read-only queries (SELECT, WITH, EXPLAIN, SHOW…) run in the database's read-only mode. Everything else asks for confirmation before running
+SQLite, PostgreSQL, MySQL, MariaDB e SQL Server: connessioni, tabelle, colonne, relazioni, query ed esportazione CSV/JSON	SQLite, PostgreSQL, MySQL, MariaDB and SQL Server: connections, tables, columns, relations, queries and CSV/JSON export
+rete: solo verso il server scelto	network: only to the chosen server
+file: database SQLite scelto (scrittura solo con conferma)	file: chosen SQLite database (writing only with confirmation)
+chiuso	closed
+collegato	connected
+Collegato	Connected
+protocollo	protocol
+binario	binary
+Errore di connessione (indirizzo, server o certificato)	Connection error (address, server or certificate)
+Chiuso (codice	Closed (code
+Sottoprotocolli (facoltativi, separati da virgola)	Subprotocols (optional, comma-separated)
+Messaggio da inviare (testo o JSON)	Message to send (text or JSON)
+nessun messaggio)	no messages)
+collegamento	connecting
+Collegati prima	Connect first
+Invia (Ctrl+Invio)	Send (Ctrl+Enter)
+La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di LoneCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto	The connection starts from an isolated frame that can only open WebSocket connections: the LoneCode page itself has no network access. It asks permission for each server. → sent, ← received
+Client WebSocket	WebSocket client
+Collegati a un server WebSocket (ws:// o wss://), invia messaggi e guarda le risposte in tempo reale	Connect to a WebSocket server (ws:// or wss://), send messages and see the replies in real time
+rete: solo verso il server che autorizzi	network: only to the server you authorise
+Apri il file del programma	Open the program file
+Input da tastiera per il programma (facoltativo)	Keyboard input for the program (optional)
+Esecuzione di riscaldamento (non conta)	Warm-up run (not counted)
+Eseguire il programma	Run the program
+verrà eseguito	will be run
+una volta con il profiler	once with the profiler
+con i tuoi permessi	with your permissions
+Misura in corso	Measuring
+Esecuzioni	Runs
+Tempo reale: minimo / medio / mediano / massimo	Wall time: min / mean / median / max
+Variabilità (deviazione standard)	Variability (standard deviation)
+CPU media (utente + sistema)	Mean CPU (user + system)
+tempo reale	wall time
+CPU utente	user CPU
+CPU sistema	system CPU
+memoria	memory
+fermato (tempo massimo)	stopped (time limit)
+Output della prima esecuzione	Output of the first run
+tempo totale	total time
+Le funzioni in alto sono i colli di bottiglia: il loro tempo «proprio» è quello speso dentro la funzione stessa. Clic su una riga del tuo file per andarci	The functions at the top are the bottlenecks: their «self» time is the time spent inside the function itself. Click a row of your file to go there
+chiamate	calls
+tempo proprio	self time
+Output del programma	Program output
+Misure vere del file aperto: tempo reale, CPU e memoria letti dal sistema operativo; per Python e JavaScript anche il tempo di ogni funzione	Real measurements of the open file: wall time, CPU and memory read from the operating system; for Python and JavaScript also the time of each function
+Tempo massimo (s)	Time limit (s)
+⏱ Misura i tempi	⏱ Measure times
+Profiler per funzione (Python, JavaScript)	Per-function profiler (Python, JavaScript)
+Tempo reale, CPU e memoria massima misurati su più esecuzioni; tempo per funzione (Python con cProfile, JavaScript con il profiler di V8)	Wall time, CPU and peak memory measured over several runs; time per function (Python with cProfile, JavaScript with the V8 profiler)
+il compilatore o l'interprete del linguaggio	the language's compiler or interpreter
+esegue il file aperto, con conferma	runs the open file, with confirmation
+Apri il file da misurare (Python o JavaScript) o un file del modulo Go	Open the file to measure (Python or JavaScript) or a file of the Go module
+Misurare la copertura	Measure coverage
+Verrà eseguito «go test ./...» nella cartella di lavoro, con i tuoi permessi	«go test ./...» will run in the working folder, with your permissions
+verrà eseguito una volta, con i tuoi permessi, contando le righe eseguite	will run once, with your permissions, counting the lines executed
+righe)	lines)
+Righe mai eseguite	Lines never executed
+Quali righe del codice vengono davvero eseguite. Python: coverage.py se installato, altrimenti il modulo trace incluso in Python. JavaScript: la copertura integrata di V8 (Node.js). Go: go test -cover sul modulo della cartella di lavoro. Nessun file viene modificato	Which lines of the code really run. Python: coverage.py if installed, otherwise the trace module included in Python. JavaScript: V8's built-in coverage (Node.js). Go: go test -cover on the module of the working folder. No file is modified
+Misura la copertura del file aperto	Measure coverage of the open file
+Copertura del codice	Code coverage
+Percentuale di righe eseguite e righe mai eseguite (Python, JavaScript, Go), con salto alla riga	Percentage of lines executed and lines never executed (Python, JavaScript, Go), with jump to the line
+Python, Node.js o Go	Python, Node.js or Go
+esegue il file o i test, con conferma	runs the file or the tests, with confirmation
+permesso non approvato	permission not approved
+nessun file aperto	no file open
+apri le parti piegate del file prima di modificarlo	unfold the folded parts of the file before changing it
+Le estensioni JavaScript girano in un riquadro isolato: niente rete, niente file, niente accesso alle impostazioni. Possono usare solo le funzioni dell'editor che approvi. Se il loro codice cambia, tornano spente finché non le riapprovi. Cartella	JavaScript extensions run in an isolated frame: no network, no files, no access to settings. They can only use the editor functions you approve. If their code changes, they switch off until you approve them again. Folder
+Attivare	Enable
+Potrà	It will be able to
+nessuna funzione: non potrà fare nulla)	no functions: it won't be able to do anything)
+Chiede anche	It also asks for
+il motore isolato NON li concede (niente rete, file o processi)	the isolated engine does NOT grant them (no network, files or processes)
+L'approvazione vale per il codice di questa versione	The approval applies to the code of this version
+Attiva	Enable
+Si cancella la copia installata in LoneCode (cartella	The copy installed in LoneCode is deleted (folder
+). La cartella da cui l'hai installata non viene toccata	). The folder you installed it from is not touched
+Disinstalla	Uninstall
+Aggiorna un'estensione	Update an extension
+Installa un'estensione	Install an extension
+Cartella dell'estensione (con manifest.toml)	Extension folder (with manifest.toml)
+Viene copiata nella cartella delle estensioni di LoneCode e resta spenta finché non la attivi	It is copied into LoneCode's extensions folder and stays off until you enable it
+Installa da una cartella	Install from a folder
+Aggiorna da una cartella	Update from a folder
+Crea un'estensione di esempio	Create a sample extension
+Scrive la cartella «estensione-esempio» nella cartella di lavoro (solo se non esiste)	Writes the folder «estensione-esempio» into the working folder (only if it doesn't exist)
+Creata	Created
+Nessuna estensione installata. Non c'è un catalogo online: si installano da una cartella	No extensions installed. There is no online catalogue: they are installed from a folder
+manifesto non valido	invalid manifest
+attiva	on
+spenta: codice cambiato, da riapprovare	off: code changed, approve again
+spenta	off
+solo manifesto (niente codice)	manifest only (no code)
+stato	state
+Spegni	Turn off
+identificativo della connessione non valido	invalid connection identifier
+dai un nome alla connessione	give the connection a name
+tipo di database sconosciuto	unknown database type
+scegli il file del database SQLite	choose the SQLite database file
+indirizzo del server non valido	invalid server address
+porta non valida	invalid port
+utente o nome del database non validi	invalid user or database name
+password non valida	invalid password
+Password tenuta solo in memoria fino alla chiusura di LoneCode	Password kept only in memory until LoneCode closes
+salvare la password cifrata è possibile solo su Windows (DPAPI): qui usala solo per la sessione	saving the password encrypted is only possible on Windows (DPAPI): here use it for the session only
+Password salvata cifrata con l'account di Windows	Password saved encrypted with the Windows account
+per SQLite serve Python (che contiene il modulo sqlite3) oppure il programma sqlite	SQLite needs Python (which contains the sqlite3 module) or the sqlite
+per PostgreSQL serve psql (incluso nell'installazione di PostgreSQL)	PostgreSQL needs psql (included in the PostgreSQL installation)
+per MySQL/MariaDB serve il programma mysql (o mariadb) del client ufficiale	MySQL/MariaDB needs the mysql (or mariadb) program of the official client
+per SQL Server serve sqlcmd (Microsoft)	SQL Server needs sqlcmd (Microsoft)
+scrivi una query	write a query
+query troppo lunga	query too long
+file del database non trovato	database file not found
+non si avvia	won't start
+la query ha superato 2 minuti ed è stata fermata	the query exceeded 2 minutes and was stopped
+manca la password (impostala nella connessione)	password missing (set it in the connection)
+connessione non trovata	connection not found
+serve la conferma per togliere la connessione	confirmation is needed to remove the connection
+tolta (il database non è stato toccato)	removed (the database was not touched)
+CONFERMA: questa query può modificare il database	CONFIRM: this query can modify the database
+si esportano solo i risultati di una query di lettura (SELECT)	only the results of a read query (SELECT) can be exported
+manca manifest.toml	manifest.toml missing
+troppe cartelle annidate	too many nested folders
+estensione troppo grande (oltre 20 MB)	extension too large (over 20 MB)
+indicato nel manifesto	named in the manifest
+è già la cartella installata	it's already the installed folder
+è già installata: usa «Aggiorna	is already installed: use «Update
+è spenta finché non la attivi e approvi i permessi	stays off until you enable it and approve its permissions
+installata	installed
+cartella fuori da quella delle estensioni	folder outside the extensions folder
+questa estensione non contiene codice da eseguire (manca «main» nel manifesto)	this extension contains no code to run («main» missing in the manifest)
+impossibile leggere il codice dell'estensione	can't read the extension's code
+scegli prima una cartella di lavoro	first choose a working folder
+jdb non risponde	jdb is not responding
+jdb non ha risposto in tempo	jdb didn't reply in time
+javac non è installato: per il debug di Java serve il JDK (installalo da «Compilatori e interpreti»)	javac is not installed: debugging Java needs the JDK (install it from «Compilers and interpreters»)
+javac: errori di compilazione	javac: compile errors
+javac non si avvia	javac won't start
+jdb non è installato: è incluso nel JDK (installalo da «Compilatori e interpreti»)	jdb is not installed: it's included in the JDK (install it from «Compilers and interpreters»)
+jdb non si avvia	jdb won't start
+jdb non riesce a collegarsi al programma Java	jdb can't connect to the Java program
+non contiene codice eseguibile (scegli una riga con un'istruzione)	contains no executable code (choose a line with a statement)
+il debugger non è attivo	the debugger is not active
+il programma non è fermo	the program is not paused
+scrivi un'espressione su una riga	write an expression on one line
+non disponibile per Java	not available for Java
+il profiler non ha prodotto risultati	the profiler produced no results
+profilo non valido	invalid profile
+codice del modulo)	module code)
+nessun dato di copertura	no coverage data
+trace (incluso in Python)	trace (included in Python)
+nessun dato di copertura per il file	no coverage data for the file
+V8 (incluso in Node.js)	V8 (included in Node.js)
+go test non ha prodotto la copertura	go test produced no coverage
+serve la tua conferma: il programma viene eseguito con i tuoi permessi	your confirmation is needed: the program runs with your permissions
+il profiler per funzione c'è per Python e JavaScript; per gli altri linguaggi usa «Misura i tempi» (tempo, CPU e memoria valgono per tutti)	the per-function profiler is available for Python and JavaScript; for other languages use «Measure times» (time, CPU and memory work for all)
+copertura disponibile per Python (coverage.py o trace), JavaScript (V8) e Go (go test -cover)	coverage available for Python (coverage.py or trace), JavaScript (V8) and Go (go test -cover)
+Per chi comincia da zero: concetti e primi passi, con parole semplici	For those starting from zero: concepts and first steps, in plain words
+Per studenti e docenti: lezioni, esercizi, verifiche, classi e compiti	For students and teachers: lessons, exercises, checks, classes and assignments
+Per chi programma: editor, strumenti, conversioni, Git, test, debug, build	For programmers: editor, tools, conversions, Git, tests, debugging, build
+Solo se decidi di usarla: provider, chiavi, assistente e agenti	Only if you decide to use it: providers, keys, assistant and agents
+Capire cosa vuol dire programmare prima di cominciare	Understand what programming means before starting
+Concetto generale: lo provi nell'editor, al centro della finestra	General idea: you try it in the editor, in the middle of the window
+Programmare vuol dire scrivere istruzioni precise che il computer esegue una dopo l'altra, dall'alto in basso	Programming means writing precise instructions that the computer carries out one after another, from top to bottom
+Le istruzioni si scrivono qui, nell'editor: è il grande riquadro al centro	Instructions are written here, in the editor: the big box in the middle
+Un'istruzione per riga è la regola più semplice; le righe rientrate (spostate a destra) appartengono al blocco sopra	One instruction per line is the simplest rule; indented lines (moved right) belong to the block above
+Quando il programma è pronto, il pulsante «▶ Esegui» lo fa partire e il risultato compare in basso	When the program is ready, the «▶ Run» button starts it and the result appears at the bottom
+Sai che un programma è una lista di istruzioni e dove scriverla in LoneCode	You know a program is a list of instructions and where to write it in LoneCode
+Pensare che il computer «capisca» cosa intendi	Thinking the computer «understands» what you mean
+Il computer fa esattamente ciò che scrivi: ogni virgola e parentesi conta	The computer does exactly what you write: every comma and bracket matters
+Sapere perché esistono tanti linguaggi e dove vederli in LoneCode	Know why there are so many languages and where to see them in LoneCode
+Un linguaggio di programmazione è un insieme di parole e regole per scrivere istruzioni: Python, JavaScript, C, Java	A programming language is a set of words and rules for writing instructions: Python, JavaScript, C, Java
+LoneCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso	LoneCode recognises more than 90: you'll find them in the Catalogue, in the bottom panel
+Ogni riga del Catalogo dice se il linguaggio si può eseguire sul tuo computer e, con «⤓ Scarica», porta alla pagina ufficiale per installarlo	Each Catalogue row tells you whether the language can run on your computer and, with «⤓ Download», takes you to the official page to install it
+Per iniziare va benissimo Python: è leggibile e si usa ovunque, dalla scuola all'intelligenza artificiale	Python is great to start with: it's readable and used everywhere, from school to artificial intelligence
+Sai che i linguaggi sono diversi modi di scrivere istruzioni e dove vederli tutti	You know languages are different ways of writing instructions and where to see them all
+Impara bene il primo: i concetti (variabili, cicli, funzioni) valgono per tutti	Learn the first one well: the concepts (variables, loops, functions) apply to all
+Capire che il codice si salva in file, come i documenti	Understand that code is saved in files, like documents
+Le schede sopra l'editor mostrano i file aperti	The tabs above the editor show the open files
+Il codice si scrive in un file di testo con un nome, per esempio «ciao.py». Ogni file aperto ha una scheda	Code is written in a text file with a name, for example «ciao.py». Each open file has a tab
+Il contenuto del file è quello che vedi nell'editor	The file's content is what you see in the editor
+In basso a destra LoneCode mostra il linguaggio riconosciuto dal nome del file	At the bottom right LoneCode shows the language recognised from the file name
+ciao.py  →  un file Python	ciao.py  →  a Python file
+index.html  →  una pagina web	index.html  →  a web page
+main.c  →  un programma in C	main.c  →  a C program
+Sai che ogni programma vive in uno o più file e dove vederli	You know every program lives in one or more files and where to see them
+Scrivere codice in Word o in un programma di videoscrittura	Writing code in Word or a word processor
+Usa un editor di codice come LoneCode: Word aggiunge formattazione che rompe il codice	Use a code editor like LoneCode: Word adds formatting that breaks code
+un contenitore di testo con un nome, salvato sul disco	a named container of text, saved on disk
+Capire la parte del nome dopo il punto e perché è importante	Understand the part of the name after the dot and why it matters
+Si sceglie quando crei un file con «+ Nuovo file	You choose it when you create a file with «+ New file
+L'estensione è la parte finale del nome dopo il punto: .py per Python, .js per JavaScript, .html per le pagine web	The extension is the last part of the name after the dot: .py for Python, .js for JavaScript, .html for web pages
+Con «+ Nuovo file» scegli il linguaggio e LoneCode aggiunge da solo l'estensione giusta	With «+ New file» you choose the language and LoneCode adds the right extension by itself
+Dall'estensione LoneCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui	From the extension LoneCode knows the code colours and how to run it; the recognised language is written here
+Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: LoneCode li riconosce lo stesso	Some files have a fixed name without extension, like Dockerfile or Makefile: LoneCode recognises them anyway
+saluti.py (Python) · pagina.html (web) · dati.json (dati)	saluti.py (Python) · pagina.html (web) · dati.json (data)
+Sai leggere un'estensione e lasciare che LoneCode la metta giusta	You can read an extension and let LoneCode set it correctly
+Salvare «programma.py.txt	Saving «programma.py.txt
+Togli il .txt finale: il file deve finire con .py	Remove the final .txt: the file must end with .py
+Cambiare estensione e aspettarsi che cambi linguaggio	Changing the extension and expecting the language to change
+Il contenuto deve essere scritto in quel linguaggio	The content must be written in that language
+Capire che un progetto è una cartella con i suoi file	Understand that a project is a folder with its files
+Un progetto è una cartella che contiene i file di un programma (codice, immagini, dati)	A project is a folder containing a program's files (code, images, data)
+La cartella di lavoro si scrive qui, poi si preme «Vai	The working folder is typed here, then press «Go
+Puoi anche creare un progetto nuovo da un modello: palette dei comandi → «Progetto: nuovo	You can also create a new project from a template: command palette → «Project: new
+I file del progetto compaiono nella colonna di sinistra	The project's files appear in the left column
+C:\Users\Nome\Progetti\gioco  →  contiene main.py, immagini/, README.md	C:\Users\Name\Projects\game  →  contains main.py, images/, README.md
+Sai che lavori sempre dentro una cartella di progetto	You know you always work inside a project folder
+Crea una cartella per ogni progetto: tutto resta in ordine	Create a folder for each project: everything stays tidy
+la cartella con tutto il necessario per un programma	the folder with everything a program needs
+Orientarsi nella finestra: dove sono le cose principali	Finding your way around the window: where the main things are
+In alto: «▶ Esegui» fa partire il programma, «Salva» salva il file	At the top: «▶ Run» starts the program, «Save» saves the file
+Comandi» apre l'elenco di tutto quello che LoneCode sa fare, con una ricerca	Commands» opens the list of everything LoneCode can do, with a search
+In basso: il pannello con Catalogo, CodeFlow e gli altri strumenti	At the bottom: the panel with Catalogue, CodeFlow and the other tools
+Sai dove sono editor, file, Esegui, Salva, comandi e guida	You know where the editor, files, Run, Save, commands and guide are
+Usa «Comandi» e scrivi cosa vuoi fare (es. «nuovo file»)	Use «Commands» and type what you want to do (e.g. «new file»)
+In alto a sinistra: campo cartella e «+ Nuovo file	Top left: folder field and «+ New file
+Scrivi la cartella di lavoro (es. Documenti\Prove) e premi «Vai	Type the working folder (e.g. Documents\Tests) and press «Go
+Scegli il linguaggio (es. Python) e scrivi il nome, per esempio «ciao». L'estensione si aggiunge da sola	Choose the language (e.g. Python) and type the name, for example «ciao». The extension is added automatically
+Se un file con quel nome esiste già, LoneCode non lo sovrascrive: te lo dice	If a file with that name already exists, LoneCode doesn't overwrite it: it tells you
+Il file si apre in una nuova scheda: puoi scrivere	The file opens in a new tab: you can write
+Nome: ciao  →  diventa ciao.py	Name: ciao  →  becomes ciao.py
+Hai un file vuoto aperto, pronto per il codice	You have an empty file open, ready for code
+Scegliere il linguaggio giusto per quello che vuoi fare	Choose the right language for what you want to do
+Catalogo (pannello in basso) e finestra «+ Nuovo file	Catalogue (bottom panel) and «+ New file» window
+Per imparare: Python. Per pagine web: HTML, CSS e JavaScript. Per videogiochi e programmi veloci: C#, C++ o Rust	To learn: Python. For web pages: HTML, CSS and JavaScript. For video games and fast programs: C#, C++ or Rust
+Nel Catalogo vedi se il linguaggio si può già eseguire sul tuo computer	In the Catalogue you see whether the language can already run on your computer
+Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; LoneCode non installa niente senza chiedere	If the compiler is missing, «⤓ Download» opens the official page; LoneCode installs nothing without asking
+Quando crei il file con «+ Nuovo file» scegli quel linguaggio	When you create the file with «+ New file», choose that language
+Hai scelto un linguaggio e sai se è pronto da usare	You've chosen a language and know whether it's ready to use
+Guarda il Catalogo: dice cosa manca e dove scaricarlo	Look at the Catalogue: it says what's missing and where to download it
+Crea o apri un file Python (vedi «Come creare il primo file»)	Create or open a Python file (see «How to create your first file»)
+Scrivi nell'editor: print("Ciao, mondo!")	Type in the editor: print("Ciao, mondo!")
+print è una funzione: scrive sullo schermo quello che sta tra le parentesi. Le virgolette dicono che è un testo	print is a function: it writes on screen what's between the brackets. The quotes say it's text
+Premi «▶ Esegui»: in basso compare Ciao, mondo	Press «▶ Run»: Ciao, mondo appears at the bottom
+Python distingue maiuscole e minuscole: si scrive print	Python is case-sensitive: it's written print
+Il pallino ● sulla scheda vuol dire «modifiche non salvate	The ● dot on the tab means «unsaved changes
+Ogni salvataggio conserva anche la versione precedente: si ritrova in Pannello → Cronologia	Every save also keeps the previous version: you'll find it in Panel → History
+Se LoneCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate	If LoneCode closes suddenly, on restart it offers drafts of unsaved changes
+Il pallino sparisce: il file è salvato sul disco	The dot disappears: the file is saved on disk
+LoneCode chiede conferma prima di chiudere un file non salvato	LoneCode asks for confirmation before closing an unsaved file
+Campo cartella in alto a sinistra e «Apri file	Folder field at the top left and «Open file
+Oppure usa «Apri file…» per scegliere un file preciso	Or use «Open file…» to choose a specific file
+LoneCode ricorda l'ultima cartella e i file aperti per la volta successiva	LoneCode remembers the last folder and the open files for next time
+I file del progetto sono di nuovo davanti a te	The project's files are in front of you again
+Far partire il programma e vedere il risultato	Start the program and see the result
+Premi «▶ Esegui» (o F5): LoneCode salva e avvia il programma	Press «▶ Run» (or F5): LoneCode saves and starts the program
+Funziona per i linguaggi installati sul computer (il Catalogo dice quali). Le pagine HTML si aprono nell'anteprima integrata	It works for the languages installed on the computer (the Catalogue tells you which). HTML pages open in the built-in preview
+Il risultato compare nel terminale in basso; se il programma chiede qualcosa, scrivi la risposta e premi Invio	The result appears in the terminal at the bottom; if the program asks something, type the answer and press Enter
+Manca l'interprete o il compilatore: guarda il Catalogo	The interpreter or compiler is missing: check the Catalogue
+Premi Maiusc+F5 per fermarlo: forse c'è un ciclo infinito	Press Shift+F5 to stop it: maybe there's an infinite loop
+Quando c'è un errore, la riga sbagliata viene sottolineata in rosso	When there's an error, the wrong line is underlined in red
+Il pannello «Problemi» elenca gli errori con una spiegazione in italiano e cosa provare	The «Problems» panel lists the errors with a plain explanation and what to try
+In modalità Beginner ed Education le spiegazioni sono sempre accese; in Developer si attivano nelle impostazioni	In Beginner and Education mode the explanations are always on; in Developer you turn them on in the settings
+Leggi l'ultima riga del messaggio: dice il tipo di errore (es. NameError) e spesso il numero di riga	Read the last line of the message: it gives the error type (e.g. NameError) and often the line number
+NameError: name 'nme' is not defined  →  hai scritto nme invece di nome	NameError: name 'nme' is not defined  →  you wrote nme instead of nome
+il codice è scritto bene ma qualcosa va storto mentre gira	the code is written correctly but something goes wrong while it runs
+Premi F8 per andare all'errore successivo nel file	Press F8 to go to the next error in the file
+Controlla: parentesi e virgolette chiuse, due punti «:» dopo if/for/def, rientri uguali, nomi scritti uguali	Check: closed brackets and quotes, colon «:» after if/for/def, matching indentation, names spelled the same
+Il Correttore (palette «Correttore: controlla il file aperto») trova anche errori prima di eseguire	The Checker (palette «Checker: check the open file») also finds errors before running
+Palette dei comandi → «Aiuto: esempi commentati	Command palette → «Help: commented examples
+Scegli un esempio: viene creato come file nuovo nella tua cartella (niente viene sovrascritto)	Choose an example: it's created as a new file in your folder (nothing is overwritten)
+Gli esempi sono in Python, JavaScript, C, C++, Java, C#, Rust e HTML, con commenti che spiegano ogni riga	The examples are in Python, JavaScript, C, C++, Java, C#, Rust and HTML, with comments explaining each line
+Premi «▶ Esegui» per provarlo, poi cambialo per vedere cosa succede	Press «▶ Run» to try it, then change it to see what happens
+Etichetta della modalità, in alto accanto alla versione	Mode label, at the top next to the version
+La modalità attuale è scritta qui: clic per cambiarla	The current mode is written here: click to change it
+Education aggiunge gli strumenti completi mantenendo le spiegazioni; Developer è l'ambiente completo	Education adds the full tools while keeping the explanations; Developer is the complete environment
+I file, i progetti e le impostazioni restano uguali: cambia solo cosa vedi	Files, projects and settings stay the same: only what you see changes
+Prosegui con la Developer Guide quando ti senti pronto	Continue with the Developer Guide when you feel ready
+Usi la modalità più adatta a te e sai come tornare indietro	You use the mode that suits you best and know how to go back
+Collegarsi al server della scuola come studente o docente	Connect to the school server as a student or teacher
+Apri il pannello laterale sulla scheda «Classe	Open the side panel on the «Class» tab
+Scrivi l'indirizzo del server scolastico (te lo dà la scuola) e le tue credenziali	Type the school server address (the school gives it to you) and your credentials
+Il server è quello dedicato della scuola, non il PC del docente. Il primo docente che si registra diventa amministratore e autorizza gli altri	The server is the school's dedicated one, not the teacher's PC. The first teacher to register becomes administrator and authorises the others
+Dopo l'accesso vedi la tua classe, i compiti e i messaggi	After signing in you see your class, assignments and messages
+Sei collegato e vedi la tua area (studente o docente)	You're connected and see your area (student or teacher)
+Controlla di essere sulla rete della scuola; le consegne restano in coda e partono quando la rete torna	Check that you're on the school network; submissions wait in a queue and are sent when the network is back
+Usa «Recupera» o chiedi al docente amministratore	Use «Recover» or ask the administrator teacher
+Pannello laterale: schede «Laboratorio» e «Classe	Side panel: «Lab» and «Class» tabs
+Le schede del pannello laterale portano a Laboratorio (esercizi) e Classe (compiti, messaggi)	The side-panel tabs lead to Lab (exercises) and Class (assignments, messages)
+La guida «Primi passi», gli esempi commentati e i riferimenti rapidi sono nella palette dei comandi	The «First steps» guide, the commented examples and the quick references are in the command palette
+Il pulsante «?» apre questa guida sulla sezione Education	The «?» button opens this guide on the Education section
+Premi «Pannello» in alto per aprire il pannello laterale	Press «Panel» at the top to open the side panel
+Aiuto: Primi passi» e «Aiuto: esempi commentati» sono lezioni pratiche pronte	Help: First steps» and «Help: commented examples» are ready-made practical lessons
+I «Riferimenti rapidi» (nel Hub) riassumono la sintassi di Python, JavaScript, C, Rust, Git, SQL e regex	The «Quick references» (in the Hub) summarise the syntax of Python, JavaScript, C, Rust, Git, SQL and regex
+La scheda di ogni linguaggio nel Catalogo spiega come si esegue e cosa serve	Each language's sheet in the Catalogue explains how it runs and what it needs
+Hai a portata di mano lezioni, esempi e promemoria	You have lessons, examples and reminders at hand
+Apri raccolta…» carica il percorso preparato dal docente (file .lclab.json); «Crea la raccolta di esempio» ne prepara uno di prova in Python	Open collection…» loads the path prepared by the teacher (.lclab.json file); «Create the sample collection» prepares a test one in Python
+Ogni raccolta ha esercizi con testo, codice di partenza, suggerimenti e casi di prova	Each collection has exercises with text, starter code, hints and test cases
+Gli esercizi sono in ordine: ○ da fare, ◐ iniziato, ✓ superato	Exercises are in order: ○ to do, ◐ started, ✓ passed
+Hai un percorso aperto e vedi i tuoi progressi	You have a path open and see your progress
+Deve essere un file .lclab.json valido: chiedi al docente	It must be a valid .lclab.json file: ask the teacher
+Scegli l'esercizio nell'elenco e leggi il testo	Choose the exercise in the list and read the text
+Premi «Apri / inizia»: si apre il file con il codice di partenza	Press «Open / start»: the file with the starter code opens
+Ctrl+Z annulla; la cronologia del file conserva le versioni salvate	Ctrl+Z undoes; the file history keeps the saved versions
+Premi «Verifica»: LoneCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso	Press «Check»: LoneCode runs your program with the teacher's inputs and compares the output with the expected one
+La verifica è vera: il programma viene davvero compilato ed eseguito per ogni caso di prova	The check is real: the program is actually compiled and run for each test case
+Per ogni caso vedi se è superato e, se no, la differenza tra il tuo output e quello atteso	For each case you see whether it passed and, if not, the difference between your output and the expected one
+Correggi e verifica di nuovo: conta il punteggio migliore	Fix it and check again: the best score counts
+Controlla spazi, maiuscole e a capo: alcuni esercizi li confrontano in modo esatto	Check spaces, capitals and line breaks: some exercises compare them exactly
+Laboratorio → «Suggerimento»; pannello «Problemi	Lab → «Hint»; «Problems» panel
+Suggerimento» mostra un aiuto alla volta, preparato dal docente	Hint» shows one help at a time, prepared by the teacher
+Gli errori del programma hanno una spiegazione in italiano nel pannello Problemi	The program's errors have a plain explanation in the Problems panel
+Il diagramma di flusso (scheda «Flusso») mostra il percorso del programma	The flowchart («Flow» tab) shows the program's path
+Hai capito dove sbagliavi senza ricevere la soluzione già pronta	You understood where you went wrong without getting the ready-made solution
+Prova prima da solo: i suggerimenti sono graduali	Try on your own first: the hints are gradual
+Nel Laboratorio vedi punteggio e esercizi superati	In the Lab you see score and passed exercises
+Esporta risultati (CSV)» salva i risultati in un file	Export results (CSV)» saves the results to a file
+Nella scheda Classe trovi i risultati delle consegne corrette dal docente	In the Class tab you find the results of the submissions graded by the teacher
+I progressi di questa guida sono in Impostazioni → Guida e tutorial	This guide's progress is in Settings → Guide and tutorials
+Sai quanti esercizi hai superato e come stai andando	You know how many exercises you passed and how you're doing
+I risultati del Laboratorio restano su questo computer; quelli delle consegne sul server della scuola	Lab results stay on this computer; submission results on the school server
+Classe → compito → Laboratorio → «Consegna al docente	Class → assignment → Lab → «Submit to the teacher
+Svolgi e verifica gli esercizi nel Laboratorio	Do and check the exercises in the Lab
+Premi «Consegna al docente»: se la rete manca, la consegna parte appena torna (senza duplicati)	Press «Submit to the teacher»: if the network is down, the submission goes as soon as it's back (no duplicates)
+La consegna risulta inviata nella scheda Classe	The submission shows as sent in the Class tab
+Prima di consegnare controlla il file aperto nell'esercizio	Before submitting, check the file open in the exercise
+Palette → «Education: area docente» e «Laboratorio: nuova raccolta	Palette → «Education: teacher area» and «Lab: new collection
+Accedi come docente nella scheda Classe: l'area docente gestisce classi, studenti, compiti, consegne, registro e messaggi	Sign in as a teacher in the Class tab: the teacher area manages classes, students, assignments, submissions, gradebook and messages
+Le funzioni dei docenti sono visibili solo agli account docente autorizzati dall'amministratore	Teacher functions are visible only to teacher accounts authorised by the administrator
+Crea gli esercizi con «Laboratorio: nuova raccolta (docente)…»: testo, codice di partenza, suggerimenti e casi di prova	Create the exercises with «Lab: new collection (teacher)…»: text, starter code, hints and test cases
+Assegna la raccolta come compito, poi correggi le consegne dall'area docente	Assign the collection as an assignment, then grade the submissions from the teacher area
+La classe ha un compito con verifica automatica e tu vedi le consegne	The class has an assignment with automatic checking and you see the submissions
+Controlla di averlo assegnato alla classe giusta	Check that you assigned it to the right class
+In Developer vedi tutti gli strumenti: terminale, debugger, Git, sicurezza, snapshot, test, Hub	In Developer you see all the tools: terminal, debugger, Git, security, snapshots, tests, Hub
+In Beginner alcuni pannelli sono nascosti di proposito	In Beginner some panels are hidden on purpose
+Nuovo file» crea un file scegliendo il linguaggio	New file» creates a file choosing the language
+Apri file…» (Ctrl+O) apre file singoli; Ctrl+P cerca un file del progetto per nome	Open file…» (Ctrl+O) opens single files; Ctrl+P finds a project file by name
+Ogni file ha la sua scheda; i file binari o non testuali vengono riconosciuti e non rovinati	Each file has its tab; binary or non-text files are recognised and never damaged
+I file molto grandi o binari si aprono in modo protetto; per vederne i byte c'è il Visualizzatore esadecimale nel Hub	Very large or binary files open in protected mode; to see their bytes there's the Hex viewer in the Hub
+Il linguaggio del file aperto è scritto qui; clic per cambiarlo solo per questa scheda	The open file's language is written here; click to change it for this tab only
+Il Catalogo elenca linguaggi, formati e file di progetto (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), con strumenti e stato	The Catalogue lists languages, formats and project files (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), with tools and status
+Il catalogo è espandibile: puoi aggiungere linguaggi tuoi e spostarli tra categorie	The catalogue can be extended: you can add your own languages and move them between categories
+Sai cosa riconosce LoneCode e cosa serve per eseguire ogni linguaggio	You know what LoneCode recognises and what each language needs to run
+Clic sul nome del linguaggio in basso e scegli quello giusto	Click the language name at the bottom and choose the right one
+Suggerimenti mentre scrivi (Ctrl+Spazio), selezione multipla (Ctrl+D), modalità colonna, segnalibri, ripiegamento dei blocchi	Suggestions as you type (Ctrl+Space), multiple selection (Ctrl+D), column mode, bookmarks, code folding
+Ctrl+F cerca nel file; Ctrl+Maiusc+F cerca in tutti i file	Ctrl+F searches in the file; Ctrl+Shift+F searches all files
+Salva con Ctrl+S: ogni salvataggio conserva la versione precedente (Pannello → Cronologia)	Save with Ctrl+S: every save keeps the previous version (Panel → History)
+LoneCode si accorge se un altro programma cambia il file e chiede cosa fare	LoneCode notices if another program changes the file and asks what to do
+Palette → «Modifica: formatta documento» e Universal Developer Hub	Palette → «Edit: format document» and Universal Developer Hub
+Alt+Maiusc+F formatta il file con il formatter reale del linguaggio (se installato)	Alt+Shift+F formats the file with the language's real formatter (if installed)
+Nel Hub trovi formattatori e validatori per JSON, XML, YAML, SQL, CSS, HTML e JavaScript	In the Hub you'll find formatters and validators for JSON, XML, YAML, SQL, CSS, HTML and JavaScript
+LoneCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni	LoneCode says so and shows how to install it; the Hub has tools that need no installation
+Trasformare un programma Python in un altro linguaggio	Turn a Python program into another language
+CodeFlow → «Converti codice…» (anche dalla palette)	CodeFlow → «Convert code…» (also from the palette)
+Destinazioni: JavaScript, TypeScript, pagina web, PHP, Java, Go, Rust, C, C# e Visual Basic. Il controllo usa il compilatore vero; «Verifica il comportamento» esegue i due programmi e li confronta	Targets: JavaScript, TypeScript, web page, PHP, Java, Go, Rust, C, C# and Visual Basic. The check uses the real compiler; «Check the behaviour» runs both programs and compares them
+Scegli il linguaggio di destinazione: il risultato è un file nuovo, l'originale non viene toccato. Ciò che non si può convertire viene segnalato con la riga	Choose the target language: the result is a new file, the original isn't touched. What can't be converted is reported with its line
+esempio.py  →  esempio.js / Programma.java / programma.cs	esempio.py  →  esempio.js / Programma.java / programma.cs
+Hai il programma convertito e sai cosa è equivalente e cosa no	You have the converted program and know what is equivalent and what isn't
+Pensare che la conversione sia sempre perfetta	Thinking conversion is always perfect
+La conversione dichiara i limiti: controlla i messaggi e usa la verifica del comportamento	The conversion states its limits: check the messages and use the behaviour check
+Trovare e usare tutti gli strumenti per sviluppatori in un solo posto	Find and use all developer tools in one place
+Cerca uno strumento per nome o scegli una categoria; ★ lo aggiunge ai preferiti, «Recenti» e «Cronologia» ricordano cosa hai usato	Search a tool by name or pick a category; ★ adds it to favourites, «Recent» and «History» remember what you used
+Ogni strumento è un modulo con versione, permessi e una prova automatica; in «Moduli» puoi disattivarlo	Each tool is a module with version, permissions and an automatic test; in «Modules» you can disable it
+Molti strumenti hanno «Prendi dall'editor»: lavorano sulla selezione o sul file aperto e poi scegli se inserire il risultato o creare un file nuovo	Many tools have «Take from the editor»: they work on the selection or the open file, then you choose whether to insert the result or create a new file
+Apri un JSON → Strumenti → JSON: formatta e valida → Prendi dall'editor → Formatta → Inserisci nell'editor	Open a JSON → Tools → JSON: format and validate → Take from the editor → Format → Insert into the editor
+Sai trovare uno strumento e usarlo sul file aperto	You can find a tool and use it on the open file
+No: il file cambia solo se premi «Inserisci nell'editor» (e Ctrl+Z annulla)	No: the file only changes if you press «Insert into the editor» (and Ctrl+Z undoes)
+Hub → categorie «Formattare e validare» e «Dati e conversioni	Hub → categories «Format and validate» and «Data and conversions
+Ci sono: formattazione e validazione con riga dell'errore, JSON Schema, differenze tra JSON, JSONPath, YAML ↔ JSON, CSV/JSON → SQL	They include: formatting and validation with the error line, JSON Schema, JSON differences, JSONPath, YAML ↔ JSON, CSV/JSON → SQL
+Lo strumento indica riga e colonna dell'errore	The tool shows the line and column of the error
+Esegui su un file .html apre l'anteprima integrata, che si aggiorna mentre scrivi	Run on an .html file opens the built-in preview, which updates as you type
+Nel Hub il «Playground HTML, CSS e JavaScript» prova al volo codice in un riquadro isolato, con la console	In the Hub the «HTML, CSS and JavaScript playground» tries code on the fly in an isolated frame, with the console
+Guarda la console del Playground o il pannello Problemi dell'anteprima	Look at the Playground console or the preview's Problems panel
+Il Client HTTP fa richieste REST, GraphQL e HTTP con parametri, intestazioni, autenticazione e corpo; ogni indirizzo chiede il permesso	The HTTP client makes REST, GraphQL and HTTP requests with parameters, headers, authentication and body; every address asks for permission
+Cronologia e raccolte non salvano mai le credenziali; si possono importare le operazioni da una specifica OpenAPI	History and collections never save credentials; operations can be imported from an OpenAPI specification
+Gli strumenti SQL formattano, controllano la sintassi di base e creano INSERT da CSV o JSON	The SQL tools format, check the basic syntax and create INSERTs from CSV or JSON
+Vedi stato, intestazioni e corpo della risposta	You see status, headers and body of the response
+Da qui: stato, commit, rami, unioni, push, pull, clone, differenze, cronologia, conflitti, stash	From here: status, commits, branches, merges, push, pull, clone, diffs, history, conflicts, stash
+Le operazioni distruttive chiedono sempre conferma	Destructive operations always ask for confirmation
+Prima fai pull per prendere le novità del remoto	First pull to get the remote's changes
+Legge Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod e .csproj; i comandi ufficiali partono nel terminale solo dopo conferma	It reads Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod and .csproj; the official commands run in the terminal only after confirmation
+I file delle dipendenze non vengono mai modificati da soli	Dependency files are never changed automatically
+Sai quali librerie usa il progetto e come aggiornarle	You know which libraries the project uses and how to update them
+Le installazioni richiedono la rete: LoneCode lo dice prima	Installations need the network: LoneCode tells you first
+Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro	Open a terminal with Ctrl+Alt+T: it asks for confirmation and starts in the working folder
+Scrivi i comandi nel campo in basso del terminale	Type the commands in the field at the bottom of the terminal
+Non funzionano in questo terminale: usa un terminale del sistema	They don't work in this terminal: use a system terminal
+Compilare e preparare un programma da distribuire	Compile and prepare a program for distribution
+Palette → «Esegui: compila» e «crea programma da distribuire	Palette → «Run: compile» and «create distributable program
+Ctrl+Maiusc+B compila in modalità Debug (C, C++, Rust, Go); «compila (Release)» per la versione ottimizzata	Ctrl+Shift+B compiles in Debug mode (C, C++, Rust, Go); «compile (Release)» for the optimised version
+Esegui: crea programma da distribuire (Release)…» prepara il pacchetto; niente viene pubblicato senza autorizzazione	Run: create distributable program (Release)…» prepares the package; nothing is published without authorisation
+Argomenti, cartella e variabili d'ambiente si salvano per ogni file nel progetto	Arguments, folder and environment variables are saved per file in the project
+Il programma parte con la configurazione giusta	The program starts with the right configuration
+Imposta un tempo massimo in Impostazioni → Esecuzione	Set a time limit in Settings → Run
+F6 avvia il debug (Python, JavaScript, Java, C, C++, Rust, Go): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate	F6 starts debugging (Python, JavaScript, Java, C, C++, Rust, Go): step into, step over, step out, continue, variables, stack, watch expressions
+Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, LoneCode non lo simula	For Python there's also the visual debugger that moves forward and backward in time. Where no debugger exists, LoneCode doesn't fake one
+Il programma si ferma sul breakpoint e vedi le variabili	The program stops at the breakpoint and you see the variables
+Il file va salvato e la riga deve contenere codice eseguibile	The file must be saved and the line must contain executable code
+Apri il Test Explorer: cerca ed esegue i test (pytest, cargo test, go test, npm test…)	Open the Test Explorer: it finds and runs the tests (pytest, cargo test, go test, npm test…)
+I test falliti vanno nel pannello Problemi con la riga	Failed tests go to the Problems panel with the line
+Ctrl+Alt+D documenta la funzione sotto il cursore	Ctrl+Alt+D documents the function under the cursor
+Documentazione: genera la documentazione del progetto…» e «crea README.md» producono file Markdown/HTML	Documentation: generate the project documentation…» and «create README.md» produce Markdown/HTML files
+Trovare credenziali esposte e codice rischioso	Find exposed credentials and risky code
+Apri la scheda Sicurezza nel pannello in basso	Open the Security tab in the bottom panel
+Avvia l'analisi: credenziali esposte, codice rischioso, dipendenze e configurazioni insicure, con gravità, posizione, spiegazione e correzione suggerita	Start the analysis: exposed credentials, risky code, insecure dependencies and configurations, with severity, location, explanation and suggested fix
+Il codice non viene mai modificato da solo: le correzioni le fai tu	The code is never changed automatically: you make the fixes
+Leggi la spiegazione: puoi segnarlo come risolto	Read the explanation: you can mark it as resolved
+Installare, attivare e usare le estensioni in modo sicuro	Install, enable and use extensions safely
+Pannello laterale → «Estensioni» (anche Impostazioni → Estensioni)	Side panel → «Extensions» (also Settings → Extensions)
+Apri il pannello laterale sulla scheda «Estensioni	Open the side panel on the «Extensions» tab
+Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in LoneCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro	Install from a folder…» copies an extension (folder with manifest.toml and main.js) into LoneCode; it stays off. «Create a sample extension» writes one to try into the working folder
+Attiva…» mostra cosa potrà fare (leggere o sostituire la selezione, aggiungere comandi alla palette, mostrare messaggi): approvi solo quello	Enable…» shows what it will be able to do (read or replace the selection, add commands to the palette, show messages): you approve only that
+Le estensioni girano in un riquadro isolato del browser: niente rete, niente file, niente impostazioni. Se il loro codice cambia, tornano spente finché non le riapprovi	Extensions run in an isolated browser frame: no network, no files, no settings. If their code changes, they switch off until you approve them again
+I comandi delle estensioni attive compaiono nella palette (Ctrl+Maiusc+P) come «Estensione	Commands of enabled extensions appear in the palette (Ctrl+Shift+P) as «Extension
+Installa l'esempio, attivalo, seleziona del testo e lancia «Estensione Maiuscole (esempio): Selezione in MAIUSCOLO» dalla palette	Install the example, enable it, select some text and run «Estensione Maiuscole (esempio): Selezione in MAIUSCOLO» from the palette
+Il testo selezionato diventa maiuscolo; il file resta da salvare	The selected text becomes uppercase; the file still needs saving
+Il comando non compare	The command doesn't appear
+L'estensione deve essere attiva e avere il permesso «commands	The extension must be enabled and have the «commands» permission
+Estensione spenta da sola	Extension switched off by itself
+Il suo codice è cambiato: controlla e riattivala	Its code changed: check it and enable it again
+Guardare e interrogare un database	View and query a database
+Apri il Hub e scegli «Database Explorer	Open the Hub and choose «Database Explorer
+Nuova connessione»: SQLite (un file .db) oppure PostgreSQL, MySQL, MariaDB o SQL Server (server, utente, database, password)	New connection»: SQLite (a .db file) or PostgreSQL, MySQL, MariaDB or SQL Server (server, user, database, password)
+La password resta in memoria per la sessione oppure, su Windows, salvata cifrata. Servono i programmi ufficiali: Python o sqlite3, psql, mysql, sqlcmd	The password stays in memory for the session or, on Windows, saved encrypted. The official programs are needed: Python or sqlite3, psql, mysql, sqlcmd
+Clic su una tabella: colonne e prime righe. «Relazioni» mostra le chiavi esterne	Click a table: columns and first rows. «Relations» shows the foreign keys
+Scrivi una query e premi «Esegui la query» (Ctrl+Invio). Le query di lettura girano in sola lettura; le modifiche chiedono conferma. «Esporta CSV/JSON» crea un file nuovo	Write a query and press «▶ Run the query» (Ctrl+Enter). Read queries run read-only; changes ask for confirmation. «Export CSV/JSON» creates a new file
+Vedi i risultati in tabella	You see the results in a table
+Manca il programma	The program is missing
+Installa il client ufficiale del database (per SQLite basta Python)	Install the database's official client (for SQLite, Python is enough)
+Password errata	Wrong password
+Modifica» la connessione e reinserisci la password	Edit» the connection and enter the password again
+Apri Database Explorer	Open Database Explorer
+Prestazioni e copertura	Performance and coverage
+Misurare tempi, memoria e righe eseguite	Measure times, memory and executed lines
+Hub → «Performance Analyzer» e «Copertura del codice	Hub → «Performance Analyzer» and «Code coverage
+Apri il file del programma e, nel Hub, «Performance Analyzer	Open the program file and, in the Hub, «Performance Analyzer
+⏱ Misura i tempi» esegue il programma più volte: tempo reale, CPU e memoria massima letti dal sistema. Il profiler per funzione (Python, JavaScript) mostra dove va il tempo	⏱ Measure times» runs the program several times: wall time, CPU and peak memory read from the system. The per-function profiler (Python, JavaScript) shows where the time goes
+Copertura del codice» conta le righe eseguite (Python, JavaScript, Go) e ti porta a quelle mai eseguite	Code coverage» counts the executed lines (Python, JavaScript, Go) and takes you to those never executed
+Sai quanto è veloce il programma e quali parti non vengono mai provate	You know how fast the program is and which parts are never tried
+Tempi molto diversi tra un'esecuzione e l'altra	Very different times between runs
+Chiudi altri programmi e aumenta il numero di esecuzioni	Close other programs and increase the number of runs
+Apri Performance Analyzer	Open Performance Analyzer
+Vedi linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger. Non installa e non modifica niente	You see languages, frameworks, libraries, package managers, main files, commands, tests, build and debuggers. It installs and changes nothing
+Nella categoria «Intelligenza artificiale» accendi l'interruttore (è spento all'inizio)	In the «Artificial intelligence» category turn on the switch (it's off at first)
+Finché è spento, LoneCode non invia niente a nessun servizio AI	While it's off, LoneCode sends nothing to any AI service
+Attiva un provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, compatibile OpenAI o Ollama locale), inserisci la chiave e scegli il modello	Enable a provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, OpenAI-compatible or local Ollama), enter the key and choose the model
+La chiave si salva cifrata (Windows) o solo per la sessione, oppure si usa la variabile d'ambiente; «Scollega» la toglie	The key is saved encrypted (Windows) or for the session only, or the environment variable is used; «Disconnect» removes it
+L'assistente AI è pronto; puoi spegnerlo quando vuoi	The AI assistant is ready; you can turn it off whenever you like
+Prova la connessione» mostra l'errore del servizio	Test the connection» shows the service's error
+Avvia Ollama e scarica un modello (ollama pull …)	Start Ollama and download a model (ollama pull …)
+Seleziona il codice nell'editor (o niente, per usare tutto il file)	Select the code in the editor (or nothing, to use the whole file)
+Apri l'assistente dalla palette, scegli cosa fare (spiega, trova errori, test, documentazione…) e controlla l'anteprima di cosa verrà inviato	Open the assistant from the palette, choose what to do (explain, find bugs, tests, documentation…) and check the preview of what will be sent
+Premi «Invia». Puoi confrontare due provider affiancati. La risposta si copia, si inserisce o diventa un file: non viene mai eseguita da sola	Press «Send». You can compare two providers side by side. The reply can be copied, inserted or turned into a file: it's never run by itself
+L'AI può sbagliare: verifica sempre con Esegui e i test	AI can be wrong: always check with Run and the tests
+Agenti: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI	Agents: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI
+Impostazioni → Intelligenza artificiale → Agenti	Settings → Artificial intelligence → Agents
+Un agente è un programma a sé che lavora nella cartella del progetto (legge, modifica, esegue comandi). Si installa dal sito ufficiale	An agent is a separate program that works in the project folder (reads, edits, runs commands). It's installed from the official site
+Se è installato, LoneCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma	If it's installed, LoneCode opens it in a terminal window in the working folder, after your confirmation
+Prima di usarlo fai un commit o uno snapshot: così puoi tornare indietro	Before using it make a commit or a snapshot: that way you can go back
+L'agente lavora sul progetto in una finestra separata	The agent works on the project in a separate window
+★ Preferiti	★ Favourites
+Hai completato gran parte del percorso Beginner. Quando vuoi puoi passare a Education (strumenti completi con spiegazioni) o a Developer	You've completed most of the Beginner path. Whenever you like you can move to Education (full tools with explanations) or Developer
+dettagliato	detailed
+Prova con parole diverse (es. «file», «eseguire», «errore», «esercizio», «progressi», «git»)	Try different words (e.g. «file», «run», «error», «exercise», «progress», «git»)
+LoneCode Guide – Il tuo assistente per imparare a utilizzare LoneCode	LoneCode Guide – Your assistant for learning to use LoneCode
+Tutorial interrotto: lo riprendi dalla guida («Riprendi»)	Tutorial paused: resume it from the guide («Resume»)
+L'elemento indicato non è visibile adesso (forse è nascosto nella modalità attuale o il pannello è chiuso)	The indicated element isn't visible now (it may be hidden in the current mode or the panel is closed)
+Tutorial passo passo per Beginner, Education, Developer e AI; funziona senza internet e senza AI	Step-by-step tutorials for Beginner, Education, Developer and AI; works without internet and without AI
+mostra ogni tanto un suggerimento sul tutorial adatto	occasionally show a hint about the right tutorial
+Una sola volta per argomento; si possono spegnere qui	Only once per topic; they can be turned off here
+Ricomincia	Restart
+Nessun tutorial preferito: nella guida clic sulla stella ☆	No favourite tutorials: in the guide click the star ☆
+Suggerimento: c'è un tutorial su CodeFlow e Git	Hint: there's a tutorial on CodeFlow and Git
+Suggerimento: c'è un tutorial sul Catalogo dei linguaggi	Hint: there's a tutorial on the language Catalogue
+Suggerimento: c'è un tutorial su come svolgere e verificare gli esercizi	Hint: there's a tutorial on doing and checking exercises
+Suggerimento: c'è un tutorial per accedere a Education	Hint: there's a tutorial on signing in to Education

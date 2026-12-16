@@ -275,7 +275,7 @@ try { const w = JSON.parse(localStorage.getItem("lc.watch") || "[]"); if (Array.
 function watchSave() { try { localStorage.setItem("lc.watch", JSON.stringify(DQ.watch)); } catch (e) { /* facoltativo */ } }
 /* espressioni osservate: ricalcolate a ogni fermata del debugger */
 function watchEval() {
-  if (DBG.kind === "node") { DQ.watch.forEach(async (x) => { const r = await api("ndbg_eval", {id: DBG.id, expr: x, frame: String(DQ.frame || 0)}); DQ.wv[x] = r.ok ? r.text : "⚠ " + r.error; renderRight(); }); return; }
+  if (dbgProto()) { DQ.watch.forEach(async (x) => { const r = await api("ndbg_eval", {id: DBG.id, expr: x, frame: String(DQ.frame || 0)}); DQ.wv[x] = r.ok ? r.text : "⚠ " + r.error; renderRight(); }); return; }
   DQ.watch.forEach((x) => {
     dbgSend(dbgGdb() ? "print " + x : "p " + x, (seg) => {
       let v = seg.trim().replace(/^\$\d+ = /, "");
@@ -297,6 +297,8 @@ function dbgInline(t) {
   return out.join("   ");
 }
 const dbgGdb = () => DBG.kind === "gdb";
+/* debugger con stato dal server (Node.js con l'ispettore, Java con jdb) */
+const dbgProto = () => DBG.kind === "node" || DBG.kind === "java";
 const dbgPrompt = () => (dbgGdb() ? "(gdb) " : "(Pdb) ");
 function dbgFeed(text) {
   DQ.buf += text;
@@ -374,14 +376,14 @@ async function ndbgLoop(id) {
 }
 async function ndbgFrame(i) { const r = await api("ndbg_state", {id: String(DBG.id), frame: String(i)}); if (r.ok) ndbgApply(JSON.parse(r.text)); }
 function dbgStep(c) {
-  if (DBG.kind === "node") { if (!DBG.id) { toast("Il debugger non è attivo."); return; } api("ndbg_cmd", {id: String(DBG.id), cmd: c}).then((r) => { if (!r.ok) toast(r.error); }); return; }
+  if (dbgProto()) { if (!DBG.id) { toast("Il debugger non è attivo."); return; } api("ndbg_cmd", {id: String(DBG.id), cmd: c}).then((r) => { if (!r.ok) toast(r.error); }); return; }
   const p = procOf(DBG.id); if (!p || !p.running) { toast("Il debugger non è attivo."); return; }
   const cmd = (DBG_CMDS[DBG.kind || "pdb"] || {})[c] || c, pr = dbgGdb() ? "(gdb) " : "(pdb) ";
   p.chunks.push([3, pr + cmd + "\n"]); appendLocal(pr + cmd + "\n");
   dbgSend(cmd, (seg) => { if (cmd === "q" || cmd === "quit") return; dbgStopped(seg); });
 }
 function dbgConsole(expr) {
-  if (DBG.kind === "node") { DQ.log.push("» " + expr); api("ndbg_eval", {id: String(DBG.id), expr, frame: String(DQ.frame || 0)}).then((r) => { DQ.log.push(r.ok ? r.text : "⚠ " + r.error); renderRight(); }); return; }
+  if (dbgProto()) { DQ.log.push("» " + expr); api("ndbg_eval", {id: String(DBG.id), expr, frame: String(DQ.frame || 0)}).then((r) => { DQ.log.push(r.ok ? r.text : "⚠ " + r.error); renderRight(); }); return; }
   const p = procOf(DBG.id); if (!p || !p.running) { toast("Il debugger non è attivo."); return; }
   const pr = dbgGdb() ? "(gdb) " : "(pdb) ";
   DQ.log.push("» " + expr); p.chunks.push([3, pr + expr + "\n"]); appendLocal(pr + expr + "\n");
@@ -390,7 +392,7 @@ function dbgConsole(expr) {
   dbgSend(cmd, (seg) => { DQ.log.push(seg.trim()); renderRight(); });
 }
 function rDbg2(b) {
-  b.appendChild(el("div", {className: "note", textContent: "Debugger reale: Python con pdb; JavaScript con Node.js; C, C++ e Rust con gdb (compila con -g, serve gdb installato). Clic sul numero di riga = breakpoint (rosso; vuoto = con condizione). F6 avvia."}));
+  b.appendChild(el("div", {className: "note", textContent: "Debugger reale: Python con pdb; JavaScript con Node.js; Java con jdb (JDK); C, C++, Rust e Go con gdb (compila con le informazioni di debug, serve gdb installato). Clic sul numero di riga = breakpoint (rosso; vuoto = con condizione). F6 avvia."}));
   const on = !!(DBG.id && procOf(DBG.id) && procOf(DBG.id).running), t = curTab();
   b.appendChild(el("div", {className: "row"}, [el("button", {className: "btn primary", textContent: "▶ Avvia debug", disabled: on, onclick: debugStart}),
     el("button", {className: "btn", textContent: "Debugger visuale…", title: "Python: registra l'esecuzione e la fa rivedere passo passo, avanti e indietro, con variabili e diagramma di flusso", onclick: visualDebug})]));
@@ -405,7 +407,7 @@ function rDbg2(b) {
   b.appendChild(el("div", {className: "grp", textContent: "Call stack", style: "color:var(--silver);font-weight:600"}));
   const st = el("div", {}); b.appendChild(st);
   if (!on || !DQ.stack) st.appendChild(el("div", {className: "note", textContent: on ? "(si aggiorna a ogni fermata)" : "(il debug non è attivo)"}));
-  else if (DBG.kind === "node") (DQ.frames || []).forEach((f) => st.appendChild(el("div", {className: "item" + (f.i === (DQ.frame || 0) ? " sel" : ""), title: f.file + ":" + f.line, onclick: () => ndbgFrame(f.i)}, [el("span", {textContent: f.name}), el("small", {textContent: baseName(f.file) + ":" + f.line})])));
+  else if (dbgProto()) (DQ.frames || []).forEach((f) => st.appendChild(el("div", {className: "item" + (f.i === (DQ.frame || 0) ? " sel" : ""), title: f.file + ":" + f.line, onclick: () => ndbgFrame(f.i)}, [el("span", {textContent: f.name}), el("small", {textContent: baseName(f.file) + ":" + f.line})])));
   else if (dbgGdb()) DQ.stack.split("\n").forEach((l) => { const m = /^#\d+\s+(?:0x[0-9a-f]+ in )?(\S+?)\s*\(.*\)\s+at\s+(.+):(\d+)\s*$/.exec(l.trim()); if (m) st.appendChild(el("div", {className: "item", title: l, onclick: () => openFile(m[2], +m[3])}, [el("span", {textContent: m[1]}), el("small", {textContent: baseName(m[2]) + ":" + m[3]})])); });
   else DQ.stack.split("\n").filter((l) => /\(\d+\)/.test(l)).forEach((l) => { const m = /^[> ]\s*(.+?)\((\d+)\)(\S*)/.exec(l); if (m) st.appendChild(el("div", {className: "item", title: l, onclick: () => openFile(m[1], +m[2])}, [el("span", {textContent: m[3] || "(?)"}), el("small", {textContent: baseName(m[1]) + ":" + m[2]})])); });
   b.appendChild(el("div", {className: "grp", textContent: "Espressioni osservate (Watch)", style: "color:var(--silver);font-weight:600;margin-top:6px"}));

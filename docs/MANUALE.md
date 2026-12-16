@@ -117,7 +117,7 @@ Il pulsante **Esegui** (F5) riconosce da solo che cosa è il file e lo apre nel 
 
 ## Debug, debugger visuale e diagrammi di flusso
 
-- **Debugger normale** (pannello Debug, F6): Python con pdb; JavaScript con Node.js; C, C++ e Rust con gdb. Breakpoint con F9 o clic sul numero di riga; Continua, Passo (entra / sopra), Esci dalla funzione, Ferma; variabili locali, call stack cliccabile, **Watch** (espressioni osservate) e console del debugger.
+- **Debugger normale** (pannello Debug, F6): Python con pdb; JavaScript con Node.js; **Java con jdb** (il debugger del JDK; dalla v.0.2.17); C, C++, Rust e **Go** (dalla v.0.2.17) con gdb. Breakpoint con F9 o clic sul numero di riga; Continua, Passo (entra / sopra), Esci dalla funzione, Ferma; variabili locali, call stack cliccabile, **Watch** (espressioni osservate) e console del debugger.
 - **Breakpoint con condizione o conteggio:** nel pannello Debug, accanto a ogni breakpoint, «Condizione…» (o palette «Debug: condizione del breakpoint sulla riga corrente…»). Scrivi un'espressione del linguaggio del file (per esempio `i == 3`): il programma si ferma solo quando è vera. «Fermati alla volta numero» salta i primi passaggi (conta solo quelli in cui la condizione è vera). Il pallino vuoto nel margine indica un breakpoint con condizione. Condizioni e breakpoint restano salvati nel progetto (`.lonecode/project.json`).
 - **Cambiare il valore di una variabile:** con il programma fermo, «Cambia valore…» nel pannello Debug (o palette «Debug: cambia il valore di una variabile…»): scegli la variabile, scrivi il nuovo valore come espressione del linguaggio e il programma continua con quello. Python (pdb) e C/C++/Rust (gdb, `set var`) cambiano davvero la variabile; per JavaScript c'è un limite di Node.js: il nuovo valore viene usato di sicuro per le variabili globali, del modulo e per quelle usate anche da funzioni interne, mentre per una semplice variabile locale V8 può mostrarlo ma continuare a usare quello vecchio (LoneCode lo scrive nella finestra e nella console del debugger).
 - **Valori accanto alla riga:** quando il programma è fermo, a destra della riga evidenziata compaiono i valori delle variabili scritte in quella riga.
@@ -186,6 +186,8 @@ Limiti: l'interfaccia si genera dai programmi Python (anche dopo averli converti
 
 **CodeFlow → Altri strumenti → Strumenti** (o palette): calcolatrice, convertitore di unità, JSON (controlla, formatta, CSV), XML, SQL, codifiche (Base64, URL, HTML, hash, UUID, date), generatore di classi e strutture, riferimenti rapidi di Python, JavaScript, C, Rust, Git, SQL ed espressioni regolari. «Prendi dall'editor» e «Inserisci nell'editor» lavorano sul testo selezionato. Tutto funziona senza rete e senza eseguire codice.
 
+**Estensioni** (pannello laterale «Estensioni» o Impostazioni → Estensioni, dalla v.0.2.17): «Installa da una cartella…» copia un'estensione (cartella con `manifest.toml` e `main.js`) e la lascia spenta; «Aggiorna da una cartella…», «Disinstalla» (toglie solo la copia installata), «Crea un'estensione di esempio». «Attiva…» mostra le funzioni richieste dal campo `api` del manifesto (`editor.read`, `editor.write`, `commands`, `notify`) e le approvi per quel codice preciso: se il codice cambia, l'estensione torna spenta. Il codice gira in un riquadro isolato del browser (nessuna rete, nessun file, nessun accesso a LoneCode) e parla con LoneCode solo per messaggi: `lonecode.editor.getText()`, `getSelection()`, `replaceSelection(testo)` (il file resta da salvare), `lonecode.commands.register(id, titolo, funzione)` (comando nella palette), `lonecode.notify(testo)`.
+
 Altri strumenti: **Dipendenze del progetto** (elenco, installa, aggiorna, aggiungi con il gestore ufficiale), **Catalogo linguaggi** (scheda in basso: oltre 70 linguaggi, per ciascuno la scheda con cosa serve e cosa manca e la scelta della categoria; a destra di ogni linguaggio il tasto **⤓ Scarica** apre nel browser la pagina di download ufficiale, ed è spento per i formati che non hanno bisogno di nulla, come JSON o Markdown).
 
 ## Universal Developer Hub (dalla v.0.2.16)
@@ -203,6 +205,13 @@ Pulsante **Strumenti** in alto (o Ctrl+Alt+U, o la palette: «Strumento: …» p
 Ogni risultato ha **Copia**, **Inserisci nell'editor** (il file diventa da salvare: niente viene scritto da solo) e **Nuovo file con il risultato**. «Prendi dall'editor» usa il testo selezionato o tutto il file aperto.
 
 **Hub → Moduli**: ogni strumento è un modulo con nome, categoria, descrizione, versione, dipendenze e permessi; si può spegnere e riaccendere, e **Prova** / **Prova tutti i moduli** eseguono le sue prove interne.
+
+### Database Explorer, prestazioni, copertura e WebSocket (dalla v.0.2.17)
+
+- **Database Explorer** (Hub, categoria «Database e prestazioni»): connessioni a SQLite (file .db), PostgreSQL, MySQL, MariaDB e SQL Server; elenco di tabelle e viste, colonne (tipo, nullabilità, predefinito, chiave), relazioni (chiavi esterne), prime 200 righe, editor di query (Ctrl+Invio) con risultati in tabella e **Esporta CSV/JSON** in un file nuovo. Usa i programmi ufficiali: per SQLite Python (modulo sqlite3) o `sqlite3`, poi `psql`, `mysql`/`mariadb`, `sqlcmd`. Le query di lettura girano nella modalità di sola lettura del database (SQLite aperto in sola lettura, transazione READ ONLY per PostgreSQL e MySQL); ogni comando che può modificare chiede conferma. La password non va mai nella riga di comando né nel file delle connessioni: resta in memoria per la sessione o, su Windows, cifrata con DPAPI.
+- **Performance Analyzer**: «Misura i tempi» esegue il file aperto più volte (con un'esecuzione di riscaldamento) e legge dal sistema operativo tempo reale, CPU utente e di sistema e memoria massima; mostra minimo, media, mediana, massimo e deviazione standard. «Profiler per funzione»: Python con cProfile, JavaScript con il profiler di V8 (`node --cpu-prof`); clic su una riga del tuo file per andarci.
+- **Copertura del codice**: righe eseguite e mai eseguite, con salto alla riga. Python con coverage.py se installato, altrimenti con il modulo `trace` incluso in Python; JavaScript con la copertura integrata di V8; Go con `go test -cover` sul modulo della cartella di lavoro.
+- **Client WebSocket** (categoria «Web e API»): `ws://` e `wss://`, sottoprotocolli, invio di testo e registro dei messaggi. La connessione parte da un riquadro isolato che può solo aprire WebSocket; chiede il permesso per ogni server.
 
 ## Intelligenza artificiale (facoltativa, dalla v.0.2.16)
 
@@ -281,10 +290,11 @@ Pannello **Classe** a destra (anche dalla palette: «Education: classe, compiti 
 ## Limiti noti
 
 - Il terminale non è un vero terminale (PTY): programmi a schermo intero come vim o top non funzionano.
-- Il debugger visuale funziona con Python; per JavaScript (Node.js), C, C++ e Rust c'è il debugger normale, senza passo indietro. TypeScript, Go, Java, C# e PHP non hanno ancora un debugger integrato.
+- Il debugger visuale funziona con Python; per JavaScript (Node.js), Java, C, C++, Rust e Go c'è il debugger normale, senza passo indietro. TypeScript, C#, Visual Basic e PHP non hanno ancora un debugger integrato. In Java le variabili si possono cambiare solo con valori compatibili con il tipo; condizioni e conteggi dei breakpoint li calcola LoneCode chiedendo a jdb il valore della condizione.
 - Il Correttore e i diagrammi di flusso guardano un file alla volta: non vedono gli errori che dipendono da altri file (per quelli usa «Controlla il file aperto»).
-- Le estensioni vengono elencate e verificate, ma non ancora eseguite.
-- Hub: il client HTTP non gestisce WebSocket; YAML e JSONPath coprono le forme più usate (niente ancore, tag o più documenti in YAML); il minificatore JavaScript toglie solo commenti e spazi sicuri.
+- Estensioni: girano solo estensioni JavaScript, in un riquadro isolato senza rete, file e processi (i permessi «network», «spawn», «read», «write» del manifesto non vengono concessi). Non c'è un catalogo online: si installano da una cartella.
+- Database Explorer: MySQL/MariaDB e SQL Server sono stati provati solo con test di lettura dei risultati (non con un server vero); SQLite e PostgreSQL con server veri.
+- Hub: WebSocket solo per messaggi di testo in uscita (quelli binari si ricevono e si mostrano in esadecimale); YAML e JSONPath coprono le forme più usate (niente ancore, tag o più documenti in YAML); il minificatore JavaScript toglie solo commenti e spazi sicuri.
 - Intelligenza artificiale: GitHub Copilot si usa solo come agente a riga di comando (non ha un'API pubblica per i modelli); la chiave si salva cifrata solo su Windows.
 - La collaborazione in rete non c'è: raccolte di esercizi, risultati e documentazione si scambiano come file.
 - File molto grandi (oltre 100.000 righe) si aprono e si colorano, ma la scrittura è più lenta: per questi file conviene il Cerca e il Vai alla riga. «Aiuto: diagnostica interna» mostra i tempi misurati.

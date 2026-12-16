@@ -415,6 +415,7 @@ impl Procs {
             "debug_start" => self.debug_start(p),
             "net_start" => self.net_start(p),
             "proc_poll" => self.poll(p),
+            n if n.starts_with("ndbg_") && crate::jdbdrv::has(p.get("id").map(String::as_str).unwrap_or("")) => return crate::jdbdrv::handle(n, p),
             n if n.starts_with("ndbg_") => return crate::nodedbg::handle(n, p),
             "proc_input" => (|| {
                 let e = self.get(p)?;
@@ -722,14 +723,17 @@ impl Procs {
             .and_then(|e| e.to_str())
             .map(str::to_ascii_lowercase)
             .unwrap_or_default();
-        if matches!(ext.as_str(), "c" | "cpp" | "cc" | "cxx" | "rs") {
+        if matches!(ext.as_str(), "c" | "cpp" | "cc" | "cxx" | "rs" | "go") {
             return self.gdb_start(path, p);
         }
         if matches!(ext.as_str(), "js" | "mjs" | "cjs") {
             return self.node_start(path, p);
         }
+        if ext == "java" {
+            return self.java_start(path, p);
+        }
         if ext != "py" {
-            return Err("il debugger funziona con Python (pdb), JavaScript (Node.js) e con C, C++ e Rust (gdb). Per gli altri linguaggi non c'è ancora un debugger integrato".into());
+            return Err("il debugger funziona con Python (pdb), JavaScript (Node.js), Java (jdb) e con C, C++, Rust e Go (gdb). Per gli altri linguaggi non c'è ancora un debugger integrato".into());
         }
         let (short, exe) = ["python3", "python"]
             .iter()
@@ -790,6 +794,44 @@ impl Procs {
             .map(|n| (n as u64).to_string())
             .ok_or("avvio del debug non riuscito")?;
         if let Err(e) = crate::nodedbg::attach(&id, port, &abs_s, &bps, flag(p, "exceptions")) {
+            if let Ok(n) = id.parse::<u32>() {
+                if let Some(en) = self.map.lock().unwrap().get(&n) {
+                    en.session.stop();
+                }
+            }
+            return Err(e);
+        }
+        Ok(r)
+    }
+
+    /// Debugger Java (jdb del JDK): il programma parte con l'agente JDWP fermo all'avvio,
+    /// in ascolto solo su 127.0.0.1; il resto passa da `jdbdrv` (stesse API di Node.js).
+    fn java_start(&self, path: &Path, p: &Params) -> Res {
+        let java = lonecode_run::find_working("java")
+            .ok_or("Java non è installato: serve il JDK (installalo da «Compilatori e interpreti»)")?;
+        let bps = breakpoints(p)?;
+        let abs = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+        let abs = PathBuf::from(abs.display().to_string().trim_start_matches(r"\\?\"));
+        let (classes, main, root) = crate::jdbdrv::compile(&abs)?;
+        let port = crate::nodedbg::free_port()?;
+        let agent = format!("-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=127.0.0.1:{port}");
+        let cp = classes.display().to_string();
+        let cwd = abs.parent().map(Path::to_path_buf).unwrap_or_else(|| PathBuf::from("."));
+        let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("file");
+        let r = self.start(
+            format!("Debug java {name}"),
+            "debug",
+            &java.to_string_lossy(),
+            &[agent.as_str(), "-cp", cp.as_str(), main.as_str()],
+            &Self::cfg_run(&cwd, 0),
+            Some(classes.clone()),
+        )?;
+        let id = crate::json::parse(&r.text)
+            .ok()
+            .and_then(|j| j.get("id").and_then(crate::json::Json::as_f64))
+            .map(|n| (n as u64).to_string())
+            .ok_or("avvio del debug non riuscito")?;
+        if let Err(e) = crate::jdbdrv::attach(&id, port, &classes, &root, &bps, flag(p, "exceptions")) {
             if let Ok(n) = id.parse::<u32>() {
                 if let Some(en) = self.map.lock().unwrap().get(&n) {
                     en.session.stop();
@@ -1553,6 +1595,9 @@ mod tests {
         if lonecode_run::find_working("rustc").is_some() {
             cases.push(("d.rs", "fn main() {\n    let x = 5;\n    let y = x * 2;\n    println!(\"risultato {}\", y);\n}\n", "3"));
         }
+        if lonecode_run::find_working("go").is_some() {
+            cases.push(("d.go", "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tx := 5\n\ty := x * 2\n\tfmt.Println(\"risultato\", y)\n}\n", "7"));
+        }
         for (name, src, line) in cases {
             let f = d.join(name);
             fs::write(&f, src).unwrap();
@@ -1588,7 +1633,7 @@ mod tests {
                 o.contains("exited normally")
             });
             assert!(
-                out.contains("risultato 10") && out.contains("#0"),
+                (out.contains("risultato 10") || out.contains("risultato\n10")) && out.contains("#0"),
                 "{name}: {out}"
             );
             pr.kill_all();
@@ -1775,6 +1820,61 @@ mod tests {
             pr.kill_all();
             let _ = fs::remove_dir_all(&d);
         }
+    }
+
+    #[test]
+    fn real_java_debugger_breakpoints_steps_variables_eval_setvar() {
+        if ["java", "javac", "jdb", "javap"].iter().any(|n| lonecode_run::find_working(n).is_none()) {
+            return;
+        }
+        let pr = Procs::new();
+        let d = temp("jdbg dir");
+        let f = d.join("Prova.java");
+        fs::write(&f, "public class Prova {\n    static int doppio(int n) {\n        int r = n * 2;\n        return r;\n    }\n    public static void main(String[] args) {\n        int tot = 0;\n        for (int i = 0; i < 5; i++) {\n            tot += doppio(i);\n        }\n        System.out.println(\"totale \" + tot);\n    }\n}\n").unwrap();
+        let s = call(&pr, "debug_start", &[("path", f.to_str().unwrap()), ("confirm", "1"), ("bpx", r#"[{"line":9,"cond":"i >= 2","hits":2}]"#)]).unwrap();
+        let id = num(&s, "id").to_string();
+        let wait_paused = |since: u64| {
+            let mut st = call(&pr, "ndbg_wait", &[("id", &id), ("since", &since.to_string())]).unwrap();
+            for _ in 0..20 {
+                if st.get("paused").unwrap().as_bool() == Some(true) || st.get("ended").unwrap().as_bool() == Some(true) {
+                    break;
+                }
+                let v = num(&st, "version");
+                st = call(&pr, "ndbg_wait", &[("id", &id), ("since", &v.to_string())]).unwrap();
+            }
+            st
+        };
+        // condizione vera con i = 2, 3, 4: alla seconda volta i = 3, tot = 0+2+4 = 6
+        let st = wait_paused(0);
+        assert_eq!(num(&st, "line"), 9, "{st:?}");
+        assert!(st.get("file").unwrap().as_str().unwrap().ends_with("Prova.java"), "{st:?}");
+        let vars = st.get("vars").unwrap().dump();
+        assert!(vars.contains(r#"["i","3"]"#) && vars.contains(r#"["tot","6"]"#), "{vars}");
+        let ev = pr.handle("ndbg_eval", &params(&[("id", &id), ("expr", "tot * 10 + i")])).unwrap().unwrap().text;
+        assert_eq!(ev, "63");
+        assert!(pr.handle("ndbg_eval", &params(&[("id", &id), ("expr", "nonEsiste")])).unwrap().is_err());
+        let sv = pr.handle("ndbg_setvar", &params(&[("id", &id), ("name", "tot"), ("value", "100")])).unwrap().unwrap().text;
+        assert_eq!(sv, "100");
+        // passo dentro doppio(): call stack con due livelli
+        let v = num(&st, "version");
+        call(&pr, "ndbg_cmd", &[("id", &id), ("cmd", "s")]).unwrap();
+        let st = wait_paused(v);
+        assert_eq!(num(&st, "line"), 3, "{st:?}");
+        let fr = st.get("frames").unwrap().dump();
+        assert!(fr.contains("Prova.doppio") && fr.contains("Prova.main"), "{fr}");
+        // livello del chiamante: le sue variabili
+        let st2 = call(&pr, "ndbg_state", &[("id", &id), ("frame", "1")]).unwrap();
+        assert!(st2.get("vars").unwrap().dump().contains(r#"["tot","100"]"#), "{st2:?}");
+        // togli il breakpoint e continua fino alla fine: il programma usa il valore cambiato
+        call(&pr, "ndbg_break", &[("id", &id), ("line", "9"), ("remove", "1")]).unwrap();
+        let v = num(&st2, "version");
+        call(&pr, "ndbg_cmd", &[("id", &id), ("cmd", "c")]).unwrap();
+        let st = wait_paused(v);
+        assert_eq!(st.get("ended").unwrap().as_bool(), Some(true), "{st:?}");
+        let (mut from, mut out) = (0, String::new());
+        collect(&pr, &id, &mut from, &mut out, |o| o.contains("totale"));
+        assert!(out.contains("totale 114"), "6 → 100, poi +6+8: {out}");
+        let _ = fs::remove_dir_all(&d);
     }
 
     #[test]

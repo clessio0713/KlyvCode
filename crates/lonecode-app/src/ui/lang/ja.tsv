@@ -4888,3 +4888,524 @@ eventi	件のイベント
 richieste	件のリクエスト
 nessuno	なし
 ▶ Aggiorna l'anteprima	▶ プレビューを更新
+Database e prestazioni	データベースとパフォーマンス
+manca il programma)	プログラムがありません)
+es. Negozio locale	例: ローカルショップ
+Percorso del file .db / .sqlite	.db / .sqlite ファイルのパス
+predefinita	既定
+utente	ユーザー
+nome del database	データベース名
+lascia vuoto per non cambiarla	変更しない場合は空欄
+Solo per questa sessione (in memoria)	このセッションのみ（メモリ内）
+Salvata cifrata (DPAPI, account di Windows)	暗号化して保存（DPAPI、Windows アカウント）
+File del database	データベースファイル
+Il file deve esistere: LoneCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura	ファイルが存在している必要があります。LoneCode が誤ってデータベースを作ることはありません。読み取りクエリは読み取り専用で開きます
+Dove tenerla	保存場所
+La password non finisce mai nella riga di comando né nel file delle connessioni: passa al programma ufficiale come variabile d'ambiente	パスワードはコマンドラインや接続ファイルに書かれません。環境変数として公式プログラムに渡されます
+Programma usato	使用するプログラム
+Modifica la connessione	接続を編集
+Nuova connessione	新しい接続
+Scrivi una query SQL (Ctrl+Invio per eseguire)	SQL クエリを入力（Ctrl+Enter で実行）
+Connessione	接続
+Nessuna connessione: creane una	接続がありません。作成してください
+Imposta la password	パスワードを設定
+Togli la password	パスワードを削除
+salvata	保存済み
+sessione	セッション
+Password tolta	パスワードを削除しました
+Togli la connessione	接続を削除
+Togliere la connessione	接続を削除しますか
+Si toglie solo la voce	削除されるのは項目
+da LoneCode (e la sua password). Il database non viene toccato	（とそのパスワード）が LoneCode から削除されます。データベースには触れません
+Manca il programma per questo tipo di database (vedi «Modifica»)	この種類のデータベース用プログラムがありません（「編集」を参照）
+Tabelle e viste	テーブルとビュー
+Nessuna tabella	テーブルなし
+Colonne e prime 200 righe	列と最初の 200 行
+vista	ビュー
+Relazioni (chiavi esterne)	リレーション（外部キー）
+Relazioni	リレーション
+Nessuna chiave esterna dichiarata	外部キーは宣言されていません
+colonne	列
+Prime righe	最初の行
+Scegli o crea una connessione	接続を選ぶか作成してください
+Modificare il database	データベースを変更しますか
+Questa query può modificare dati o struttura di	このクエリは次のデータや構造を変更する可能性があります:
+Non si può annullare da LoneCode	LoneCode からは取り消せません
+righe (mostrate le prime 1000)	行（最初の 1000 行を表示）
+sola lettura	読み取り専用
+righe modificate	変更された行
+comando di modifica eseguito	変更コマンドを実行しました
+Esporta i risultati	結果をエクスポート
+Nome del file (nella cartella di lavoro)	ファイル名（作業フォルダー内）
+Si esportano tutte le righe della query (fino a un milione). Un file esistente non viene sovrascritto	クエリの全行（最大 100 万行）をエクスポートします。既存のファイルは上書きされません
+righe esportate in	行をエクスポートしました:
+Esegui la query	クエリを実行
+Esporta CSV	CSV をエクスポート
+Esporta JSON	JSON をエクスポート
+Query in un file nuovo	クエリを新規ファイルに
+Le query di sola lettura (SELECT, WITH, EXPLAIN, SHOW…) girano in modalità di sola lettura del database. Tutto il resto chiede conferma prima di partire	読み取り専用のクエリ（SELECT、WITH、EXPLAIN、SHOW…）はデータベースの読み取り専用モードで実行されます。それ以外は実行前に確認します
+SQLite, PostgreSQL, MySQL, MariaDB e SQL Server: connessioni, tabelle, colonne, relazioni, query ed esportazione CSV/JSON	SQLite・PostgreSQL・MySQL・MariaDB・SQL Server: 接続、テーブル、列、リレーション、クエリ、CSV/JSON エクスポート
+rete: solo verso il server scelto	ネットワーク: 選んだサーバーのみ
+file: database SQLite scelto (scrittura solo con conferma)	ファイル: 選んだ SQLite データベース（書き込みは確認後のみ）
+chiuso	切断
+collegato	接続済み
+Collegato	接続しました
+protocollo	プロトコル
+binario	バイナリ
+Errore di connessione (indirizzo, server o certificato)	接続エラー（アドレス、サーバー、証明書）
+Chiuso (codice	切断（コード
+Sottoprotocolli (facoltativi, separati da virgola)	サブプロトコル（任意、カンマ区切り）
+Messaggio da inviare (testo o JSON)	送信するメッセージ（テキストまたは JSON）
+nessun messaggio)	メッセージなし)
+collegamento	接続中
+Collegati prima	先に接続してください
+Invia (Ctrl+Invio)	送信（Ctrl+Enter）
+La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di LoneCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto	接続は WebSocket 接続しか開けない隔離フレームから行われ、LoneCode のページ自体はネットワークに接続できません。サーバーごとに許可を求めます。→ 送信、← 受信
+Client WebSocket	WebSocket クライアント
+Collegati a un server WebSocket (ws:// o wss://), invia messaggi e guarda le risposte in tempo reale	WebSocket サーバー（ws:// または wss://）に接続し、メッセージを送ってリアルタイムで応答を確認
+rete: solo verso il server che autorizzi	ネットワーク: 許可したサーバーのみ
+Apri il file del programma	プログラムのファイルを開いてください
+Input da tastiera per il programma (facoltativo)	プログラムへのキーボード入力（任意）
+Esecuzione di riscaldamento (non conta)	ウォームアップ実行（計測しない）
+Eseguire il programma	プログラムを実行しますか
+verrà eseguito	が実行されます
+una volta con il profiler	プロファイラー付きで 1 回
+con i tuoi permessi	あなたの権限で
+Misura in corso	計測中
+Esecuzioni	実行回数
+Tempo reale: minimo / medio / mediano / massimo	実時間: 最小 / 平均 / 中央値 / 最大
+Variabilità (deviazione standard)	ばらつき（標準偏差）
+CPU media (utente + sistema)	平均 CPU（ユーザー + システム）
+tempo reale	実時間
+CPU utente	ユーザー CPU
+CPU sistema	システム CPU
+memoria	メモリ
+fermato (tempo massimo)	停止（制限時間）
+Output della prima esecuzione	最初の実行の出力
+tempo totale	合計時間
+Le funzioni in alto sono i colli di bottiglia: il loro tempo «proprio» è quello speso dentro la funzione stessa. Clic su una riga del tuo file per andarci	上位の関数がボトルネックです。「自身」の時間は関数の中で使われた時間です。自分のファイルの行をクリックすると移動します
+chiamate	呼び出し
+tempo proprio	自身の時間
+Output del programma	プログラムの出力
+Misure vere del file aperto: tempo reale, CPU e memoria letti dal sistema operativo; per Python e JavaScript anche il tempo di ogni funzione	開いているファイルの実測: 実時間・CPU・メモリを OS から取得。Python と JavaScript は関数ごとの時間も
+Tempo massimo (s)	制限時間（秒）
+⏱ Misura i tempi	⏱ 時間を計測
+Profiler per funzione (Python, JavaScript)	関数ごとのプロファイラー（Python、JavaScript）
+Tempo reale, CPU e memoria massima misurati su più esecuzioni; tempo per funzione (Python con cProfile, JavaScript con il profiler di V8)	複数回の実行で計測した実時間・CPU・最大メモリ。関数ごとの時間（Python は cProfile、JavaScript は V8 プロファイラー）
+il compilatore o l'interprete del linguaggio	言語のコンパイラーまたはインタープリター
+esegue il file aperto, con conferma	開いているファイルを確認後に実行
+Apri il file da misurare (Python o JavaScript) o un file del modulo Go	計測するファイル（Python か JavaScript）か Go モジュールのファイルを開いてください
+Misurare la copertura	カバレッジを計測しますか
+Verrà eseguito «go test ./...» nella cartella di lavoro, con i tuoi permessi	作業フォルダーであなたの権限で「go test ./...」を実行します
+verrà eseguito una volta, con i tuoi permessi, contando le righe eseguite	あなたの権限で 1 回実行し、実行された行を数えます
+righe)	行)
+Righe mai eseguite	一度も実行されていない行
+Quali righe del codice vengono davvero eseguite. Python: coverage.py se installato, altrimenti il modulo trace incluso in Python. JavaScript: la copertura integrata di V8 (Node.js). Go: go test -cover sul modulo della cartella di lavoro. Nessun file viene modificato	実際に実行されるコード行。Python: coverage.py があれば使い、なければ Python 付属の trace モジュール。JavaScript: V8 の組み込みカバレッジ（Node.js）。Go: 作業フォルダーのモジュールで go test -cover。ファイルは変更されません
+Misura la copertura del file aperto	開いているファイルのカバレッジを計測
+Copertura del codice	コードカバレッジ
+Percentuale di righe eseguite e righe mai eseguite (Python, JavaScript, Go), con salto alla riga	実行された行と一度も実行されていない行の割合（Python、JavaScript、Go）、行へジャンプ可
+Python, Node.js o Go	Python、Node.js または Go
+esegue il file o i test, con conferma	ファイルまたはテストを確認後に実行
+permesso non approvato	許可されていない権限
+nessun file aperto	開いているファイルがありません
+apri le parti piegate del file prima di modificarlo	変更する前にファイルの折りたたみを開いてください
+Le estensioni JavaScript girano in un riquadro isolato: niente rete, niente file, niente accesso alle impostazioni. Possono usare solo le funzioni dell'editor che approvi. Se il loro codice cambia, tornano spente finché non le riapprovi. Cartella	JavaScript 拡張機能は隔離フレームで動きます。ネットワークもファイルも設定へのアクセスもありません。承認したエディター機能だけを使えます。コードが変わると、再承認するまで停止します。フォルダー
+Attivare	有効にしますか
+Potrà	できること
+nessuna funzione: non potrà fare nulla)	機能なし: 何もできません)
+Chiede anche	次も要求しています:
+il motore isolato NON li concede (niente rete, file o processi)	隔離エンジンはこれらを許可しません（ネットワーク、ファイル、プロセスなし）
+L'approvazione vale per il codice di questa versione	承認はこのバージョンのコードに対して有効です
+Attiva	有効にする
+Si cancella la copia installata in LoneCode (cartella	LoneCode にインストールされたコピーを削除します（フォルダー
+). La cartella da cui l'hai installata non viene toccata	）。インストール元のフォルダーには触れません
+Disinstalla	アンインストール
+Aggiorna un'estensione	拡張機能を更新
+Installa un'estensione	拡張機能をインストール
+Cartella dell'estensione (con manifest.toml)	拡張機能のフォルダー（manifest.toml 入り）
+Viene copiata nella cartella delle estensioni di LoneCode e resta spenta finché non la attivi	LoneCode の拡張機能フォルダーにコピーされ、有効にするまで停止したままです
+Installa da una cartella	フォルダーからインストール
+Aggiorna da una cartella	フォルダーから更新
+Crea un'estensione di esempio	サンプル拡張機能を作成
+Scrive la cartella «estensione-esempio» nella cartella di lavoro (solo se non esiste)	作業フォルダーに「estensione-esempio」フォルダーを作成（存在しない場合のみ）
+Creata	作成しました
+Nessuna estensione installata. Non c'è un catalogo online: si installano da una cartella	拡張機能はインストールされていません。オンラインカタログはなく、フォルダーからインストールします
+manifesto non valido	無効なマニフェスト
+attiva	有効
+spenta: codice cambiato, da riapprovare	停止: コードが変更されたため再承認が必要
+spenta	停止
+solo manifesto (niente codice)	マニフェストのみ（コードなし）
+stato	状態
+Spegni	停止する
+identificativo della connessione non valido	無効な接続 ID
+dai un nome alla connessione	接続に名前を付けてください
+tipo di database sconosciuto	不明なデータベースの種類
+scegli il file del database SQLite	SQLite データベースのファイルを選んでください
+indirizzo del server non valido	無効なサーバーアドレス
+porta non valida	無効なポート
+utente o nome del database non validi	無効なユーザーまたはデータベース名
+password non valida	無効なパスワード
+Password tenuta solo in memoria fino alla chiusura di LoneCode	パスワードは LoneCode を閉じるまでメモリにのみ保持されます
+salvare la password cifrata è possibile solo su Windows (DPAPI): qui usala solo per la sessione	パスワードの暗号化保存は Windows（DPAPI）でのみ可能です。ここではセッション中だけ使ってください
+Password salvata cifrata con l'account di Windows	パスワードを Windows アカウントで暗号化して保存しました
+per SQLite serve Python (che contiene il modulo sqlite3) oppure il programma sqlite	SQLite には Python（sqlite3 モジュール入り）か sqlite
+per PostgreSQL serve psql (incluso nell'installazione di PostgreSQL)	PostgreSQL には psql（PostgreSQL に付属）が必要です
+per MySQL/MariaDB serve il programma mysql (o mariadb) del client ufficiale	MySQL/MariaDB には公式クライアントの mysql（または mariadb）が必要です
+per SQL Server serve sqlcmd (Microsoft)	SQL Server には sqlcmd（Microsoft）が必要です
+scrivi una query	クエリを書いてください
+query troppo lunga	クエリが長すぎます
+file del database non trovato	データベースファイルが見つかりません
+non si avvia	起動できません
+la query ha superato 2 minuti ed è stata fermata	クエリが 2 分を超えたため停止しました
+manca la password (impostala nella connessione)	パスワードがありません（接続で設定してください）
+connessione non trovata	接続が見つかりません
+serve la conferma per togliere la connessione	接続を削除するには確認が必要です
+tolta (il database non è stato toccato)	削除しました（データベースには触れていません）
+CONFERMA: questa query può modificare il database	確認: このクエリはデータベースを変更する可能性があります
+si esportano solo i risultati di una query di lettura (SELECT)	エクスポートできるのは読み取りクエリ（SELECT）の結果のみです
+manca manifest.toml	manifest.toml がありません
+troppe cartelle annidate	入れ子のフォルダーが多すぎます
+estensione troppo grande (oltre 20 MB)	拡張機能が大きすぎます（20 MB 超）
+indicato nel manifesto	マニフェストに記載された
+è già la cartella installata	すでにインストール済みのフォルダーです
+è già installata: usa «Aggiorna	はインストール済みです。「更新
+è spenta finché non la attivi e approvi i permessi	有効にして権限を承認するまで停止したままです
+installata	インストール済み
+cartella fuori da quella delle estensioni	拡張機能フォルダーの外のフォルダーです
+questa estensione non contiene codice da eseguire (manca «main» nel manifesto)	この拡張機能には実行するコードがありません（マニフェストに「main」がありません）
+impossibile leggere il codice dell'estensione	拡張機能のコードを読めません
+scegli prima una cartella di lavoro	まず作業フォルダーを選んでください
+jdb non risponde	jdb が応答しません
+jdb non ha risposto in tempo	jdb が時間内に応答しませんでした
+javac non è installato: per il debug di Java serve il JDK (installalo da «Compilatori e interpreti»)	javac がインストールされていません。Java のデバッグには JDK が必要です（「コンパイラーとインタープリター」からインストール）
+javac: errori di compilazione	javac: コンパイルエラー
+javac non si avvia	javac を起動できません
+jdb non è installato: è incluso nel JDK (installalo da «Compilatori e interpreti»)	jdb がインストールされていません。JDK に含まれています（「コンパイラーとインタープリター」からインストール）
+jdb non si avvia	jdb を起動できません
+jdb non riesce a collegarsi al programma Java	jdb が Java プログラムに接続できません
+non contiene codice eseguibile (scegli una riga con un'istruzione)	実行可能なコードがありません（命令のある行を選んでください）
+il debugger non è attivo	デバッガーは動作していません
+il programma non è fermo	プログラムは停止していません
+scrivi un'espressione su una riga	式を 1 行で書いてください
+non disponibile per Java	Java では使えません
+il profiler non ha prodotto risultati	プロファイラーの結果がありません
+profilo non valido	無効なプロファイル
+codice del modulo)	モジュールのコード)
+nessun dato di copertura	カバレッジのデータがありません
+trace (incluso in Python)	trace（Python に付属）
+nessun dato di copertura per il file	このファイルのカバレッジのデータがありません
+V8 (incluso in Node.js)	V8（Node.js に付属）
+go test non ha prodotto la copertura	go test がカバレッジを出力しませんでした
+serve la tua conferma: il programma viene eseguito con i tuoi permessi	確認が必要です。プログラムはあなたの権限で実行されます
+il profiler per funzione c'è per Python e JavaScript; per gli altri linguaggi usa «Misura i tempi» (tempo, CPU e memoria valgono per tutti)	関数ごとのプロファイラーは Python と JavaScript 用です。他の言語は「時間を計測」を使ってください（時間・CPU・メモリはすべての言語で使えます）
+copertura disponibile per Python (coverage.py o trace), JavaScript (V8) e Go (go test -cover)	カバレッジは Python（coverage.py または trace）、JavaScript（V8）、Go（go test -cover）で使えます
+Per chi comincia da zero: concetti e primi passi, con parole semplici	ゼロから始める人へ: 基本の考え方と最初の一歩をやさしい言葉で
+Per studenti e docenti: lezioni, esercizi, verifiche, classi e compiti	学生と先生向け: レッスン、演習、チェック、クラス、課題
+Per chi programma: editor, strumenti, conversioni, Git, test, debug, build	プログラマー向け: エディター、ツール、変換、Git、テスト、デバッグ、ビルド
+Solo se decidi di usarla: provider, chiavi, assistente e agenti	使うと決めた場合のみ: プロバイダー、キー、アシスタント、エージェント
+Capire cosa vuol dire programmare prima di cominciare	始める前に、プログラミングとは何かを知る
+Concetto generale: lo provi nell'editor, al centro della finestra	基本の考え方: 画面中央のエディターで試します
+Programmare vuol dire scrivere istruzioni precise che il computer esegue una dopo l'altra, dall'alto in basso	プログラミングとは、コンピューターが上から順に 1 つずつ実行する正確な命令を書くことです
+Le istruzioni si scrivono qui, nell'editor: è il grande riquadro al centro	命令はここ、中央の大きな枠のエディターに書きます
+Un'istruzione per riga è la regola più semplice; le righe rientrate (spostate a destra) appartengono al blocco sopra	1 行に 1 命令が一番かんたんなルールです。字下げした行（右にずらした行）は上のブロックに属します
+Quando il programma è pronto, il pulsante «▶ Esegui» lo fa partire e il risultato compare in basso	プログラムができたら「▶ 実行」ボタンで動かし、結果は下に表示されます
+Sai che un programma è una lista di istruzioni e dove scriverla in LoneCode	プログラムは命令のリストであること、LoneCode のどこに書くかがわかります
+Pensare che il computer «capisca» cosa intendi	コンピューターが意図を「わかってくれる」と思うこと
+Il computer fa esattamente ciò che scrivi: ogni virgola e parentesi conta	コンピューターは書いた通りに動きます。カンマや括弧ひとつも大切です
+Sapere perché esistono tanti linguaggi e dove vederli in LoneCode	なぜ言語がたくさんあるのか、LoneCode のどこで見られるかを知る
+Un linguaggio di programmazione è un insieme di parole e regole per scrivere istruzioni: Python, JavaScript, C, Java	プログラミング言語は、命令を書くための言葉とルールの集まりです: Python、JavaScript、C、Java
+LoneCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso	LoneCode は 90 以上を認識します。下のパネルの「カタログ」にあります
+Ogni riga del Catalogo dice se il linguaggio si può eseguire sul tuo computer e, con «⤓ Scarica», porta alla pagina ufficiale per installarlo	カタログの各行は、その言語がこのコンピューターで実行できるかを示し、「⤓ ダウンロード」で公式のインストールページを開きます
+Per iniziare va benissimo Python: è leggibile e si usa ovunque, dalla scuola all'intelligenza artificiale	始めるなら Python がおすすめです。読みやすく、学校から AI までどこでも使われています
+Sai che i linguaggi sono diversi modi di scrivere istruzioni e dove vederli tutti	言語は命令の書き方の違いであること、すべてを見る場所がわかります
+Impara bene il primo: i concetti (variabili, cicli, funzioni) valgono per tutti	最初の 1 つをしっかり学びましょう。変数・ループ・関数の考え方はどの言語でも同じです
+Capire che il codice si salva in file, come i documenti	コードは文書と同じようにファイルに保存されることを知る
+Le schede sopra l'editor mostrano i file aperti	エディターの上のタブは開いているファイルを表します
+Il codice si scrive in un file di testo con un nome, per esempio «ciao.py». Ogni file aperto ha una scheda	コードは名前の付いたテキストファイル（例「ciao.py」）に書きます。開いたファイルごとにタブがあります
+Il contenuto del file è quello che vedi nell'editor	ファイルの中身はエディターに見えているものです
+In basso a destra LoneCode mostra il linguaggio riconosciuto dal nome del file	右下に LoneCode がファイル名から認識した言語を表示します
+ciao.py  →  un file Python	ciao.py  →  Python のファイル
+index.html  →  una pagina web	index.html  →  Web ページ
+main.c  →  un programma in C	main.c  →  C のプログラム
+Sai che ogni programma vive in uno o più file e dove vederli	プログラムは 1 つ以上のファイルにあること、どこで見られるかがわかります
+Scrivere codice in Word o in un programma di videoscrittura	Word などのワープロでコードを書くこと
+Usa un editor di codice come LoneCode: Word aggiunge formattazione che rompe il codice	LoneCode のようなコードエディターを使いましょう。Word はコードを壊す書式を加えます
+un contenitore di testo con un nome, salvato sul disco	名前の付いた、ディスクに保存されるテキストの入れ物
+Capire la parte del nome dopo il punto e perché è importante	名前のドットの後ろの部分と、それが大切な理由を知る
+Si sceglie quando crei un file con «+ Nuovo file	「+ 新規ファイル」でファイルを作るときに選びます
+L'estensione è la parte finale del nome dopo il punto: .py per Python, .js per JavaScript, .html per le pagine web	拡張子は名前のドットの後ろの最後の部分です: Python は .py、JavaScript は .js、Web ページは .html
+Con «+ Nuovo file» scegli il linguaggio e LoneCode aggiunge da solo l'estensione giusta	「+ 新規ファイル」で言語を選ぶと、LoneCode が正しい拡張子を自動で付けます
+Dall'estensione LoneCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui	LoneCode は拡張子からコードの色分けと実行方法を判断します。認識した言語はここに書かれます
+Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: LoneCode li riconosce lo stesso	Dockerfile や Makefile のように拡張子のない決まった名前のファイルもあります。LoneCode はそれらも認識します
+saluti.py (Python) · pagina.html (web) · dati.json (dati)	saluti.py（Python）· pagina.html（Web）· dati.json（データ）
+Sai leggere un'estensione e lasciare che LoneCode la metta giusta	拡張子を読み取り、LoneCode に正しく付けてもらえるようになります
+Salvare «programma.py.txt	「programma.py.txt」として保存すること
+Togli il .txt finale: il file deve finire con .py	最後の .txt を消してください。ファイルは .py で終わる必要があります
+Cambiare estensione e aspettarsi che cambi linguaggio	拡張子を変えれば言語も変わると思うこと
+Il contenuto deve essere scritto in quel linguaggio	中身がその言語で書かれている必要があります
+Capire che un progetto è una cartella con i suoi file	プロジェクトはファイルの入ったフォルダーであることを知る
+Un progetto è una cartella che contiene i file di un programma (codice, immagini, dati)	プロジェクトは、プログラムのファイル（コード、画像、データ）が入ったフォルダーです
+La cartella di lavoro si scrive qui, poi si preme «Vai	作業フォルダーをここに入力して「移動
+Puoi anche creare un progetto nuovo da un modello: palette dei comandi → «Progetto: nuovo	テンプレートから新しいプロジェクトも作れます: コマンドパレット →「プロジェクト: 新規
+I file del progetto compaiono nella colonna di sinistra	プロジェクトのファイルは左の列に表示されます
+C:\Users\Nome\Progetti\gioco  →  contiene main.py, immagini/, README.md	C:\Users\名前\プロジェクト\ゲーム  →  main.py、images/、README.md を含む
+Sai che lavori sempre dentro una cartella di progetto	いつもプロジェクトフォルダーの中で作業することがわかります
+Crea una cartella per ogni progetto: tutto resta in ordine	プロジェクトごとにフォルダーを作れば、すべて整理されます
+la cartella con tutto il necessario per un programma	プログラムに必要なものがすべて入ったフォルダー
+Orientarsi nella finestra: dove sono le cose principali	画面の見方: 主なものの場所
+In alto: «▶ Esegui» fa partire il programma, «Salva» salva il file	上部: 「▶ 実行」でプログラムを動かし、「保存」でファイルを保存
+Comandi» apre l'elenco di tutto quello che LoneCode sa fare, con una ricerca	コマンド」で LoneCode のできることの一覧を検索付きで開きます
+In basso: il pannello con Catalogo, CodeFlow e gli altri strumenti	下部: カタログ、CodeFlow などのツールのパネル
+Sai dove sono editor, file, Esegui, Salva, comandi e guida	エディター、ファイル、実行、保存、コマンド、ガイドの場所がわかります
+Usa «Comandi» e scrivi cosa vuoi fare (es. «nuovo file»)	「コマンド」でやりたいこと（例「新規ファイル」）を入力します
+In alto a sinistra: campo cartella e «+ Nuovo file	左上: フォルダー欄と「+ 新規ファイル
+Scrivi la cartella di lavoro (es. Documenti\Prove) e premi «Vai	作業フォルダー（例 Documents\Tests）を入力して「移動
+Scegli il linguaggio (es. Python) e scrivi il nome, per esempio «ciao». L'estensione si aggiunge da sola	言語（例 Python）を選び、名前（例「ciao」）を入力します。拡張子は自動で付きます
+Se un file con quel nome esiste già, LoneCode non lo sovrascrive: te lo dice	同じ名前のファイルがあれば、LoneCode は上書きせずに知らせます
+Il file si apre in una nuova scheda: puoi scrivere	ファイルが新しいタブで開き、書き始められます
+Nome: ciao  →  diventa ciao.py	名前: ciao  →  ciao.py になります
+Hai un file vuoto aperto, pronto per il codice	コードを書く準備ができた空のファイルが開いています
+Scegliere il linguaggio giusto per quello che vuoi fare	やりたいことに合った言語を選ぶ
+Catalogo (pannello in basso) e finestra «+ Nuovo file	カタログ（下のパネル）と「+ 新規ファイル」ウィンドウ
+Per imparare: Python. Per pagine web: HTML, CSS e JavaScript. Per videogiochi e programmi veloci: C#, C++ o Rust	学ぶなら Python。Web ページなら HTML・CSS・JavaScript。ゲームや高速なプログラムなら C#・C++・Rust
+Nel Catalogo vedi se il linguaggio si può già eseguire sul tuo computer	カタログで、その言語がこのコンピューターで実行できるかがわかります
+Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; LoneCode non installa niente senza chiedere	コンパイラーがなければ「⤓ ダウンロード」で公式ページを開きます。LoneCode は聞かずに何もインストールしません
+Quando crei il file con «+ Nuovo file» scegli quel linguaggio	「+ 新規ファイル」でファイルを作るときにその言語を選びます
+Hai scelto un linguaggio e sai se è pronto da usare	言語を選び、すぐ使えるかどうかがわかります
+Guarda il Catalogo: dice cosa manca e dove scaricarlo	カタログを見てください。何が足りないか、どこで入手できるかがわかります
+Crea o apri un file Python (vedi «Come creare il primo file»)	Python ファイルを作るか開きます（「最初のファイルの作り方」を参照）
+Scrivi nell'editor: print("Ciao, mondo!")	エディターに入力: print("Ciao, mondo!")
+print è una funzione: scrive sullo schermo quello che sta tra le parentesi. Le virgolette dicono che è un testo	print は関数で、括弧の中身を画面に書きます。引用符はそれが文字列であることを表します
+Premi «▶ Esegui»: in basso compare Ciao, mondo	「▶ 実行」を押すと、下に Ciao, mondo と表示されます
+Python distingue maiuscole e minuscole: si scrive print	Python は大文字と小文字を区別します。print と書きます
+Il pallino ● sulla scheda vuol dire «modifiche non salvate	タブの ● は「未保存の変更あり
+Ogni salvataggio conserva anche la versione precedente: si ritrova in Pannello → Cronologia	保存するたびに前のバージョンも残ります。パネル → 履歴 にあります
+Se LoneCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate	LoneCode が突然閉じても、再起動時に未保存の変更の下書きを提案します
+Il pallino sparisce: il file è salvato sul disco	● が消えれば、ファイルはディスクに保存されています
+LoneCode chiede conferma prima di chiudere un file non salvato	LoneCode は未保存のファイルを閉じる前に確認します
+Campo cartella in alto a sinistra e «Apri file	左上のフォルダー欄と「ファイルを開く
+Oppure usa «Apri file…» per scegliere un file preciso	または「ファイルを開く…」で特定のファイルを選びます
+LoneCode ricorda l'ultima cartella e i file aperti per la volta successiva	LoneCode は最後のフォルダーと開いていたファイルを次回のために覚えます
+I file del progetto sono di nuovo davanti a te	プロジェクトのファイルが再び目の前に出ます
+Far partire il programma e vedere il risultato	プログラムを動かして結果を見る
+Premi «▶ Esegui» (o F5): LoneCode salva e avvia il programma	「▶ 実行」（または F5）を押すと、LoneCode が保存してプログラムを起動します
+Funziona per i linguaggi installati sul computer (il Catalogo dice quali). Le pagine HTML si aprono nell'anteprima integrata	コンピューターにインストールされた言語で動きます（どれかはカタログでわかります）。HTML ページは内蔵プレビューで開きます
+Il risultato compare nel terminale in basso; se il programma chiede qualcosa, scrivi la risposta e premi Invio	結果は下のターミナルに表示されます。プログラムが質問したら答えを入力して Enter を押します
+Manca l'interprete o il compilatore: guarda il Catalogo	インタープリターかコンパイラーがありません。カタログを見てください
+Premi Maiusc+F5 per fermarlo: forse c'è un ciclo infinito	Shift+F5 で止めます。無限ループかもしれません
+Quando c'è un errore, la riga sbagliata viene sottolineata in rosso	エラーがあると、間違った行が赤い下線で示されます
+Il pannello «Problemi» elenca gli errori con una spiegazione in italiano e cosa provare	「問題」パネルにエラーと説明、試すことが並びます
+In modalità Beginner ed Education le spiegazioni sono sempre accese; in Developer si attivano nelle impostazioni	Beginner と Education モードでは説明が常に表示されます。Developer では設定でオンにします
+Leggi l'ultima riga del messaggio: dice il tipo di errore (es. NameError) e spesso il numero di riga	メッセージの最後の行を読みましょう。エラーの種類（例 NameError）と、多くの場合は行番号が書いてあります
+NameError: name 'nme' is not defined  →  hai scritto nme invece di nome	NameError: name 'nme' is not defined  →  nome を nme と書いています
+il codice è scritto bene ma qualcosa va storto mentre gira	コードは正しく書けているが、実行中に何かがうまくいかない
+Premi F8 per andare all'errore successivo nel file	F8 でファイル内の次のエラーへ移動します
+Controlla: parentesi e virgolette chiuse, due punti «:» dopo if/for/def, rientri uguali, nomi scritti uguali	確認: 括弧と引用符が閉じているか、if/for/def の後に「:」があるか、字下げがそろっているか、名前のつづりが同じか
+Il Correttore (palette «Correttore: controlla il file aperto») trova anche errori prima di eseguire	チェッカー（パレット「チェッカー: 開いているファイルを確認」）は実行前にもエラーを見つけます
+Palette dei comandi → «Aiuto: esempi commentati	コマンドパレット →「ヘルプ: コメント付きの例
+Scegli un esempio: viene creato come file nuovo nella tua cartella (niente viene sovrascritto)	例を選ぶと、フォルダーに新しいファイルとして作られます（何も上書きしません）
+Gli esempi sono in Python, JavaScript, C, C++, Java, C#, Rust e HTML, con commenti che spiegano ogni riga	例は Python、JavaScript、C、C++、Java、C#、Rust、HTML で、各行に説明のコメントがあります
+Premi «▶ Esegui» per provarlo, poi cambialo per vedere cosa succede	「▶ 実行」で試し、書き換えて何が起きるか見てみましょう
+Etichetta della modalità, in alto accanto alla versione	モードの表示、上部のバージョンの横
+La modalità attuale è scritta qui: clic per cambiarla	現在のモードがここに書かれています。クリックで切り替え
+Education aggiunge gli strumenti completi mantenendo le spiegazioni; Developer è l'ambiente completo	Education は説明を残したまますべてのツールを加えます。Developer は完全な環境です
+I file, i progetti e le impostazioni restano uguali: cambia solo cosa vedi	ファイル・プロジェクト・設定はそのままで、見えるものだけが変わります
+Prosegui con la Developer Guide quando ti senti pronto	準備ができたら Developer Guide に進みましょう
+Usi la modalità più adatta a te e sai come tornare indietro	自分に合ったモードを使い、戻り方もわかります
+Collegarsi al server della scuola come studente o docente	生徒または先生として学校のサーバーに接続する
+Apri il pannello laterale sulla scheda «Classe	サイドパネルの「クラス」タブを開きます
+Scrivi l'indirizzo del server scolastico (te lo dà la scuola) e le tue credenziali	学校のサーバーのアドレス（学校から渡されます）と認証情報を入力します
+Il server è quello dedicato della scuola, non il PC del docente. Il primo docente che si registra diventa amministratore e autorizza gli altri	サーバーは学校専用のもので、先生の PC ではありません。最初に登録した先生が管理者になり、他の人を承認します
+Dopo l'accesso vedi la tua classe, i compiti e i messaggi	ログイン後、クラス、課題、メッセージが見えます
+Sei collegato e vedi la tua area (studente o docente)	接続され、自分のエリア（生徒または先生）が見えます
+Controlla di essere sulla rete della scuola; le consegne restano in coda e partono quando la rete torna	学校のネットワークにいるか確認してください。提出物は待機し、ネットワークが戻ると送信されます
+Usa «Recupera» o chiedi al docente amministratore	「回復」を使うか、管理者の先生に聞いてください
+Pannello laterale: schede «Laboratorio» e «Classe	サイドパネル:「ラボ」と「クラス」タブ
+Le schede del pannello laterale portano a Laboratorio (esercizi) e Classe (compiti, messaggi)	サイドパネルのタブからラボ（演習）とクラス（課題、メッセージ）へ行けます
+La guida «Primi passi», gli esempi commentati e i riferimenti rapidi sono nella palette dei comandi	「はじめの一歩」ガイド、コメント付きの例、クイックリファレンスはコマンドパレットにあります
+Il pulsante «?» apre questa guida sulla sezione Education	「?」ボタンでこのガイドの Education セクションが開きます
+Premi «Pannello» in alto per aprire il pannello laterale	上部の「パネル」を押してサイドパネルを開きます
+Aiuto: Primi passi» e «Aiuto: esempi commentati» sono lezioni pratiche pronte	ヘルプ: はじめの一歩」と「ヘルプ: コメント付きの例」はすぐ使える実践レッスンです
+I «Riferimenti rapidi» (nel Hub) riassumono la sintassi di Python, JavaScript, C, Rust, Git, SQL e regex	「クイックリファレンス」（Hub 内）は Python、JavaScript、C、Rust、Git、SQL、正規表現の構文をまとめています
+La scheda di ogni linguaggio nel Catalogo spiega come si esegue e cosa serve	カタログの各言語のカードに、実行方法と必要なものが書かれています
+Hai a portata di mano lezioni, esempi e promemoria	レッスン、例、メモがすぐ手元にあります
+Apri raccolta…» carica il percorso preparato dal docente (file .lclab.json); «Crea la raccolta di esempio» ne prepara uno di prova in Python	コレクションを開く…」で先生が用意したコース（.lclab.json）を読み込みます。「サンプルコレクションを作成」で Python の試用版を用意します
+Ogni raccolta ha esercizi con testo, codice di partenza, suggerimenti e casi di prova	各コレクションには、問題文・初期コード・ヒント・テストケース付きの演習があります
+Gli esercizi sono in ordine: ○ da fare, ◐ iniziato, ✓ superato	演習は順番に並んでいます: ○ 未着手、◐ 着手、✓ 合格
+Hai un percorso aperto e vedi i tuoi progressi	コースが開き、進み具合が見えます
+Deve essere un file .lclab.json valido: chiedi al docente	有効な .lclab.json ファイルが必要です。先生に聞いてください
+Scegli l'esercizio nell'elenco e leggi il testo	一覧から演習を選び、問題文を読みます
+Premi «Apri / inizia»: si apre il file con il codice di partenza	「開く / 開始」を押すと、初期コード入りのファイルが開きます
+Ctrl+Z annulla; la cronologia del file conserva le versioni salvate	Ctrl+Z で元に戻せます。ファイルの履歴に保存したバージョンが残ります
+Premi «Verifica»: LoneCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso	「チェック」を押すと、LoneCode が先生の入力でプログラムを実行し、出力を期待値と比べます
+La verifica è vera: il programma viene davvero compilato ed eseguito per ogni caso di prova	チェックは本物です。テストケースごとに実際にコンパイルして実行します
+Per ogni caso vedi se è superato e, se no, la differenza tra il tuo output e quello atteso	ケースごとに合格かどうか、不合格なら自分の出力と期待値の違いが見えます
+Correggi e verifica di nuovo: conta il punteggio migliore	直してもう一度チェック。最高点が記録されます
+Controlla spazi, maiuscole e a capo: alcuni esercizi li confrontano in modo esatto	空白・大文字・改行を確認してください。厳密に比べる演習もあります
+Laboratorio → «Suggerimento»; pannello «Problemi	ラボ →「ヒント」、「問題」パネル
+Suggerimento» mostra un aiuto alla volta, preparato dal docente	ヒント」は先生が用意した助けを 1 つずつ表示します
+Gli errori del programma hanno una spiegazione in italiano nel pannello Problemi	プログラムのエラーは「問題」パネルで説明されます
+Il diagramma di flusso (scheda «Flusso») mostra il percorso del programma	フローチャート（「フロー」タブ）はプログラムの流れを示します
+Hai capito dove sbagliavi senza ricevere la soluzione già pronta	完成した答えをもらわずに、どこで間違えたかがわかりました
+Prova prima da solo: i suggerimenti sono graduali	まず自分でやってみましょう。ヒントは段階的です
+Nel Laboratorio vedi punteggio e esercizi superati	ラボで点数と合格した演習が見えます
+Esporta risultati (CSV)» salva i risultati in un file	結果をエクスポート（CSV）」で結果をファイルに保存します
+Nella scheda Classe trovi i risultati delle consegne corrette dal docente	「クラス」タブで先生が採点した提出物の結果が見られます
+I progressi di questa guida sono in Impostazioni → Guida e tutorial	このガイドの進み具合は 設定 → ガイドとチュートリアル にあります
+Sai quanti esercizi hai superato e come stai andando	合格した演習の数と調子がわかります
+I risultati del Laboratorio restano su questo computer; quelli delle consegne sul server della scuola	ラボの結果はこのコンピューターに、提出物の結果は学校のサーバーに残ります
+Classe → compito → Laboratorio → «Consegna al docente	クラス → 課題 → ラボ →「先生に提出
+Svolgi e verifica gli esercizi nel Laboratorio	ラボで演習を解いてチェックします
+Premi «Consegna al docente»: se la rete manca, la consegna parte appena torna (senza duplicati)	「先生に提出」を押します。ネットワークがなくても、戻り次第送信されます（重複なし）
+La consegna risulta inviata nella scheda Classe	提出物は「クラス」タブで送信済みと表示されます
+Prima di consegnare controlla il file aperto nell'esercizio	提出する前に、演習で開いているファイルを確認しましょう
+Palette → «Education: area docente» e «Laboratorio: nuova raccolta	パレット →「Education: 先生エリア」と「ラボ: 新しいコレクション
+Accedi come docente nella scheda Classe: l'area docente gestisce classi, studenti, compiti, consegne, registro e messaggi	「クラス」タブで先生としてログインします。先生エリアでクラス、生徒、課題、提出物、成績、メッセージを管理します
+Le funzioni dei docenti sono visibili solo agli account docente autorizzati dall'amministratore	先生の機能は、管理者が承認した先生のアカウントにだけ表示されます
+Crea gli esercizi con «Laboratorio: nuova raccolta (docente)…»: testo, codice di partenza, suggerimenti e casi di prova	「ラボ: 新しいコレクション（先生）…」で演習を作ります: 問題文、初期コード、ヒント、テストケース
+Assegna la raccolta come compito, poi correggi le consegne dall'area docente	コレクションを課題として出し、先生エリアで提出物を採点します
+La classe ha un compito con verifica automatica e tu vedi le consegne	クラスに自動チェック付きの課題があり、提出物が見られます
+Controlla di averlo assegnato alla classe giusta	正しいクラスに出したか確認してください
+In Developer vedi tutti gli strumenti: terminale, debugger, Git, sicurezza, snapshot, test, Hub	Developer ではすべてのツールが見えます: ターミナル、デバッガー、Git、セキュリティ、スナップショット、テスト、Hub
+In Beginner alcuni pannelli sono nascosti di proposito	Beginner では一部のパネルを意図的に隠しています
+Nuovo file» crea un file scegliendo il linguaggio	新規ファイル」は言語を選んでファイルを作ります
+Apri file…» (Ctrl+O) apre file singoli; Ctrl+P cerca un file del progetto per nome	ファイルを開く…」（Ctrl+O）で個別のファイルを開き、Ctrl+P で名前からプロジェクトのファイルを探します
+Ogni file ha la sua scheda; i file binari o non testuali vengono riconosciuti e non rovinati	ファイルごとにタブがあります。バイナリやテキスト以外のファイルは認識され、壊されません
+I file molto grandi o binari si aprono in modo protetto; per vederne i byte c'è il Visualizzatore esadecimale nel Hub	とても大きいファイルやバイナリは保護モードで開きます。バイトを見るには Hub の 16 進ビューアーを使います
+Il linguaggio del file aperto è scritto qui; clic per cambiarlo solo per questa scheda	開いているファイルの言語がここに書かれています。クリックでこのタブだけ変更できます
+Il Catalogo elenca linguaggi, formati e file di progetto (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), con strumenti e stato	カタログには言語、形式、プロジェクトファイル（Dockerfile、Makefile、CMakeLists.txt、.gitignore、.env…）とツール・状態が並びます
+Il catalogo è espandibile: puoi aggiungere linguaggi tuoi e spostarli tra categorie	カタログは拡張できます。自分の言語を追加し、カテゴリー間で移動できます
+Sai cosa riconosce LoneCode e cosa serve per eseguire ogni linguaggio	LoneCode が何を認識し、各言語の実行に何が必要かがわかります
+Clic sul nome del linguaggio in basso e scegli quello giusto	下の言語名をクリックして正しいものを選びます
+Suggerimenti mentre scrivi (Ctrl+Spazio), selezione multipla (Ctrl+D), modalità colonna, segnalibri, ripiegamento dei blocchi	入力中の候補（Ctrl+Space）、複数選択（Ctrl+D）、列モード、ブックマーク、ブロックの折りたたみ
+Ctrl+F cerca nel file; Ctrl+Maiusc+F cerca in tutti i file	Ctrl+F でファイル内を、Ctrl+Shift+F ですべてのファイルを検索
+Salva con Ctrl+S: ogni salvataggio conserva la versione precedente (Pannello → Cronologia)	Ctrl+S で保存。保存のたびに前のバージョンが残ります（パネル → 履歴）
+LoneCode si accorge se un altro programma cambia il file e chiede cosa fare	ほかのプログラムがファイルを変えると、LoneCode が気づいてどうするか尋ねます
+Palette → «Modifica: formatta documento» e Universal Developer Hub	パレット →「編集: ドキュメントを整形」と Universal Developer Hub
+Alt+Maiusc+F formatta il file con il formatter reale del linguaggio (se installato)	Alt+Shift+F で言語の本物のフォーマッター（インストール済みなら）で整形します
+Nel Hub trovi formattatori e validatori per JSON, XML, YAML, SQL, CSS, HTML e JavaScript	Hub には JSON、XML、YAML、SQL、CSS、HTML、JavaScript の整形・検証ツールがあります
+LoneCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni	LoneCode がそれを知らせ、インストール方法を示します。Hub にはインストール不要のツールがあります
+Trasformare un programma Python in un altro linguaggio	Python のプログラムを別の言語に変換する
+CodeFlow → «Converti codice…» (anche dalla palette)	CodeFlow →「コードを変換…」（パレットからも）
+Destinazioni: JavaScript, TypeScript, pagina web, PHP, Java, Go, Rust, C, C# e Visual Basic. Il controllo usa il compilatore vero; «Verifica il comportamento» esegue i due programmi e li confronta	変換先: JavaScript、TypeScript、Web ページ、PHP、Java、Go、Rust、C、C#、Visual Basic。チェックは本物のコンパイラーで行い、「動作を確認」で両方のプログラムを実行して比べます
+Scegli il linguaggio di destinazione: il risultato è un file nuovo, l'originale non viene toccato. Ciò che non si può convertire viene segnalato con la riga	変換先の言語を選びます。結果は新しいファイルで、元のファイルには触れません。変換できない部分は行番号付きで示されます
+esempio.py  →  esempio.js / Programma.java / programma.cs	esempio.py  →  esempio.js / Programma.java / programma.cs
+Hai il programma convertito e sai cosa è equivalente e cosa no	変換したプログラムができ、何が同等で何が違うかがわかります
+Pensare che la conversione sia sempre perfetta	変換はいつも完璧だと思うこと
+La conversione dichiara i limiti: controlla i messaggi e usa la verifica del comportamento	変換は限界を明示します。メッセージを確認し、動作の確認を使ってください
+Trovare e usare tutti gli strumenti per sviluppatori in un solo posto	開発者向けツールを 1 か所で見つけて使う
+Cerca uno strumento per nome o scegli una categoria; ★ lo aggiunge ai preferiti, «Recenti» e «Cronologia» ricordano cosa hai usato	名前でツールを探すかカテゴリーを選びます。★ でお気に入りに追加。「最近」と「履歴」が使ったものを覚えています
+Ogni strumento è un modulo con versione, permessi e una prova automatica; in «Moduli» puoi disattivarlo	各ツールはバージョン・権限・自動テスト付きのモジュールです。「モジュール」で無効にできます
+Molti strumenti hanno «Prendi dall'editor»: lavorano sulla selezione o sul file aperto e poi scegli se inserire il risultato o creare un file nuovo	多くのツールに「エディターから取得」があり、選択範囲か開いているファイルを処理して、結果を挿入するか新しいファイルを作るか選べます
+Apri un JSON → Strumenti → JSON: formatta e valida → Prendi dall'editor → Formatta → Inserisci nell'editor	JSON を開く → ツール → JSON: 整形と検証 → エディターから取得 → 整形 → エディターに挿入
+Sai trovare uno strumento e usarlo sul file aperto	ツールを見つけて、開いているファイルに使えます
+No: il file cambia solo se premi «Inserisci nell'editor» (e Ctrl+Z annulla)	いいえ。「エディターに挿入」を押したときだけファイルが変わります（Ctrl+Z で戻せます）
+Hub → categorie «Formattare e validare» e «Dati e conversioni	Hub → カテゴリー「整形と検証」と「データと変換
+Ci sono: formattazione e validazione con riga dell'errore, JSON Schema, differenze tra JSON, JSONPath, YAML ↔ JSON, CSV/JSON → SQL	エラー行付きの整形と検証、JSON Schema、JSON の差分、JSONPath、YAML ↔ JSON、CSV/JSON → SQL があります
+Lo strumento indica riga e colonna dell'errore	ツールがエラーの行と列を示します
+Esegui su un file .html apre l'anteprima integrata, che si aggiorna mentre scrivi	.html ファイルで実行すると内蔵プレビューが開き、入力に合わせて更新されます
+Nel Hub il «Playground HTML, CSS e JavaScript» prova al volo codice in un riquadro isolato, con la console	Hub の「HTML・CSS・JavaScript プレイグラウンド」で、隔離フレーム内でコードをすぐ試せます（コンソール付き）
+Guarda la console del Playground o il pannello Problemi dell'anteprima	プレイグラウンドのコンソールかプレビューの「問題」パネルを見てください
+Il Client HTTP fa richieste REST, GraphQL e HTTP con parametri, intestazioni, autenticazione e corpo; ogni indirizzo chiede il permesso	HTTP クライアントはパラメーター・ヘッダー・認証・ボディ付きの REST、GraphQL、HTTP リクエストを送ります。アドレスごとに許可を求めます
+Cronologia e raccolte non salvano mai le credenziali; si possono importare le operazioni da una specifica OpenAPI	履歴とコレクションに認証情報は保存されません。OpenAPI 仕様から操作を取り込めます
+Gli strumenti SQL formattano, controllano la sintassi di base e creano INSERT da CSV o JSON	SQL ツールは整形、基本構文のチェック、CSV や JSON からの INSERT 作成ができます
+Vedi stato, intestazioni e corpo della risposta	レスポンスのステータス、ヘッダー、ボディが見えます
+Da qui: stato, commit, rami, unioni, push, pull, clone, differenze, cronologia, conflitti, stash	ここから: 状態、コミット、ブランチ、マージ、push、pull、clone、差分、履歴、競合、stash
+Le operazioni distruttive chiedono sempre conferma	元に戻せない操作は必ず確認を求めます
+Prima fai pull per prendere le novità del remoto	まず pull してリモートの変更を取り込みます
+Legge Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod e .csproj; i comandi ufficiali partono nel terminale solo dopo conferma	Cargo.toml、package.json、requirements.txt、pyproject.toml、go.mod、.csproj を読み、公式のコマンドは確認後にだけターミナルで実行します
+I file delle dipendenze non vengono mai modificati da soli	依存関係のファイルが勝手に変更されることはありません
+Sai quali librerie usa il progetto e come aggiornarle	プロジェクトが使うライブラリと更新方法がわかります
+Le installazioni richiedono la rete: LoneCode lo dice prima	インストールにはネットワークが必要です。LoneCode が先に知らせます
+Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro	Ctrl+Alt+T でターミナルを開きます。確認後、作業フォルダーで起動します
+Scrivi i comandi nel campo in basso del terminale	ターミナル下部の欄にコマンドを入力します
+Non funzionano in questo terminale: usa un terminale del sistema	このターミナルでは動きません。システムのターミナルを使ってください
+Compilare e preparare un programma da distribuire	コンパイルして配布用のプログラムを用意する
+Palette → «Esegui: compila» e «crea programma da distribuire	パレット →「実行: コンパイル」と「配布用プログラムを作成
+Ctrl+Maiusc+B compila in modalità Debug (C, C++, Rust, Go); «compila (Release)» per la versione ottimizzata	Ctrl+Shift+B で Debug モードのコンパイル（C、C++、Rust、Go）。最適化版は「コンパイル（Release）」
+Esegui: crea programma da distribuire (Release)…» prepara il pacchetto; niente viene pubblicato senza autorizzazione	実行: 配布用プログラムを作成（Release）…」でパッケージを用意します。許可なく公開されることはありません
+Argomenti, cartella e variabili d'ambiente si salvano per ogni file nel progetto	引数、フォルダー、環境変数はファイルごとにプロジェクトに保存されます
+Il programma parte con la configurazione giusta	プログラムが正しい設定で起動します
+Imposta un tempo massimo in Impostazioni → Esecuzione	設定 → 実行 で制限時間を設定します
+F6 avvia il debug (Python, JavaScript, Java, C, C++, Rust, Go): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate	F6 でデバッグ開始（Python、JavaScript、Java、C、C++、Rust、Go）: ステップイン、ステップオーバー、ステップアウト、続行、変数、スタック、ウォッチ式
+Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, LoneCode non lo simula	Python には時間を前後に移動できるビジュアルデバッガーもあります。デバッガーがない言語で、LoneCode が偽物を作ることはありません
+Il programma si ferma sul breakpoint e vedi le variabili	プログラムがブレークポイントで止まり、変数が見えます
+Il file va salvato e la riga deve contenere codice eseguibile	ファイルを保存し、その行に実行可能なコードがある必要があります
+Apri il Test Explorer: cerca ed esegue i test (pytest, cargo test, go test, npm test…)	テストエクスプローラーを開くと、テスト（pytest、cargo test、go test、npm test…）を探して実行します
+I test falliti vanno nel pannello Problemi con la riga	失敗したテストは行番号付きで「問題」パネルに入ります
+Ctrl+Alt+D documenta la funzione sotto il cursore	Ctrl+Alt+D でカーソル位置の関数にドキュメントを付けます
+Documentazione: genera la documentazione del progetto…» e «crea README.md» producono file Markdown/HTML	ドキュメント: プロジェクトのドキュメントを生成…」と「README.md を作成」は Markdown/HTML ファイルを作ります
+Trovare credenziali esposte e codice rischioso	露出した認証情報や危険なコードを見つける
+Apri la scheda Sicurezza nel pannello in basso	下のパネルの「セキュリティ」タブを開きます
+Avvia l'analisi: credenziali esposte, codice rischioso, dipendenze e configurazioni insicure, con gravità, posizione, spiegazione e correzione suggerita	分析を開始: 露出した認証情報、危険なコード、安全でない依存関係と設定を、深刻度・位置・説明・修正案付きで表示します
+Il codice non viene mai modificato da solo: le correzioni le fai tu	コードが勝手に変更されることはありません。修正するのはあなたです
+Leggi la spiegazione: puoi segnarlo come risolto	説明を読んでください。解決済みにできます
+Installare, attivare e usare le estensioni in modo sicuro	拡張機能を安全にインストール・有効化・使用する
+Pannello laterale → «Estensioni» (anche Impostazioni → Estensioni)	サイドパネル →「拡張機能」（設定 → 拡張機能 からも）
+Apri il pannello laterale sulla scheda «Estensioni	サイドパネルの「拡張機能」タブを開きます
+Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in LoneCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro	フォルダーからインストール…」で拡張機能（manifest.toml と main.js のフォルダー）を LoneCode にコピーします。停止したままです。「サンプル拡張機能を作成」で試用のものを作業フォルダーに作ります
+Attiva…» mostra cosa potrà fare (leggere o sostituire la selezione, aggiungere comandi alla palette, mostrare messaggi): approvi solo quello	有効にする…」で、できること（選択範囲の読み取り・置き換え、パレットへのコマンド追加、メッセージ表示）が示され、それだけを承認します
+Le estensioni girano in un riquadro isolato del browser: niente rete, niente file, niente impostazioni. Se il loro codice cambia, tornano spente finché non le riapprovi	拡張機能はブラウザーの隔離フレームで動きます。ネットワーク・ファイル・設定にはアクセスできません。コードが変わると、再承認まで停止します
+I comandi delle estensioni attive compaiono nella palette (Ctrl+Maiusc+P) come «Estensione	有効な拡張機能のコマンドはパレット（Ctrl+Shift+P）に「拡張機能
+Installa l'esempio, attivalo, seleziona del testo e lancia «Estensione Maiuscole (esempio): Selezione in MAIUSCOLO» dalla palette	サンプルをインストールして有効にし、テキストを選んでパレットから「Estensione Maiuscole (esempio): Selezione in MAIUSCOLO」を実行します
+Il testo selezionato diventa maiuscolo; il file resta da salvare	選んだテキストが大文字になります。ファイルはまだ保存されていません
+Il comando non compare	コマンドが表示されない
+L'estensione deve essere attiva e avere il permesso «commands	拡張機能が有効で「commands」権限がある必要があります
+Estensione spenta da sola	拡張機能が勝手に停止した
+Il suo codice è cambiato: controlla e riattivala	コードが変わりました。確認して再度有効にしてください
+Guardare e interrogare un database	データベースを見て問い合わせる
+Apri il Hub e scegli «Database Explorer	Hub を開き「Database Explorer
+Nuova connessione»: SQLite (un file .db) oppure PostgreSQL, MySQL, MariaDB o SQL Server (server, utente, database, password)	新しい接続」: SQLite（.db ファイル）または PostgreSQL、MySQL、MariaDB、SQL Server（サーバー、ユーザー、データベース、パスワード）
+La password resta in memoria per la sessione oppure, su Windows, salvata cifrata. Servono i programmi ufficiali: Python o sqlite3, psql, mysql, sqlcmd	パスワードはセッション中メモリに保持するか、Windows では暗号化して保存します。公式プログラム（Python か sqlite3、psql、mysql、sqlcmd）が必要です
+Clic su una tabella: colonne e prime righe. «Relazioni» mostra le chiavi esterne	テーブルをクリックすると列と最初の行。「リレーション」で外部キーを表示
+Scrivi una query e premi «Esegui la query» (Ctrl+Invio). Le query di lettura girano in sola lettura; le modifiche chiedono conferma. «Esporta CSV/JSON» crea un file nuovo	クエリを書いて「▶ クエリを実行」（Ctrl+Enter）。読み取りクエリは読み取り専用で実行され、変更は確認を求めます。「CSV/JSON をエクスポート」で新しいファイルを作ります
+Vedi i risultati in tabella	結果が表で表示されます
+Manca il programma	プログラムがない
+Installa il client ufficiale del database (per SQLite basta Python)	データベースの公式クライアントをインストールしてください（SQLite なら Python で十分）
+Password errata	パスワードが違う
+Modifica» la connessione e reinserisci la password	編集」で接続を開き、パスワードを入力し直してください
+Apri Database Explorer	Database Explorer を開く
+Prestazioni e copertura	パフォーマンスとカバレッジ
+Misurare tempi, memoria e righe eseguite	時間・メモリ・実行された行を計測する
+Hub → «Performance Analyzer» e «Copertura del codice	Hub →「Performance Analyzer」と「コードカバレッジ
+Apri il file del programma e, nel Hub, «Performance Analyzer	プログラムのファイルを開き、Hub で「Performance Analyzer
+⏱ Misura i tempi» esegue il programma più volte: tempo reale, CPU e memoria massima letti dal sistema. Il profiler per funzione (Python, JavaScript) mostra dove va il tempo	⏱ 時間を計測」でプログラムを数回実行し、実時間・CPU・最大メモリを OS から読み取ります。関数ごとのプロファイラー（Python、JavaScript）で時間の使い道がわかります
+Copertura del codice» conta le righe eseguite (Python, JavaScript, Go) e ti porta a quelle mai eseguite	コードカバレッジ」は実行された行を数え（Python、JavaScript、Go）、一度も実行されていない行へ案内します
+Sai quanto è veloce il programma e quali parti non vengono mai provate	プログラムの速さと、一度も試されていない部分がわかります
+Tempi molto diversi tra un'esecuzione e l'altra	実行ごとに時間が大きく違う
+Chiudi altri programmi e aumenta il numero di esecuzioni	ほかのプログラムを閉じ、実行回数を増やしてください
+Apri Performance Analyzer	Performance Analyzer を開く
+Vedi linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger. Non installa e non modifica niente	言語、フレームワーク、ライブラリ、パッケージマネージャー、主なファイル、コマンド、テスト、ビルド、デバッガーが見えます。何もインストール・変更しません
+Nella categoria «Intelligenza artificiale» accendi l'interruttore (è spento all'inizio)	「人工知能」カテゴリーでスイッチをオンにします（最初はオフです）
+Finché è spento, LoneCode non invia niente a nessun servizio AI	オフの間、LoneCode はどの AI サービスにも何も送りません
+Attiva un provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, compatibile OpenAI o Ollama locale), inserisci la chiave e scegli il modello	プロバイダー（Claude、ChatGPT/Codex、Gemini、Mistral、DeepSeek、OpenAI 互換、ローカルの Ollama）を有効にし、キーを入力してモデルを選びます
+La chiave si salva cifrata (Windows) o solo per la sessione, oppure si usa la variabile d'ambiente; «Scollega» la toglie	キーは暗号化して保存（Windows）、セッション中のみ、または環境変数を使います。「切断」で削除します
+L'assistente AI è pronto; puoi spegnerlo quando vuoi	AI アシスタントの準備ができました。いつでもオフにできます
+Prova la connessione» mostra l'errore del servizio	接続をテスト」でサービスのエラーが表示されます
+Avvia Ollama e scarica un modello (ollama pull …)	Ollama を起動してモデルをダウンロードします（ollama pull …）
+Seleziona il codice nell'editor (o niente, per usare tutto il file)	エディターでコードを選びます（何も選ばなければファイル全体）
+Apri l'assistente dalla palette, scegli cosa fare (spiega, trova errori, test, documentazione…) e controlla l'anteprima di cosa verrà inviato	パレットからアシスタントを開き、すること（説明、バグ探し、テスト、ドキュメント…）を選び、送信内容のプレビューを確認します
+Premi «Invia». Puoi confrontare due provider affiancati. La risposta si copia, si inserisce o diventa un file: non viene mai eseguita da sola	「送信」を押します。2 つのプロバイダーを並べて比べられます。応答はコピー・挿入・ファイル化でき、勝手に実行されることはありません
+L'AI può sbagliare: verifica sempre con Esegui e i test	AI は間違えることがあります。必ず実行とテストで確かめてください
+Agenti: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI	エージェント: Claude Code、OpenAI Codex、Gemini CLI、Copilot CLI
+Impostazioni → Intelligenza artificiale → Agenti	設定 → 人工知能 → エージェント
+Un agente è un programma a sé che lavora nella cartella del progetto (legge, modifica, esegue comandi). Si installa dal sito ufficiale	エージェントはプロジェクトフォルダーで動く別のプログラムです（読み取り、編集、コマンド実行）。公式サイトからインストールします
+Se è installato, LoneCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma	インストール済みなら、確認後に LoneCode が作業フォルダーのターミナルで開きます
+Prima di usarlo fai un commit o uno snapshot: così puoi tornare indietro	使う前にコミットかスナップショットを作っておけば、元に戻せます
+L'agente lavora sul progetto in una finestra separata	エージェントは別のウィンドウでプロジェクトを作業します
+★ Preferiti	★ お気に入り
+Hai completato gran parte del percorso Beginner. Quando vuoi puoi passare a Education (strumenti completi con spiegazioni) o a Developer	Beginner のコースの大部分を終えました。いつでも Education（説明付きのすべてのツール）か Developer に移れます
+dettagliato	詳しい
+Prova con parole diverse (es. «file», «eseguire», «errore», «esercizio», «progressi», «git»)	別の言葉で試してください（例「ファイル」「実行」「エラー」「演習」「進み具合」「git」）
+LoneCode Guide – Il tuo assistente per imparare a utilizzare LoneCode	LoneCode Guide – LoneCode の使い方を学ぶためのアシスタント
+Tutorial interrotto: lo riprendi dalla guida («Riprendi»)	チュートリアルを中断しました。ガイドから再開できます（「再開」）
+L'elemento indicato non è visibile adesso (forse è nascosto nella modalità attuale o il pannello è chiuso)	指定された要素は今見えません（現在のモードで隠れているか、パネルが閉じています）
+Tutorial passo passo per Beginner, Education, Developer e AI; funziona senza internet e senza AI	Beginner・Education・Developer・AI のステップごとのチュートリアル。インターネットも AI も不要です
+mostra ogni tanto un suggerimento sul tutorial adatto	ときどき合ったチュートリアルのヒントを表示
+Una sola volta per argomento; si possono spegnere qui	話題ごとに 1 回だけ。ここでオフにできます
+Ricomincia	最初から
+Nessun tutorial preferito: nella guida clic sulla stella ☆	お気に入りのチュートリアルはありません。ガイドで ☆ をクリックしてください
+Suggerimento: c'è un tutorial su CodeFlow e Git	ヒント: CodeFlow と Git のチュートリアルがあります
+Suggerimento: c'è un tutorial sul Catalogo dei linguaggi	ヒント: 言語カタログのチュートリアルがあります
+Suggerimento: c'è un tutorial su come svolgere e verificare gli esercizi	ヒント: 演習の解き方とチェックのチュートリアルがあります
+Suggerimento: c'è un tutorial per accedere a Education	ヒント: Education へのログインのチュートリアルがあります

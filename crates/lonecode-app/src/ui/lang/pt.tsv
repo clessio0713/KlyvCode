@@ -4888,3 +4888,524 @@ eventi	eventos
 richieste	requisições
 nessuno	nenhum
 ▶ Aggiorna l'anteprima	▶ Atualizar a pré-visualização
+Database e prestazioni	Bancos de dados e desempenho
+manca il programma)	falta o programa)
+es. Negozio locale	ex.: Loja local
+Percorso del file .db / .sqlite	Caminho do arquivo .db / .sqlite
+predefinita	padrão
+utente	usuário
+nome del database	nome do banco de dados
+lascia vuoto per non cambiarla	deixe vazio para não alterá-la
+Solo per questa sessione (in memoria)	Só para esta sessão (na memória)
+Salvata cifrata (DPAPI, account di Windows)	Salva criptografada (DPAPI, conta do Windows)
+File del database	Arquivo do banco de dados
+Il file deve esistere: LoneCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura	O arquivo deve existir: o LoneCode não cria bancos de dados por engano. As consultas de leitura abrem o arquivo somente leitura
+Dove tenerla	Onde guardá-la
+La password non finisce mai nella riga di comando né nel file delle connessioni: passa al programma ufficiale come variabile d'ambiente	A senha nunca vai para a linha de comando nem para o arquivo de conexões: chega ao programa oficial como variável de ambiente
+Programma usato	Programa usado
+Modifica la connessione	Editar a conexão
+Nuova connessione	Nova conexão
+Scrivi una query SQL (Ctrl+Invio per eseguire)	Escreva uma consulta SQL (Ctrl+Enter para executar)
+Connessione	Conexão
+Nessuna connessione: creane una	Nenhuma conexão: crie uma
+Imposta la password	Definir a senha
+Togli la password	Remover a senha
+salvata	salva
+sessione	sessão
+Password tolta	Senha removida
+Togli la connessione	Remover a conexão
+Togliere la connessione	Remover a conexão
+Si toglie solo la voce	Só a entrada
+da LoneCode (e la sua password). Il database non viene toccato	é removida do LoneCode (e a sua senha). O banco de dados não é tocado
+Manca il programma per questo tipo di database (vedi «Modifica»)	Falta o programa para este tipo de banco de dados (veja «Editar»)
+Tabelle e viste	Tabelas e visões
+Nessuna tabella	Nenhuma tabela
+Colonne e prime 200 righe	Colunas e as primeiras 200 linhas
+vista	visão
+Relazioni (chiavi esterne)	Relações (chaves estrangeiras)
+Relazioni	Relações
+Nessuna chiave esterna dichiarata	Nenhuma chave estrangeira declarada
+colonne	colunas
+Prime righe	Primeiras linhas
+Scegli o crea una connessione	Escolha ou crie uma conexão
+Modificare il database	Modificar o banco de dados
+Questa query può modificare dati o struttura di	Esta consulta pode modificar dados ou estrutura de
+Non si può annullare da LoneCode	Não pode ser desfeito pelo LoneCode
+righe (mostrate le prime 1000)	linhas (mostradas as primeiras 1000)
+sola lettura	somente leitura
+righe modificate	linhas modificadas
+comando di modifica eseguito	comando de modificação executado
+Esporta i risultati	Exportar os resultados
+Nome del file (nella cartella di lavoro)	Nome do arquivo (na pasta de trabalho)
+Si esportano tutte le righe della query (fino a un milione). Un file esistente non viene sovrascritto	Todas as linhas da consulta são exportadas (até um milhão). Um arquivo existente não é sobrescrito
+righe esportate in	linhas exportadas em
+Esegui la query	Executar a consulta
+Esporta CSV	Exportar CSV
+Esporta JSON	Exportar JSON
+Query in un file nuovo	Consulta em um arquivo novo
+Le query di sola lettura (SELECT, WITH, EXPLAIN, SHOW…) girano in modalità di sola lettura del database. Tutto il resto chiede conferma prima di partire	As consultas somente leitura (SELECT, WITH, EXPLAIN, SHOW…) rodam no modo somente leitura do banco. Todo o resto pede confirmação antes de executar
+SQLite, PostgreSQL, MySQL, MariaDB e SQL Server: connessioni, tabelle, colonne, relazioni, query ed esportazione CSV/JSON	SQLite, PostgreSQL, MySQL, MariaDB e SQL Server: conexões, tabelas, colunas, relações, consultas e exportação CSV/JSON
+rete: solo verso il server scelto	rede: só para o servidor escolhido
+file: database SQLite scelto (scrittura solo con conferma)	arquivo: banco SQLite escolhido (escrita só com confirmação)
+chiuso	fechado
+collegato	conectado
+Collegato	Conectado
+protocollo	protocolo
+binario	binário
+Errore di connessione (indirizzo, server o certificato)	Erro de conexão (endereço, servidor ou certificado)
+Chiuso (codice	Fechado (código
+Sottoprotocolli (facoltativi, separati da virgola)	Subprotocolos (opcionais, separados por vírgula)
+Messaggio da inviare (testo o JSON)	Mensagem a enviar (texto ou JSON)
+nessun messaggio)	nenhuma mensagem)
+collegamento	conectando
+Collegati prima	Conecte-se primeiro
+Invia (Ctrl+Invio)	Enviar (Ctrl+Enter)
+La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di LoneCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto	A conexão parte de um quadro isolado que só pode abrir conexões WebSocket: a página do LoneCode continua sem acesso à rede. Pede permissão para cada servidor. → enviado, ← recebido
+Client WebSocket	Cliente WebSocket
+Collegati a un server WebSocket (ws:// o wss://), invia messaggi e guarda le risposte in tempo reale	Conecte-se a um servidor WebSocket (ws:// ou wss://), envie mensagens e veja as respostas em tempo real
+rete: solo verso il server che autorizzi	rede: só para o servidor que você autorizar
+Apri il file del programma	Abra o arquivo do programa
+Input da tastiera per il programma (facoltativo)	Entrada de teclado para o programa (opcional)
+Esecuzione di riscaldamento (non conta)	Execução de aquecimento (não conta)
+Eseguire il programma	Executar o programa
+verrà eseguito	será executado
+una volta con il profiler	uma vez com o profiler
+con i tuoi permessi	com as suas permissões
+Misura in corso	Medindo
+Esecuzioni	Execuções
+Tempo reale: minimo / medio / mediano / massimo	Tempo real: mínimo / médio / mediano / máximo
+Variabilità (deviazione standard)	Variabilidade (desvio padrão)
+CPU media (utente + sistema)	CPU média (usuário + sistema)
+tempo reale	tempo real
+CPU utente	CPU de usuário
+CPU sistema	CPU de sistema
+memoria	memória
+fermato (tempo massimo)	parado (tempo máximo)
+Output della prima esecuzione	Saída da primeira execução
+tempo totale	tempo total
+Le funzioni in alto sono i colli di bottiglia: il loro tempo «proprio» è quello speso dentro la funzione stessa. Clic su una riga del tuo file per andarci	As funções no topo são os gargalos: o tempo «próprio» é o gasto dentro da própria função. Clique numa linha do seu arquivo para ir até ela
+chiamate	chamadas
+tempo proprio	tempo próprio
+Output del programma	Saída do programa
+Misure vere del file aperto: tempo reale, CPU e memoria letti dal sistema operativo; per Python e JavaScript anche il tempo di ogni funzione	Medições reais do arquivo aberto: tempo real, CPU e memória lidos do sistema operacional; para Python e JavaScript também o tempo de cada função
+Tempo massimo (s)	Tempo máximo (s)
+⏱ Misura i tempi	⏱ Medir tempos
+Profiler per funzione (Python, JavaScript)	Profiler por função (Python, JavaScript)
+Tempo reale, CPU e memoria massima misurati su più esecuzioni; tempo per funzione (Python con cProfile, JavaScript con il profiler di V8)	Tempo real, CPU e memória máxima medidos em várias execuções; tempo por função (Python com cProfile, JavaScript com o profiler do V8)
+il compilatore o l'interprete del linguaggio	o compilador ou o interpretador da linguagem
+esegue il file aperto, con conferma	executa o arquivo aberto, com confirmação
+Apri il file da misurare (Python o JavaScript) o un file del modulo Go	Abra o arquivo a medir (Python ou JavaScript) ou um arquivo do módulo Go
+Misurare la copertura	Medir a cobertura
+Verrà eseguito «go test ./...» nella cartella di lavoro, con i tuoi permessi	Será executado «go test ./...» na pasta de trabalho, com as suas permissões
+verrà eseguito una volta, con i tuoi permessi, contando le righe eseguite	será executado uma vez, com as suas permissões, contando as linhas executadas
+righe)	linhas)
+Righe mai eseguite	Linhas nunca executadas
+Quali righe del codice vengono davvero eseguite. Python: coverage.py se installato, altrimenti il modulo trace incluso in Python. JavaScript: la copertura integrata di V8 (Node.js). Go: go test -cover sul modulo della cartella di lavoro. Nessun file viene modificato	Quais linhas do código são realmente executadas. Python: coverage.py se instalado, senão o módulo trace incluído no Python. JavaScript: a cobertura integrada do V8 (Node.js). Go: go test -cover no módulo da pasta de trabalho. Nenhum arquivo é modificado
+Misura la copertura del file aperto	Medir a cobertura do arquivo aberto
+Copertura del codice	Cobertura do código
+Percentuale di righe eseguite e righe mai eseguite (Python, JavaScript, Go), con salto alla riga	Porcentagem de linhas executadas e nunca executadas (Python, JavaScript, Go), com salto para a linha
+Python, Node.js o Go	Python, Node.js ou Go
+esegue il file o i test, con conferma	executa o arquivo ou os testes, com confirmação
+permesso non approvato	permissão não aprovada
+nessun file aperto	nenhum arquivo aberto
+apri le parti piegate del file prima di modificarlo	expanda as partes recolhidas do arquivo antes de modificá-lo
+Le estensioni JavaScript girano in un riquadro isolato: niente rete, niente file, niente accesso alle impostazioni. Possono usare solo le funzioni dell'editor che approvi. Se il loro codice cambia, tornano spente finché non le riapprovi. Cartella	As extensões JavaScript rodam num quadro isolado: sem rede, sem arquivos, sem acesso às configurações. Só podem usar as funções do editor que você aprovar. Se o código mudar, ficam desligadas até você aprová-las de novo. Pasta
+Attivare	Ativar
+Potrà	Poderá
+nessuna funzione: non potrà fare nulla)	nenhuma função: não poderá fazer nada)
+Chiede anche	Pede também
+il motore isolato NON li concede (niente rete, file o processi)	o motor isolado NÃO os concede (sem rede, arquivos ou processos)
+L'approvazione vale per il codice di questa versione	A aprovação vale para o código desta versão
+Attiva	Ativar
+Si cancella la copia installata in LoneCode (cartella	A cópia instalada no LoneCode é apagada (pasta
+). La cartella da cui l'hai installata non viene toccata	). A pasta de onde você a instalou não é tocada
+Disinstalla	Desinstalar
+Aggiorna un'estensione	Atualizar uma extensão
+Installa un'estensione	Instalar uma extensão
+Cartella dell'estensione (con manifest.toml)	Pasta da extensão (com manifest.toml)
+Viene copiata nella cartella delle estensioni di LoneCode e resta spenta finché non la attivi	É copiada para a pasta de extensões do LoneCode e fica desligada até você ativá-la
+Installa da una cartella	Instalar de uma pasta
+Aggiorna da una cartella	Atualizar de uma pasta
+Crea un'estensione di esempio	Criar uma extensão de exemplo
+Scrive la cartella «estensione-esempio» nella cartella di lavoro (solo se non esiste)	Escreve a pasta «estensione-esempio» na pasta de trabalho (só se não existir)
+Creata	Criada
+Nessuna estensione installata. Non c'è un catalogo online: si installano da una cartella	Nenhuma extensão instalada. Não há catálogo online: elas são instaladas a partir de uma pasta
+manifesto non valido	manifesto inválido
+attiva	ativa
+spenta: codice cambiato, da riapprovare	desligada: código alterado, aprove de novo
+spenta	desligada
+solo manifesto (niente codice)	só manifesto (sem código)
+stato	estado
+Spegni	Desligar
+identificativo della connessione non valido	identificador de conexão inválido
+dai un nome alla connessione	dê um nome à conexão
+tipo di database sconosciuto	tipo de banco de dados desconhecido
+scegli il file del database SQLite	escolha o arquivo do banco SQLite
+indirizzo del server non valido	endereço do servidor inválido
+porta non valida	porta inválida
+utente o nome del database non validi	usuário ou nome do banco inválidos
+password non valida	senha inválida
+Password tenuta solo in memoria fino alla chiusura di LoneCode	Senha mantida só na memória até fechar o LoneCode
+salvare la password cifrata è possibile solo su Windows (DPAPI): qui usala solo per la sessione	salvar a senha criptografada só é possível no Windows (DPAPI): aqui use-a só na sessão
+Password salvata cifrata con l'account di Windows	Senha salva criptografada com a conta do Windows
+per SQLite serve Python (che contiene il modulo sqlite3) oppure il programma sqlite	para SQLite é preciso Python (que contém o módulo sqlite3) ou o programa sqlite
+per PostgreSQL serve psql (incluso nell'installazione di PostgreSQL)	para PostgreSQL é preciso o psql (incluído na instalação do PostgreSQL)
+per MySQL/MariaDB serve il programma mysql (o mariadb) del client ufficiale	para MySQL/MariaDB é preciso o programa mysql (ou mariadb) do cliente oficial
+per SQL Server serve sqlcmd (Microsoft)	para SQL Server é preciso o sqlcmd (Microsoft)
+scrivi una query	escreva uma consulta
+query troppo lunga	consulta longa demais
+file del database non trovato	arquivo do banco de dados não encontrado
+non si avvia	não inicia
+la query ha superato 2 minuti ed è stata fermata	a consulta passou de 2 minutos e foi parada
+manca la password (impostala nella connessione)	falta a senha (defina-a na conexão)
+connessione non trovata	conexão não encontrada
+serve la conferma per togliere la connessione	é preciso confirmar para remover a conexão
+tolta (il database non è stato toccato)	removida (o banco de dados não foi tocado)
+CONFERMA: questa query può modificare il database	CONFIRMAR: esta consulta pode modificar o banco de dados
+si esportano solo i risultati di una query di lettura (SELECT)	só se exportam os resultados de uma consulta de leitura (SELECT)
+manca manifest.toml	falta manifest.toml
+troppe cartelle annidate	pastas aninhadas demais
+estensione troppo grande (oltre 20 MB)	extensão grande demais (mais de 20 MB)
+indicato nel manifesto	indicado no manifesto
+è già la cartella installata	já é a pasta instalada
+è già installata: usa «Aggiorna	já está instalada: use «Atualizar
+è spenta finché non la attivi e approvi i permessi	fica desligada até você ativá-la e aprovar as permissões
+installata	instalada
+cartella fuori da quella delle estensioni	pasta fora da pasta de extensões
+questa estensione non contiene codice da eseguire (manca «main» nel manifesto)	esta extensão não contém código a executar (falta «main» no manifesto)
+impossibile leggere il codice dell'estensione	não é possível ler o código da extensão
+scegli prima una cartella di lavoro	escolha primeiro uma pasta de trabalho
+jdb non risponde	o jdb não responde
+jdb non ha risposto in tempo	o jdb não respondeu a tempo
+javac non è installato: per il debug di Java serve il JDK (installalo da «Compilatori e interpreti»)	o javac não está instalado: para depurar Java é preciso o JDK (instale em «Compiladores e interpretadores»)
+javac: errori di compilazione	javac: erros de compilação
+javac non si avvia	o javac não inicia
+jdb non è installato: è incluso nel JDK (installalo da «Compilatori e interpreti»)	o jdb não está instalado: está incluído no JDK (instale em «Compiladores e interpretadores»)
+jdb non si avvia	o jdb não inicia
+jdb non riesce a collegarsi al programma Java	o jdb não consegue se conectar ao programa Java
+non contiene codice eseguibile (scegli una riga con un'istruzione)	não contém código executável (escolha uma linha com uma instrução)
+il debugger non è attivo	o depurador não está ativo
+il programma non è fermo	o programa não está parado
+scrivi un'espressione su una riga	escreva uma expressão em uma linha
+non disponibile per Java	não disponível para Java
+il profiler non ha prodotto risultati	o profiler não produziu resultados
+profilo non valido	perfil inválido
+codice del modulo)	código do módulo)
+nessun dato di copertura	nenhum dado de cobertura
+trace (incluso in Python)	trace (incluído no Python)
+nessun dato di copertura per il file	nenhum dado de cobertura para o arquivo
+V8 (incluso in Node.js)	V8 (incluído no Node.js)
+go test non ha prodotto la copertura	o go test não produziu a cobertura
+serve la tua conferma: il programma viene eseguito con i tuoi permessi	é preciso a sua confirmação: o programa roda com as suas permissões
+il profiler per funzione c'è per Python e JavaScript; per gli altri linguaggi usa «Misura i tempi» (tempo, CPU e memoria valgono per tutti)	o profiler por função existe para Python e JavaScript; para as outras linguagens use «Medir tempos» (tempo, CPU e memória valem para todas)
+copertura disponibile per Python (coverage.py o trace), JavaScript (V8) e Go (go test -cover)	cobertura disponível para Python (coverage.py ou trace), JavaScript (V8) e Go (go test -cover)
+Per chi comincia da zero: concetti e primi passi, con parole semplici	Para quem começa do zero: conceitos e primeiros passos, com palavras simples
+Per studenti e docenti: lezioni, esercizi, verifiche, classi e compiti	Para alunos e professores: lições, exercícios, verificações, turmas e tarefas
+Per chi programma: editor, strumenti, conversioni, Git, test, debug, build	Para quem programa: editor, ferramentas, conversões, Git, testes, depuração, build
+Solo se decidi di usarla: provider, chiavi, assistente e agenti	Só se você decidir usá-la: provedores, chaves, assistente e agentes
+Capire cosa vuol dire programmare prima di cominciare	Entender o que significa programar antes de começar
+Concetto generale: lo provi nell'editor, al centro della finestra	Conceito geral: você experimenta no editor, no centro da janela
+Programmare vuol dire scrivere istruzioni precise che il computer esegue una dopo l'altra, dall'alto in basso	Programar é escrever instruções precisas que o computador executa uma após a outra, de cima para baixo
+Le istruzioni si scrivono qui, nell'editor: è il grande riquadro al centro	As instruções são escritas aqui, no editor: o grande quadro no centro
+Un'istruzione per riga è la regola più semplice; le righe rientrate (spostate a destra) appartengono al blocco sopra	Uma instrução por linha é a regra mais simples; as linhas recuadas (deslocadas à direita) pertencem ao bloco acima
+Quando il programma è pronto, il pulsante «▶ Esegui» lo fa partire e il risultato compare in basso	Quando o programa estiver pronto, o botão «▶ Executar» o inicia e o resultado aparece embaixo
+Sai che un programma è una lista di istruzioni e dove scriverla in LoneCode	Você sabe que um programa é uma lista de instruções e onde escrevê-la no LoneCode
+Pensare che il computer «capisca» cosa intendi	Achar que o computador «entende» o que você quer dizer
+Il computer fa esattamente ciò che scrivi: ogni virgola e parentesi conta	O computador faz exatamente o que você escreve: cada vírgula e parêntese conta
+Sapere perché esistono tanti linguaggi e dove vederli in LoneCode	Saber por que existem tantas linguagens e onde vê-las no LoneCode
+Un linguaggio di programmazione è un insieme di parole e regole per scrivere istruzioni: Python, JavaScript, C, Java	Uma linguagem de programação é um conjunto de palavras e regras para escrever instruções: Python, JavaScript, C, Java
+LoneCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso	O LoneCode reconhece mais de 90: você os encontra no Catálogo, no painel inferior
+Ogni riga del Catalogo dice se il linguaggio si può eseguire sul tuo computer e, con «⤓ Scarica», porta alla pagina ufficiale per installarlo	Cada linha do Catálogo diz se a linguagem pode ser executada no seu computador e, com «⤓ Baixar», leva à página oficial para instalá-la
+Per iniziare va benissimo Python: è leggibile e si usa ovunque, dalla scuola all'intelligenza artificiale	Para começar, Python é ótimo: é legível e usado em toda parte, da escola à inteligência artificial
+Sai che i linguaggi sono diversi modi di scrivere istruzioni e dove vederli tutti	Você sabe que as linguagens são formas diferentes de escrever instruções e onde ver todas
+Impara bene il primo: i concetti (variabili, cicli, funzioni) valgono per tutti	Aprenda bem a primeira: os conceitos (variáveis, laços, funções) valem para todas
+Capire che il codice si salva in file, come i documenti	Entender que o código é salvo em arquivos, como os documentos
+Le schede sopra l'editor mostrano i file aperti	As abas acima do editor mostram os arquivos abertos
+Il codice si scrive in un file di testo con un nome, per esempio «ciao.py». Ogni file aperto ha una scheda	O código é escrito num arquivo de texto com um nome, por exemplo «ciao.py». Cada arquivo aberto tem uma aba
+Il contenuto del file è quello che vedi nell'editor	O conteúdo do arquivo é o que você vê no editor
+In basso a destra LoneCode mostra il linguaggio riconosciuto dal nome del file	No canto inferior direito o LoneCode mostra a linguagem reconhecida pelo nome do arquivo
+ciao.py  →  un file Python	ciao.py  →  um arquivo Python
+index.html  →  una pagina web	index.html  →  uma página web
+main.c  →  un programma in C	main.c  →  um programa em C
+Sai che ogni programma vive in uno o più file e dove vederli	Você sabe que cada programa vive em um ou mais arquivos e onde vê-los
+Scrivere codice in Word o in un programma di videoscrittura	Escrever código no Word ou num editor de texto formatado
+Usa un editor di codice come LoneCode: Word aggiunge formattazione che rompe il codice	Use um editor de código como o LoneCode: o Word adiciona formatação que quebra o código
+un contenitore di testo con un nome, salvato sul disco	um recipiente de texto com um nome, salvo no disco
+Capire la parte del nome dopo il punto e perché è importante	Entender a parte do nome depois do ponto e por que ela importa
+Si sceglie quando crei un file con «+ Nuovo file	É escolhida ao criar um arquivo com «+ Novo arquivo
+L'estensione è la parte finale del nome dopo il punto: .py per Python, .js per JavaScript, .html per le pagine web	A extensão é a parte final do nome depois do ponto: .py para Python, .js para JavaScript, .html para páginas web
+Con «+ Nuovo file» scegli il linguaggio e LoneCode aggiunge da solo l'estensione giusta	Com «+ Novo arquivo» você escolhe a linguagem e o LoneCode adiciona sozinho a extensão certa
+Dall'estensione LoneCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui	Pela extensão o LoneCode sabe as cores do código e como executá-lo; a linguagem reconhecida está escrita aqui
+Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: LoneCode li riconosce lo stesso	Alguns arquivos têm nome fixo sem extensão, como Dockerfile ou Makefile: o LoneCode os reconhece mesmo assim
+saluti.py (Python) · pagina.html (web) · dati.json (dati)	saluti.py (Python) · pagina.html (web) · dati.json (dados)
+Sai leggere un'estensione e lasciare che LoneCode la metta giusta	Você sabe ler uma extensão e deixar o LoneCode colocá-la certa
+Salvare «programma.py.txt	Salvar «programma.py.txt
+Togli il .txt finale: il file deve finire con .py	Tire o .txt final: o arquivo deve terminar com .py
+Cambiare estensione e aspettarsi che cambi linguaggio	Mudar a extensão e esperar que a linguagem mude
+Il contenuto deve essere scritto in quel linguaggio	O conteúdo deve estar escrito nessa linguagem
+Capire che un progetto è una cartella con i suoi file	Entender que um projeto é uma pasta com seus arquivos
+Un progetto è una cartella che contiene i file di un programma (codice, immagini, dati)	Um projeto é uma pasta que contém os arquivos de um programa (código, imagens, dados)
+La cartella di lavoro si scrive qui, poi si preme «Vai	A pasta de trabalho é escrita aqui, depois pressione «Ir
+Puoi anche creare un progetto nuovo da un modello: palette dei comandi → «Progetto: nuovo	Você também pode criar um projeto novo a partir de um modelo: paleta de comandos → «Projeto: novo
+I file del progetto compaiono nella colonna di sinistra	Os arquivos do projeto aparecem na coluna da esquerda
+C:\Users\Nome\Progetti\gioco  →  contiene main.py, immagini/, README.md	C:\Users\Nome\Projetos\jogo  →  contém main.py, imagens/, README.md
+Sai che lavori sempre dentro una cartella di progetto	Você sabe que trabalha sempre dentro de uma pasta de projeto
+Crea una cartella per ogni progetto: tutto resta in ordine	Crie uma pasta para cada projeto: tudo fica organizado
+la cartella con tutto il necessario per un programma	a pasta com tudo o que um programa precisa
+Orientarsi nella finestra: dove sono le cose principali	Orientar-se na janela: onde estão as coisas principais
+In alto: «▶ Esegui» fa partire il programma, «Salva» salva il file	No topo: «▶ Executar» inicia o programa, «Salvar» salva o arquivo
+Comandi» apre l'elenco di tutto quello che LoneCode sa fare, con una ricerca	Comandos» abre a lista de tudo o que o LoneCode sabe fazer, com pesquisa
+In basso: il pannello con Catalogo, CodeFlow e gli altri strumenti	Embaixo: o painel com Catálogo, CodeFlow e as outras ferramentas
+Sai dove sono editor, file, Esegui, Salva, comandi e guida	Você sabe onde ficam editor, arquivos, Executar, Salvar, comandos e guia
+Usa «Comandi» e scrivi cosa vuoi fare (es. «nuovo file»)	Use «Comandos» e escreva o que quer fazer (ex.: «novo arquivo»)
+In alto a sinistra: campo cartella e «+ Nuovo file	No canto superior esquerdo: campo pasta e «+ Novo arquivo
+Scrivi la cartella di lavoro (es. Documenti\Prove) e premi «Vai	Escreva a pasta de trabalho (ex.: Documentos\Testes) e pressione «Ir
+Scegli il linguaggio (es. Python) e scrivi il nome, per esempio «ciao». L'estensione si aggiunge da sola	Escolha a linguagem (ex.: Python) e escreva o nome, por exemplo «ciao». A extensão é adicionada sozinha
+Se un file con quel nome esiste già, LoneCode non lo sovrascrive: te lo dice	Se já existir um arquivo com esse nome, o LoneCode não o sobrescreve: ele avisa
+Il file si apre in una nuova scheda: puoi scrivere	O arquivo abre em uma nova aba: você pode escrever
+Nome: ciao  →  diventa ciao.py	Nome: ciao  →  vira ciao.py
+Hai un file vuoto aperto, pronto per il codice	Você tem um arquivo vazio aberto, pronto para o código
+Scegliere il linguaggio giusto per quello che vuoi fare	Escolher a linguagem certa para o que você quer fazer
+Catalogo (pannello in basso) e finestra «+ Nuovo file	Catálogo (painel inferior) e janela «+ Novo arquivo
+Per imparare: Python. Per pagine web: HTML, CSS e JavaScript. Per videogiochi e programmi veloci: C#, C++ o Rust	Para aprender: Python. Para páginas web: HTML, CSS e JavaScript. Para jogos e programas rápidos: C#, C++ ou Rust
+Nel Catalogo vedi se il linguaggio si può già eseguire sul tuo computer	No Catálogo você vê se a linguagem já pode ser executada no seu computador
+Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; LoneCode non installa niente senza chiedere	Se faltar o compilador, «⤓ Baixar» abre a página oficial; o LoneCode não instala nada sem perguntar
+Quando crei il file con «+ Nuovo file» scegli quel linguaggio	Ao criar o arquivo com «+ Novo arquivo» escolha essa linguagem
+Hai scelto un linguaggio e sai se è pronto da usare	Você escolheu uma linguagem e sabe se está pronta para usar
+Guarda il Catalogo: dice cosa manca e dove scaricarlo	Veja o Catálogo: ele diz o que falta e onde baixar
+Crea o apri un file Python (vedi «Come creare il primo file»)	Crie ou abra um arquivo Python (veja «Como criar o primeiro arquivo»)
+Scrivi nell'editor: print("Ciao, mondo!")	Escreva no editor: print("Ciao, mondo!")
+print è una funzione: scrive sullo schermo quello che sta tra le parentesi. Le virgolette dicono che è un testo	print é uma função: escreve na tela o que está entre parênteses. As aspas dizem que é um texto
+Premi «▶ Esegui»: in basso compare Ciao, mondo	Pressione «▶ Executar»: embaixo aparece Ciao, mondo
+Python distingue maiuscole e minuscole: si scrive print	Python diferencia maiúsculas e minúsculas: escreve-se print
+Il pallino ● sulla scheda vuol dire «modifiche non salvate	A bolinha ● na aba significa «alterações não salvas
+Ogni salvataggio conserva anche la versione precedente: si ritrova in Pannello → Cronologia	Cada salvamento guarda também a versão anterior: fica em Painel → Histórico
+Se LoneCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate	Se o LoneCode fechar de repente, ao reiniciar ele oferece os rascunhos das alterações não salvas
+Il pallino sparisce: il file è salvato sul disco	A bolinha some: o arquivo está salvo no disco
+LoneCode chiede conferma prima di chiudere un file non salvato	O LoneCode pede confirmação antes de fechar um arquivo não salvo
+Campo cartella in alto a sinistra e «Apri file	Campo pasta no canto superior esquerdo e «Abrir arquivo
+Oppure usa «Apri file…» per scegliere un file preciso	Ou use «Abrir arquivo…» para escolher um arquivo específico
+LoneCode ricorda l'ultima cartella e i file aperti per la volta successiva	O LoneCode lembra a última pasta e os arquivos abertos para a próxima vez
+I file del progetto sono di nuovo davanti a te	Os arquivos do projeto estão de novo à sua frente
+Far partire il programma e vedere il risultato	Iniciar o programa e ver o resultado
+Premi «▶ Esegui» (o F5): LoneCode salva e avvia il programma	Pressione «▶ Executar» (ou F5): o LoneCode salva e inicia o programa
+Funziona per i linguaggi installati sul computer (il Catalogo dice quali). Le pagine HTML si aprono nell'anteprima integrata	Funciona para as linguagens instaladas no computador (o Catálogo diz quais). As páginas HTML abrem na pré-visualização integrada
+Il risultato compare nel terminale in basso; se il programma chiede qualcosa, scrivi la risposta e premi Invio	O resultado aparece no terminal embaixo; se o programa perguntar algo, escreva a resposta e pressione Enter
+Manca l'interprete o il compilatore: guarda il Catalogo	Falta o interpretador ou o compilador: veja o Catálogo
+Premi Maiusc+F5 per fermarlo: forse c'è un ciclo infinito	Pressione Shift+F5 para pará-lo: talvez haja um laço infinito
+Quando c'è un errore, la riga sbagliata viene sottolineata in rosso	Quando há um erro, a linha errada é sublinhada em vermelho
+Il pannello «Problemi» elenca gli errori con una spiegazione in italiano e cosa provare	O painel «Problemas» lista os erros com uma explicação e o que tentar
+In modalità Beginner ed Education le spiegazioni sono sempre accese; in Developer si attivano nelle impostazioni	Nos modos Beginner e Education as explicações estão sempre ativas; no Developer ativam-se nas configurações
+Leggi l'ultima riga del messaggio: dice il tipo di errore (es. NameError) e spesso il numero di riga	Leia a última linha da mensagem: ela diz o tipo de erro (ex.: NameError) e muitas vezes o número da linha
+NameError: name 'nme' is not defined  →  hai scritto nme invece di nome	NameError: name 'nme' is not defined  →  você escreveu nme em vez de nome
+il codice è scritto bene ma qualcosa va storto mentre gira	o código está bem escrito, mas algo dá errado durante a execução
+Premi F8 per andare all'errore successivo nel file	Pressione F8 para ir ao próximo erro no arquivo
+Controlla: parentesi e virgolette chiuse, due punti «:» dopo if/for/def, rientri uguali, nomi scritti uguali	Verifique: parênteses e aspas fechados, dois-pontos «:» após if/for/def, recuos iguais, nomes escritos igual
+Il Correttore (palette «Correttore: controlla il file aperto») trova anche errori prima di eseguire	O Corretor (paleta «Corretor: verificar o arquivo aberto») também encontra erros antes de executar
+Palette dei comandi → «Aiuto: esempi commentati	Paleta de comandos → «Ajuda: exemplos comentados
+Scegli un esempio: viene creato come file nuovo nella tua cartella (niente viene sovrascritto)	Escolha um exemplo: ele é criado como arquivo novo na sua pasta (nada é sobrescrito)
+Gli esempi sono in Python, JavaScript, C, C++, Java, C#, Rust e HTML, con commenti che spiegano ogni riga	Os exemplos estão em Python, JavaScript, C, C++, Java, C#, Rust e HTML, com comentários que explicam cada linha
+Premi «▶ Esegui» per provarlo, poi cambialo per vedere cosa succede	Pressione «▶ Executar» para testá-lo, depois mude-o para ver o que acontece
+Etichetta della modalità, in alto accanto alla versione	Rótulo do modo, no topo ao lado da versão
+La modalità attuale è scritta qui: clic per cambiarla	O modo atual está escrito aqui: clique para mudá-lo
+Education aggiunge gli strumenti completi mantenendo le spiegazioni; Developer è l'ambiente completo	O Education acrescenta as ferramentas completas mantendo as explicações; o Developer é o ambiente completo
+I file, i progetti e le impostazioni restano uguali: cambia solo cosa vedi	Arquivos, projetos e configurações continuam iguais: só muda o que você vê
+Prosegui con la Developer Guide quando ti senti pronto	Continue com o Developer Guide quando se sentir pronto
+Usi la modalità più adatta a te e sai come tornare indietro	Você usa o modo mais adequado e sabe como voltar
+Collegarsi al server della scuola come studente o docente	Conectar-se ao servidor da escola como aluno ou professor
+Apri il pannello laterale sulla scheda «Classe	Abra o painel lateral na aba «Turma
+Scrivi l'indirizzo del server scolastico (te lo dà la scuola) e le tue credenziali	Escreva o endereço do servidor da escola (a escola fornece) e suas credenciais
+Il server è quello dedicato della scuola, non il PC del docente. Il primo docente che si registra diventa amministratore e autorizza gli altri	O servidor é o dedicado da escola, não o PC do professor. O primeiro professor que se registra vira administrador e autoriza os outros
+Dopo l'accesso vedi la tua classe, i compiti e i messaggi	Após entrar você vê sua turma, as tarefas e as mensagens
+Sei collegato e vedi la tua area (studente o docente)	Você está conectado e vê sua área (aluno ou professor)
+Controlla di essere sulla rete della scuola; le consegne restano in coda e partono quando la rete torna	Verifique se está na rede da escola; as entregas ficam na fila e saem quando a rede voltar
+Usa «Recupera» o chiedi al docente amministratore	Use «Recuperar» ou pergunte ao professor administrador
+Pannello laterale: schede «Laboratorio» e «Classe	Painel lateral: abas «Laboratório» e «Turma
+Le schede del pannello laterale portano a Laboratorio (esercizi) e Classe (compiti, messaggi)	As abas do painel lateral levam a Laboratório (exercícios) e Turma (tarefas, mensagens)
+La guida «Primi passi», gli esempi commentati e i riferimenti rapidi sono nella palette dei comandi	O guia «Primeiros passos», os exemplos comentados e as referências rápidas estão na paleta de comandos
+Il pulsante «?» apre questa guida sulla sezione Education	O botão «?» abre este guia na seção Education
+Premi «Pannello» in alto per aprire il pannello laterale	Pressione «Painel» no topo para abrir o painel lateral
+Aiuto: Primi passi» e «Aiuto: esempi commentati» sono lezioni pratiche pronte	Ajuda: Primeiros passos» e «Ajuda: exemplos comentados» são lições práticas prontas
+I «Riferimenti rapidi» (nel Hub) riassumono la sintassi di Python, JavaScript, C, Rust, Git, SQL e regex	As «Referências rápidas» (no Hub) resumem a sintaxe de Python, JavaScript, C, Rust, Git, SQL e regex
+La scheda di ogni linguaggio nel Catalogo spiega come si esegue e cosa serve	A ficha de cada linguagem no Catálogo explica como executá-la e do que precisa
+Hai a portata di mano lezioni, esempi e promemoria	Você tem à mão lições, exemplos e lembretes
+Apri raccolta…» carica il percorso preparato dal docente (file .lclab.json); «Crea la raccolta di esempio» ne prepara uno di prova in Python	Abrir coleção…» carrega o percurso preparado pelo professor (arquivo .lclab.json); «Criar a coleção de exemplo» prepara um de teste em Python
+Ogni raccolta ha esercizi con testo, codice di partenza, suggerimenti e casi di prova	Cada coleção tem exercícios com enunciado, código inicial, dicas e casos de teste
+Gli esercizi sono in ordine: ○ da fare, ◐ iniziato, ✓ superato	Os exercícios estão em ordem: ○ a fazer, ◐ iniciado, ✓ aprovado
+Hai un percorso aperto e vedi i tuoi progressi	Você tem um percurso aberto e vê seu progresso
+Deve essere un file .lclab.json valido: chiedi al docente	Deve ser um arquivo .lclab.json válido: pergunte ao professor
+Scegli l'esercizio nell'elenco e leggi il testo	Escolha o exercício na lista e leia o enunciado
+Premi «Apri / inizia»: si apre il file con il codice di partenza	Pressione «Abrir / iniciar»: abre-se o arquivo com o código inicial
+Ctrl+Z annulla; la cronologia del file conserva le versioni salvate	Ctrl+Z desfaz; o histórico do arquivo guarda as versões salvas
+Premi «Verifica»: LoneCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso	Pressione «Verificar»: o LoneCode executa seu programa com as entradas do professor e compara a saída com a esperada
+La verifica è vera: il programma viene davvero compilato ed eseguito per ogni caso di prova	A verificação é real: o programa é de fato compilado e executado em cada caso de teste
+Per ogni caso vedi se è superato e, se no, la differenza tra il tuo output e quello atteso	Para cada caso você vê se passou e, se não, a diferença entre sua saída e a esperada
+Correggi e verifica di nuovo: conta il punteggio migliore	Corrija e verifique de novo: vale a melhor pontuação
+Controlla spazi, maiuscole e a capo: alcuni esercizi li confrontano in modo esatto	Verifique espaços, maiúsculas e quebras de linha: alguns exercícios os comparam de forma exata
+Laboratorio → «Suggerimento»; pannello «Problemi	Laboratório → «Dica»; painel «Problemas
+Suggerimento» mostra un aiuto alla volta, preparato dal docente	Dica» mostra uma ajuda por vez, preparada pelo professor
+Gli errori del programma hanno una spiegazione in italiano nel pannello Problemi	Os erros do programa têm uma explicação no painel Problemas
+Il diagramma di flusso (scheda «Flusso») mostra il percorso del programma	O fluxograma (aba «Fluxo») mostra o caminho do programa
+Hai capito dove sbagliavi senza ricevere la soluzione già pronta	Você entendeu onde errava sem receber a solução pronta
+Prova prima da solo: i suggerimenti sono graduali	Tente primeiro sozinho: as dicas são graduais
+Nel Laboratorio vedi punteggio e esercizi superati	No Laboratório você vê a pontuação e os exercícios aprovados
+Esporta risultati (CSV)» salva i risultati in un file	Exportar resultados (CSV)» salva os resultados num arquivo
+Nella scheda Classe trovi i risultati delle consegne corrette dal docente	Na aba Turma você encontra os resultados das entregas corrigidas pelo professor
+I progressi di questa guida sono in Impostazioni → Guida e tutorial	O progresso deste guia está em Configurações → Guia e tutoriais
+Sai quanti esercizi hai superato e come stai andando	Você sabe quantos exercícios aprovou e como está indo
+I risultati del Laboratorio restano su questo computer; quelli delle consegne sul server della scuola	Os resultados do Laboratório ficam neste computador; os das entregas no servidor da escola
+Classe → compito → Laboratorio → «Consegna al docente	Turma → tarefa → Laboratório → «Entregar ao professor
+Svolgi e verifica gli esercizi nel Laboratorio	Faça e verifique os exercícios no Laboratório
+Premi «Consegna al docente»: se la rete manca, la consegna parte appena torna (senza duplicati)	Pressione «Entregar ao professor»: sem rede, a entrega sai assim que ela voltar (sem duplicatas)
+La consegna risulta inviata nella scheda Classe	A entrega aparece como enviada na aba Turma
+Prima di consegnare controlla il file aperto nell'esercizio	Antes de entregar verifique o arquivo aberto no exercício
+Palette → «Education: area docente» e «Laboratorio: nuova raccolta	Paleta → «Education: área do professor» e «Laboratório: nova coleção
+Accedi come docente nella scheda Classe: l'area docente gestisce classi, studenti, compiti, consegne, registro e messaggi	Entre como professor na aba Turma: a área do professor gerencia turmas, alunos, tarefas, entregas, diário e mensagens
+Le funzioni dei docenti sono visibili solo agli account docente autorizzati dall'amministratore	As funções de professor só aparecem para contas de professor autorizadas pelo administrador
+Crea gli esercizi con «Laboratorio: nuova raccolta (docente)…»: testo, codice di partenza, suggerimenti e casi di prova	Crie os exercícios com «Laboratório: nova coleção (professor)…»: enunciado, código inicial, dicas e casos de teste
+Assegna la raccolta come compito, poi correggi le consegne dall'area docente	Atribua a coleção como tarefa e depois corrija as entregas na área do professor
+La classe ha un compito con verifica automatica e tu vedi le consegne	A turma tem uma tarefa com verificação automática e você vê as entregas
+Controlla di averlo assegnato alla classe giusta	Verifique se atribuiu à turma certa
+In Developer vedi tutti gli strumenti: terminale, debugger, Git, sicurezza, snapshot, test, Hub	No Developer você vê todas as ferramentas: terminal, depurador, Git, segurança, snapshots, testes, Hub
+In Beginner alcuni pannelli sono nascosti di proposito	No Beginner alguns painéis ficam ocultos de propósito
+Nuovo file» crea un file scegliendo il linguaggio	Novo arquivo» cria um arquivo escolhendo a linguagem
+Apri file…» (Ctrl+O) apre file singoli; Ctrl+P cerca un file del progetto per nome	Abrir arquivo…» (Ctrl+O) abre arquivos avulsos; Ctrl+P procura um arquivo do projeto pelo nome
+Ogni file ha la sua scheda; i file binari o non testuali vengono riconosciuti e non rovinati	Cada arquivo tem sua aba; arquivos binários ou não textuais são reconhecidos e não estragados
+I file molto grandi o binari si aprono in modo protetto; per vederne i byte c'è il Visualizzatore esadecimale nel Hub	Arquivos muito grandes ou binários abrem em modo protegido; para ver os bytes há o Visualizador hexadecimal no Hub
+Il linguaggio del file aperto è scritto qui; clic per cambiarlo solo per questa scheda	A linguagem do arquivo aberto está escrita aqui; clique para mudá-la só nesta aba
+Il Catalogo elenca linguaggi, formati e file di progetto (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), con strumenti e stato	O Catálogo lista linguagens, formatos e arquivos de projeto (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), com ferramentas e estado
+Il catalogo è espandibile: puoi aggiungere linguaggi tuoi e spostarli tra categorie	O catálogo é expansível: você pode adicionar linguagens suas e movê-las entre categorias
+Sai cosa riconosce LoneCode e cosa serve per eseguire ogni linguaggio	Você sabe o que o LoneCode reconhece e do que cada linguagem precisa para rodar
+Clic sul nome del linguaggio in basso e scegli quello giusto	Clique no nome da linguagem embaixo e escolha a certa
+Suggerimenti mentre scrivi (Ctrl+Spazio), selezione multipla (Ctrl+D), modalità colonna, segnalibri, ripiegamento dei blocchi	Sugestões ao digitar (Ctrl+Espaço), seleção múltipla (Ctrl+D), modo coluna, marcadores, recolher blocos
+Ctrl+F cerca nel file; Ctrl+Maiusc+F cerca in tutti i file	Ctrl+F procura no arquivo; Ctrl+Shift+F procura em todos os arquivos
+Salva con Ctrl+S: ogni salvataggio conserva la versione precedente (Pannello → Cronologia)	Salve com Ctrl+S: cada salvamento guarda a versão anterior (Painel → Histórico)
+LoneCode si accorge se un altro programma cambia il file e chiede cosa fare	O LoneCode percebe se outro programa muda o arquivo e pergunta o que fazer
+Palette → «Modifica: formatta documento» e Universal Developer Hub	Paleta → «Editar: formatar documento» e Universal Developer Hub
+Alt+Maiusc+F formatta il file con il formatter reale del linguaggio (se installato)	Alt+Shift+F formata o arquivo com o formatador real da linguagem (se instalado)
+Nel Hub trovi formattatori e validatori per JSON, XML, YAML, SQL, CSS, HTML e JavaScript	No Hub você encontra formatadores e validadores para JSON, XML, YAML, SQL, CSS, HTML e JavaScript
+LoneCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni	O LoneCode avisa e indica como instalá-lo; no Hub há ferramentas sem instalação
+Trasformare un programma Python in un altro linguaggio	Transformar um programa Python em outra linguagem
+CodeFlow → «Converti codice…» (anche dalla palette)	CodeFlow → «Converter código…» (também pela paleta)
+Destinazioni: JavaScript, TypeScript, pagina web, PHP, Java, Go, Rust, C, C# e Visual Basic. Il controllo usa il compilatore vero; «Verifica il comportamento» esegue i due programmi e li confronta	Destinos: JavaScript, TypeScript, página web, PHP, Java, Go, Rust, C, C# e Visual Basic. A verificação usa o compilador real; «Verificar o comportamento» executa os dois programas e os compara
+Scegli il linguaggio di destinazione: il risultato è un file nuovo, l'originale non viene toccato. Ciò che non si può convertire viene segnalato con la riga	Escolha a linguagem de destino: o resultado é um arquivo novo, o original não é tocado. O que não puder ser convertido é indicado com a linha
+esempio.py  →  esempio.js / Programma.java / programma.cs	esempio.py  →  esempio.js / Programma.java / programma.cs
+Hai il programma convertito e sai cosa è equivalente e cosa no	Você tem o programa convertido e sabe o que é equivalente e o que não é
+Pensare che la conversione sia sempre perfetta	Achar que a conversão é sempre perfeita
+La conversione dichiara i limiti: controlla i messaggi e usa la verifica del comportamento	A conversão declara os limites: verifique as mensagens e use a verificação do comportamento
+Trovare e usare tutti gli strumenti per sviluppatori in un solo posto	Encontrar e usar todas as ferramentas para desenvolvedores num só lugar
+Cerca uno strumento per nome o scegli una categoria; ★ lo aggiunge ai preferiti, «Recenti» e «Cronologia» ricordano cosa hai usato	Procure uma ferramenta pelo nome ou escolha uma categoria; ★ a adiciona aos favoritos, «Recentes» e «Histórico» lembram o que você usou
+Ogni strumento è un modulo con versione, permessi e una prova automatica; in «Moduli» puoi disattivarlo	Cada ferramenta é um módulo com versão, permissões e um teste automático; em «Módulos» você pode desativá-la
+Molti strumenti hanno «Prendi dall'editor»: lavorano sulla selezione o sul file aperto e poi scegli se inserire il risultato o creare un file nuovo	Muitas ferramentas têm «Pegar do editor»: trabalham na seleção ou no arquivo aberto e depois você escolhe inserir o resultado ou criar um arquivo novo
+Apri un JSON → Strumenti → JSON: formatta e valida → Prendi dall'editor → Formatta → Inserisci nell'editor	Abra um JSON → Ferramentas → JSON: formatar e validar → Pegar do editor → Formatar → Inserir no editor
+Sai trovare uno strumento e usarlo sul file aperto	Você sabe encontrar uma ferramenta e usá-la no arquivo aberto
+No: il file cambia solo se premi «Inserisci nell'editor» (e Ctrl+Z annulla)	Não: o arquivo só muda se você pressionar «Inserir no editor» (e Ctrl+Z desfaz)
+Hub → categorie «Formattare e validare» e «Dati e conversioni	Hub → categorias «Formatar e validar» e «Dados e conversões
+Ci sono: formattazione e validazione con riga dell'errore, JSON Schema, differenze tra JSON, JSONPath, YAML ↔ JSON, CSV/JSON → SQL	Incluem: formatação e validação com a linha do erro, JSON Schema, diferenças entre JSON, JSONPath, YAML ↔ JSON, CSV/JSON → SQL
+Lo strumento indica riga e colonna dell'errore	A ferramenta indica linha e coluna do erro
+Esegui su un file .html apre l'anteprima integrata, che si aggiorna mentre scrivi	Executar em um arquivo .html abre a pré-visualização integrada, que se atualiza enquanto você digita
+Nel Hub il «Playground HTML, CSS e JavaScript» prova al volo codice in un riquadro isolato, con la console	No Hub o «Playground de HTML, CSS e JavaScript» testa código na hora num quadro isolado, com o console
+Guarda la console del Playground o il pannello Problemi dell'anteprima	Veja o console do Playground ou o painel Problemas da pré-visualização
+Il Client HTTP fa richieste REST, GraphQL e HTTP con parametri, intestazioni, autenticazione e corpo; ogni indirizzo chiede il permesso	O cliente HTTP faz requisições REST, GraphQL e HTTP com parâmetros, cabeçalhos, autenticação e corpo; cada endereço pede permissão
+Cronologia e raccolte non salvano mai le credenziali; si possono importare le operazioni da una specifica OpenAPI	O histórico e as coleções nunca salvam credenciais; é possível importar operações de uma especificação OpenAPI
+Gli strumenti SQL formattano, controllano la sintassi di base e creano INSERT da CSV o JSON	As ferramentas SQL formatam, verificam a sintaxe básica e criam INSERT a partir de CSV ou JSON
+Vedi stato, intestazioni e corpo della risposta	Você vê status, cabeçalhos e corpo da resposta
+Da qui: stato, commit, rami, unioni, push, pull, clone, differenze, cronologia, conflitti, stash	Daqui: status, commits, branches, merges, push, pull, clone, diferenças, histórico, conflitos, stash
+Le operazioni distruttive chiedono sempre conferma	As operações destrutivas sempre pedem confirmação
+Prima fai pull per prendere le novità del remoto	Primeiro faça pull para pegar as novidades do remoto
+Legge Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod e .csproj; i comandi ufficiali partono nel terminale solo dopo conferma	Lê Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod e .csproj; os comandos oficiais rodam no terminal só após confirmação
+I file delle dipendenze non vengono mai modificati da soli	Os arquivos de dependências nunca são modificados sozinhos
+Sai quali librerie usa il progetto e come aggiornarle	Você sabe quais bibliotecas o projeto usa e como atualizá-las
+Le installazioni richiedono la rete: LoneCode lo dice prima	As instalações precisam da rede: o LoneCode avisa antes
+Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro	Abra um terminal com Ctrl+Alt+T: ele pede confirmação e inicia na pasta de trabalho
+Scrivi i comandi nel campo in basso del terminale	Escreva os comandos no campo inferior do terminal
+Non funzionano in questo terminale: usa un terminale del sistema	Não funcionam neste terminal: use um terminal do sistema
+Compilare e preparare un programma da distribuire	Compilar e preparar um programa para distribuir
+Palette → «Esegui: compila» e «crea programma da distribuire	Paleta → «Executar: compilar» e «criar programa para distribuir
+Ctrl+Maiusc+B compila in modalità Debug (C, C++, Rust, Go); «compila (Release)» per la versione ottimizzata	Ctrl+Shift+B compila em modo Debug (C, C++, Rust, Go); «compilar (Release)» para a versão otimizada
+Esegui: crea programma da distribuire (Release)…» prepara il pacchetto; niente viene pubblicato senza autorizzazione	Executar: criar programa para distribuir (Release)…» prepara o pacote; nada é publicado sem autorização
+Argomenti, cartella e variabili d'ambiente si salvano per ogni file nel progetto	Argumentos, pasta e variáveis de ambiente são salvos por arquivo no projeto
+Il programma parte con la configurazione giusta	O programa inicia com a configuração certa
+Imposta un tempo massimo in Impostazioni → Esecuzione	Defina um tempo máximo em Configurações → Execução
+F6 avvia il debug (Python, JavaScript, Java, C, C++, Rust, Go): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate	F6 inicia a depuração (Python, JavaScript, Java, C, C++, Rust, Go): entrar, passar, sair, continuar, variáveis, pilha, expressões observadas
+Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, LoneCode non lo simula	Para Python há também o depurador visual que avança e volta no tempo. Onde não existe depurador, o LoneCode não o simula
+Il programma si ferma sul breakpoint e vedi le variabili	O programa para no breakpoint e você vê as variáveis
+Il file va salvato e la riga deve contenere codice eseguibile	O arquivo deve estar salvo e a linha deve conter código executável
+Apri il Test Explorer: cerca ed esegue i test (pytest, cargo test, go test, npm test…)	Abra o Test Explorer: ele encontra e executa os testes (pytest, cargo test, go test, npm test…)
+I test falliti vanno nel pannello Problemi con la riga	Os testes que falham vão para o painel Problemas com a linha
+Ctrl+Alt+D documenta la funzione sotto il cursore	Ctrl+Alt+D documenta a função sob o cursor
+Documentazione: genera la documentazione del progetto…» e «crea README.md» producono file Markdown/HTML	Documentação: gerar a documentação do projeto…» e «criar README.md» produzem arquivos Markdown/HTML
+Trovare credenziali esposte e codice rischioso	Encontrar credenciais expostas e código arriscado
+Apri la scheda Sicurezza nel pannello in basso	Abra a aba Segurança no painel inferior
+Avvia l'analisi: credenziali esposte, codice rischioso, dipendenze e configurazioni insicure, con gravità, posizione, spiegazione e correzione suggerita	Inicie a análise: credenciais expostas, código arriscado, dependências e configurações inseguras, com gravidade, posição, explicação e correção sugerida
+Il codice non viene mai modificato da solo: le correzioni le fai tu	O código nunca é modificado sozinho: as correções são feitas por você
+Leggi la spiegazione: puoi segnarlo come risolto	Leia a explicação: você pode marcá-lo como resolvido
+Installare, attivare e usare le estensioni in modo sicuro	Instalar, ativar e usar as extensões com segurança
+Pannello laterale → «Estensioni» (anche Impostazioni → Estensioni)	Painel lateral → «Extensões» (também Configurações → Extensões)
+Apri il pannello laterale sulla scheda «Estensioni	Abra o painel lateral na aba «Extensões
+Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in LoneCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro	Instalar de uma pasta…» copia uma extensão (pasta com manifest.toml e main.js) para o LoneCode; ela fica desligada. «Criar uma extensão de exemplo» escreve uma para testar na pasta de trabalho
+Attiva…» mostra cosa potrà fare (leggere o sostituire la selezione, aggiungere comandi alla palette, mostrare messaggi): approvi solo quello	Ativar…» mostra o que ela poderá fazer (ler ou substituir a seleção, adicionar comandos à paleta, mostrar mensagens): você aprova só isso
+Le estensioni girano in un riquadro isolato del browser: niente rete, niente file, niente impostazioni. Se il loro codice cambia, tornano spente finché non le riapprovi	As extensões rodam num quadro isolado do navegador: sem rede, sem arquivos, sem configurações. Se o código mudar, ficam desligadas até você aprová-las de novo
+I comandi delle estensioni attive compaiono nella palette (Ctrl+Maiusc+P) come «Estensione	Os comandos das extensões ativas aparecem na paleta (Ctrl+Shift+P) como «Extensão
+Installa l'esempio, attivalo, seleziona del testo e lancia «Estensione Maiuscole (esempio): Selezione in MAIUSCOLO» dalla palette	Instale o exemplo, ative-o, selecione um texto e execute «Estensione Maiuscole (esempio): Selezione in MAIUSCOLO» pela paleta
+Il testo selezionato diventa maiuscolo; il file resta da salvare	O texto selecionado fica em maiúsculas; o arquivo ainda precisa ser salvo
+Il comando non compare	O comando não aparece
+L'estensione deve essere attiva e avere il permesso «commands	A extensão deve estar ativa e ter a permissão «commands
+Estensione spenta da sola	Extensão desligada sozinha
+Il suo codice è cambiato: controlla e riattivala	O código mudou: verifique e reative-a
+Guardare e interrogare un database	Ver e consultar um banco de dados
+Apri il Hub e scegli «Database Explorer	Abra o Hub e escolha «Database Explorer
+Nuova connessione»: SQLite (un file .db) oppure PostgreSQL, MySQL, MariaDB o SQL Server (server, utente, database, password)	Nova conexão»: SQLite (um arquivo .db) ou PostgreSQL, MySQL, MariaDB ou SQL Server (servidor, usuário, banco, senha)
+La password resta in memoria per la sessione oppure, su Windows, salvata cifrata. Servono i programmi ufficiali: Python o sqlite3, psql, mysql, sqlcmd	A senha fica na memória durante a sessão ou, no Windows, salva criptografada. São necessários os programas oficiais: Python ou sqlite3, psql, mysql, sqlcmd
+Clic su una tabella: colonne e prime righe. «Relazioni» mostra le chiavi esterne	Clique numa tabela: colunas e primeiras linhas. «Relações» mostra as chaves estrangeiras
+Scrivi una query e premi «Esegui la query» (Ctrl+Invio). Le query di lettura girano in sola lettura; le modifiche chiedono conferma. «Esporta CSV/JSON» crea un file nuovo	Escreva uma consulta e pressione «▶ Executar a consulta» (Ctrl+Enter). Consultas de leitura rodam somente leitura; alterações pedem confirmação. «Exportar CSV/JSON» cria um arquivo novo
+Vedi i risultati in tabella	Você vê os resultados numa tabela
+Manca il programma	Falta o programa
+Installa il client ufficiale del database (per SQLite basta Python)	Instale o cliente oficial do banco (para SQLite basta o Python)
+Password errata	Senha errada
+Modifica» la connessione e reinserisci la password	Editar» a conexão e digite a senha de novo
+Apri Database Explorer	Abrir Database Explorer
+Prestazioni e copertura	Desempenho e cobertura
+Misurare tempi, memoria e righe eseguite	Medir tempos, memória e linhas executadas
+Hub → «Performance Analyzer» e «Copertura del codice	Hub → «Performance Analyzer» e «Cobertura do código
+Apri il file del programma e, nel Hub, «Performance Analyzer	Abra o arquivo do programa e, no Hub, «Performance Analyzer
+⏱ Misura i tempi» esegue il programma più volte: tempo reale, CPU e memoria massima letti dal sistema. Il profiler per funzione (Python, JavaScript) mostra dove va il tempo	⏱ Medir tempos» executa o programa várias vezes: tempo real, CPU e memória máxima lidos do sistema. O profiler por função (Python, JavaScript) mostra para onde vai o tempo
+Copertura del codice» conta le righe eseguite (Python, JavaScript, Go) e ti porta a quelle mai eseguite	Cobertura do código» conta as linhas executadas (Python, JavaScript, Go) e leva às nunca executadas
+Sai quanto è veloce il programma e quali parti non vengono mai provate	Você sabe quão rápido é o programa e quais partes nunca são testadas
+Tempi molto diversi tra un'esecuzione e l'altra	Tempos muito diferentes entre uma execução e outra
+Chiudi altri programmi e aumenta il numero di esecuzioni	Feche outros programas e aumente o número de execuções
+Apri Performance Analyzer	Abrir Performance Analyzer
+Vedi linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger. Non installa e non modifica niente	Você vê linguagens, frameworks, bibliotecas, gerenciadores de pacotes, arquivos principais, comandos, testes, build e depuradores. Não instala nem modifica nada
+Nella categoria «Intelligenza artificiale» accendi l'interruttore (è spento all'inizio)	Na categoria «Inteligência artificial» ligue o interruptor (no início está desligado)
+Finché è spento, LoneCode non invia niente a nessun servizio AI	Enquanto estiver desligado, o LoneCode não envia nada a nenhum serviço de IA
+Attiva un provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, compatibile OpenAI o Ollama locale), inserisci la chiave e scegli il modello	Ative um provedor (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, compatível com OpenAI ou Ollama local), insira a chave e escolha o modelo
+La chiave si salva cifrata (Windows) o solo per la sessione, oppure si usa la variabile d'ambiente; «Scollega» la toglie	A chave é salva criptografada (Windows) ou só na sessão, ou usa-se a variável de ambiente; «Desconectar» a remove
+L'assistente AI è pronto; puoi spegnerlo quando vuoi	O assistente de IA está pronto; você pode desligá-lo quando quiser
+Prova la connessione» mostra l'errore del servizio	Testar a conexão» mostra o erro do serviço
+Avvia Ollama e scarica un modello (ollama pull …)	Inicie o Ollama e baixe um modelo (ollama pull …)
+Seleziona il codice nell'editor (o niente, per usare tutto il file)	Selecione o código no editor (ou nada, para usar o arquivo inteiro)
+Apri l'assistente dalla palette, scegli cosa fare (spiega, trova errori, test, documentazione…) e controlla l'anteprima di cosa verrà inviato	Abra o assistente pela paleta, escolha o que fazer (explicar, encontrar erros, testes, documentação…) e confira a prévia do que será enviado
+Premi «Invia». Puoi confrontare due provider affiancati. La risposta si copia, si inserisce o diventa un file: non viene mai eseguita da sola	Pressione «Enviar». Você pode comparar dois provedores lado a lado. A resposta é copiada, inserida ou vira um arquivo: nunca é executada sozinha
+L'AI può sbagliare: verifica sempre con Esegui e i test	A IA pode errar: verifique sempre com Executar e os testes
+Agenti: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI	Agentes: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI
+Impostazioni → Intelligenza artificiale → Agenti	Configurações → Inteligência artificial → Agentes
+Un agente è un programma a sé che lavora nella cartella del progetto (legge, modifica, esegue comandi). Si installa dal sito ufficiale	Um agente é um programa à parte que trabalha na pasta do projeto (lê, modifica, executa comandos). É instalado pelo site oficial
+Se è installato, LoneCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma	Se estiver instalado, o LoneCode o abre numa janela de terminal na pasta de trabalho, após sua confirmação
+Prima di usarlo fai un commit o uno snapshot: così puoi tornare indietro	Antes de usar, faça um commit ou um snapshot: assim você pode voltar
+L'agente lavora sul progetto in una finestra separata	O agente trabalha no projeto numa janela separada
+★ Preferiti	★ Favoritos
+Hai completato gran parte del percorso Beginner. Quando vuoi puoi passare a Education (strumenti completi con spiegazioni) o a Developer	Você concluiu grande parte do percurso Beginner. Quando quiser, pode passar para Education (ferramentas completas com explicações) ou Developer
+dettagliato	detalhado
+Prova con parole diverse (es. «file», «eseguire», «errore», «esercizio», «progressi», «git»)	Tente outras palavras (ex.: «arquivo», «executar», «erro», «exercício», «progresso», «git»)
+LoneCode Guide – Il tuo assistente per imparare a utilizzare LoneCode	LoneCode Guide – Seu assistente para aprender a usar o LoneCode
+Tutorial interrotto: lo riprendi dalla guida («Riprendi»)	Tutorial interrompido: retome pelo guia («Retomar»)
+L'elemento indicato non è visibile adesso (forse è nascosto nella modalità attuale o il pannello è chiuso)	O elemento indicado não está visível agora (talvez oculto no modo atual ou com o painel fechado)
+Tutorial passo passo per Beginner, Education, Developer e AI; funziona senza internet e senza AI	Tutoriais passo a passo para Beginner, Education, Developer e IA; funciona sem internet e sem IA
+mostra ogni tanto un suggerimento sul tutorial adatto	mostrar de vez em quando uma dica sobre o tutorial adequado
+Una sola volta per argomento; si possono spegnere qui	Só uma vez por assunto; podem ser desligadas aqui
+Ricomincia	Recomeçar
+Nessun tutorial preferito: nella guida clic sulla stella ☆	Nenhum tutorial favorito: no guia, clique na estrela ☆
+Suggerimento: c'è un tutorial su CodeFlow e Git	Dica: há um tutorial sobre CodeFlow e Git
+Suggerimento: c'è un tutorial sul Catalogo dei linguaggi	Dica: há um tutorial sobre o Catálogo de linguagens
+Suggerimento: c'è un tutorial su come svolgere e verificare gli esercizi	Dica: há um tutorial sobre como fazer e verificar os exercícios
+Suggerimento: c'è un tutorial per accedere a Education	Dica: há um tutorial para acessar o Education

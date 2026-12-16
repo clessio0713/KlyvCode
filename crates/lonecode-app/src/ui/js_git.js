@@ -17,7 +17,7 @@ async function gitNetRun(params, title) {
   const closeBtn = {label: "Chiudi", cls: "primary", value: "close"};
   const dlg = dialog(title, [state, out], [stopBtn], {wide: true});
   dlg.then(async () => { if (!finished) { stopped = true; try { await call("proc_stop", {id: s.id}); } catch (e) { /* già finito */ } } });
-  const box = $("modal").querySelector(".mfoot");
+  const box = modalTop().querySelector(".mfoot");
   (async () => {
     while (!finished) {
       let j; try { j = await callJ("proc_poll", {id: s.id, from}); } catch (e) { break; }

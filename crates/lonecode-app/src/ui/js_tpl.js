@@ -205,25 +205,25 @@ async function fmtBeforeSave(t) {
 /* ---------- debug: cambia il valore di una variabile mentre il programma è fermo ---------- */
 const PDB_LOCALS = "!print('\\n'.join(f'{k} = {v!r:.200}' for k, v in locals().items() if not k.startswith('__') and not callable(v) and type(v).__name__ != 'module'))";
 async function dbgSetVar(name0) {
-  const on = !!(DBG.id && (DBG.kind === "node" || (procOf(DBG.id) && procOf(DBG.id).running)));
+  const on = !!(DBG.id && (dbgProto() || (procOf(DBG.id) && procOf(DBG.id).running)));
   if (!on || !DBG.line) { toast("Il programma deve essere fermo in un punto (breakpoint o passo passo)."); return; }
   const names = Object.keys(DQ.vmap || {});
   const nm = el("input", {type: "text", spellcheck: false, value: name0 || names[0] || ""}); nm.setAttribute("list", "dbgvarnames");
   const dl = el("datalist", {id: "dbgvarnames"}, names.map((n) => el("option", {value: n})));
   const val = el("input", {type: "text", spellcheck: false, value: name0 && DQ.vmap[name0] != null ? DQ.vmap[name0] : ""});
-  const lang = DBG.kind === "node" ? "JavaScript" : dbgGdb() ? "C/C++/Rust (gdb)" : "Python";
+  const lang = DBG.kind === "node" ? "JavaScript" : DBG.kind === "java" ? "Java" : dbgGdb() ? "C/C++/Rust (gdb)" : "Python";
   const v = await dialog("Cambia il valore di una variabile", [el("label", {className: "fld"}, ["Variabile", nm, dl]), el("label", {className: "fld"}, ["Nuovo valore (espressione " + lang + ")", val]),
-    el("div", {className: "note", textContent: "Il valore cambia nel programma vero, nel punto in cui è fermo. " + (DBG.kind === "node" ? "Limite di Node.js (V8): il nuovo valore viene usato di sicuro per le variabili globali, del modulo e per quelle usate anche da funzioni interne; per una semplice variabile locale V8 può mostrare il nuovo valore ma continuare a usare quello vecchio." : dbgGdb() ? "gdb accetta solo valori compatibili con il tipo della variabile." : "Vale per le variabili locali e globali del punto in cui il programma è fermo.")})],
+    el("div", {className: "note", textContent: "Il valore cambia nel programma vero, nel punto in cui è fermo. " + (DBG.kind === "java" ? "Java (jdb): il valore deve essere compatibile con il tipo della variabile (per esempio un numero per un int)." : DBG.kind === "node" ? "Limite di Node.js (V8): il nuovo valore viene usato di sicuro per le variabili globali, del modulo e per quelle usate anche da funzioni interne; per una semplice variabile locale V8 può mostrare il nuovo valore ma continuare a usare quello vecchio." : dbgGdb() ? "gdb accetta solo valori compatibili con il tipo della variabile." : "Vale per le variabili locali e globali del punto in cui il programma è fermo.")})],
   [{label: "Annulla", value: null}, {label: "Cambia", cls: "primary", value: true}]);
   if (!v) return;
   const n = nm.value.trim(), x = val.value.trim();
   if (!n || !x) { toast("Servono il nome e il nuovo valore."); return; }
   if (!/^[A-Za-z_$][\w$]*(?:(?:\.|->)[A-Za-z_$][\w$]*|\[[^\]]+\])*$/.test(n)) { toast("Nome non valido: usa una variabile (anche campo o elemento, es. punto.x o lista[0])."); return; }
   DQ.log.push("» " + n + " = " + x);
-  if (DBG.kind === "node") {
-    const r = /^[A-Za-z_$][\w$]*$/.test(n) ? await api("ndbg_setvar", {id: String(DBG.id), name: n, value: x, frame: String(DQ.frame || 0)})
+  if (dbgProto()) {
+    const r = DBG.kind === "java" || /^[A-Za-z_$][\w$]*$/.test(n) ? await api("ndbg_setvar", {id: String(DBG.id), name: n, value: x, frame: String(DQ.frame || 0)})
       : await api("ndbg_eval", {id: String(DBG.id), expr: n + " = (" + x + ")", frame: String(DQ.frame || 0)});
-    DQ.log.push(r.ok ? r.text + "  (Node.js: per una semplice variabile locale V8 può continuare a usare il valore vecchio)" : "⚠ " + r.error);
+    DQ.log.push(r.ok ? r.text + (DBG.kind === "node" ? "  (Node.js: per una semplice variabile locale V8 può continuare a usare il valore vecchio)" : "") : "⚠ " + r.error);
     if (r.ok) await ndbgFrame(DQ.frame || 0);
     renderRight(); return;
   }

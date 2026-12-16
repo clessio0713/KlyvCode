@@ -4888,3 +4888,524 @@ eventi	个事件
 richieste	个请求
 nessuno	无
 ▶ Aggiorna l'anteprima	▶ 刷新预览
+Database e prestazioni	数据库与性能
+manca il programma)	缺少程序)
+es. Negozio locale	例如 本地商店
+Percorso del file .db / .sqlite	.db / .sqlite 文件路径
+predefinita	默认
+utente	用户
+nome del database	数据库名称
+lascia vuoto per non cambiarla	留空则不修改
+Solo per questa sessione (in memoria)	仅本次会话（在内存中）
+Salvata cifrata (DPAPI, account di Windows)	加密保存（DPAPI，Windows 账户）
+File del database	数据库文件
+Il file deve esistere: LoneCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura	文件必须已存在：LoneCode 不会误建数据库。读取查询以只读方式打开文件
+Dove tenerla	保存位置
+La password non finisce mai nella riga di comando né nel file delle connessioni: passa al programma ufficiale come variabile d'ambiente	密码不会出现在命令行或连接文件中：它以环境变量的形式传给官方程序
+Programma usato	使用的程序
+Modifica la connessione	编辑连接
+Nuova connessione	新建连接
+Scrivi una query SQL (Ctrl+Invio per eseguire)	编写 SQL 查询（Ctrl+Enter 执行）
+Connessione	连接
+Nessuna connessione: creane una	没有连接：请新建一个
+Imposta la password	设置密码
+Togli la password	移除密码
+salvata	已保存
+sessione	会话
+Password tolta	密码已移除
+Togli la connessione	移除连接
+Togliere la connessione	移除连接
+Si toglie solo la voce	只移除条目
+da LoneCode (e la sua password). Il database non viene toccato	（及其密码）从 LoneCode 中移除。数据库不受影响
+Manca il programma per questo tipo di database (vedi «Modifica»)	缺少此类数据库的程序（见「编辑」）
+Tabelle e viste	表和视图
+Nessuna tabella	没有表
+Colonne e prime 200 righe	列和前 200 行
+vista	视图
+Relazioni (chiavi esterne)	关系（外键）
+Relazioni	关系
+Nessuna chiave esterna dichiarata	未声明外键
+colonne	列
+Prime righe	前几行
+Scegli o crea una connessione	选择或新建连接
+Modificare il database	修改数据库
+Questa query può modificare dati o struttura di	此查询可能修改以下数据库的数据或结构：
+Non si può annullare da LoneCode	无法在 LoneCode 中撤销
+righe (mostrate le prime 1000)	行（显示前 1000 行）
+sola lettura	只读
+righe modificate	已修改行数
+comando di modifica eseguito	已执行修改命令
+Esporta i risultati	导出结果
+Nome del file (nella cartella di lavoro)	文件名（在工作文件夹中）
+Si esportano tutte le righe della query (fino a un milione). Un file esistente non viene sovrascritto	导出查询的所有行（最多一百万行）。不会覆盖已有文件
+righe esportate in	行已导出到
+Esegui la query	执行查询
+Esporta CSV	导出 CSV
+Esporta JSON	导出 JSON
+Query in un file nuovo	将查询存入新文件
+Le query di sola lettura (SELECT, WITH, EXPLAIN, SHOW…) girano in modalità di sola lettura del database. Tutto il resto chiede conferma prima di partire	只读查询（SELECT、WITH、EXPLAIN、SHOW…）在数据库的只读模式下运行。其余操作执行前都会请求确认
+SQLite, PostgreSQL, MySQL, MariaDB e SQL Server: connessioni, tabelle, colonne, relazioni, query ed esportazione CSV/JSON	SQLite、PostgreSQL、MySQL、MariaDB 和 SQL Server：连接、表、列、关系、查询及 CSV/JSON 导出
+rete: solo verso il server scelto	网络：仅连接所选服务器
+file: database SQLite scelto (scrittura solo con conferma)	文件：所选 SQLite 数据库（写入需确认）
+chiuso	已关闭
+collegato	已连接
+Collegato	已连接
+protocollo	协议
+binario	二进制
+Errore di connessione (indirizzo, server o certificato)	连接错误（地址、服务器或证书）
+Chiuso (codice	已关闭（代码
+Sottoprotocolli (facoltativi, separati da virgola)	子协议（可选，用逗号分隔）
+Messaggio da inviare (testo o JSON)	要发送的消息（文本或 JSON）
+nessun messaggio)	无消息)
+collegamento	正在连接
+Collegati prima	请先连接
+Invia (Ctrl+Invio)	发送（Ctrl+Enter）
+La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di LoneCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto	连接从一个只能打开 WebSocket 连接的隔离框架发起：LoneCode 页面本身无法访问网络。每个服务器都会请求许可。→ 已发送，← 已接收
+Client WebSocket	WebSocket 客户端
+Collegati a un server WebSocket (ws:// o wss://), invia messaggi e guarda le risposte in tempo reale	连接 WebSocket 服务器（ws:// 或 wss://），发送消息并实时查看回复
+rete: solo verso il server che autorizzi	网络：仅连接你授权的服务器
+Apri il file del programma	打开程序文件
+Input da tastiera per il programma (facoltativo)	程序的键盘输入（可选）
+Esecuzione di riscaldamento (non conta)	预热运行（不计入）
+Eseguire il programma	运行程序
+verrà eseguito	将被运行
+una volta con il profiler	使用分析器运行一次
+con i tuoi permessi	以你的权限
+Misura in corso	正在测量
+Esecuzioni	运行次数
+Tempo reale: minimo / medio / mediano / massimo	实际时间：最小 / 平均 / 中位 / 最大
+Variabilità (deviazione standard)	波动（标准差）
+CPU media (utente + sistema)	平均 CPU（用户 + 系统）
+tempo reale	实际时间
+CPU utente	用户 CPU
+CPU sistema	系统 CPU
+memoria	内存
+fermato (tempo massimo)	已停止（超时）
+Output della prima esecuzione	第一次运行的输出
+tempo totale	总时间
+Le funzioni in alto sono i colli di bottiglia: il loro tempo «proprio» è quello speso dentro la funzione stessa. Clic su una riga del tuo file per andarci	排在上面的函数就是瓶颈：「自身」时间是在函数内部花费的时间。点击你文件中的行即可跳转
+chiamate	调用次数
+tempo proprio	自身时间
+Output del programma	程序输出
+Misure vere del file aperto: tempo reale, CPU e memoria letti dal sistema operativo; per Python e JavaScript anche il tempo di ogni funzione	对打开文件的真实测量：实际时间、CPU 和内存由操作系统读取；Python 和 JavaScript 还有每个函数的时间
+Tempo massimo (s)	时间上限（秒）
+⏱ Misura i tempi	⏱ 测量时间
+Profiler per funzione (Python, JavaScript)	按函数分析（Python、JavaScript）
+Tempo reale, CPU e memoria massima misurati su più esecuzioni; tempo per funzione (Python con cProfile, JavaScript con il profiler di V8)	多次运行测得的实际时间、CPU 和峰值内存；按函数计时（Python 用 cProfile，JavaScript 用 V8 分析器）
+il compilatore o l'interprete del linguaggio	该语言的编译器或解释器
+esegue il file aperto, con conferma	运行打开的文件，需确认
+Apri il file da misurare (Python o JavaScript) o un file del modulo Go	打开要测量的文件（Python 或 JavaScript）或 Go 模块中的文件
+Misurare la copertura	测量覆盖率
+Verrà eseguito «go test ./...» nella cartella di lavoro, con i tuoi permessi	将在工作文件夹中以你的权限运行「go test ./...」
+verrà eseguito una volta, con i tuoi permessi, contando le righe eseguite	将以你的权限运行一次，统计执行过的行
+righe)	行)
+Righe mai eseguite	从未执行的行
+Quali righe del codice vengono davvero eseguite. Python: coverage.py se installato, altrimenti il modulo trace incluso in Python. JavaScript: la copertura integrata di V8 (Node.js). Go: go test -cover sul modulo della cartella di lavoro. Nessun file viene modificato	哪些代码行真正被执行。Python：若已安装则用 coverage.py，否则用 Python 自带的 trace 模块。JavaScript：V8 内置覆盖率（Node.js）。Go：对工作文件夹的模块运行 go test -cover。不会修改任何文件
+Misura la copertura del file aperto	测量打开文件的覆盖率
+Copertura del codice	代码覆盖率
+Percentuale di righe eseguite e righe mai eseguite (Python, JavaScript, Go), con salto alla riga	已执行和从未执行的行的百分比（Python、JavaScript、Go），可跳转到行
+Python, Node.js o Go	Python、Node.js 或 Go
+esegue il file o i test, con conferma	运行文件或测试，需确认
+permesso non approvato	权限未获批准
+nessun file aperto	没有打开的文件
+apri le parti piegate del file prima di modificarlo	修改前请展开文件中折叠的部分
+Le estensioni JavaScript girano in un riquadro isolato: niente rete, niente file, niente accesso alle impostazioni. Possono usare solo le funzioni dell'editor che approvi. Se il loro codice cambia, tornano spente finché non le riapprovi. Cartella	JavaScript 扩展在隔离框架中运行：无网络、无文件、无法访问设置。它们只能使用你批准的编辑器功能。如果代码发生变化，会被关闭直到你再次批准。文件夹
+Attivare	启用
+Potrà	它将能够
+nessuna funzione: non potrà fare nulla)	无功能：什么也做不了)
+Chiede anche	还请求
+il motore isolato NON li concede (niente rete, file o processi)	隔离引擎不会授予这些权限（无网络、文件或进程）
+L'approvazione vale per il codice di questa versione	批准仅适用于此版本的代码
+Attiva	启用
+Si cancella la copia installata in LoneCode (cartella	删除安装在 LoneCode 中的副本（文件夹
+). La cartella da cui l'hai installata non viene toccata	）。你安装时使用的源文件夹不受影响
+Disinstalla	卸载
+Aggiorna un'estensione	更新扩展
+Installa un'estensione	安装扩展
+Cartella dell'estensione (con manifest.toml)	扩展文件夹（含 manifest.toml）
+Viene copiata nella cartella delle estensioni di LoneCode e resta spenta finché non la attivi	会被复制到 LoneCode 的扩展文件夹，在你启用之前保持关闭
+Installa da una cartella	从文件夹安装
+Aggiorna da una cartella	从文件夹更新
+Crea un'estensione di esempio	创建示例扩展
+Scrive la cartella «estensione-esempio» nella cartella di lavoro (solo se non esiste)	在工作文件夹中写入「estensione-esempio」文件夹（仅当不存在时）
+Creata	已创建
+Nessuna estensione installata. Non c'è un catalogo online: si installano da una cartella	未安装扩展。没有在线目录：扩展从文件夹安装
+manifesto non valido	清单无效
+attiva	已启用
+spenta: codice cambiato, da riapprovare	已关闭：代码已更改，需重新批准
+spenta	已关闭
+solo manifesto (niente codice)	仅清单（无代码）
+stato	状态
+Spegni	关闭
+identificativo della connessione non valido	连接标识符无效
+dai un nome alla connessione	请给连接命名
+tipo di database sconosciuto	未知的数据库类型
+scegli il file del database SQLite	请选择 SQLite 数据库文件
+indirizzo del server non valido	服务器地址无效
+porta non valida	端口无效
+utente o nome del database non validi	用户或数据库名称无效
+password non valida	密码无效
+Password tenuta solo in memoria fino alla chiusura di LoneCode	密码仅保存在内存中，直到关闭 LoneCode
+salvare la password cifrata è possibile solo su Windows (DPAPI): qui usala solo per la sessione	仅在 Windows 上可以加密保存密码（DPAPI）：此处请仅在本次会话中使用
+Password salvata cifrata con l'account di Windows	密码已用 Windows 账户加密保存
+per SQLite serve Python (che contiene il modulo sqlite3) oppure il programma sqlite	SQLite 需要 Python（自带 sqlite3 模块）或 sqlite
+per PostgreSQL serve psql (incluso nell'installazione di PostgreSQL)	PostgreSQL 需要 psql（包含在 PostgreSQL 安装中）
+per MySQL/MariaDB serve il programma mysql (o mariadb) del client ufficiale	MySQL/MariaDB 需要官方客户端的 mysql（或 mariadb）程序
+per SQL Server serve sqlcmd (Microsoft)	SQL Server 需要 sqlcmd（Microsoft）
+scrivi una query	请编写查询
+query troppo lunga	查询过长
+file del database non trovato	找不到数据库文件
+non si avvia	无法启动
+la query ha superato 2 minuti ed è stata fermata	查询超过 2 分钟，已被停止
+manca la password (impostala nella connessione)	缺少密码（请在连接中设置）
+connessione non trovata	找不到连接
+serve la conferma per togliere la connessione	移除连接需要确认
+tolta (il database non è stato toccato)	已移除（数据库未受影响）
+CONFERMA: questa query può modificare il database	确认：此查询可能修改数据库
+si esportano solo i risultati di una query di lettura (SELECT)	只能导出读取查询（SELECT）的结果
+manca manifest.toml	缺少 manifest.toml
+troppe cartelle annidate	嵌套文件夹过多
+estensione troppo grande (oltre 20 MB)	扩展过大（超过 20 MB）
+indicato nel manifesto	清单中指定的
+è già la cartella installata	这已经是已安装的文件夹
+è già installata: usa «Aggiorna	已安装：请使用「更新
+è spenta finché non la attivi e approvi i permessi	在你启用并批准权限之前保持关闭
+installata	已安装
+cartella fuori da quella delle estensioni	文件夹不在扩展文件夹内
+questa estensione non contiene codice da eseguire (manca «main» nel manifesto)	此扩展不包含可运行的代码（清单中缺少「main」）
+impossibile leggere il codice dell'estensione	无法读取扩展的代码
+scegli prima una cartella di lavoro	请先选择工作文件夹
+jdb non risponde	jdb 无响应
+jdb non ha risposto in tempo	jdb 未及时响应
+javac non è installato: per il debug di Java serve il JDK (installalo da «Compilatori e interpreti»)	未安装 javac：调试 Java 需要 JDK（请从「编译器和解释器」安装）
+javac: errori di compilazione	javac：编译错误
+javac non si avvia	javac 无法启动
+jdb non è installato: è incluso nel JDK (installalo da «Compilatori e interpreti»)	未安装 jdb：它包含在 JDK 中（请从「编译器和解释器」安装）
+jdb non si avvia	jdb 无法启动
+jdb non riesce a collegarsi al programma Java	jdb 无法连接到 Java 程序
+non contiene codice eseguibile (scegli una riga con un'istruzione)	不包含可执行代码（请选择有语句的行）
+il debugger non è attivo	调试器未运行
+il programma non è fermo	程序未暂停
+scrivi un'espressione su una riga	请在一行内写表达式
+non disponibile per Java	Java 不支持
+il profiler non ha prodotto risultati	分析器没有产生结果
+profilo non valido	分析数据无效
+codice del modulo)	模块代码)
+nessun dato di copertura	没有覆盖率数据
+trace (incluso in Python)	trace（Python 自带）
+nessun dato di copertura per il file	该文件没有覆盖率数据
+V8 (incluso in Node.js)	V8（Node.js 自带）
+go test non ha prodotto la copertura	go test 没有产生覆盖率
+serve la tua conferma: il programma viene eseguito con i tuoi permessi	需要你的确认：程序将以你的权限运行
+il profiler per funzione c'è per Python e JavaScript; per gli altri linguaggi usa «Misura i tempi» (tempo, CPU e memoria valgono per tutti)	按函数分析仅支持 Python 和 JavaScript；其他语言请使用「测量时间」（时间、CPU 和内存适用于所有语言）
+copertura disponibile per Python (coverage.py o trace), JavaScript (V8) e Go (go test -cover)	覆盖率支持 Python（coverage.py 或 trace）、JavaScript（V8）和 Go（go test -cover）
+Per chi comincia da zero: concetti e primi passi, con parole semplici	为零基础用户准备：用简单的话讲解概念和第一步
+Per studenti e docenti: lezioni, esercizi, verifiche, classi e compiti	面向学生和教师：课程、练习、检查、班级和作业
+Per chi programma: editor, strumenti, conversioni, Git, test, debug, build	面向开发者：编辑器、工具、转换、Git、测试、调试、构建
+Solo se decidi di usarla: provider, chiavi, assistente e agenti	仅在你决定使用时：服务商、密钥、助手和代理
+Capire cosa vuol dire programmare prima di cominciare	开始之前先理解什么是编程
+Concetto generale: lo provi nell'editor, al centro della finestra	基本概念：在窗口中央的编辑器里试一试
+Programmare vuol dire scrivere istruzioni precise che il computer esegue una dopo l'altra, dall'alto in basso	编程就是编写精确的指令，计算机从上到下逐条执行
+Le istruzioni si scrivono qui, nell'editor: è il grande riquadro al centro	指令写在这里，即中间的大编辑框
+Un'istruzione per riga è la regola più semplice; le righe rientrate (spostate a destra) appartengono al blocco sopra	最简单的规则是每行一条指令；缩进（向右移）的行属于上面的代码块
+Quando il programma è pronto, il pulsante «▶ Esegui» lo fa partire e il risultato compare in basso	程序写好后，按「▶ 运行」启动，结果显示在下方
+Sai che un programma è una lista di istruzioni e dove scriverla in LoneCode	你知道程序是一串指令，也知道在 LoneCode 里写在哪里
+Pensare che il computer «capisca» cosa intendi	以为计算机能「明白」你的意思
+Il computer fa esattamente ciò che scrivi: ogni virgola e parentesi conta	计算机完全按你写的执行：每个逗号和括号都很重要
+Sapere perché esistono tanti linguaggi e dove vederli in LoneCode	了解为什么有这么多语言，以及在 LoneCode 中哪里能看到它们
+Un linguaggio di programmazione è un insieme di parole e regole per scrivere istruzioni: Python, JavaScript, C, Java	编程语言是一套用来书写指令的词汇和规则：Python、JavaScript、C、Java
+LoneCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso	LoneCode 能识别 90 多种：在下方面板的「目录」里可以看到
+Ogni riga del Catalogo dice se il linguaggio si può eseguire sul tuo computer e, con «⤓ Scarica», porta alla pagina ufficiale per installarlo	目录的每一行都会说明该语言能否在你的电脑上运行，「⤓ 下载」会打开官方安装页面
+Per iniziare va benissimo Python: è leggibile e si usa ovunque, dalla scuola all'intelligenza artificiale	入门用 Python 非常合适：易读，而且从学校到人工智能都在用
+Sai che i linguaggi sono diversi modi di scrivere istruzioni e dove vederli tutti	你知道语言是书写指令的不同方式，也知道去哪里查看全部语言
+Impara bene il primo: i concetti (variabili, cicli, funzioni) valgono per tutti	先学好第一门：变量、循环、函数这些概念适用于所有语言
+Capire che il codice si salva in file, come i documenti	理解代码像文档一样保存在文件中
+Le schede sopra l'editor mostrano i file aperti	编辑器上方的标签页显示打开的文件
+Il codice si scrive in un file di testo con un nome, per esempio «ciao.py». Ogni file aperto ha una scheda	代码写在有名字的文本文件里，例如「ciao.py」。每个打开的文件都有一个标签页
+Il contenuto del file è quello che vedi nell'editor	文件的内容就是你在编辑器里看到的
+In basso a destra LoneCode mostra il linguaggio riconosciuto dal nome del file	LoneCode 在右下角显示根据文件名识别出的语言
+ciao.py  →  un file Python	ciao.py  →  一个 Python 文件
+index.html  →  una pagina web	index.html  →  一个网页
+main.c  →  un programma in C	main.c  →  一个 C 程序
+Sai che ogni programma vive in uno o più file e dove vederli	你知道每个程序都存放在一个或多个文件里，也知道去哪里看
+Scrivere codice in Word o in un programma di videoscrittura	在 Word 或文字处理软件里写代码
+Usa un editor di codice come LoneCode: Word aggiunge formattazione che rompe il codice	请使用 LoneCode 这样的代码编辑器：Word 会加入破坏代码的格式
+un contenitore di testo con un nome, salvato sul disco	一个有名字、保存在磁盘上的文本容器
+Capire la parte del nome dopo il punto e perché è importante	理解文件名中点后面的部分及其重要性
+Si sceglie quando crei un file con «+ Nuovo file	在用「+ 新建文件」创建文件时选择
+L'estensione è la parte finale del nome dopo il punto: .py per Python, .js per JavaScript, .html per le pagine web	扩展名是文件名中点后面的最后部分：Python 用 .py，JavaScript 用 .js，网页用 .html
+Con «+ Nuovo file» scegli il linguaggio e LoneCode aggiunge da solo l'estensione giusta	用「+ 新建文件」选择语言，LoneCode 会自动加上正确的扩展名
+Dall'estensione LoneCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui	LoneCode 根据扩展名决定代码颜色和运行方式；识别出的语言显示在这里
+Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: LoneCode li riconosce lo stesso	有些文件名称固定、没有扩展名，比如 Dockerfile 或 Makefile：LoneCode 也能识别
+saluti.py (Python) · pagina.html (web) · dati.json (dati)	saluti.py（Python）· pagina.html（网页）· dati.json（数据）
+Sai leggere un'estensione e lasciare che LoneCode la metta giusta	你能读懂扩展名，并让 LoneCode 正确设置它
+Salvare «programma.py.txt	保存为「programma.py.txt
+Togli il .txt finale: il file deve finire con .py	去掉末尾的 .txt：文件必须以 .py 结尾
+Cambiare estensione e aspettarsi che cambi linguaggio	改了扩展名就以为语言也变了
+Il contenuto deve essere scritto in quel linguaggio	内容必须用该语言编写
+Capire che un progetto è una cartella con i suoi file	理解项目就是一个包含其文件的文件夹
+Un progetto è una cartella che contiene i file di un programma (codice, immagini, dati)	项目是一个包含程序文件（代码、图片、数据）的文件夹
+La cartella di lavoro si scrive qui, poi si preme «Vai	在这里输入工作文件夹，然后按「前往
+Puoi anche creare un progetto nuovo da un modello: palette dei comandi → «Progetto: nuovo	也可以从模板创建新项目：命令面板 →「项目：新建
+I file del progetto compaiono nella colonna di sinistra	项目的文件显示在左侧栏
+C:\Users\Nome\Progetti\gioco  →  contiene main.py, immagini/, README.md	C:\Users\名字\项目\游戏  →  包含 main.py、images/、README.md
+Sai che lavori sempre dentro una cartella di progetto	你知道自己总是在项目文件夹里工作
+Crea una cartella per ogni progetto: tutto resta in ordine	每个项目建一个文件夹：一切井井有条
+la cartella con tutto il necessario per un programma	包含程序所需一切的文件夹
+Orientarsi nella finestra: dove sono le cose principali	熟悉窗口：主要功能在哪里
+In alto: «▶ Esegui» fa partire il programma, «Salva» salva il file	顶部：「▶ 运行」启动程序，「保存」保存文件
+Comandi» apre l'elenco di tutto quello che LoneCode sa fare, con una ricerca	命令」打开 LoneCode 全部功能的列表，可搜索
+In basso: il pannello con Catalogo, CodeFlow e gli altri strumenti	底部：包含目录、CodeFlow 和其他工具的面板
+Sai dove sono editor, file, Esegui, Salva, comandi e guida	你知道编辑器、文件、运行、保存、命令和指南在哪里
+Usa «Comandi» e scrivi cosa vuoi fare (es. «nuovo file»)	使用「命令」并输入想做的事（例如「新建文件」）
+In alto a sinistra: campo cartella e «+ Nuovo file	左上：文件夹栏和「+ 新建文件
+Scrivi la cartella di lavoro (es. Documenti\Prove) e premi «Vai	输入工作文件夹（例如 文档\测试）并按「前往
+Scegli il linguaggio (es. Python) e scrivi il nome, per esempio «ciao». L'estensione si aggiunge da sola	选择语言（例如 Python）并输入名称，比如「ciao」。扩展名会自动加上
+Se un file con quel nome esiste già, LoneCode non lo sovrascrive: te lo dice	如果同名文件已存在，LoneCode 不会覆盖，而是提示你
+Il file si apre in una nuova scheda: puoi scrivere	文件在新标签页中打开：可以开始写了
+Nome: ciao  →  diventa ciao.py	名称：ciao  →  变成 ciao.py
+Hai un file vuoto aperto, pronto per il codice	你打开了一个空文件，可以写代码了
+Scegliere il linguaggio giusto per quello che vuoi fare	为你想做的事选择合适的语言
+Catalogo (pannello in basso) e finestra «+ Nuovo file	目录（下方面板）和「+ 新建文件」窗口
+Per imparare: Python. Per pagine web: HTML, CSS e JavaScript. Per videogiochi e programmi veloci: C#, C++ o Rust	学习用：Python。做网页：HTML、CSS 和 JavaScript。做游戏和高速程序：C#、C++ 或 Rust
+Nel Catalogo vedi se il linguaggio si può già eseguire sul tuo computer	在目录中可以看到该语言是否已能在你的电脑上运行
+Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; LoneCode non installa niente senza chiedere	如果缺少编译器，「⤓ 下载」会打开官方页面；LoneCode 不会未经询问就安装任何东西
+Quando crei il file con «+ Nuovo file» scegli quel linguaggio	用「+ 新建文件」创建文件时选择该语言
+Hai scelto un linguaggio e sai se è pronto da usare	你已选好语言，并知道它是否可以使用
+Guarda il Catalogo: dice cosa manca e dove scaricarlo	查看目录：它会说明缺少什么以及在哪里下载
+Crea o apri un file Python (vedi «Come creare il primo file»)	创建或打开一个 Python 文件（见「如何创建第一个文件」）
+Scrivi nell'editor: print("Ciao, mondo!")	在编辑器中输入：print("Ciao, mondo!")
+print è una funzione: scrive sullo schermo quello che sta tra le parentesi. Le virgolette dicono che è un testo	print 是一个函数：把括号里的内容显示在屏幕上。引号表示这是文本
+Premi «▶ Esegui»: in basso compare Ciao, mondo	按「▶ 运行」：下方显示 Ciao, mondo
+Python distingue maiuscole e minuscole: si scrive print	Python 区分大小写：要写成 print
+Il pallino ● sulla scheda vuol dire «modifiche non salvate	标签页上的圆点 ● 表示「有未保存的修改
+Ogni salvataggio conserva anche la versione precedente: si ritrova in Pannello → Cronologia	每次保存都会保留上一个版本：可在 面板 → 历史 中找到
+Se LoneCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate	如果 LoneCode 意外关闭，重新启动时会提供未保存修改的草稿
+Il pallino sparisce: il file è salvato sul disco	圆点消失：文件已保存到磁盘
+LoneCode chiede conferma prima di chiudere un file non salvato	关闭未保存的文件前 LoneCode 会请求确认
+Campo cartella in alto a sinistra e «Apri file	左上的文件夹栏和「打开文件
+Oppure usa «Apri file…» per scegliere un file preciso	或者用「打开文件…」选择特定文件
+LoneCode ricorda l'ultima cartella e i file aperti per la volta successiva	LoneCode 会记住上次的文件夹和打开的文件
+I file del progetto sono di nuovo davanti a te	项目文件又回到你面前
+Far partire il programma e vedere il risultato	运行程序并查看结果
+Premi «▶ Esegui» (o F5): LoneCode salva e avvia il programma	按「▶ 运行」（或 F5）：LoneCode 会保存并启动程序
+Funziona per i linguaggi installati sul computer (il Catalogo dice quali). Le pagine HTML si aprono nell'anteprima integrata	适用于电脑上已安装的语言（目录会显示哪些）。HTML 页面在内置预览中打开
+Il risultato compare nel terminale in basso; se il programma chiede qualcosa, scrivi la risposta e premi Invio	结果显示在下方终端；如果程序询问内容，输入回答并按回车
+Manca l'interprete o il compilatore: guarda il Catalogo	缺少解释器或编译器：请查看目录
+Premi Maiusc+F5 per fermarlo: forse c'è un ciclo infinito	按 Shift+F5 停止：可能有死循环
+Quando c'è un errore, la riga sbagliata viene sottolineata in rosso	出现错误时，错误的行会用红色下划线标出
+Il pannello «Problemi» elenca gli errori con una spiegazione in italiano e cosa provare	「问题」面板列出错误、解释和可尝试的做法
+In modalità Beginner ed Education le spiegazioni sono sempre accese; in Developer si attivano nelle impostazioni	在 Beginner 和 Education 模式下解释总是开启；Developer 模式需在设置中开启
+Leggi l'ultima riga del messaggio: dice il tipo di errore (es. NameError) e spesso il numero di riga	读消息的最后一行：它说明错误类型（例如 NameError），通常还有行号
+NameError: name 'nme' is not defined  →  hai scritto nme invece di nome	NameError: name 'nme' is not defined  →  你把 nome 写成了 nme
+il codice è scritto bene ma qualcosa va storto mentre gira	代码写得没错，但运行时出了问题
+Premi F8 per andare all'errore successivo nel file	按 F8 跳到文件中的下一个错误
+Controlla: parentesi e virgolette chiuse, due punti «:» dopo if/for/def, rientri uguali, nomi scritti uguali	检查：括号和引号已闭合、if/for/def 后有冒号「:」、缩进一致、名称拼写一致
+Il Correttore (palette «Correttore: controlla il file aperto») trova anche errori prima di eseguire	检查器（命令面板「检查器：检查打开的文件」）在运行前也能发现错误
+Palette dei comandi → «Aiuto: esempi commentati	命令面板 →「帮助：带注释的示例
+Scegli un esempio: viene creato come file nuovo nella tua cartella (niente viene sovrascritto)	选择一个示例：它会作为新文件创建在你的文件夹中（不会覆盖任何文件）
+Gli esempi sono in Python, JavaScript, C, C++, Java, C#, Rust e HTML, con commenti che spiegano ogni riga	示例有 Python、JavaScript、C、C++、Java、C#、Rust 和 HTML 版本，每行都有注释说明
+Premi «▶ Esegui» per provarlo, poi cambialo per vedere cosa succede	按「▶ 运行」试一试，然后修改看看会发生什么
+Etichetta della modalità, in alto accanto alla versione	模式标签，位于顶部版本号旁边
+La modalità attuale è scritta qui: clic per cambiarla	当前模式写在这里：点击即可切换
+Education aggiunge gli strumenti completi mantenendo le spiegazioni; Developer è l'ambiente completo	Education 在保留解释的同时提供完整工具；Developer 是完整环境
+I file, i progetti e le impostazioni restano uguali: cambia solo cosa vedi	文件、项目和设置都不变：只是看到的内容不同
+Prosegui con la Developer Guide quando ti senti pronto	准备好后继续阅读 Developer Guide
+Usi la modalità più adatta a te e sai come tornare indietro	你在使用最适合自己的模式，也知道如何切换回去
+Collegarsi al server della scuola come studente o docente	以学生或教师身份连接学校服务器
+Apri il pannello laterale sulla scheda «Classe	打开侧边面板的「班级」标签页
+Scrivi l'indirizzo del server scolastico (te lo dà la scuola) e le tue credenziali	输入学校服务器地址（由学校提供）和你的登录信息
+Il server è quello dedicato della scuola, non il PC del docente. Il primo docente che si registra diventa amministratore e autorizza gli altri	服务器是学校专用的，不是教师的电脑。第一个注册的教师成为管理员并授权其他人
+Dopo l'accesso vedi la tua classe, i compiti e i messaggi	登录后可以看到你的班级、作业和消息
+Sei collegato e vedi la tua area (studente o docente)	已连接，可以看到你的区域（学生或教师）
+Controlla di essere sulla rete della scuola; le consegne restano in coda e partono quando la rete torna	确认你在学校网络中；提交会排队，网络恢复后自动发送
+Usa «Recupera» o chiedi al docente amministratore	使用「找回」或询问管理员教师
+Pannello laterale: schede «Laboratorio» e «Classe	侧边面板：「实验室」和「班级」标签页
+Le schede del pannello laterale portano a Laboratorio (esercizi) e Classe (compiti, messaggi)	侧边面板的标签页通往实验室（练习）和班级（作业、消息）
+La guida «Primi passi», gli esempi commentati e i riferimenti rapidi sono nella palette dei comandi	「入门」指南、带注释的示例和速查都在命令面板中
+Il pulsante «?» apre questa guida sulla sezione Education	「?」按钮会打开本指南的 Education 部分
+Premi «Pannello» in alto per aprire il pannello laterale	按顶部的「面板」打开侧边面板
+Aiuto: Primi passi» e «Aiuto: esempi commentati» sono lezioni pratiche pronte	帮助：入门」和「帮助：带注释的示例」是现成的实践课程
+I «Riferimenti rapidi» (nel Hub) riassumono la sintassi di Python, JavaScript, C, Rust, Git, SQL e regex	「速查」（在 Hub 中）汇总了 Python、JavaScript、C、Rust、Git、SQL 和正则的语法
+La scheda di ogni linguaggio nel Catalogo spiega come si esegue e cosa serve	目录中每种语言的卡片说明了如何运行以及需要什么
+Hai a portata di mano lezioni, esempi e promemoria	课程、示例和备忘随手可得
+Apri raccolta…» carica il percorso preparato dal docente (file .lclab.json); «Crea la raccolta di esempio» ne prepara uno di prova in Python	打开合集…」加载教师准备的路径（.lclab.json 文件）；「创建示例合集」会准备一个 Python 测试合集
+Ogni raccolta ha esercizi con testo, codice di partenza, suggerimenti e casi di prova	每个合集包含带题目、起始代码、提示和测试用例的练习
+Gli esercizi sono in ordine: ○ da fare, ◐ iniziato, ✓ superato	练习按顺序排列：○ 待做，◐ 已开始，✓ 已通过
+Hai un percorso aperto e vedi i tuoi progressi	你打开了一个学习路径并能看到进度
+Deve essere un file .lclab.json valido: chiedi al docente	必须是有效的 .lclab.json 文件：请询问老师
+Scegli l'esercizio nell'elenco e leggi il testo	在列表中选择练习并阅读题目
+Premi «Apri / inizia»: si apre il file con il codice di partenza	按「打开 / 开始」：打开带起始代码的文件
+Ctrl+Z annulla; la cronologia del file conserva le versioni salvate	Ctrl+Z 撤销；文件历史保留已保存的版本
+Premi «Verifica»: LoneCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso	按「检查」：LoneCode 用教师给的输入运行你的程序，并把输出与预期比较
+La verifica è vera: il programma viene davvero compilato ed eseguito per ogni caso di prova	检查是真实的：程序会针对每个测试用例真正编译并运行
+Per ogni caso vedi se è superato e, se no, la differenza tra il tuo output e quello atteso	每个用例都会显示是否通过；未通过则显示你的输出与预期的差异
+Correggi e verifica di nuovo: conta il punteggio migliore	修改后再次检查：按最高分计
+Controlla spazi, maiuscole e a capo: alcuni esercizi li confrontano in modo esatto	检查空格、大小写和换行：有些练习会精确比较
+Laboratorio → «Suggerimento»; pannello «Problemi	实验室 →「提示」；「问题」面板
+Suggerimento» mostra un aiuto alla volta, preparato dal docente	提示」每次显示一条由教师准备的帮助
+Gli errori del programma hanno una spiegazione in italiano nel pannello Problemi	程序错误在「问题」面板中有解释
+Il diagramma di flusso (scheda «Flusso») mostra il percorso del programma	流程图（「流程」标签页）显示程序的执行路径
+Hai capito dove sbagliavi senza ricevere la soluzione già pronta	你明白了错在哪里，而不是直接拿到答案
+Prova prima da solo: i suggerimenti sono graduali	先自己试试：提示是循序渐进的
+Nel Laboratorio vedi punteggio e esercizi superati	在实验室中可以看到分数和已通过的练习
+Esporta risultati (CSV)» salva i risultati in un file	导出结果（CSV）」把结果保存到文件
+Nella scheda Classe trovi i risultati delle consegne corrette dal docente	在「班级」标签页可以看到教师批改后的提交结果
+I progressi di questa guida sono in Impostazioni → Guida e tutorial	本指南的进度在 设置 → 指南与教程 中
+Sai quanti esercizi hai superato e come stai andando	你知道通过了多少练习以及进展如何
+I risultati del Laboratorio restano su questo computer; quelli delle consegne sul server della scuola	实验室结果保存在本电脑上；提交结果保存在学校服务器上
+Classe → compito → Laboratorio → «Consegna al docente	班级 → 作业 → 实验室 →「提交给老师
+Svolgi e verifica gli esercizi nel Laboratorio	在实验室中完成并检查练习
+Premi «Consegna al docente»: se la rete manca, la consegna parte appena torna (senza duplicati)	按「提交给老师」：如果没有网络，网络恢复后会立即发送（不会重复）
+La consegna risulta inviata nella scheda Classe	提交在「班级」标签页中显示为已发送
+Prima di consegnare controlla il file aperto nell'esercizio	提交前检查练习中打开的文件
+Palette → «Education: area docente» e «Laboratorio: nuova raccolta	命令面板 →「Education：教师区」和「实验室：新建合集
+Accedi come docente nella scheda Classe: l'area docente gestisce classi, studenti, compiti, consegne, registro e messaggi	在「班级」标签页以教师身份登录：教师区管理班级、学生、作业、提交、成绩册和消息
+Le funzioni dei docenti sono visibili solo agli account docente autorizzati dall'amministratore	教师功能仅对管理员授权的教师账户可见
+Crea gli esercizi con «Laboratorio: nuova raccolta (docente)…»: testo, codice di partenza, suggerimenti e casi di prova	用「实验室：新建合集（教师）…」创建练习：题目、起始代码、提示和测试用例
+Assegna la raccolta come compito, poi correggi le consegne dall'area docente	把合集布置为作业，然后在教师区批改提交
+La classe ha un compito con verifica automatica e tu vedi le consegne	班级有一份自动检查的作业，你能看到提交
+Controlla di averlo assegnato alla classe giusta	检查是否布置给了正确的班级
+In Developer vedi tutti gli strumenti: terminale, debugger, Git, sicurezza, snapshot, test, Hub	在 Developer 中可以看到所有工具：终端、调试器、Git、安全、快照、测试、Hub
+In Beginner alcuni pannelli sono nascosti di proposito	在 Beginner 中有些面板被有意隐藏
+Nuovo file» crea un file scegliendo il linguaggio	新建文件」在选择语言后创建文件
+Apri file…» (Ctrl+O) apre file singoli; Ctrl+P cerca un file del progetto per nome	打开文件…」（Ctrl+O）打开单个文件；Ctrl+P 按名称查找项目文件
+Ogni file ha la sua scheda; i file binari o non testuali vengono riconosciuti e non rovinati	每个文件都有自己的标签页；二进制或非文本文件会被识别，不会被破坏
+I file molto grandi o binari si aprono in modo protetto; per vederne i byte c'è il Visualizzatore esadecimale nel Hub	非常大的文件或二进制文件以保护模式打开；要查看字节可使用 Hub 中的十六进制查看器
+Il linguaggio del file aperto è scritto qui; clic per cambiarlo solo per questa scheda	打开文件的语言写在这里；点击可只为此标签页更改
+Il Catalogo elenca linguaggi, formati e file di progetto (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), con strumenti e stato	目录列出语言、格式和项目文件（Dockerfile、Makefile、CMakeLists.txt、.gitignore、.env…），以及工具和状态
+Il catalogo è espandibile: puoi aggiungere linguaggi tuoi e spostarli tra categorie	目录可扩展：你可以添加自己的语言并在分类间移动
+Sai cosa riconosce LoneCode e cosa serve per eseguire ogni linguaggio	你知道 LoneCode 能识别什么，以及运行每种语言需要什么
+Clic sul nome del linguaggio in basso e scegli quello giusto	点击底部的语言名称并选择正确的语言
+Suggerimenti mentre scrivi (Ctrl+Spazio), selezione multipla (Ctrl+D), modalità colonna, segnalibri, ripiegamento dei blocchi	输入时提示（Ctrl+空格）、多重选择（Ctrl+D）、列模式、书签、代码折叠
+Ctrl+F cerca nel file; Ctrl+Maiusc+F cerca in tutti i file	Ctrl+F 在文件中搜索；Ctrl+Shift+F 在所有文件中搜索
+Salva con Ctrl+S: ogni salvataggio conserva la versione precedente (Pannello → Cronologia)	用 Ctrl+S 保存：每次保存都保留上一版本（面板 → 历史）
+LoneCode si accorge se un altro programma cambia il file e chiede cosa fare	如果其他程序修改了文件，LoneCode 会察觉并询问如何处理
+Palette → «Modifica: formatta documento» e Universal Developer Hub	命令面板 →「编辑：格式化文档」和 Universal Developer Hub
+Alt+Maiusc+F formatta il file con il formatter reale del linguaggio (se installato)	Alt+Shift+F 用该语言真正的格式化工具格式化文件（如已安装）
+Nel Hub trovi formattatori e validatori per JSON, XML, YAML, SQL, CSS, HTML e JavaScript	Hub 中有 JSON、XML、YAML、SQL、CSS、HTML 和 JavaScript 的格式化与校验工具
+LoneCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni	LoneCode 会提示并说明如何安装；Hub 中有无需安装的工具
+Trasformare un programma Python in un altro linguaggio	把 Python 程序转换成另一种语言
+CodeFlow → «Converti codice…» (anche dalla palette)	CodeFlow →「转换代码…」（也可从命令面板）
+Destinazioni: JavaScript, TypeScript, pagina web, PHP, Java, Go, Rust, C, C# e Visual Basic. Il controllo usa il compilatore vero; «Verifica il comportamento» esegue i due programmi e li confronta	目标：JavaScript、TypeScript、网页、PHP、Java、Go、Rust、C、C# 和 Visual Basic。检查使用真正的编译器；「验证行为」会运行两个程序并比较
+Scegli il linguaggio di destinazione: il risultato è un file nuovo, l'originale non viene toccato. Ciò che non si può convertire viene segnalato con la riga	选择目标语言：结果是一个新文件，原文件不受影响。无法转换的内容会标明所在行
+esempio.py  →  esempio.js / Programma.java / programma.cs	esempio.py  →  esempio.js / Programma.java / programma.cs
+Hai il programma convertito e sai cosa è equivalente e cosa no	你得到了转换后的程序，并知道哪些等价、哪些不等价
+Pensare che la conversione sia sempre perfetta	以为转换总是完美的
+La conversione dichiara i limiti: controlla i messaggi e usa la verifica del comportamento	转换会说明其局限：查看提示并使用行为验证
+Trovare e usare tutti gli strumenti per sviluppatori in un solo posto	在一个地方找到并使用所有开发者工具
+Cerca uno strumento per nome o scegli una categoria; ★ lo aggiunge ai preferiti, «Recenti» e «Cronologia» ricordano cosa hai usato	按名称搜索工具或选择分类；★ 加入收藏，「最近」和「历史」会记住你用过的工具
+Ogni strumento è un modulo con versione, permessi e una prova automatica; in «Moduli» puoi disattivarlo	每个工具都是带版本、权限和自动测试的模块；可在「模块」中停用
+Molti strumenti hanno «Prendi dall'editor»: lavorano sulla selezione o sul file aperto e poi scegli se inserire il risultato o creare un file nuovo	许多工具有「从编辑器获取」：处理选中内容或打开的文件，然后你决定插入结果还是新建文件
+Apri un JSON → Strumenti → JSON: formatta e valida → Prendi dall'editor → Formatta → Inserisci nell'editor	打开一个 JSON → 工具 → JSON：格式化与校验 → 从编辑器获取 → 格式化 → 插入编辑器
+Sai trovare uno strumento e usarlo sul file aperto	你能找到工具并在打开的文件上使用
+No: il file cambia solo se premi «Inserisci nell'editor» (e Ctrl+Z annulla)	不会：只有按「插入编辑器」文件才会改变（Ctrl+Z 可撤销）
+Hub → categorie «Formattare e validare» e «Dati e conversioni	Hub → 分类「格式化与校验」和「数据与转换
+Ci sono: formattazione e validazione con riga dell'errore, JSON Schema, differenze tra JSON, JSONPath, YAML ↔ JSON, CSV/JSON → SQL	包括：带错误行的格式化与校验、JSON Schema、JSON 差异、JSONPath、YAML ↔ JSON、CSV/JSON → SQL
+Lo strumento indica riga e colonna dell'errore	工具会指出错误的行和列
+Esegui su un file .html apre l'anteprima integrata, che si aggiorna mentre scrivi	对 .html 文件运行会打开内置预览，并随输入实时更新
+Nel Hub il «Playground HTML, CSS e JavaScript» prova al volo codice in un riquadro isolato, con la console	Hub 中的「HTML、CSS 和 JavaScript 演练场」在隔离框架里即时试运行代码，并带控制台
+Guarda la console del Playground o il pannello Problemi dell'anteprima	查看演练场的控制台或预览的「问题」面板
+Il Client HTTP fa richieste REST, GraphQL e HTTP con parametri, intestazioni, autenticazione e corpo; ogni indirizzo chiede il permesso	HTTP 客户端可发送带参数、请求头、身份验证和正文的 REST、GraphQL 和 HTTP 请求；每个地址都会请求许可
+Cronologia e raccolte non salvano mai le credenziali; si possono importare le operazioni da una specifica OpenAPI	历史和合集从不保存凭据；可以从 OpenAPI 规范导入操作
+Gli strumenti SQL formattano, controllano la sintassi di base e creano INSERT da CSV o JSON	SQL 工具可以格式化、检查基本语法，并从 CSV 或 JSON 生成 INSERT
+Vedi stato, intestazioni e corpo della risposta	你能看到响应的状态、头部和正文
+Da qui: stato, commit, rami, unioni, push, pull, clone, differenze, cronologia, conflitti, stash	在这里：状态、提交、分支、合并、推送、拉取、克隆、差异、历史、冲突、stash
+Le operazioni distruttive chiedono sempre conferma	破坏性操作总会请求确认
+Prima fai pull per prendere le novità del remoto	先 pull 获取远程的更新
+Legge Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod e .csproj; i comandi ufficiali partono nel terminale solo dopo conferma	读取 Cargo.toml、package.json、requirements.txt、pyproject.toml、go.mod 和 .csproj；官方命令仅在确认后才在终端运行
+I file delle dipendenze non vengono mai modificati da soli	依赖文件从不会被自动修改
+Sai quali librerie usa il progetto e come aggiornarle	你知道项目使用哪些库以及如何更新
+Le installazioni richiedono la rete: LoneCode lo dice prima	安装需要网络：LoneCode 会提前告知
+Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro	用 Ctrl+Alt+T 打开终端：会请求确认并在工作文件夹中启动
+Scrivi i comandi nel campo in basso del terminale	在终端底部的输入框中输入命令
+Non funzionano in questo terminale: usa un terminale del sistema	在这个终端中无法使用：请用系统终端
+Compilare e preparare un programma da distribuire	编译并准备要发布的程序
+Palette → «Esegui: compila» e «crea programma da distribuire	命令面板 →「运行：编译」和「创建可发布的程序
+Ctrl+Maiusc+B compila in modalità Debug (C, C++, Rust, Go); «compila (Release)» per la versione ottimizzata	Ctrl+Shift+B 以 Debug 模式编译（C、C++、Rust、Go）；「编译（Release）」生成优化版本
+Esegui: crea programma da distribuire (Release)…» prepara il pacchetto; niente viene pubblicato senza autorizzazione	运行：创建可发布的程序（Release）…」准备软件包；未经授权不会发布任何内容
+Argomenti, cartella e variabili d'ambiente si salvano per ogni file nel progetto	参数、文件夹和环境变量按文件保存在项目中
+Il programma parte con la configurazione giusta	程序以正确的配置启动
+Imposta un tempo massimo in Impostazioni → Esecuzione	在 设置 → 运行 中设置时间上限
+F6 avvia il debug (Python, JavaScript, Java, C, C++, Rust, Go): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate	F6 开始调试（Python、JavaScript、Java、C、C++、Rust、Go）：单步进入、单步跳过、跳出、继续、变量、调用栈、监视表达式
+Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, LoneCode non lo simula	Python 还有可在时间上前进后退的可视化调试器。没有调试器的地方，LoneCode 不会伪造
+Il programma si ferma sul breakpoint e vedi le variabili	程序在断点处停下，你可以看到变量
+Il file va salvato e la riga deve contenere codice eseguibile	文件必须已保存，且该行必须包含可执行代码
+Apri il Test Explorer: cerca ed esegue i test (pytest, cargo test, go test, npm test…)	打开测试资源管理器：查找并运行测试（pytest、cargo test、go test、npm test…）
+I test falliti vanno nel pannello Problemi con la riga	失败的测试会连同行号进入「问题」面板
+Ctrl+Alt+D documenta la funzione sotto il cursore	Ctrl+Alt+D 为光标处的函数生成文档
+Documentazione: genera la documentazione del progetto…» e «crea README.md» producono file Markdown/HTML	文档：生成项目文档…」和「创建 README.md」会生成 Markdown/HTML 文件
+Trovare credenziali esposte e codice rischioso	查找暴露的凭据和有风险的代码
+Apri la scheda Sicurezza nel pannello in basso	打开下方面板中的「安全」标签页
+Avvia l'analisi: credenziali esposte, codice rischioso, dipendenze e configurazioni insicure, con gravità, posizione, spiegazione e correzione suggerita	开始分析：暴露的凭据、风险代码、不安全的依赖和配置，并给出严重程度、位置、解释和建议修复
+Il codice non viene mai modificato da solo: le correzioni le fai tu	代码从不会被自动修改：修复由你来做
+Leggi la spiegazione: puoi segnarlo come risolto	阅读解释：可以标记为已解决
+Installare, attivare e usare le estensioni in modo sicuro	安全地安装、启用和使用扩展
+Pannello laterale → «Estensioni» (anche Impostazioni → Estensioni)	侧边面板 →「扩展」（也可在 设置 → 扩展）
+Apri il pannello laterale sulla scheda «Estensioni	打开侧边面板的「扩展」标签页
+Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in LoneCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro	从文件夹安装…」把扩展（含 manifest.toml 和 main.js 的文件夹）复制到 LoneCode，保持关闭。「创建示例扩展」会在工作文件夹中写入一个供试用
+Attiva…» mostra cosa potrà fare (leggere o sostituire la selezione, aggiungere comandi alla palette, mostrare messaggi): approvi solo quello	启用…」显示它能做什么（读取或替换选中内容、向命令面板添加命令、显示消息）：你只批准这些
+Le estensioni girano in un riquadro isolato del browser: niente rete, niente file, niente impostazioni. Se il loro codice cambia, tornano spente finché non le riapprovi	扩展在浏览器的隔离框架中运行：无网络、无文件、无设置。代码变化后会关闭，直到你再次批准
+I comandi delle estensioni attive compaiono nella palette (Ctrl+Maiusc+P) come «Estensione	已启用扩展的命令会出现在命令面板（Ctrl+Shift+P）中，名为「扩展
+Installa l'esempio, attivalo, seleziona del testo e lancia «Estensione Maiuscole (esempio): Selezione in MAIUSCOLO» dalla palette	安装示例并启用，选中一些文本，从命令面板运行「Estensione Maiuscole (esempio): Selezione in MAIUSCOLO」
+Il testo selezionato diventa maiuscolo; il file resta da salvare	选中的文本变成大写；文件尚需保存
+Il comando non compare	命令没有出现
+L'estensione deve essere attiva e avere il permesso «commands	扩展必须已启用并拥有「commands」权限
+Estensione spenta da sola	扩展自动关闭了
+Il suo codice è cambiato: controlla e riattivala	它的代码已改变：检查后重新启用
+Guardare e interrogare un database	查看和查询数据库
+Apri il Hub e scegli «Database Explorer	打开 Hub 并选择「Database Explorer
+Nuova connessione»: SQLite (un file .db) oppure PostgreSQL, MySQL, MariaDB o SQL Server (server, utente, database, password)	新建连接」：SQLite（一个 .db 文件），或 PostgreSQL、MySQL、MariaDB、SQL Server（服务器、用户、数据库、密码）
+La password resta in memoria per la sessione oppure, su Windows, salvata cifrata. Servono i programmi ufficiali: Python o sqlite3, psql, mysql, sqlcmd	密码在会话期间保存在内存中，或在 Windows 上加密保存。需要官方程序：Python 或 sqlite3、psql、mysql、sqlcmd
+Clic su una tabella: colonne e prime righe. «Relazioni» mostra le chiavi esterne	点击表：显示列和前几行。「关系」显示外键
+Scrivi una query e premi «Esegui la query» (Ctrl+Invio). Le query di lettura girano in sola lettura; le modifiche chiedono conferma. «Esporta CSV/JSON» crea un file nuovo	编写查询并按「▶ 执行查询」（Ctrl+Enter）。读取查询以只读方式运行；修改需确认。「导出 CSV/JSON」会创建新文件
+Vedi i risultati in tabella	你会在表格中看到结果
+Manca il programma	缺少程序
+Installa il client ufficiale del database (per SQLite basta Python)	安装数据库的官方客户端（SQLite 只需 Python）
+Password errata	密码错误
+Modifica» la connessione e reinserisci la password	编辑」连接并重新输入密码
+Apri Database Explorer	打开 Database Explorer
+Prestazioni e copertura	性能与覆盖率
+Misurare tempi, memoria e righe eseguite	测量时间、内存和执行过的行
+Hub → «Performance Analyzer» e «Copertura del codice	Hub →「Performance Analyzer」和「代码覆盖率
+Apri il file del programma e, nel Hub, «Performance Analyzer	打开程序文件，然后在 Hub 中选择「Performance Analyzer
+⏱ Misura i tempi» esegue il programma più volte: tempo reale, CPU e memoria massima letti dal sistema. Il profiler per funzione (Python, JavaScript) mostra dove va il tempo	⏱ 测量时间」多次运行程序：实际时间、CPU 和峰值内存由系统读取。按函数分析（Python、JavaScript）显示时间花在哪里
+Copertura del codice» conta le righe eseguite (Python, JavaScript, Go) e ti porta a quelle mai eseguite	代码覆盖率」统计执行过的行（Python、JavaScript、Go），并带你到从未执行的行
+Sai quanto è veloce il programma e quali parti non vengono mai provate	你知道程序有多快，以及哪些部分从未被测试
+Tempi molto diversi tra un'esecuzione e l'altra	每次运行的时间差别很大
+Chiudi altri programmi e aumenta il numero di esecuzioni	关闭其他程序并增加运行次数
+Apri Performance Analyzer	打开 Performance Analyzer
+Vedi linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger. Non installa e non modifica niente	你可以看到语言、框架、库、包管理器、主要文件、命令、测试、构建和调试器。不安装也不修改任何东西
+Nella categoria «Intelligenza artificiale» accendi l'interruttore (è spento all'inizio)	在「人工智能」类别中打开开关（初始为关闭）
+Finché è spento, LoneCode non invia niente a nessun servizio AI	关闭期间，LoneCode 不会向任何 AI 服务发送内容
+Attiva un provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, compatibile OpenAI o Ollama locale), inserisci la chiave e scegli il modello	启用一个服务商（Claude、ChatGPT/Codex、Gemini、Mistral、DeepSeek、兼容 OpenAI 的服务或本地 Ollama），输入密钥并选择模型
+La chiave si salva cifrata (Windows) o solo per la sessione, oppure si usa la variabile d'ambiente; «Scollega» la toglie	密钥可加密保存（Windows）或仅在本次会话中使用，也可用环境变量；「断开」可移除
+L'assistente AI è pronto; puoi spegnerlo quando vuoi	AI 助手已就绪；随时可以关闭
+Prova la connessione» mostra l'errore del servizio	测试连接」会显示服务的错误
+Avvia Ollama e scarica un modello (ollama pull …)	启动 Ollama 并下载模型（ollama pull …）
+Seleziona il codice nell'editor (o niente, per usare tutto il file)	在编辑器中选中代码（不选则使用整个文件）
+Apri l'assistente dalla palette, scegli cosa fare (spiega, trova errori, test, documentazione…) e controlla l'anteprima di cosa verrà inviato	从命令面板打开助手，选择要做的事（解释、找错误、测试、文档…），并检查将要发送内容的预览
+Premi «Invia». Puoi confrontare due provider affiancati. La risposta si copia, si inserisce o diventa un file: non viene mai eseguita da sola	按「发送」。可以并排比较两个服务商。回复可复制、插入或保存为文件：绝不会自动运行
+L'AI può sbagliare: verifica sempre con Esegui e i test	AI 可能出错：务必用运行和测试来验证
+Agenti: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI	代理：Claude Code、OpenAI Codex、Gemini CLI、Copilot CLI
+Impostazioni → Intelligenza artificiale → Agenti	设置 → 人工智能 → 代理
+Un agente è un programma a sé che lavora nella cartella del progetto (legge, modifica, esegue comandi). Si installa dal sito ufficiale	代理是在项目文件夹中工作的独立程序（读取、修改、运行命令），需从官方网站安装
+Se è installato, LoneCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma	如果已安装，LoneCode 会在你确认后，在工作文件夹的终端窗口中打开它
+Prima di usarlo fai un commit o uno snapshot: così puoi tornare indietro	使用前先提交或做快照：这样可以回退
+L'agente lavora sul progetto in una finestra separata	代理在单独的窗口中处理项目
+★ Preferiti	★ 收藏
+Hai completato gran parte del percorso Beginner. Quando vuoi puoi passare a Education (strumenti completi con spiegazioni) o a Developer	你已完成大部分 Beginner 路径。随时可以切换到 Education（完整工具加解释）或 Developer
+dettagliato	详细
+Prova con parole diverse (es. «file», «eseguire», «errore», «esercizio», «progressi», «git»)	换些词试试（例如「文件」「运行」「错误」「练习」「进度」「git」）
+LoneCode Guide – Il tuo assistente per imparare a utilizzare LoneCode	LoneCode Guide – 帮你学会使用 LoneCode 的助手
+Tutorial interrotto: lo riprendi dalla guida («Riprendi»)	教程已中断：可在指南中继续（「继续」）
+L'elemento indicato non è visibile adesso (forse è nascosto nella modalità attuale o il pannello è chiuso)	指定的元素当前不可见（可能在当前模式下被隐藏或面板已关闭）
+Tutorial passo passo per Beginner, Education, Developer e AI; funziona senza internet e senza AI	面向 Beginner、Education、Developer 和 AI 的分步教程；无需网络、无需 AI
+mostra ogni tanto un suggerimento sul tutorial adatto	偶尔显示关于合适教程的提示
+Una sola volta per argomento; si possono spegnere qui	每个主题只显示一次；可在此关闭
+Ricomincia	重新开始
+Nessun tutorial preferito: nella guida clic sulla stella ☆	没有收藏的教程：在指南中点击星标 ☆
+Suggerimento: c'è un tutorial su CodeFlow e Git	提示：有一个关于 CodeFlow 和 Git 的教程
+Suggerimento: c'è un tutorial sul Catalogo dei linguaggi	提示：有一个关于语言目录的教程
+Suggerimento: c'è un tutorial su come svolgere e verificare gli esercizi	提示：有一个关于完成并检查练习的教程
+Suggerimento: c'è un tutorial per accedere a Education	提示：有一个关于登录 Education 的教程

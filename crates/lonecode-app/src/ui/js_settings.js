@@ -545,10 +545,7 @@ function settingsDialog(startPage) {
 
   /* --- Estensioni --- */
   page("estensioni", "Estensioni", "⧉", "Estensioni installate e stato del sistema di plugin", (p) => {
-    p.appendChild(scSec("Estensioni", [
-      scRow("Installate", el("span", {className: "note", textContent: "Nessuna estensione installata"}), "La cartella delle estensioni è vuota"),
-      el("div", {className: "scnote", textContent: "LoneCode sa leggere e verificare il manifesto e i permessi di un'estensione (crate lonecode-plugins), ma non esegue ancora codice di terze parti: per questo non ci sono pulsanti Installa/Attiva/Disinstalla che non farebbero nulla. Le funzioni del Catalogo linguaggi non sono estensioni."})
-    ]));
+    const box = el("div"); p.appendChild(scSec("Estensioni", [box])); extManager(box);
   });
 
   /* --- Aggiornamenti --- */

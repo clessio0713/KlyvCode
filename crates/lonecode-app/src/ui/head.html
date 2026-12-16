@@ -546,12 +546,13 @@ footer>span:not(.sp){display:inline-flex;align-items:center;gap:6px}
 .lnk:hover{color:#fff}
 
 /* ---------------------------------------------------------------- finestre */
-#modal{
+#modal,.modal2{
   position:fixed;inset:0;z-index:50;display:flex;align-items:flex-start;justify-content:center;padding-top:8vh;
   background:radial-gradient(760px 380px at 50% 0%,rgba(253,130,1,.08),transparent 62%),rgba(3,6,11,.74);
   backdrop-filter:blur(6px);animation:lc-fade .16s var(--ease);
 }
 #modal[hidden]{display:none}
+.modal2{z-index:52;padding-top:12vh}
 .mbox{
   position:relative;background:linear-gradient(180deg,#111116,#0c0c10);border:1px solid #2a2a32;border-radius:14px;
   min-width:400px;max-width:min(880px,94vw);max-height:80vh;display:flex;flex-direction:column;overflow:hidden;

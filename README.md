@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.webp" alt="Logo di LoneCode" width="200"></p>
 
-LoneCode v.0.2.16
+LoneCode v.0.2.17
 Ambiente di sviluppo (IDE) per Windows, gratuito e open source, di Clessio Barone.
 
 LoneCode serve per scrivere, eseguire e correggere programmi in molti linguaggi, in un'unica finestra. È pensato sia per chi programma da tempo sia per studenti, docenti e principianti.
@@ -22,16 +22,17 @@ Cosa sa fare
 - Installa compilatori: per tutti i 95 linguaggi, con winget o in versione portatile dal sito ufficiale (controllata con SHA-256). Per i linguaggi che non hanno bisogno di niente, la finestra spiega perché.
 - Server dei linguaggi (LSP): se sul PC c'è il server ufficiale del linguaggio (pyright, rust-analyzer, gopls, clangd, jdtls, typescript-language-server e altri), completamento, definizione, riferimenti, rinomina e azioni rapide capiscono tipi e import. Parte solo con la tua conferma e ogni modifica si vede prima di applicarla.
 - Correttore: trova gli errori mentre scrivi, li spiega con parole semplici e propone la correzione, che si applica solo dopo averla vista.
-- Debugger: punti di interruzione (anche con una condizione o alla N-esima volta), passo passo, variabili, valori accanto alla riga ferma, watch e pausa sulle eccezioni (Python, JavaScript con Node.js, C, C++, Rust). Per Python c'è anche il debugger visuale, che va avanti e indietro tra i passi.
+- Debugger: punti di interruzione (anche con una condizione o alla N-esima volta), passo passo, variabili, valori accanto alla riga ferma, watch e pausa sulle eccezioni (Python, JavaScript con Node.js, Java con jdb, C, C++, Rust e Go con gdb). Per Python c'è anche il debugger visuale, che va avanti e indietro tra i passi.
 - Diagrammi di flusso disegnati dal codice.
 - Converti codice (in CodeFlow): riscrive un programma Python in JavaScript, TypeScript, PHP, Java, Go, Rust, C, C#, Visual Basic o in una pagina web HTML analizzandone struttura e tipi, controlla il risultato con il compilatore vero e, se lo chiedi, confronta l'esecuzione dei due programmi. L'originale non viene toccato; quello che non si può convertire viene segnalato con la riga.
 - Crea interfaccia grafica (in CodeFlow, dalla v.0.2.6): analizza il programma Python e crea una finestra con campi e pulsanti collegati davvero ai suoi input() e alle sue funzioni, come pagina web, Python tkinter o Java Swing, con progettista e anteprima; i file vanno in una cartella nuova e si provano con Esegui.
 - CodeFlow: la gestione del codice e delle versioni, con Git come motore. Clona e crea repository, stage, commit, cronologia, rami, merge e conflitti, pull e push con conferma, annulla modifiche, metti da parte (stash), versioni di un file, attività del progetto e snapshot di sicurezza prima delle operazioni rischiose.
 - Palette dei comandi (Ctrl+Maiusc+P), terminale, confronto tra file, attività e test.
 - CodeFlow (Altri strumenti): calcolatrice, convertitori, strumenti per JSON, XML e SQL, crea programma (un .exe o una cartella pronta da distribuire), aggiornamenti.
-- Universal Developer Hub (dalla v.0.2.16, pulsante Strumenti): 37 strumenti con ricerca, preferiti e cronologia: formattatori e validatori (JSON, XML, YAML, SQL, CSS, HTML, JS), regex, confronto testi, JSON Schema/diff/JSONPath, CSV/JSON → SQL, API Studio (HTTP, GraphQL, raccolte, OpenAPI, generazione di codice), cURL, URL, Playground HTML/CSS/JS, SVG, JWT, hash e HMAC, chiavi SSH, UUID, dati di prova, timestamp, cron, MIME, colori e contrasto, codice in immagine, visualizzatore esadecimale e Auto-Detect del progetto.
+- Universal Developer Hub (dalla v.0.2.16, pulsante Strumenti): 41 strumenti con ricerca, preferiti e cronologia: formattatori e validatori (JSON, XML, YAML, SQL, CSS, HTML, JS), regex, confronto testi, JSON Schema/diff/JSONPath, CSV/JSON → SQL, API Studio (HTTP, GraphQL, raccolte, OpenAPI, generazione di codice), cURL, URL, Playground HTML/CSS/JS, SVG, JWT, hash e HMAC, chiavi SSH, UUID, dati di prova, timestamp, cron, MIME, colori e contrasto, codice in immagine, visualizzatore esadecimale, Auto-Detect del progetto e, dalla v.0.2.17, Database Explorer (SQLite, PostgreSQL, MySQL, MariaDB, SQL Server), Performance Analyzer (tempo, CPU, memoria, profiler per funzione), copertura del codice (Python, JavaScript, Go) e client WebSocket.
 - Intelligenza artificiale facoltativa (spenta finché non la accendi): Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, servizi compatibili OpenAI e Ollama in locale; agenti Claude Code, Codex, Gemini CLI e Copilot CLI aperti nel terminale. Anteprima di ogni invio, chiavi cifrate, codice ricevuto mai eseguito da solo.
-- LoneCode Guide (pulsante ?): 50 tutorial per Beginner, Education, Developer e IA con evidenziazione dell'interfaccia vera, ricerca per domande, progressi e ripresa.
+- Estensioni JavaScript (dalla v.0.2.17): installazione da cartella, attivazione con approvazione delle funzioni, esecuzione in un riquadro isolato senza rete né file.
+- LoneCode Guide (pulsante ?): 52 tutorial per Beginner, Education, Developer e IA con evidenziazione dell'interfaccia vera, ricerca per domande, progressi e ripresa.
 - Tre modalità: Developer, Education (laboratorio con esercizi e verifica automatica; classi, compiti, consegne, correzioni e registro con il server della scuola) e Beginner (interfaccia semplice, guide, esempi).
 - Manuale in italiano dentro il programma (F1).
 - Apri con LoneCode da Esplora file; una sola finestra anche aprendo più file.

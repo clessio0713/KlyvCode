@@ -71,6 +71,7 @@ const PAGE: &str = concat!(
     include_str!("ui/js_p12.js"),
     include_str!("ui/js_tools2.js"),
     include_str!("ui/js_hub.js"),
+    include_str!("ui/js_hub2.js"),
     include_str!("ui/js_p13.js"),
     include_str!("ui/js_p14.js"),
     include_str!("ui/js_edu.js"),
@@ -425,6 +426,18 @@ fn route(r: &Req, app: &App) -> Resp {
                 csp,
             }
         }
+        ("GET", "/tool/ws") => Resp {
+            csp: crate::frames::WS_CSP,
+            status: 200,
+            ctype: "text/html; charset=utf-8",
+            body: crate::frames::WS_HTML.as_bytes().to_vec(),
+        },
+        ("GET", "/tool/ext") => Resp {
+            csp: crate::frames::EXT_CSP,
+            status: 200,
+            ctype: "text/html; charset=utf-8",
+            body: crate::frames::EXT_HTML.as_bytes().to_vec(),
+        },
         ("POST", p) if p.starts_with("/api/") => api(&p[5..], r, app, &own),
         ("POST", "/ipc/open") => ipc_open(r),
         _ => text_resp(404, "non trovato"),
@@ -487,11 +500,17 @@ fn api(name: &str, r: &Req, app: &App, own: &[String; 2]) -> Resp {
             let t0 = Instant::now();
             let result = if let Some(res) = app.procs.handle(name, &params) {
                 res
+            } else if let Some(res) = crate::extx::api(name, &params) {
+                res
             } else if let Some(res) = crate::api2::handle(name, &params) {
                 res
             } else if let Some(res) = crate::ai::api(name, &params) {
                 res
             } else if let Some(res) = crate::devtools::api(name, &params) {
+                res
+            } else if let Some(res) = crate::dbx::api(name, &params) {
+                res
+            } else if let Some(res) = crate::perfx::api(name, &params) {
                 res
             } else if name == "perf_info" {
                 Ok(actions::Reply {

@@ -74,11 +74,20 @@ function toast(msg, label, fn, ms) {
 
 /* ---------- finestre di dialogo (niente confirm/prompt del browser) ---------- */
 let closeModal = null;
+/* finestre una sopra l'altra: una finestra aperta da un'altra (per esempio un permesso o una
+   conferma chiesti da uno strumento del Hub) si apre sopra e, chiusa, lascia com'era quella sotto */
+const MODALS = [];
+const modalTop = () => (MODALS.length ? MODALS[MODALS.length - 1].m : $("modal"));
 function dialog(title, content, buttons, opts) {
   opts = opts || {};
-  if (closeModal) closeModal(null);
+  if (closeModal && opts.replace) closeModal(null);
+  // la stessa finestra riaperta (Hub, Impostazioni, Guida…) prende il posto di quella già aperta
+  const same = MODALS.find((x) => x.title === title); if (same) same.close(null);
+  const nested = MODALS.length > 0;
   return new Promise((res) => {
-    const m = $("modal"); m.textContent = ""; m.hidden = false;
+    const m = nested ? document.body.appendChild(el("div", {className: "modal2"})) : $("modal");
+    if (!nested) { m.textContent = ""; m.hidden = false; }
+    const me = {m, close: null, title}; MODALS.push(me);
     const prev = document.activeElement;
     const box = el("div", {className: "mbox" + (opts.wide ? " wide" : "") + (opts.huge ? " huge" : "")});
     box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", title);
@@ -87,12 +96,17 @@ function dialog(title, content, buttons, opts) {
     const foot = el("div", {className: "mfoot"}); box.appendChild(foot); m.appendChild(box);
     let done = false;
     const close = (v) => {
-      if (done) return; done = true; closeModal = null; m.hidden = true; m.textContent = "";
+      if (done) return;
+      // chiudere una finestra chiude anche quelle aperte sopra di lei
+      while (MODALS.length && MODALS[MODALS.length - 1] !== me) MODALS[MODALS.length - 1].close(null);
+      done = true; MODALS.pop();
+      closeModal = MODALS.length ? MODALS[MODALS.length - 1].close : null;
+      if (nested) m.remove(); else { m.hidden = true; m.textContent = ""; }
       document.removeEventListener("keydown", onkey, true);
       if (prev && prev.focus && document.contains(prev)) prev.focus();
       res(v);
     };
-    closeModal = close;
+    closeModal = close; me.close = close;
     let primary = null;
     (buttons || []).forEach((b) => {
       const btn = el("button", {className: "btn" + (b.cls ? " " + b.cls : ""), textContent: b.label, onclick: async () => {
@@ -103,6 +117,7 @@ function dialog(title, content, buttons, opts) {
       foot.appendChild(btn);
     });
     function onkey(e) {
+      if (MODALS[MODALS.length - 1] !== me) return;   // solo la finestra in cima risponde ai tasti
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(null); }
       else if (e.key === "Enter" && !opts.noEnter && !e.shiftKey && primary && e.target.tagName !== "TEXTAREA" && e.target.tagName !== "BUTTON" && e.target.tagName !== "SELECT") { e.preventDefault(); primary.click(); }
     }
@@ -496,7 +511,7 @@ async function openDialog() {
   let okBtn;
   const p = dialog("Apri file", [el("label", {className: "fld"}, ["Percorso (cartella o file)", path]), list, el("div", {className: "note", textContent: "Clic su una cartella per entrarci, doppio clic su un file per aprirlo."})],
     [{label: "Annulla", value: null}, {label: "Apri", cls: "primary", value: true}], {wide: true});
-  okBtn = $("modal").querySelector(".mfoot .primary");
+  okBtn = modalTop().querySelector(".mfoot .primary");
   path.onkeydown = (e) => { if (e.key === "Enter") { e.stopPropagation(); e.preventDefault(); const v = path.value.trim(); if (v === dir || v.endsWith("\\") || v.endsWith("/")) load(v); else { selected = v; okBtn.click(); } } };
   await load(dir || (recent.dirs[0] || ""));
   const v = await p;

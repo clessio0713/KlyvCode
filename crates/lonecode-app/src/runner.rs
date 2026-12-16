@@ -707,7 +707,9 @@ pub fn compile_for_debug(file: &str) -> Result<(PathBuf, PathBuf), String> {
         "c" => (&["gcc", "clang", "cc"], &["-g", "-O0"]),
         "cpp" | "cc" | "cxx" => (&["g++", "clang++", "c++"], &["-g", "-O0"]),
         "rs" => (&["rustc"], &["-g", "-C", "opt-level=0"]),
-        _ => return Err("il debugger con gdb funziona con file C, C++ e Rust".into()),
+        // Go: niente ottimizzazioni né inlining, così gdb vede righe e variabili
+        "go" => (&["go"], &["build", "-gcflags=all=-N -l"]),
+        _ => return Err("il debugger con gdb funziona con file C, C++, Rust e Go".into()),
     };
     let (short, exe) = first_found(tools).ok_or_else(|| {
         format!(
@@ -723,7 +725,7 @@ pub fn compile_for_debug(file: &str) -> Result<(PathBuf, PathBuf), String> {
     });
     let outs = out.to_string_lossy().into_owned();
     let mut args: Vec<&str> = flags.to_vec();
-    if ext == "rs" {
+    if ext == "rs" || ext == "go" {
         args.extend(["-o", &outs, file]);
     } else {
         args.extend([file, "-o", &outs]);

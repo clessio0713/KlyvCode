@@ -1,9 +1,9 @@
 //! Manifesto dei plugin di LoneCode e calcolo dei permessi effettivi.
 //!
-//! NON ESISTE ANCORA un runtime che esegua i plugin (previsto: WebAssembly con
-//! `wasmtime`, FASE 9), né marketplace, firma o recensioni. Questo crate
-//! definisce e valida il manifesto e garantisce che un plugin ottenga solo i
-//! permessi che (a) ha dichiarato e (b) l'utente ha approvato.
+//! Questo crate definisce e valida il manifesto e garantisce che un plugin ottenga
+//! solo i permessi che (a) ha dichiarato e (b) l'utente ha approvato. Le estensioni
+//! JavaScript (`main`) vengono eseguite dall'interfaccia di LoneCode in un riquadro
+//! isolato, senza rete e senza file, con le sole funzioni dell'editor elencate in `api`.
 //!
 //! Formato del manifesto (sottoinsieme di TOML, una chiave per riga):
 //! ```text
@@ -11,6 +11,9 @@
 //! name = "Mio Plugin"
 //! version = "1.2.3"
 //! permissions = ["network", "spawn", "read:/progetto/src", "write:/progetto/out"]
+//! description = "Cosa fa"              # facoltativo
+//! main = "main.js"                     # facoltativo: codice eseguito nel riquadro isolato
+//! api = ["editor.read", "editor.write", "commands", "notify"]   # facoltativo
 //! ```
 
 use lonecode_core::{Permission, PermissionSet};
@@ -21,7 +24,20 @@ pub struct Manifest {
     pub name: String,
     pub version: String,
     pub permissions: Vec<Permission>,
+    pub description: String,
+    /// File JavaScript dell'estensione (nella sua cartella), se c'è.
+    pub main: Option<String>,
+    /// Funzioni dell'editor richieste (vedi `API`).
+    pub api: Vec<String>,
 }
+
+/// Funzioni che un'estensione JavaScript può chiedere (e l'utente approvare).
+pub const API: [(&str, &str); 4] = [
+    ("editor.read", "leggere il testo del file aperto e la selezione"),
+    ("editor.write", "sostituire la selezione nel file aperto (il file resta da salvare: niente viene salvato da solo)"),
+    ("commands", "aggiungere comandi alla palette dei comandi"),
+    ("notify", "mostrare brevi messaggi"),
+];
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ManifestError {
@@ -89,6 +105,7 @@ fn parse_list(v: &str) -> Option<Vec<&str>> {
 
 pub fn parse_manifest(text: &str) -> Result<Manifest, ManifestError> {
     let (mut id, mut name, mut version, mut perms) = (None, None, None, None);
+    let (mut description, mut main, mut api): (Option<String>, Option<String>, Option<Vec<String>>) = (None, None, None);
     for (i, raw) in text.lines().enumerate() {
         let line = raw.trim();
         if line.is_empty() || line.starts_with('#') {
@@ -140,6 +157,27 @@ pub fn parse_manifest(text: &str) -> Result<Manifest, ManifestError> {
                         .collect::<Result<Vec<_>, _>>()?,
                 );
             }
+            "description" => {
+                dup(description.is_some())?;
+                description = Some(unquote(value).ok_or(ManifestError::InvalidLine(i + 1))?.to_string());
+            }
+            "main" => {
+                dup(main.is_some())?;
+                let m = unquote(value).ok_or(ManifestError::InvalidLine(i + 1))?;
+                // solo un file .js nella cartella dell'estensione
+                if !m.ends_with(".js") || m.contains(['/', '\\', ':']) || m.starts_with('.') || m.len() > 64 {
+                    return Err(ManifestError::InvalidLine(i + 1));
+                }
+                main = Some(m.to_string());
+            }
+            "api" => {
+                dup(api.is_some())?;
+                let items = parse_list(value).ok_or(ManifestError::InvalidLine(i + 1))?;
+                if items.iter().any(|x| !API.iter().any(|a| a.0 == *x)) {
+                    return Err(ManifestError::InvalidLine(i + 1));
+                }
+                api = Some(items.into_iter().map(str::to_string).collect());
+            }
             other => return Err(ManifestError::UnknownField(other.to_string())),
         }
     }
@@ -157,6 +195,9 @@ pub fn parse_manifest(text: &str) -> Result<Manifest, ManifestError> {
         version,
         // Se non dichiarati, nessun permesso.
         permissions: perms.unwrap_or_default(),
+        description: description.unwrap_or_default(),
+        main,
+        api: api.unwrap_or_default(),
     })
 }
 
@@ -183,6 +224,17 @@ name = "Mio Plugin"
 version = "1.2.3"
 permissions = ["network", "read:/progetto/src"]
 "#;
+
+    #[test]
+    fn javascript_extension_fields() {
+        let m = parse_manifest("id = \"maiuscole\"\nname = \"Maiuscole\"\nversion = \"1.0.0\"\nmain = \"main.js\"\napi = [\"editor.read\", \"editor.write\"]\ndescription = \"Testo in maiuscolo\"\n").unwrap();
+        assert_eq!(m.main.as_deref(), Some("main.js"));
+        assert_eq!(m.api, vec!["editor.read", "editor.write"]);
+        assert_eq!(m.description, "Testo in maiuscolo");
+        for bad in ["main = \"../x.js\"", "main = \"a/b.js\"", "main = \"x.exe\"", "api = [\"files.delete\"]"] {
+            assert!(parse_manifest(&format!("id = \"a\"\nname = \"A\"\nversion = \"1.0.0\"\n{bad}\n")).is_err(), "{bad}");
+        }
+    }
 
     #[test]
     fn parses_valid_manifest() {

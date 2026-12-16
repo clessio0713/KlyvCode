@@ -113,15 +113,9 @@ async function runTask(t) {
   try { addProc(await callJ("task_start", {dir: cwd, cmd: t.cmd, name: t.name || "", confirm: "1", secs: String(SET().runSecs || 0)})); } catch (e) { showMsg(e.message); }
 }
 async function rExt(b) {
-  b.appendChild(el("div", {className: "note", textContent: "Le estensioni sono elencate e controllate (manifesto), ma NON vengono eseguite: manca ancora il motore isolato (WebAssembly) per farle girare in sicurezza."}));
-  const tok = (rExt.n = (rExt.n || 0) + 1);
-  try {
-    const r = await callJ("ext_list");
-    if (tok !== rExt.n) return;   // nel frattempo il pannello è stato ridisegnato: niente doppioni
-    b.appendChild(el("div", {className: "note", textContent: "Cartella: " + r.dir}));
-    if (!r.items.length) b.appendChild(el("div", {className: "note", textContent: "Nessuna estensione installata."}));
-    r.items.forEach((x) => b.appendChild(el("div", {className: "item", title: x.valid ? x.permissions : x.error}, [el("span", {textContent: x.valid ? x.name + " " + x.version : x.folder + " (manifesto non valido)"}), el("small", {textContent: x.valid ? "non attiva" : "errore"})])));
-  } catch (e) { b.appendChild(el("div", {className: "note", textContent: e.message})); }
+  const tok = (rExt.n = (rExt.n || 0) + 1), box = el("div"); b.appendChild(box);
+  await extManager(box);
+  if (tok !== rExt.n) box.remove();   // nel frattempo il pannello è stato ridisegnato: niente doppioni
 }
 function onTabShown() { renderRight(); clearTimeout(rtimer); }
 function onEdited(t) {

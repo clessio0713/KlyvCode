@@ -4888,3 +4888,524 @@ eventi	событий
 richieste	запросов
 nessuno	нет
 ▶ Aggiorna l'anteprima	▶ Обновить предпросмотр
+Database e prestazioni	Базы данных и производительность
+manca il programma)	нет программы)
+es. Negozio locale	напр. Местный магазин
+Percorso del file .db / .sqlite	Путь к файлу .db / .sqlite
+predefinita	по умолчанию
+utente	пользователь
+nome del database	имя базы данных
+lascia vuoto per non cambiarla	оставьте пустым, чтобы не менять
+Solo per questa sessione (in memoria)	Только для этого сеанса (в памяти)
+Salvata cifrata (DPAPI, account di Windows)	Сохранён зашифрованным (DPAPI, учётная запись Windows)
+File del database	Файл базы данных
+Il file deve esistere: LoneCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura	Файл должен существовать: LoneCode не создаёт базы данных случайно. Запросы на чтение открывают файл только для чтения
+Dove tenerla	Где хранить
+La password non finisce mai nella riga di comando né nel file delle connessioni: passa al programma ufficiale come variabile d'ambiente	Пароль никогда не попадает в командную строку или файл подключений: он передаётся официальной программе как переменная окружения
+Programma usato	Используемая программа
+Modifica la connessione	Изменить подключение
+Nuova connessione	Новое подключение
+Scrivi una query SQL (Ctrl+Invio per eseguire)	Напишите SQL-запрос (Ctrl+Enter для запуска)
+Connessione	Подключение
+Nessuna connessione: creane una	Нет подключений: создайте его
+Imposta la password	Задать пароль
+Togli la password	Удалить пароль
+salvata	сохранён
+sessione	сеанс
+Password tolta	Пароль удалён
+Togli la connessione	Удалить подключение
+Togliere la connessione	Удалить подключение
+Si toglie solo la voce	Удаляется только запись
+da LoneCode (e la sua password). Il database non viene toccato	из LoneCode (и её пароль). База данных не затрагивается
+Manca il programma per questo tipo di database (vedi «Modifica»)	Нет программы для этого типа базы данных (см. «Изменить»)
+Tabelle e viste	Таблицы и представления
+Nessuna tabella	Нет таблиц
+Colonne e prime 200 righe	Столбцы и первые 200 строк
+vista	представление
+Relazioni (chiavi esterne)	Связи (внешние ключи)
+Relazioni	Связи
+Nessuna chiave esterna dichiarata	Внешние ключи не объявлены
+colonne	столбцы
+Prime righe	Первые строки
+Scegli o crea una connessione	Выберите или создайте подключение
+Modificare il database	Изменить базу данных
+Questa query può modificare dati o struttura di	Этот запрос может изменить данные или структуру
+Non si può annullare da LoneCode	Отменить в LoneCode нельзя
+righe (mostrate le prime 1000)	строк (показаны первые 1000)
+sola lettura	только чтение
+righe modificate	изменено строк
+comando di modifica eseguito	команда изменения выполнена
+Esporta i risultati	Экспорт результатов
+Nome del file (nella cartella di lavoro)	Имя файла (в рабочей папке)
+Si esportano tutte le righe della query (fino a un milione). Un file esistente non viene sovrascritto	Экспортируются все строки запроса (до миллиона). Существующий файл не перезаписывается
+righe esportate in	строк экспортировано в
+Esegui la query	Выполнить запрос
+Esporta CSV	Экспорт CSV
+Esporta JSON	Экспорт JSON
+Query in un file nuovo	Запрос в новый файл
+Le query di sola lettura (SELECT, WITH, EXPLAIN, SHOW…) girano in modalità di sola lettura del database. Tutto il resto chiede conferma prima di partire	Запросы только на чтение (SELECT, WITH, EXPLAIN, SHOW…) выполняются в режиме только чтения базы данных. Всё остальное требует подтверждения
+SQLite, PostgreSQL, MySQL, MariaDB e SQL Server: connessioni, tabelle, colonne, relazioni, query ed esportazione CSV/JSON	SQLite, PostgreSQL, MySQL, MariaDB и SQL Server: подключения, таблицы, столбцы, связи, запросы и экспорт CSV/JSON
+rete: solo verso il server scelto	сеть: только к выбранному серверу
+file: database SQLite scelto (scrittura solo con conferma)	файл: выбранная база SQLite (запись только с подтверждением)
+chiuso	закрыто
+collegato	подключено
+Collegato	Подключено
+protocollo	протокол
+binario	двоичные данные
+Errore di connessione (indirizzo, server o certificato)	Ошибка подключения (адрес, сервер или сертификат)
+Chiuso (codice	Закрыто (код
+Sottoprotocolli (facoltativi, separati da virgola)	Подпротоколы (необязательно, через запятую)
+Messaggio da inviare (testo o JSON)	Сообщение для отправки (текст или JSON)
+nessun messaggio)	нет сообщений)
+collegamento	подключение
+Collegati prima	Сначала подключитесь
+Invia (Ctrl+Invio)	Отправить (Ctrl+Enter)
+La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di LoneCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto	Подключение идёт из изолированной рамки, которая может открывать только WebSocket-соединения: сама страница LoneCode не имеет доступа к сети. Для каждого сервера запрашивается разрешение. → отправлено, ← получено
+Client WebSocket	Клиент WebSocket
+Collegati a un server WebSocket (ws:// o wss://), invia messaggi e guarda le risposte in tempo reale	Подключитесь к серверу WebSocket (ws:// или wss://), отправляйте сообщения и смотрите ответы в реальном времени
+rete: solo verso il server che autorizzi	сеть: только к серверу, который вы разрешите
+Apri il file del programma	Откройте файл программы
+Input da tastiera per il programma (facoltativo)	Ввод с клавиатуры для программы (необязательно)
+Esecuzione di riscaldamento (non conta)	Разогревочный запуск (не учитывается)
+Eseguire il programma	Запустить программу
+verrà eseguito	будет запущен
+una volta con il profiler	один раз с профилировщиком
+con i tuoi permessi	с вашими правами
+Misura in corso	Идёт измерение
+Esecuzioni	Запуски
+Tempo reale: minimo / medio / mediano / massimo	Реальное время: мин / сред / медиана / макс
+Variabilità (deviazione standard)	Разброс (стандартное отклонение)
+CPU media (utente + sistema)	Средняя CPU (пользователь + система)
+tempo reale	реальное время
+CPU utente	CPU пользователя
+CPU sistema	CPU системы
+memoria	память
+fermato (tempo massimo)	остановлен (лимит времени)
+Output della prima esecuzione	Вывод первого запуска
+tempo totale	общее время
+Le funzioni in alto sono i colli di bottiglia: il loro tempo «proprio» è quello speso dentro la funzione stessa. Clic su una riga del tuo file per andarci	Функции вверху — узкие места: их «собственное» время — время внутри самой функции. Щёлкните строку своего файла, чтобы перейти к ней
+chiamate	вызовы
+tempo proprio	собственное время
+Output del programma	Вывод программы
+Misure vere del file aperto: tempo reale, CPU e memoria letti dal sistema operativo; per Python e JavaScript anche il tempo di ogni funzione	Реальные измерения открытого файла: время, CPU и память из операционной системы; для Python и JavaScript ещё и время каждой функции
+Tempo massimo (s)	Лимит времени (с)
+⏱ Misura i tempi	⏱ Измерить время
+Profiler per funzione (Python, JavaScript)	Профилировщик по функциям (Python, JavaScript)
+Tempo reale, CPU e memoria massima misurati su più esecuzioni; tempo per funzione (Python con cProfile, JavaScript con il profiler di V8)	Время, CPU и пиковая память за несколько запусков; время по функциям (Python с cProfile, JavaScript с профилировщиком V8)
+il compilatore o l'interprete del linguaggio	компилятор или интерпретатор языка
+esegue il file aperto, con conferma	запускает открытый файл с подтверждением
+Apri il file da misurare (Python o JavaScript) o un file del modulo Go	Откройте файл для измерения (Python или JavaScript) или файл модуля Go
+Misurare la copertura	Измерить покрытие
+Verrà eseguito «go test ./...» nella cartella di lavoro, con i tuoi permessi	«go test ./...» будет запущен в рабочей папке с вашими правами
+verrà eseguito una volta, con i tuoi permessi, contando le righe eseguite	будет запущен один раз с вашими правами, считая выполненные строки
+righe)	строк)
+Righe mai eseguite	Ни разу не выполненные строки
+Quali righe del codice vengono davvero eseguite. Python: coverage.py se installato, altrimenti il modulo trace incluso in Python. JavaScript: la copertura integrata di V8 (Node.js). Go: go test -cover sul modulo della cartella di lavoro. Nessun file viene modificato	Какие строки кода действительно выполняются. Python: coverage.py, если установлен, иначе модуль trace из Python. JavaScript: встроенное покрытие V8 (Node.js). Go: go test -cover для модуля рабочей папки. Файлы не изменяются
+Misura la copertura del file aperto	Измерить покрытие открытого файла
+Copertura del codice	Покрытие кода
+Percentuale di righe eseguite e righe mai eseguite (Python, JavaScript, Go), con salto alla riga	Доля выполненных и ни разу не выполненных строк (Python, JavaScript, Go) с переходом к строке
+Python, Node.js o Go	Python, Node.js или Go
+esegue il file o i test, con conferma	запускает файл или тесты с подтверждением
+permesso non approvato	разрешение не одобрено
+nessun file aperto	нет открытого файла
+apri le parti piegate del file prima di modificarlo	разверните свёрнутые части файла перед изменением
+Le estensioni JavaScript girano in un riquadro isolato: niente rete, niente file, niente accesso alle impostazioni. Possono usare solo le funzioni dell'editor che approvi. Se il loro codice cambia, tornano spente finché non le riapprovi. Cartella	Расширения JavaScript работают в изолированной рамке: без сети, файлов и доступа к настройкам. Они могут использовать только одобренные вами функции редактора. Если их код меняется, они выключаются до повторного одобрения. Папка
+Attivare	Включить
+Potrà	Сможет
+nessuna funzione: non potrà fare nulla)	нет функций: ничего не сможет делать)
+Chiede anche	Также запрашивает
+il motore isolato NON li concede (niente rete, file o processi)	изолированный движок их НЕ предоставляет (без сети, файлов и процессов)
+L'approvazione vale per il codice di questa versione	Одобрение действует для кода этой версии
+Attiva	Включить
+Si cancella la copia installata in LoneCode (cartella	Удаляется копия, установленная в LoneCode (папка
+). La cartella da cui l'hai installata non viene toccata	). Папка, из которой вы её установили, не затрагивается
+Disinstalla	Удалить
+Aggiorna un'estensione	Обновить расширение
+Installa un'estensione	Установить расширение
+Cartella dell'estensione (con manifest.toml)	Папка расширения (с manifest.toml)
+Viene copiata nella cartella delle estensioni di LoneCode e resta spenta finché non la attivi	Копируется в папку расширений LoneCode и остаётся выключенным, пока вы его не включите
+Installa da una cartella	Установить из папки
+Aggiorna da una cartella	Обновить из папки
+Crea un'estensione di esempio	Создать пример расширения
+Scrive la cartella «estensione-esempio» nella cartella di lavoro (solo se non esiste)	Создаёт папку «estensione-esempio» в рабочей папке (только если её нет)
+Creata	Создано
+Nessuna estensione installata. Non c'è un catalogo online: si installano da una cartella	Расширения не установлены. Онлайн-каталога нет: они устанавливаются из папки
+manifesto non valido	неверный манифест
+attiva	включено
+spenta: codice cambiato, da riapprovare	выключено: код изменился, нужно одобрить снова
+spenta	выключено
+solo manifesto (niente codice)	только манифест (без кода)
+stato	состояние
+Spegni	Выключить
+identificativo della connessione non valido	неверный идентификатор подключения
+dai un nome alla connessione	дайте подключению имя
+tipo di database sconosciuto	неизвестный тип базы данных
+scegli il file del database SQLite	выберите файл базы SQLite
+indirizzo del server non valido	неверный адрес сервера
+porta non valida	неверный порт
+utente o nome del database non validi	неверный пользователь или имя базы
+password non valida	неверный пароль
+Password tenuta solo in memoria fino alla chiusura di LoneCode	Пароль хранится только в памяти до закрытия LoneCode
+salvare la password cifrata è possibile solo su Windows (DPAPI): qui usala solo per la sessione	сохранить пароль в зашифрованном виде можно только в Windows (DPAPI): здесь используйте его только для сеанса
+Password salvata cifrata con l'account di Windows	Пароль сохранён зашифрованным учётной записью Windows
+per SQLite serve Python (che contiene il modulo sqlite3) oppure il programma sqlite	для SQLite нужен Python (с модулем sqlite3) или программа sqlite
+per PostgreSQL serve psql (incluso nell'installazione di PostgreSQL)	для PostgreSQL нужен psql (входит в установку PostgreSQL)
+per MySQL/MariaDB serve il programma mysql (o mariadb) del client ufficiale	для MySQL/MariaDB нужна программа mysql (или mariadb) официального клиента
+per SQL Server serve sqlcmd (Microsoft)	для SQL Server нужен sqlcmd (Microsoft)
+scrivi una query	напишите запрос
+query troppo lunga	запрос слишком длинный
+file del database non trovato	файл базы данных не найден
+non si avvia	не запускается
+la query ha superato 2 minuti ed è stata fermata	запрос превысил 2 минуты и был остановлен
+manca la password (impostala nella connessione)	нет пароля (задайте его в подключении)
+connessione non trovata	подключение не найдено
+serve la conferma per togliere la connessione	для удаления подключения нужно подтверждение
+tolta (il database non è stato toccato)	удалено (база данных не затронута)
+CONFERMA: questa query può modificare il database	ПОДТВЕРДИТЕ: этот запрос может изменить базу данных
+si esportano solo i risultati di una query di lettura (SELECT)	экспортируются только результаты запроса на чтение (SELECT)
+manca manifest.toml	нет manifest.toml
+troppe cartelle annidate	слишком много вложенных папок
+estensione troppo grande (oltre 20 MB)	расширение слишком большое (более 20 МБ)
+indicato nel manifesto	указанный в манифесте
+è già la cartella installata	это уже установленная папка
+è già installata: usa «Aggiorna	уже установлено: используйте «Обновить
+è spenta finché non la attivi e approvi i permessi	остаётся выключенным, пока вы не включите его и не одобрите разрешения
+installata	установлено
+cartella fuori da quella delle estensioni	папка вне папки расширений
+questa estensione non contiene codice da eseguire (manca «main» nel manifesto)	в этом расширении нет кода для запуска (в манифесте нет «main»)
+impossibile leggere il codice dell'estensione	не удаётся прочитать код расширения
+scegli prima una cartella di lavoro	сначала выберите рабочую папку
+jdb non risponde	jdb не отвечает
+jdb non ha risposto in tempo	jdb не ответил вовремя
+javac non è installato: per il debug di Java serve il JDK (installalo da «Compilatori e interpreti»)	javac не установлен: для отладки Java нужен JDK (установите его в «Компиляторы и интерпретаторы»)
+javac: errori di compilazione	javac: ошибки компиляции
+javac non si avvia	javac не запускается
+jdb non è installato: è incluso nel JDK (installalo da «Compilatori e interpreti»)	jdb не установлен: он входит в JDK (установите его в «Компиляторы и интерпретаторы»)
+jdb non si avvia	jdb не запускается
+jdb non riesce a collegarsi al programma Java	jdb не может подключиться к программе Java
+non contiene codice eseguibile (scegli una riga con un'istruzione)	не содержит исполняемого кода (выберите строку с инструкцией)
+il debugger non è attivo	отладчик не активен
+il programma non è fermo	программа не остановлена
+scrivi un'espressione su una riga	напишите выражение в одной строке
+non disponibile per Java	недоступно для Java
+il profiler non ha prodotto risultati	профилировщик не выдал результатов
+profilo non valido	неверный профиль
+codice del modulo)	код модуля)
+nessun dato di copertura	нет данных о покрытии
+trace (incluso in Python)	trace (входит в Python)
+nessun dato di copertura per il file	нет данных о покрытии для файла
+V8 (incluso in Node.js)	V8 (входит в Node.js)
+go test non ha prodotto la copertura	go test не выдал данных о покрытии
+serve la tua conferma: il programma viene eseguito con i tuoi permessi	нужно ваше подтверждение: программа запускается с вашими правами
+il profiler per funzione c'è per Python e JavaScript; per gli altri linguaggi usa «Misura i tempi» (tempo, CPU e memoria valgono per tutti)	профилировщик по функциям есть для Python и JavaScript; для других языков используйте «Измерить время» (время, CPU и память — для всех)
+copertura disponibile per Python (coverage.py o trace), JavaScript (V8) e Go (go test -cover)	покрытие доступно для Python (coverage.py или trace), JavaScript (V8) и Go (go test -cover)
+Per chi comincia da zero: concetti e primi passi, con parole semplici	Для тех, кто начинает с нуля: понятия и первые шаги простыми словами
+Per studenti e docenti: lezioni, esercizi, verifiche, classi e compiti	Для учеников и учителей: уроки, упражнения, проверки, классы и задания
+Per chi programma: editor, strumenti, conversioni, Git, test, debug, build	Для программистов: редактор, инструменты, конвертация, Git, тесты, отладка, сборка
+Solo se decidi di usarla: provider, chiavi, assistente e agenti	Только если решите её использовать: провайдеры, ключи, помощник и агенты
+Capire cosa vuol dire programmare prima di cominciare	Понять, что значит программировать, прежде чем начать
+Concetto generale: lo provi nell'editor, al centro della finestra	Общее понятие: попробуйте в редакторе в центре окна
+Programmare vuol dire scrivere istruzioni precise che il computer esegue una dopo l'altra, dall'alto in basso	Программировать — значит писать точные инструкции, которые компьютер выполняет одну за другой сверху вниз
+Le istruzioni si scrivono qui, nell'editor: è il grande riquadro al centro	Инструкции пишутся здесь, в редакторе — большой области в центре
+Un'istruzione per riga è la regola più semplice; le righe rientrate (spostate a destra) appartengono al blocco sopra	Одна инструкция в строке — самое простое правило; строки с отступом (сдвинутые вправо) относятся к блоку выше
+Quando il programma è pronto, il pulsante «▶ Esegui» lo fa partire e il risultato compare in basso	Когда программа готова, кнопка «▶ Запустить» запускает её, а результат появляется внизу
+Sai che un programma è una lista di istruzioni e dove scriverla in LoneCode	Вы знаете, что программа — это список инструкций, и где её писать в LoneCode
+Pensare che il computer «capisca» cosa intendi	Думать, что компьютер «понимает», что вы имеете в виду
+Il computer fa esattamente ciò che scrivi: ogni virgola e parentesi conta	Компьютер делает ровно то, что вы написали: важна каждая запятая и скобка
+Sapere perché esistono tanti linguaggi e dove vederli in LoneCode	Узнать, почему языков так много и где их посмотреть в LoneCode
+Un linguaggio di programmazione è un insieme di parole e regole per scrivere istruzioni: Python, JavaScript, C, Java	Язык программирования — это набор слов и правил для записи инструкций: Python, JavaScript, C, Java
+LoneCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso	LoneCode распознаёт более 90: они в Каталоге на нижней панели
+Ogni riga del Catalogo dice se il linguaggio si può eseguire sul tuo computer e, con «⤓ Scarica», porta alla pagina ufficiale per installarlo	Каждая строка Каталога показывает, можно ли запустить язык на вашем компьютере, а «⤓ Скачать» ведёт на официальную страницу установки
+Per iniziare va benissimo Python: è leggibile e si usa ovunque, dalla scuola all'intelligenza artificiale	Для начала отлично подходит Python: он понятный и используется везде, от школы до искусственного интеллекта
+Sai che i linguaggi sono diversi modi di scrivere istruzioni e dove vederli tutti	Вы знаете, что языки — разные способы писать инструкции, и где увидеть их все
+Impara bene il primo: i concetti (variabili, cicli, funzioni) valgono per tutti	Хорошо выучите первый: понятия (переменные, циклы, функции) общие для всех
+Capire che il codice si salva in file, come i documenti	Понять, что код сохраняется в файлах, как документы
+Le schede sopra l'editor mostrano i file aperti	Вкладки над редактором показывают открытые файлы
+Il codice si scrive in un file di testo con un nome, per esempio «ciao.py». Ogni file aperto ha una scheda	Код пишется в текстовом файле с именем, например «ciao.py». У каждого открытого файла есть вкладка
+Il contenuto del file è quello che vedi nell'editor	Содержимое файла — это то, что вы видите в редакторе
+In basso a destra LoneCode mostra il linguaggio riconosciuto dal nome del file	Внизу справа LoneCode показывает язык, определённый по имени файла
+ciao.py  →  un file Python	ciao.py  →  файл Python
+index.html  →  una pagina web	index.html  →  веб-страница
+main.c  →  un programma in C	main.c  →  программа на C
+Sai che ogni programma vive in uno o più file e dove vederli	Вы знаете, что программа хранится в одном или нескольких файлах, и где их увидеть
+Scrivere codice in Word o in un programma di videoscrittura	Писать код в Word или текстовом процессоре
+Usa un editor di codice come LoneCode: Word aggiunge formattazione che rompe il codice	Используйте редактор кода, например LoneCode: Word добавляет форматирование, которое ломает код
+un contenitore di testo con un nome, salvato sul disco	именованный контейнер текста, сохранённый на диске
+Capire la parte del nome dopo il punto e perché è importante	Понять часть имени после точки и почему она важна
+Si sceglie quando crei un file con «+ Nuovo file	Выбирается при создании файла через «+ Новый файл
+L'estensione è la parte finale del nome dopo il punto: .py per Python, .js per JavaScript, .html per le pagine web	Расширение — последняя часть имени после точки: .py для Python, .js для JavaScript, .html для веб-страниц
+Con «+ Nuovo file» scegli il linguaggio e LoneCode aggiunge da solo l'estensione giusta	В «+ Новый файл» вы выбираете язык, а LoneCode сам добавляет нужное расширение
+Dall'estensione LoneCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui	По расширению LoneCode определяет подсветку кода и способ запуска; распознанный язык указан здесь
+Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: LoneCode li riconosce lo stesso	У некоторых файлов фиксированное имя без расширения, например Dockerfile или Makefile: LoneCode их всё равно распознаёт
+saluti.py (Python) · pagina.html (web) · dati.json (dati)	saluti.py (Python) · pagina.html (веб) · dati.json (данные)
+Sai leggere un'estensione e lasciare che LoneCode la metta giusta	Вы умеете читать расширение и позволять LoneCode ставить его правильно
+Salvare «programma.py.txt	Сохранить «programma.py.txt
+Togli il .txt finale: il file deve finire con .py	Уберите .txt в конце: файл должен заканчиваться на .py
+Cambiare estensione e aspettarsi che cambi linguaggio	Сменить расширение и ждать, что сменится язык
+Il contenuto deve essere scritto in quel linguaggio	Содержимое должно быть написано на этом языке
+Capire che un progetto è una cartella con i suoi file	Понять, что проект — это папка с его файлами
+Un progetto è una cartella che contiene i file di un programma (codice, immagini, dati)	Проект — это папка с файлами программы (код, изображения, данные)
+La cartella di lavoro si scrive qui, poi si preme «Vai	Рабочая папка вводится здесь, затем нажмите «Перейти
+Puoi anche creare un progetto nuovo da un modello: palette dei comandi → «Progetto: nuovo	Можно создать новый проект из шаблона: палитра команд → «Проект: новый
+I file del progetto compaiono nella colonna di sinistra	Файлы проекта появляются в левой колонке
+C:\Users\Nome\Progetti\gioco  →  contiene main.py, immagini/, README.md	C:\Users\Имя\Проекты\игра  →  содержит main.py, images/, README.md
+Sai che lavori sempre dentro una cartella di progetto	Вы знаете, что всегда работаете внутри папки проекта
+Crea una cartella per ogni progetto: tutto resta in ordine	Создавайте папку для каждого проекта — всё будет в порядке
+la cartella con tutto il necessario per un programma	папка со всем необходимым для программы
+Orientarsi nella finestra: dove sono le cose principali	Ориентироваться в окне: где главное
+In alto: «▶ Esegui» fa partire il programma, «Salva» salva il file	Вверху: «▶ Запустить» запускает программу, «Сохранить» сохраняет файл
+Comandi» apre l'elenco di tutto quello che LoneCode sa fare, con una ricerca	Команды» открывает список всего, что умеет LoneCode, с поиском
+In basso: il pannello con Catalogo, CodeFlow e gli altri strumenti	Внизу: панель с Каталогом, CodeFlow и другими инструментами
+Sai dove sono editor, file, Esegui, Salva, comandi e guida	Вы знаете, где редактор, файлы, «Запустить», «Сохранить», команды и руководство
+Usa «Comandi» e scrivi cosa vuoi fare (es. «nuovo file»)	Откройте «Команды» и напишите, что хотите сделать (напр. «новый файл»)
+In alto a sinistra: campo cartella e «+ Nuovo file	Вверху слева: поле папки и «+ Новый файл
+Scrivi la cartella di lavoro (es. Documenti\Prove) e premi «Vai	Введите рабочую папку (напр. Документы\Пробы) и нажмите «Перейти
+Scegli il linguaggio (es. Python) e scrivi il nome, per esempio «ciao». L'estensione si aggiunge da sola	Выберите язык (напр. Python) и введите имя, например «ciao». Расширение добавится само
+Se un file con quel nome esiste già, LoneCode non lo sovrascrive: te lo dice	Если файл с таким именем уже есть, LoneCode его не перезапишет и сообщит об этом
+Il file si apre in una nuova scheda: puoi scrivere	Файл открывается в новой вкладке — можно писать
+Nome: ciao  →  diventa ciao.py	Имя: ciao  →  станет ciao.py
+Hai un file vuoto aperto, pronto per il codice	У вас открыт пустой файл, готовый для кода
+Scegliere il linguaggio giusto per quello che vuoi fare	Выбрать подходящий язык для вашей задачи
+Catalogo (pannello in basso) e finestra «+ Nuovo file	Каталог (нижняя панель) и окно «+ Новый файл
+Per imparare: Python. Per pagine web: HTML, CSS e JavaScript. Per videogiochi e programmi veloci: C#, C++ o Rust	Для учёбы: Python. Для веб-страниц: HTML, CSS и JavaScript. Для игр и быстрых программ: C#, C++ или Rust
+Nel Catalogo vedi se il linguaggio si può già eseguire sul tuo computer	В Каталоге видно, можно ли уже запустить язык на вашем компьютере
+Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; LoneCode non installa niente senza chiedere	Если компилятора нет, «⤓ Скачать» откроет официальную страницу; LoneCode ничего не устанавливает без вопроса
+Quando crei il file con «+ Nuovo file» scegli quel linguaggio	При создании файла через «+ Новый файл» выберите этот язык
+Hai scelto un linguaggio e sai se è pronto da usare	Вы выбрали язык и знаете, готов ли он к работе
+Guarda il Catalogo: dice cosa manca e dove scaricarlo	Посмотрите Каталог: там сказано, чего не хватает и где скачать
+Crea o apri un file Python (vedi «Come creare il primo file»)	Создайте или откройте файл Python (см. «Как создать первый файл»)
+Scrivi nell'editor: print("Ciao, mondo!")	Напишите в редакторе: print("Ciao, mondo!")
+print è una funzione: scrive sullo schermo quello che sta tra le parentesi. Le virgolette dicono che è un testo	print — это функция: выводит на экран то, что в скобках. Кавычки означают, что это текст
+Premi «▶ Esegui»: in basso compare Ciao, mondo	Нажмите «▶ Запустить»: внизу появится Ciao, mondo
+Python distingue maiuscole e minuscole: si scrive print	Python различает регистр: пишется print
+Il pallino ● sulla scheda vuol dire «modifiche non salvate	Точка ● на вкладке означает «несохранённые изменения
+Ogni salvataggio conserva anche la versione precedente: si ritrova in Pannello → Cronologia	Каждое сохранение хранит и предыдущую версию: она в Панель → История
+Se LoneCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate	Если LoneCode внезапно закроется, при перезапуске он предложит черновики несохранённых изменений
+Il pallino sparisce: il file è salvato sul disco	Точка исчезает: файл сохранён на диске
+LoneCode chiede conferma prima di chiudere un file non salvato	LoneCode запрашивает подтверждение перед закрытием несохранённого файла
+Campo cartella in alto a sinistra e «Apri file	Поле папки вверху слева и «Открыть файл
+Oppure usa «Apri file…» per scegliere un file preciso	Или используйте «Открыть файл…», чтобы выбрать конкретный файл
+LoneCode ricorda l'ultima cartella e i file aperti per la volta successiva	LoneCode запоминает последнюю папку и открытые файлы до следующего раза
+I file del progetto sono di nuovo davanti a te	Файлы проекта снова перед вами
+Far partire il programma e vedere il risultato	Запустить программу и увидеть результат
+Premi «▶ Esegui» (o F5): LoneCode salva e avvia il programma	Нажмите «▶ Запустить» (или F5): LoneCode сохранит и запустит программу
+Funziona per i linguaggi installati sul computer (il Catalogo dice quali). Le pagine HTML si aprono nell'anteprima integrata	Работает для языков, установленных на компьютере (какие — подскажет Каталог). HTML-страницы открываются во встроенном предпросмотре
+Il risultato compare nel terminale in basso; se il programma chiede qualcosa, scrivi la risposta e premi Invio	Результат появляется в терминале внизу; если программа что-то спрашивает, введите ответ и нажмите Enter
+Manca l'interprete o il compilatore: guarda il Catalogo	Нет интерпретатора или компилятора: посмотрите Каталог
+Premi Maiusc+F5 per fermarlo: forse c'è un ciclo infinito	Нажмите Shift+F5, чтобы остановить: возможно, там бесконечный цикл
+Quando c'è un errore, la riga sbagliata viene sottolineata in rosso	При ошибке неверная строка подчёркивается красным
+Il pannello «Problemi» elenca gli errori con una spiegazione in italiano e cosa provare	Панель «Проблемы» перечисляет ошибки с объяснением и советами
+In modalità Beginner ed Education le spiegazioni sono sempre accese; in Developer si attivano nelle impostazioni	В режимах Beginner и Education объяснения всегда включены; в Developer их включают в настройках
+Leggi l'ultima riga del messaggio: dice il tipo di errore (es. NameError) e spesso il numero di riga	Прочитайте последнюю строку сообщения: там тип ошибки (напр. NameError) и часто номер строки
+NameError: name 'nme' is not defined  →  hai scritto nme invece di nome	NameError: name 'nme' is not defined  →  вы написали nme вместо nome
+il codice è scritto bene ma qualcosa va storto mentre gira	код написан правильно, но во время работы что-то идёт не так
+Premi F8 per andare all'errore successivo nel file	Нажмите F8, чтобы перейти к следующей ошибке в файле
+Controlla: parentesi e virgolette chiuse, due punti «:» dopo if/for/def, rientri uguali, nomi scritti uguali	Проверьте: закрытые скобки и кавычки, двоеточие «:» после if/for/def, одинаковые отступы, одинаково написанные имена
+Il Correttore (palette «Correttore: controlla il file aperto») trova anche errori prima di eseguire	Корректор (палитра «Корректор: проверить открытый файл») находит ошибки ещё до запуска
+Palette dei comandi → «Aiuto: esempi commentati	Палитра команд → «Справка: примеры с комментариями
+Scegli un esempio: viene creato come file nuovo nella tua cartella (niente viene sovrascritto)	Выберите пример: он создаётся новым файлом в вашей папке (ничего не перезаписывается)
+Gli esempi sono in Python, JavaScript, C, C++, Java, C#, Rust e HTML, con commenti che spiegano ogni riga	Примеры на Python, JavaScript, C, C++, Java, C#, Rust и HTML, с комментариями к каждой строке
+Premi «▶ Esegui» per provarlo, poi cambialo per vedere cosa succede	Нажмите «▶ Запустить», чтобы попробовать, затем измените и посмотрите, что будет
+Etichetta della modalità, in alto accanto alla versione	Метка режима вверху рядом с версией
+La modalità attuale è scritta qui: clic per cambiarla	Текущий режим указан здесь: щёлкните, чтобы сменить
+Education aggiunge gli strumenti completi mantenendo le spiegazioni; Developer è l'ambiente completo	Education добавляет все инструменты, сохраняя объяснения; Developer — полная среда
+I file, i progetti e le impostazioni restano uguali: cambia solo cosa vedi	Файлы, проекты и настройки остаются прежними: меняется только то, что видно
+Prosegui con la Developer Guide quando ti senti pronto	Переходите к Developer Guide, когда будете готовы
+Usi la modalità più adatta a te e sai come tornare indietro	Вы используете подходящий режим и знаете, как вернуться
+Collegarsi al server della scuola come studente o docente	Подключиться к серверу школы как ученик или учитель
+Apri il pannello laterale sulla scheda «Classe	Откройте боковую панель на вкладке «Класс
+Scrivi l'indirizzo del server scolastico (te lo dà la scuola) e le tue credenziali	Введите адрес школьного сервера (его даст школа) и свои учётные данные
+Il server è quello dedicato della scuola, non il PC del docente. Il primo docente che si registra diventa amministratore e autorizza gli altri	Сервер — выделенный сервер школы, а не ПК учителя. Первый зарегистрировавшийся учитель становится администратором и одобряет остальных
+Dopo l'accesso vedi la tua classe, i compiti e i messaggi	После входа вы видите свой класс, задания и сообщения
+Sei collegato e vedi la tua area (studente o docente)	Вы подключены и видите свой раздел (ученик или учитель)
+Controlla di essere sulla rete della scuola; le consegne restano in coda e partono quando la rete torna	Проверьте, что вы в сети школы; работы ждут в очереди и отправятся, когда сеть вернётся
+Usa «Recupera» o chiedi al docente amministratore	Используйте «Восстановить» или обратитесь к учителю-администратору
+Pannello laterale: schede «Laboratorio» e «Classe	Боковая панель: вкладки «Лаборатория» и «Класс
+Le schede del pannello laterale portano a Laboratorio (esercizi) e Classe (compiti, messaggi)	Вкладки боковой панели ведут в Лабораторию (упражнения) и Класс (задания, сообщения)
+La guida «Primi passi», gli esempi commentati e i riferimenti rapidi sono nella palette dei comandi	Руководство «Первые шаги», примеры с комментариями и краткие справки — в палитре команд
+Il pulsante «?» apre questa guida sulla sezione Education	Кнопка «?» открывает это руководство в разделе Education
+Premi «Pannello» in alto per aprire il pannello laterale	Нажмите «Панель» вверху, чтобы открыть боковую панель
+Aiuto: Primi passi» e «Aiuto: esempi commentati» sono lezioni pratiche pronte	Справка: Первые шаги» и «Справка: примеры с комментариями» — готовые практические уроки
+I «Riferimenti rapidi» (nel Hub) riassumono la sintassi di Python, JavaScript, C, Rust, Git, SQL e regex	«Краткие справки» (в Hub) кратко описывают синтаксис Python, JavaScript, C, Rust, Git, SQL и regex
+La scheda di ogni linguaggio nel Catalogo spiega come si esegue e cosa serve	Карточка каждого языка в Каталоге объясняет, как его запускать и что нужно
+Hai a portata di mano lezioni, esempi e promemoria	Уроки, примеры и памятки у вас под рукой
+Apri raccolta…» carica il percorso preparato dal docente (file .lclab.json); «Crea la raccolta di esempio» ne prepara uno di prova in Python	Открыть сборник…» загружает курс, подготовленный учителем (файл .lclab.json); «Создать пример сборника» готовит пробный на Python
+Ogni raccolta ha esercizi con testo, codice di partenza, suggerimenti e casi di prova	В каждом сборнике есть упражнения с условием, начальным кодом, подсказками и тестами
+Gli esercizi sono in ordine: ○ da fare, ◐ iniziato, ✓ superato	Упражнения по порядку: ○ не начато, ◐ начато, ✓ пройдено
+Hai un percorso aperto e vedi i tuoi progressi	У вас открыт курс и виден прогресс
+Deve essere un file .lclab.json valido: chiedi al docente	Это должен быть корректный файл .lclab.json: спросите учителя
+Scegli l'esercizio nell'elenco e leggi il testo	Выберите упражнение в списке и прочитайте условие
+Premi «Apri / inizia»: si apre il file con il codice di partenza	Нажмите «Открыть / начать»: откроется файл с начальным кодом
+Ctrl+Z annulla; la cronologia del file conserva le versioni salvate	Ctrl+Z отменяет; история файла хранит сохранённые версии
+Premi «Verifica»: LoneCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso	Нажмите «Проверить»: LoneCode запустит программу с вводом учителя и сравнит вывод с ожидаемым
+La verifica è vera: il programma viene davvero compilato ed eseguito per ogni caso di prova	Проверка настоящая: программа действительно компилируется и запускается для каждого теста
+Per ogni caso vedi se è superato e, se no, la differenza tra il tuo output e quello atteso	Для каждого случая видно, пройден ли он, а если нет — разницу между вашим и ожидаемым выводом
+Correggi e verifica di nuovo: conta il punteggio migliore	Исправьте и проверьте снова: засчитывается лучший результат
+Controlla spazi, maiuscole e a capo: alcuni esercizi li confrontano in modo esatto	Проверьте пробелы, регистр и переносы строк: некоторые упражнения сравнивают их точно
+Laboratorio → «Suggerimento»; pannello «Problemi	Лаборатория → «Подсказка»; панель «Проблемы
+Suggerimento» mostra un aiuto alla volta, preparato dal docente	Подсказка» показывает по одной помощи за раз, подготовленной учителем
+Gli errori del programma hanno una spiegazione in italiano nel pannello Problemi	Ошибки программы объясняются на панели «Проблемы»
+Il diagramma di flusso (scheda «Flusso») mostra il percorso del programma	Блок-схема (вкладка «Поток») показывает путь программы
+Hai capito dove sbagliavi senza ricevere la soluzione già pronta	Вы поняли, где ошибались, не получив готового решения
+Prova prima da solo: i suggerimenti sono graduali	Сначала попробуйте сами: подсказки постепенные
+Nel Laboratorio vedi punteggio e esercizi superati	В Лаборатории виден счёт и пройденные упражнения
+Esporta risultati (CSV)» salva i risultati in un file	Экспорт результатов (CSV)» сохраняет результаты в файл
+Nella scheda Classe trovi i risultati delle consegne corrette dal docente	На вкладке «Класс» — результаты работ, проверенных учителем
+I progressi di questa guida sono in Impostazioni → Guida e tutorial	Прогресс по этому руководству — в Настройки → Руководство и уроки
+Sai quanti esercizi hai superato e come stai andando	Вы знаете, сколько упражнений прошли и как идут дела
+I risultati del Laboratorio restano su questo computer; quelli delle consegne sul server della scuola	Результаты Лаборатории хранятся на этом компьютере, результаты работ — на сервере школы
+Classe → compito → Laboratorio → «Consegna al docente	Класс → задание → Лаборатория → «Сдать учителю
+Svolgi e verifica gli esercizi nel Laboratorio	Выполните и проверьте упражнения в Лаборатории
+Premi «Consegna al docente»: se la rete manca, la consegna parte appena torna (senza duplicati)	Нажмите «Сдать учителю»: если сети нет, работа уйдёт, как только она появится (без дублей)
+La consegna risulta inviata nella scheda Classe	Работа отображается как отправленная на вкладке «Класс»
+Prima di consegnare controlla il file aperto nell'esercizio	Перед сдачей проверьте файл, открытый в упражнении
+Palette → «Education: area docente» e «Laboratorio: nuova raccolta	Палитра → «Education: раздел учителя» и «Лаборатория: новый сборник
+Accedi come docente nella scheda Classe: l'area docente gestisce classi, studenti, compiti, consegne, registro e messaggi	Войдите как учитель на вкладке «Класс»: раздел учителя управляет классами, учениками, заданиями, работами, журналом и сообщениями
+Le funzioni dei docenti sono visibili solo agli account docente autorizzati dall'amministratore	Функции учителя видны только учётным записям учителей, одобренным администратором
+Crea gli esercizi con «Laboratorio: nuova raccolta (docente)…»: testo, codice di partenza, suggerimenti e casi di prova	Создайте упражнения через «Лаборатория: новый сборник (учитель)…»: условие, начальный код, подсказки и тесты
+Assegna la raccolta come compito, poi correggi le consegne dall'area docente	Назначьте сборник заданием, затем проверьте работы в разделе учителя
+La classe ha un compito con verifica automatica e tu vedi le consegne	У класса есть задание с автопроверкой, и вы видите работы
+Controlla di averlo assegnato alla classe giusta	Проверьте, что назначили его нужному классу
+In Developer vedi tutti gli strumenti: terminale, debugger, Git, sicurezza, snapshot, test, Hub	В Developer видны все инструменты: терминал, отладчик, Git, безопасность, снимки, тесты, Hub
+In Beginner alcuni pannelli sono nascosti di proposito	В Beginner некоторые панели скрыты намеренно
+Nuovo file» crea un file scegliendo il linguaggio	Новый файл» создаёт файл с выбором языка
+Apri file…» (Ctrl+O) apre file singoli; Ctrl+P cerca un file del progetto per nome	Открыть файл…» (Ctrl+O) открывает отдельные файлы; Ctrl+P ищет файл проекта по имени
+Ogni file ha la sua scheda; i file binari o non testuali vengono riconosciuti e non rovinati	У каждого файла своя вкладка; двоичные и нетекстовые файлы распознаются и не портятся
+I file molto grandi o binari si aprono in modo protetto; per vederne i byte c'è il Visualizzatore esadecimale nel Hub	Очень большие или двоичные файлы открываются в защищённом режиме; байты покажет шестнадцатеричный просмотрщик в Hub
+Il linguaggio del file aperto è scritto qui; clic per cambiarlo solo per questa scheda	Язык открытого файла указан здесь; щёлкните, чтобы изменить его только для этой вкладки
+Il Catalogo elenca linguaggi, formati e file di progetto (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), con strumenti e stato	Каталог перечисляет языки, форматы и файлы проектов (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…) с инструментами и состоянием
+Il catalogo è espandibile: puoi aggiungere linguaggi tuoi e spostarli tra categorie	Каталог расширяемый: можно добавлять свои языки и переносить их между категориями
+Sai cosa riconosce LoneCode e cosa serve per eseguire ogni linguaggio	Вы знаете, что распознаёт LoneCode и что нужно для запуска каждого языка
+Clic sul nome del linguaggio in basso e scegli quello giusto	Щёлкните название языка внизу и выберите нужный
+Suggerimenti mentre scrivi (Ctrl+Spazio), selezione multipla (Ctrl+D), modalità colonna, segnalibri, ripiegamento dei blocchi	Подсказки при вводе (Ctrl+Пробел), множественное выделение (Ctrl+D), режим столбцов, закладки, сворачивание блоков
+Ctrl+F cerca nel file; Ctrl+Maiusc+F cerca in tutti i file	Ctrl+F — поиск в файле; Ctrl+Shift+F — во всех файлах
+Salva con Ctrl+S: ogni salvataggio conserva la versione precedente (Pannello → Cronologia)	Сохраняйте Ctrl+S: каждое сохранение хранит предыдущую версию (Панель → История)
+LoneCode si accorge se un altro programma cambia il file e chiede cosa fare	LoneCode замечает, если файл изменила другая программа, и спрашивает, что делать
+Palette → «Modifica: formatta documento» e Universal Developer Hub	Палитра → «Правка: форматировать документ» и Universal Developer Hub
+Alt+Maiusc+F formatta il file con il formatter reale del linguaggio (se installato)	Alt+Shift+F форматирует файл настоящим форматтером языка (если установлен)
+Nel Hub trovi formattatori e validatori per JSON, XML, YAML, SQL, CSS, HTML e JavaScript	В Hub есть форматтеры и валидаторы для JSON, XML, YAML, SQL, CSS, HTML и JavaScript
+LoneCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni	LoneCode сообщит об этом и подскажет, как установить; в Hub есть инструменты без установки
+Trasformare un programma Python in un altro linguaggio	Превратить программу на Python в другой язык
+CodeFlow → «Converti codice…» (anche dalla palette)	CodeFlow → «Конвертировать код…» (также из палитры)
+Destinazioni: JavaScript, TypeScript, pagina web, PHP, Java, Go, Rust, C, C# e Visual Basic. Il controllo usa il compilatore vero; «Verifica il comportamento» esegue i due programmi e li confronta	Цели: JavaScript, TypeScript, веб-страница, PHP, Java, Go, Rust, C, C# и Visual Basic. Проверка использует настоящий компилятор; «Проверить поведение» запускает обе программы и сравнивает их
+Scegli il linguaggio di destinazione: il risultato è un file nuovo, l'originale non viene toccato. Ciò che non si può convertire viene segnalato con la riga	Выберите целевой язык: результат — новый файл, оригинал не трогается. То, что нельзя конвертировать, указывается со строкой
+esempio.py  →  esempio.js / Programma.java / programma.cs	esempio.py  →  esempio.js / Programma.java / programma.cs
+Hai il programma convertito e sai cosa è equivalente e cosa no	У вас есть сконвертированная программа, и вы знаете, что эквивалентно, а что нет
+Pensare che la conversione sia sempre perfetta	Думать, что конвертация всегда идеальна
+La conversione dichiara i limiti: controlla i messaggi e usa la verifica del comportamento	Конвертация сообщает о своих ограничениях: читайте сообщения и проверяйте поведение
+Trovare e usare tutti gli strumenti per sviluppatori in un solo posto	Найти и использовать все инструменты разработчика в одном месте
+Cerca uno strumento per nome o scegli una categoria; ★ lo aggiunge ai preferiti, «Recenti» e «Cronologia» ricordano cosa hai usato	Ищите инструмент по имени или выберите категорию; ★ добавляет в избранное, «Недавние» и «История» помнят, чем вы пользовались
+Ogni strumento è un modulo con versione, permessi e una prova automatica; in «Moduli» puoi disattivarlo	Каждый инструмент — модуль с версией, разрешениями и автотестом; в «Модулях» его можно отключить
+Molti strumenti hanno «Prendi dall'editor»: lavorano sulla selezione o sul file aperto e poi scegli se inserire il risultato o creare un file nuovo	У многих инструментов есть «Взять из редактора»: они работают с выделением или открытым файлом, а затем вы выбираете — вставить результат или создать новый файл
+Apri un JSON → Strumenti → JSON: formatta e valida → Prendi dall'editor → Formatta → Inserisci nell'editor	Откройте JSON → Инструменты → JSON: форматирование и проверка → Взять из редактора → Форматировать → Вставить в редактор
+Sai trovare uno strumento e usarlo sul file aperto	Вы умеете найти инструмент и применить его к открытому файлу
+No: il file cambia solo se premi «Inserisci nell'editor» (e Ctrl+Z annulla)	Нет: файл меняется, только если нажать «Вставить в редактор» (Ctrl+Z отменяет)
+Hub → categorie «Formattare e validare» e «Dati e conversioni	Hub → категории «Форматирование и проверка» и «Данные и преобразования
+Ci sono: formattazione e validazione con riga dell'errore, JSON Schema, differenze tra JSON, JSONPath, YAML ↔ JSON, CSV/JSON → SQL	Там есть: форматирование и проверка с номером строки ошибки, JSON Schema, различия JSON, JSONPath, YAML ↔ JSON, CSV/JSON → SQL
+Lo strumento indica riga e colonna dell'errore	Инструмент показывает строку и столбец ошибки
+Esegui su un file .html apre l'anteprima integrata, che si aggiorna mentre scrivi	«Запустить» для файла .html открывает встроенный предпросмотр, который обновляется при вводе
+Nel Hub il «Playground HTML, CSS e JavaScript» prova al volo codice in un riquadro isolato, con la console	В Hub «Песочница HTML, CSS и JavaScript» сразу проверяет код в изолированной рамке, с консолью
+Guarda la console del Playground o il pannello Problemi dell'anteprima	Смотрите консоль песочницы или панель «Проблемы» предпросмотра
+Il Client HTTP fa richieste REST, GraphQL e HTTP con parametri, intestazioni, autenticazione e corpo; ogni indirizzo chiede il permesso	HTTP-клиент отправляет запросы REST, GraphQL и HTTP с параметрами, заголовками, аутентификацией и телом; для каждого адреса запрашивается разрешение
+Cronologia e raccolte non salvano mai le credenziali; si possono importare le operazioni da una specifica OpenAPI	История и коллекции никогда не сохраняют учётные данные; операции можно импортировать из спецификации OpenAPI
+Gli strumenti SQL formattano, controllano la sintassi di base e creano INSERT da CSV o JSON	SQL-инструменты форматируют, проверяют базовый синтаксис и создают INSERT из CSV или JSON
+Vedi stato, intestazioni e corpo della risposta	Вы видите статус, заголовки и тело ответа
+Da qui: stato, commit, rami, unioni, push, pull, clone, differenze, cronologia, conflitti, stash	Отсюда: статус, коммиты, ветки, слияния, push, pull, clone, различия, история, конфликты, stash
+Le operazioni distruttive chiedono sempre conferma	Разрушительные операции всегда требуют подтверждения
+Prima fai pull per prendere le novità del remoto	Сначала сделайте pull, чтобы забрать изменения с удалённого сервера
+Legge Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod e .csproj; i comandi ufficiali partono nel terminale solo dopo conferma	Читает Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod и .csproj; официальные команды запускаются в терминале только после подтверждения
+I file delle dipendenze non vengono mai modificati da soli	Файлы зависимостей никогда не меняются автоматически
+Sai quali librerie usa il progetto e come aggiornarle	Вы знаете, какие библиотеки использует проект и как их обновить
+Le installazioni richiedono la rete: LoneCode lo dice prima	Для установки нужна сеть: LoneCode предупредит заранее
+Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro	Откройте терминал Ctrl+Alt+T: он попросит подтверждение и запустится в рабочей папке
+Scrivi i comandi nel campo in basso del terminale	Вводите команды в поле внизу терминала
+Non funzionano in questo terminale: usa un terminale del sistema	В этом терминале они не работают: используйте системный терминал
+Compilare e preparare un programma da distribuire	Скомпилировать и подготовить программу к распространению
+Palette → «Esegui: compila» e «crea programma da distribuire	Палитра → «Запуск: компилировать» и «создать программу для распространения
+Ctrl+Maiusc+B compila in modalità Debug (C, C++, Rust, Go); «compila (Release)» per la versione ottimizzata	Ctrl+Shift+B компилирует в режиме Debug (C, C++, Rust, Go); «компилировать (Release)» — оптимизированная версия
+Esegui: crea programma da distribuire (Release)…» prepara il pacchetto; niente viene pubblicato senza autorizzazione	Запуск: создать программу для распространения (Release)…» готовит пакет; ничего не публикуется без разрешения
+Argomenti, cartella e variabili d'ambiente si salvano per ogni file nel progetto	Аргументы, папка и переменные окружения сохраняются для каждого файла в проекте
+Il programma parte con la configurazione giusta	Программа запускается с нужной конфигурацией
+Imposta un tempo massimo in Impostazioni → Esecuzione	Задайте лимит времени в Настройки → Запуск
+F6 avvia il debug (Python, JavaScript, Java, C, C++, Rust, Go): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate	F6 запускает отладку (Python, JavaScript, Java, C, C++, Rust, Go): шаг с заходом, шаг с обходом, выход, продолжить, переменные, стек, наблюдаемые выражения
+Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, LoneCode non lo simula	Для Python есть ещё визуальный отладчик, который ходит вперёд и назад во времени. Где отладчика нет, LoneCode его не имитирует
+Il programma si ferma sul breakpoint e vedi le variabili	Программа останавливается на точке останова, и вы видите переменные
+Il file va salvato e la riga deve contenere codice eseguibile	Файл должен быть сохранён, а строка — содержать исполняемый код
+Apri il Test Explorer: cerca ed esegue i test (pytest, cargo test, go test, npm test…)	Откройте Test Explorer: он находит и запускает тесты (pytest, cargo test, go test, npm test…)
+I test falliti vanno nel pannello Problemi con la riga	Упавшие тесты попадают на панель «Проблемы» с номером строки
+Ctrl+Alt+D documenta la funzione sotto il cursore	Ctrl+Alt+D документирует функцию под курсором
+Documentazione: genera la documentazione del progetto…» e «crea README.md» producono file Markdown/HTML	Документация: создать документацию проекта…» и «создать README.md» создают файлы Markdown/HTML
+Trovare credenziali esposte e codice rischioso	Найти раскрытые учётные данные и рискованный код
+Apri la scheda Sicurezza nel pannello in basso	Откройте вкладку «Безопасность» на нижней панели
+Avvia l'analisi: credenziali esposte, codice rischioso, dipendenze e configurazioni insicure, con gravità, posizione, spiegazione e correzione suggerita	Запустите анализ: раскрытые учётные данные, рискованный код, небезопасные зависимости и настройки — с уровнем серьёзности, местом, объяснением и предлагаемым исправлением
+Il codice non viene mai modificato da solo: le correzioni le fai tu	Код никогда не меняется сам: исправления делаете вы
+Leggi la spiegazione: puoi segnarlo come risolto	Прочитайте объяснение: можно отметить как решённое
+Installare, attivare e usare le estensioni in modo sicuro	Безопасно устанавливать, включать и использовать расширения
+Pannello laterale → «Estensioni» (anche Impostazioni → Estensioni)	Боковая панель → «Расширения» (также Настройки → Расширения)
+Apri il pannello laterale sulla scheda «Estensioni	Откройте боковую панель на вкладке «Расширения
+Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in LoneCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro	Установить из папки…» копирует расширение (папку с manifest.toml и main.js) в LoneCode; оно остаётся выключенным. «Создать пример расширения» записывает пробное в рабочую папку
+Attiva…» mostra cosa potrà fare (leggere o sostituire la selezione, aggiungere comandi alla palette, mostrare messaggi): approvi solo quello	Включить…» показывает, что оно сможет делать (читать или заменять выделение, добавлять команды в палитру, показывать сообщения): вы одобряете только это
+Le estensioni girano in un riquadro isolato del browser: niente rete, niente file, niente impostazioni. Se il loro codice cambia, tornano spente finché non le riapprovi	Расширения работают в изолированной рамке браузера: без сети, файлов и настроек. Если их код меняется, они выключаются до повторного одобрения
+I comandi delle estensioni attive compaiono nella palette (Ctrl+Maiusc+P) come «Estensione	Команды включённых расширений появляются в палитре (Ctrl+Shift+P) как «Расширение
+Installa l'esempio, attivalo, seleziona del testo e lancia «Estensione Maiuscole (esempio): Selezione in MAIUSCOLO» dalla palette	Установите пример, включите его, выделите текст и запустите «Estensione Maiuscole (esempio): Selezione in MAIUSCOLO» из палитры
+Il testo selezionato diventa maiuscolo; il file resta da salvare	Выделенный текст становится заглавным; файл ещё нужно сохранить
+Il comando non compare	Команда не появляется
+L'estensione deve essere attiva e avere il permesso «commands	Расширение должно быть включено и иметь разрешение «commands
+Estensione spenta da sola	Расширение выключилось само
+Il suo codice è cambiato: controlla e riattivala	Его код изменился: проверьте и включите снова
+Guardare e interrogare un database	Просматривать базу данных и выполнять запросы
+Apri il Hub e scegli «Database Explorer	Откройте Hub и выберите «Database Explorer
+Nuova connessione»: SQLite (un file .db) oppure PostgreSQL, MySQL, MariaDB o SQL Server (server, utente, database, password)	Новое подключение»: SQLite (файл .db) или PostgreSQL, MySQL, MariaDB, SQL Server (сервер, пользователь, база, пароль)
+La password resta in memoria per la sessione oppure, su Windows, salvata cifrata. Servono i programmi ufficiali: Python o sqlite3, psql, mysql, sqlcmd	Пароль хранится в памяти на время сеанса или, в Windows, сохраняется зашифрованным. Нужны официальные программы: Python или sqlite3, psql, mysql, sqlcmd
+Clic su una tabella: colonne e prime righe. «Relazioni» mostra le chiavi esterne	Щёлкните таблицу: столбцы и первые строки. «Связи» показывает внешние ключи
+Scrivi una query e premi «Esegui la query» (Ctrl+Invio). Le query di lettura girano in sola lettura; le modifiche chiedono conferma. «Esporta CSV/JSON» crea un file nuovo	Напишите запрос и нажмите «▶ Выполнить запрос» (Ctrl+Enter). Запросы чтения идут только на чтение; изменения требуют подтверждения. «Экспорт CSV/JSON» создаёт новый файл
+Vedi i risultati in tabella	Вы видите результаты в таблице
+Manca il programma	Нет программы
+Installa il client ufficiale del database (per SQLite basta Python)	Установите официальный клиент базы данных (для SQLite достаточно Python)
+Password errata	Неверный пароль
+Modifica» la connessione e reinserisci la password	Измените» подключение и введите пароль заново
+Apri Database Explorer	Открыть Database Explorer
+Prestazioni e copertura	Производительность и покрытие
+Misurare tempi, memoria e righe eseguite	Измерять время, память и выполненные строки
+Hub → «Performance Analyzer» e «Copertura del codice	Hub → «Performance Analyzer» и «Покрытие кода
+Apri il file del programma e, nel Hub, «Performance Analyzer	Откройте файл программы и в Hub выберите «Performance Analyzer
+⏱ Misura i tempi» esegue il programma più volte: tempo reale, CPU e memoria massima letti dal sistema. Il profiler per funzione (Python, JavaScript) mostra dove va il tempo	⏱ Измерить время» запускает программу несколько раз: время, CPU и пиковая память из системы. Профилировщик по функциям (Python, JavaScript) показывает, куда уходит время
+Copertura del codice» conta le righe eseguite (Python, JavaScript, Go) e ti porta a quelle mai eseguite	Покрытие кода» считает выполненные строки (Python, JavaScript, Go) и ведёт к ни разу не выполненным
+Sai quanto è veloce il programma e quali parti non vengono mai provate	Вы знаете, насколько быстра программа и какие части никогда не проверяются
+Tempi molto diversi tra un'esecuzione e l'altra	Время сильно отличается от запуска к запуску
+Chiudi altri programmi e aumenta il numero di esecuzioni	Закройте другие программы и увеличьте число запусков
+Apri Performance Analyzer	Открыть Performance Analyzer
+Vedi linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger. Non installa e non modifica niente	Вы видите языки, фреймворки, библиотеки, менеджеры пакетов, главные файлы, команды, тесты, сборку и отладчики. Ничего не устанавливается и не меняется
+Nella categoria «Intelligenza artificiale» accendi l'interruttore (è spento all'inizio)	В категории «Искусственный интеллект» включите переключатель (сначала он выключен)
+Finché è spento, LoneCode non invia niente a nessun servizio AI	Пока он выключен, LoneCode ничего не отправляет ни в один сервис ИИ
+Attiva un provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, compatibile OpenAI o Ollama locale), inserisci la chiave e scegli il modello	Включите провайдера (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, совместимый с OpenAI или локальный Ollama), введите ключ и выберите модель
+La chiave si salva cifrata (Windows) o solo per la sessione, oppure si usa la variabile d'ambiente; «Scollega» la toglie	Ключ сохраняется зашифрованным (Windows) или только на сеанс, либо берётся из переменной окружения; «Отключить» удаляет его
+L'assistente AI è pronto; puoi spegnerlo quando vuoi	Помощник ИИ готов; его можно выключить в любой момент
+Prova la connessione» mostra l'errore del servizio	Проверить подключение» показывает ошибку сервиса
+Avvia Ollama e scarica un modello (ollama pull …)	Запустите Ollama и скачайте модель (ollama pull …)
+Seleziona il codice nell'editor (o niente, per usare tutto il file)	Выделите код в редакторе (или ничего — тогда весь файл)
+Apri l'assistente dalla palette, scegli cosa fare (spiega, trova errori, test, documentazione…) e controlla l'anteprima di cosa verrà inviato	Откройте помощника из палитры, выберите действие (объяснить, найти ошибки, тесты, документация…) и проверьте предпросмотр отправляемого
+Premi «Invia». Puoi confrontare due provider affiancati. La risposta si copia, si inserisce o diventa un file: non viene mai eseguita da sola	Нажмите «Отправить». Можно сравнить двух провайдеров рядом. Ответ можно скопировать, вставить или сохранить в файл: он никогда не выполняется сам
+L'AI può sbagliare: verifica sempre con Esegui e i test	ИИ может ошибаться: всегда проверяйте запуском и тестами
+Agenti: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI	Агенты: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI
+Impostazioni → Intelligenza artificiale → Agenti	Настройки → Искусственный интеллект → Агенты
+Un agente è un programma a sé che lavora nella cartella del progetto (legge, modifica, esegue comandi). Si installa dal sito ufficiale	Агент — отдельная программа, которая работает в папке проекта (читает, правит, выполняет команды). Устанавливается с официального сайта
+Se è installato, LoneCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma	Если он установлен, LoneCode после подтверждения откроет его в окне терминала в рабочей папке
+Prima di usarlo fai un commit o uno snapshot: così puoi tornare indietro	Перед использованием сделайте коммит или снимок: так можно будет вернуться
+L'agente lavora sul progetto in una finestra separata	Агент работает над проектом в отдельном окне
+★ Preferiti	★ Избранное
+Hai completato gran parte del percorso Beginner. Quando vuoi puoi passare a Education (strumenti completi con spiegazioni) o a Developer	Вы прошли большую часть курса Beginner. Когда захотите, переходите в Education (все инструменты с объяснениями) или Developer
+dettagliato	подробный
+Prova con parole diverse (es. «file», «eseguire», «errore», «esercizio», «progressi», «git»)	Попробуйте другие слова (напр. «файл», «запустить», «ошибка», «упражнение», «прогресс», «git»)
+LoneCode Guide – Il tuo assistente per imparare a utilizzare LoneCode	LoneCode Guide – ваш помощник в освоении LoneCode
+Tutorial interrotto: lo riprendi dalla guida («Riprendi»)	Урок прерван: продолжите его из руководства («Продолжить»)
+L'elemento indicato non è visibile adesso (forse è nascosto nella modalità attuale o il pannello è chiuso)	Указанный элемент сейчас не виден (возможно, скрыт в текущем режиме или панель закрыта)
+Tutorial passo passo per Beginner, Education, Developer e AI; funziona senza internet e senza AI	Пошаговые уроки для Beginner, Education, Developer и ИИ; работают без интернета и без ИИ
+mostra ogni tanto un suggerimento sul tutorial adatto	иногда показывать подсказку о подходящем уроке
+Una sola volta per argomento; si possono spegnere qui	Только один раз на тему; отключаются здесь
+Ricomincia	Начать заново
+Nessun tutorial preferito: nella guida clic sulla stella ☆	Нет избранных уроков: в руководстве нажмите звёздочку ☆
+Suggerimento: c'è un tutorial su CodeFlow e Git	Подсказка: есть урок о CodeFlow и Git
+Suggerimento: c'è un tutorial sul Catalogo dei linguaggi	Подсказка: есть урок о Каталоге языков
+Suggerimento: c'è un tutorial su come svolgere e verificare gli esercizi	Подсказка: есть урок о том, как выполнять и проверять упражнения
+Suggerimento: c'è un tutorial per accedere a Education	Подсказка: есть урок о входе в Education

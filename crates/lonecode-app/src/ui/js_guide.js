@@ -221,7 +221,7 @@ G("d-run", "developer", "Esecuzione e configurazioni", "Eseguire con argomenti, 
 ], "", "Il programma parte con la configurazione giusta.", [["Esecuzione che non termina", "Imposta un tempo massimo in Impostazioni → Esecuzione."]], {tags: "esecuzione eseguire configurazione argomenti"});
 G("d-debug", "developer", "Debugger", "Fermare il programma e guardare le variabili.", "F9 (breakpoint), F6 (avvia), pannello «Debug».", [
   ["F9 mette un breakpoint sulla riga del cursore.", "#code"],
-  ["F6 avvia il debug (Python, JavaScript, C, C++, Rust): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate.", "#rbody", prepRight("dbg"), "Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, LoneCode non lo simula."]
+  ["F6 avvia il debug (Python, JavaScript, Java, C, C++, Rust, Go): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate.", "#rbody", prepRight("dbg"), "Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, LoneCode non lo simula."]
 ], "", "Il programma si ferma sul breakpoint e vedi le variabili.", [["Breakpoint ignorato", "Il file va salvato e la riga deve contenere codice eseguibile."]], {tags: "debugger debug breakpoint variabili"});
 G("d-tests", "developer", "Test", "Eseguire i test del progetto.", "Pannello laterale → «Test».", [
   ["Apri il Test Explorer: cerca ed esegue i test (pytest, cargo test, go test, npm test…).", "#rbody", prepRight("test")],
@@ -235,10 +235,23 @@ G("d-sec", "developer", "Sicurezza", "Trovare credenziali esposte e codice risch
   ["Apri la scheda Sicurezza nel pannello in basso.", "#tform", prepTool("scan")],
   ["Avvia l'analisi: credenziali esposte, codice rischioso, dipendenze e configurazioni insicure, con gravità, posizione, spiegazione e correzione suggerita.", "#tform", prepTool("scan"), "Il codice non viene mai modificato da solo: le correzioni le fai tu."]
 ], "", "Vedi i problemi di sicurezza del progetto.", [["Falso allarme", "Leggi la spiegazione: puoi segnarlo come risolto."]], {tags: "sicurezza security scanner segreti vulnerabilità"});
-G("d-ext", "developer", "Estensioni", "Sapere cosa fanno oggi le estensioni.", "Pannello laterale → «Estensioni».", [
+G("d-ext", "developer", "Estensioni", "Installare, attivare e usare le estensioni in modo sicuro.", "Pannello laterale → «Estensioni» (anche Impostazioni → Estensioni).", [
   ["Apri il pannello laterale sulla scheda «Estensioni».", "#rtabs", prepRight("ext")],
-  ["Il pannello elenca e verifica i manifesti (nome, versione, permessi) nella cartella delle estensioni.", "#rbody", prepRight("ext"), "Le estensioni di terzi NON vengono eseguite finché manca un motore isolato: LoneCode non esegue codice non verificato."]
-], "", "Sai quali estensioni ci sono e perché non sono attive.", [["Aspettarsi che un'estensione funzioni", "Per ora vengono solo controllate, non eseguite."]], {tags: "estensioni plugin marketplace"});
+  ["«Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in LoneCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro.", "#rbody", prepRight("ext")],
+  ["«Attiva…» mostra cosa potrà fare (leggere o sostituire la selezione, aggiungere comandi alla palette, mostrare messaggi): approvi solo quello.", "#rbody", prepRight("ext"), "Le estensioni girano in un riquadro isolato del browser: niente rete, niente file, niente impostazioni. Se il loro codice cambia, tornano spente finché non le riapprovi."],
+  ["I comandi delle estensioni attive compaiono nella palette (Ctrl+Maiusc+P) come «Estensione …».", "#pal"]
+], "Installa l'esempio, attivalo, seleziona del testo e lancia «Estensione Maiuscole (esempio): Selezione in MAIUSCOLO» dalla palette.", "Il testo selezionato diventa maiuscolo; il file resta da salvare.", [["Il comando non compare", "L'estensione deve essere attiva e avere il permesso «commands»."], ["Estensione spenta da sola", "Il suo codice è cambiato: controlla e riattivala."]], {tags: "estensioni plugin marketplace installa attiva"});
+G("d-db", "developer", "Database Explorer", "Guardare e interrogare un database.", "Hub → «Database Explorer».", [
+  ["Apri il Hub e scegli «Database Explorer».", "#hubbtn"],
+  ["«+ Nuova connessione»: SQLite (un file .db) oppure PostgreSQL, MySQL, MariaDB o SQL Server (server, utente, database, password).", null, null, "La password resta in memoria per la sessione oppure, su Windows, salvata cifrata. Servono i programmi ufficiali: Python o sqlite3, psql, mysql, sqlcmd."],
+  ["Clic su una tabella: colonne e prime righe. «Relazioni» mostra le chiavi esterne.", null],
+  ["Scrivi una query e premi «Esegui la query» (Ctrl+Invio). Le query di lettura girano in sola lettura; le modifiche chiedono conferma. «Esporta CSV/JSON» crea un file nuovo.", null]
+], "SELECT nome, COUNT(*) FROM ordini GROUP BY nome;", "Vedi i risultati in tabella.", [["Manca il programma", "Installa il client ufficiale del database (per SQLite basta Python)."], ["Password errata", "«Modifica» la connessione e reinserisci la password."]], {action: ["Apri Database Explorer", () => hubOpen("db")], tags: "database sql sqlite postgresql mysql mariadb sql server query tabelle"});
+G("d-perf", "developer", "Prestazioni e copertura", "Misurare tempi, memoria e righe eseguite.", "Hub → «Performance Analyzer» e «Copertura del codice».", [
+  ["Apri il file del programma e, nel Hub, «Performance Analyzer».", "#hubbtn"],
+  ["«⏱ Misura i tempi» esegue il programma più volte: tempo reale, CPU e memoria massima letti dal sistema. Il profiler per funzione (Python, JavaScript) mostra dove va il tempo.", null],
+  ["«Copertura del codice» conta le righe eseguite (Python, JavaScript, Go) e ti porta a quelle mai eseguite.", null]
+], "", "Sai quanto è veloce il programma e quali parti non vengono mai provate.", [["Tempi molto diversi tra un'esecuzione e l'altra", "Chiudi altri programmi e aumenta il numero di esecuzioni."]], {action: ["Apri Performance Analyzer", () => hubOpen("perf")], tags: "prestazioni performance profiler tempo memoria cpu copertura coverage"});
 G("d-detect", "developer", "LoneCode Auto-Detect", "Capire subito com'è fatto un progetto.", "Hub → «LoneCode Auto-Detect».", [
   ["Apri il Hub e scegli «LoneCode Auto-Detect».", "#hubbtn"],
   ["Vedi linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger. Non installa e non modifica niente.", null]
