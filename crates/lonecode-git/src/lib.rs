@@ -1,4 +1,4 @@
-//! Integrazione Git di LoneCode tramite il programma `git` installato.
+//! Integrazione Git di KlyvCode tramite il programma `git` installato.
 //!
 //! Scelta temporanea: senza accesso ai registry non si può usare `gix`.
 //! Qui ci sono le operazioni locali e i controlli sugli indirizzi; le operazioni
@@ -543,7 +543,7 @@ impl Repo {
         let name = format!("user.name={author_name}");
         let email = format!("user.email={author_email}");
         let msg = if message.trim().is_empty() {
-            "LoneCode"
+            "KlyvCode"
         } else {
             message.trim()
         };

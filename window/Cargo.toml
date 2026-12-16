@@ -1,18 +1,18 @@
-# Finestra nativa di LoneCode (opzionale): contiene l'interfaccia in una finestra
-# di Windows con l'icona di LoneCode. Crate separato: non fa parte del workspace
+# Finestra nativa di KlyvCode (opzionale): contiene l'interfaccia in una finestra
+# di Windows con l'icona di KlyvCode. Crate separato: non fa parte del workspace
 # principale, che resta a sole librerie standard e si compila anche senza rete.
 # Serve internet la prima volta per scaricare tao, wry e embed-resource.
 [package]
 name = "lonecode-window"
-version = "0.2.17"
+version = "0.2.18"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 authors = ["Clessio Barone"]
-description = "Finestra nativa di LoneCode (tao + wry/WebView2)"
+description = "Finestra nativa di KlyvCode (tao + wry/WebView2)"
 build = "build.rs"
 
 [[bin]]
-name = "LoneCode-App"
+name = "KlyvCode-App"
 path = "src/main.rs"
 
 [dependencies]
@@ -27,5 +27,5 @@ embed-resource = "3"
 opt-level = 3
 lto = "thin"
 
-# Radice di workspace propria: non si fonde con quello di LoneCode.
+# Radice di workspace propria: non si fonde con quello di KlyvCode.
 [workspace]

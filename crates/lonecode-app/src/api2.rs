@@ -1,4 +1,4 @@
-//! Azioni dell'interfaccia di LoneCode: apertura/salvataggio protetti, cronologia
+//! Azioni dell'interfaccia di KlyvCode: apertura/salvataggio protetti, cronologia
 //! locale, bozze di recupero, catalogo linguaggi, impostazioni, dati del
 //! progetto, snapshot con confronto e ripristino sicuro, Git, ricerca con
 //! anteprima e confronto di testi. Ogni azione risponde con JSON nel campo `text`.
@@ -659,7 +659,7 @@ fn snap_restore(p: &Params) -> Res {
         &st,
         &safety,
         &format!("Prima del ripristino di «{id}»"),
-        "creato automaticamente da LoneCode",
+        "creato automaticamente da KlyvCode",
     );
     ok(format!("Ripristinati {n} file da «{id}». Lo stato di prima è salvato nello snapshot «{safety}»: puoi tornare indietro ripristinando quello."))
 }
@@ -681,7 +681,7 @@ fn is_conflict(i: char, w: char) -> bool {
     i == 'U' || w == 'U' || (i == 'A' && w == 'A') || (i == 'D' && w == 'D')
 }
 
-/// Gli snapshot di LoneCode (`.lonecode-snapshots`) stanno dentro il progetto: se il
+/// Gli snapshot di KlyvCode (`.lonecode-snapshots`) stanno dentro il progetto: se il
 /// progetto è un repository Git, vanno ignorati, altrimenti finirebbero tra i file da
 /// committare e negli stash. Si usa `.git/info/exclude` (solo su questo computer).
 pub(crate) fn hide_snapshots(dir: &Path) {
@@ -1257,7 +1257,7 @@ fn diff_text(p: &Params) -> Res {
 // ------------------------------------------------------------------ estensioni
 
 /// Elenca le cartelle in `<impostazioni>/extensions/*/manifest.toml` e ne valida il
-/// manifesto. NON esegue nulla: LoneCode non ha ancora il motore isolato (WebAssembly)
+/// manifesto. NON esegue nulla: KlyvCode non ha ancora il motore isolato (WebAssembly)
 /// per far girare le estensioni.
 fn ext_list() -> Res {
     let dir = cfg_dir()?.join("extensions");
@@ -2526,7 +2526,7 @@ mod tests {
     }
 }
 
-/// File o cartelle passati a LoneCode all'avvio («Apri con», doppio clic, trascinamento sull'exe).
+/// File o cartelle passati a KlyvCode all'avvio («Apri con», doppio clic, trascinamento sull'exe).
 static STARTUP: std::sync::Mutex<(Vec<String>, Vec<String>)> =
     std::sync::Mutex::new((Vec::new(), Vec::new()));
 
@@ -2567,7 +2567,7 @@ pub fn set_startup(args: Vec<String>) {
 
 static COMPILERS_REQ: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
-/// File inviati da un secondo avvio di LoneCode (doppio clic su un altro file):
+/// File inviati da un secondo avvio di KlyvCode (doppio clic su un altro file):
 /// si aggiungono alla coda e la finestra già aperta viene portata in primo piano.
 pub fn push_external(args: Vec<String>) -> usize {
     if args.iter().any(|a| a == "--compilatori") {

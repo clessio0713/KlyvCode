@@ -1,4 +1,4 @@
-//! LoneCode: azioni condivise tra riga di comando e applicazione, e server locale.
+//! KlyvCode: azioni condivise tra riga di comando e applicazione, e server locale.
 
 pub mod account;
 pub mod ai;

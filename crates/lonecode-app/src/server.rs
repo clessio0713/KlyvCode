@@ -1,4 +1,4 @@
-//! Server locale di LoneCode (solo libreria standard).
+//! Server locale di KlyvCode (solo libreria standard).
 //!
 //! SICUREZZA: ascolta solo su 127.0.0.1 con porta casuale. Ogni richiesta deve
 //! avere l'intestazione `Host` del server stesso (contro il DNS rebinding); la
@@ -87,7 +87,8 @@ const PAGE: &str = concat!(
     include_str!("ui/js_editor.js"),
     include_str!("ui/js_i18n.js"),
     include_str!("ui/js_settings.js"),
-    include_str!("ui/js3.js")
+    include_str!("ui/js3.js"),
+    include_str!("ui/js_menu.js")
 );
 const LOGO: &[u8] = include_bytes!("../assets/logo.png");
 const LOGO_MASK: &[u8] = include_bytes!("../assets/logo-mask.png");
@@ -196,7 +197,7 @@ struct Resp {
     csp: &'static str,
 }
 
-/// Regole di sicurezza della pagina di LoneCode: tutto incorporato, nessuna
+/// Regole di sicurezza della pagina di KlyvCode: tutto incorporato, nessuna
 /// risorsa esterna; i riquadri solo dall'anteprima locale (`/preview/`).
 const MAIN_CSP: &str = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'self' http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'";
 
@@ -396,7 +397,7 @@ fn route(r: &Req, app: &App) -> Resp {
                 .get("t")
                 .is_some_and(|t| eq_const_time(t, &app.token));
             if !ok {
-                return text_resp(403, "token mancante o errato: apri LoneCode dal programma");
+                return text_resp(403, "token mancante o errato: apri KlyvCode dal programma");
             }
             Resp {
                 csp: MAIN_CSP,
@@ -649,7 +650,7 @@ mod tests {
         let host = format!("127.0.0.1:{}", app.port);
         let ok = get(&app, &format!("/?t={}", app.token), &host);
         assert!(ok.starts_with("HTTP/1.1 200"), "{ok}");
-        assert!(ok.contains("LoneCode") && ok.contains(crate::VERSION));
+        assert!(ok.contains("KlyvCode") && ok.contains(crate::VERSION));
         assert!(!ok.contains("{{VERSION}}"));
         assert!(get(&app, "/", &host).starts_with("HTTP/1.1 403"));
         assert!(get(&app, "/?t=sbagliato", &host).starts_with("HTTP/1.1 403"));
@@ -695,7 +696,7 @@ mod tests {
         assert!(
             ok.starts_with("HTTP/1.1 200")
                 && ok.contains(r#""ok":true"#)
-                && ok.contains("LoneCode")
+                && ok.contains("KlyvCode")
         );
         // GET sull'API non è permesso.
         let g = get(&app, "/api/version", &format!("127.0.0.1:{}", app.port));

@@ -1,11 +1,11 @@
-//! LoneCode-Setup.exe (installatore) e Uninstall.exe (lo stesso programma,
+//! KlyvCode-Setup.exe (installatore) e Uninstall.exe (lo stesso programma,
 //! copiato nella cartella di installazione con quel nome).
 //!
 //! Installazione: scelta della cartella (Programmi oppure qualsiasi cartella o
 //! disco), copia dei programmi, `file_installati.txt`, voce in «Pannello di
 //! controllo → Programmi → Disinstalla un programma», collegamento nel menu Start
-//! (e, se lo chiedi, sul desktop), «Apri con LoneCode» facoltativo.
-//! Disinstallazione: «Vuoi disinstallare LoneCode?» SI / ANNULLA; cancella solo le
+//! (e, se lo chiedi, sul desktop), «Apri con KlyvCode» facoltativo.
+//! Disinstallazione: «Vuoi disinstallare KlyvCode?» SI / ANNULLA; cancella solo le
 //! voci di `file_installati.txt` che superano i controlli, poi l'elenco stesso.
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
@@ -55,7 +55,7 @@ fn main() {
         .skip(1)
         .map(|a| a.to_string_lossy().into_owned())
         .collect();
-    let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("LoneCode-Setup.exe"));
+    let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("KlyvCode-Setup.exe"));
     let name = exe
         .file_name()
         .and_then(|n| n.to_str())
@@ -79,12 +79,12 @@ fn default_dir() -> PathBuf {
         .or_else(|| std::env::var_os("ProgramFiles"))
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(r"C:\Program Files"));
-    pf.join("LoneCode")
+    pf.join("KlyvCode")
 }
 
 fn install(exe: &Path, args: &[String]) -> i32 {
     let version = lonecode_app::VERSION;
-    let title = format!("Installazione di LoneCode v.{version}");
+    let title = format!("Installazione di KlyvCode v.{version}");
     let src = arg_val(args, "--src")
         .map(PathBuf::from)
         .unwrap_or_else(|| exe.parent().map(Path::to_path_buf).unwrap_or_default());
@@ -96,14 +96,14 @@ fn install(exe: &Path, args: &[String]) -> i32 {
             let def = default_dir();
             let pick = ui::ask(
                 &title,
-                "Dove vuoi installare LoneCode?",
+                "Dove vuoi installare KlyvCode?",
                 &format!("Cartella consigliata: {}\nPuoi anche scegliere un'altra cartella o un altro disco (per esempio D:\\). Per Programmi Windows chiederà l'autorizzazione di amministratore.", def.display()),
                 &[&format!("Installa in {}", def.display()), "Scegli un'altra cartella o un altro disco…", "ANNULLA"],
                 true,
             );
             match pick {
                 Some(0) => def,
-                Some(1) => match ui::pick_folder("Scegli dove installare LoneCode (verrà creata la cartella «LoneCode» se serve)", def.parent().unwrap_or(&def)) {
+                Some(1) => match ui::pick_folder("Scegli dove installare KlyvCode (verrà creata la cartella «KlyvCode» se serve)", def.parent().unwrap_or(&def)) {
                     Some(p) => target_dir(&p),
                     None => return 0,
                 },
@@ -118,7 +118,7 @@ fn install(exe: &Path, args: &[String]) -> i32 {
             None => ui::ask(&title, q, c, &["SI", "NO"], false) == Some(0),
         }
     };
-    let assoc = flag("--assoc", "Aggiungere «Apri con LoneCode» per i file di codice?", "LoneCode comparirà tra le app proposte da Windows per .py, .rs, .cs, .java… (mai per gli script .bat/.cmd/.ps1, che restano eseguibili). Puoi toglierlo disinstallando.");
+    let assoc = flag("--assoc", "Aggiungere «Apri con KlyvCode» per i file di codice?", "KlyvCode comparirà tra le app proposte da Windows per .py, .rs, .cs, .java… (mai per gli script .bat/.cmd/.ps1, che restano eseguibili). Puoi toglierlo disinstallando.");
     let desktop = flag(
         "--desktop",
         "Creare un collegamento sul desktop?",
@@ -162,11 +162,11 @@ fn install(exe: &Path, args: &[String]) -> i32 {
             return 1;
         }
     };
-    let app = dest.join("LoneCode-App.exe");
+    let app = dest.join("KlyvCode-App.exe");
     let app = if app.is_file() {
         app
     } else {
-        dest.join("LoneCode-IDE.exe")
+        dest.join("KlyvCode-IDE.exe")
     };
     // 3. Pannello di controllo: HKLM se siamo amministratori, altrimenti HKCU
     let size_kb: u64 = list
@@ -182,7 +182,7 @@ fn install(exe: &Path, args: &[String]) -> i32 {
             continue;
         }
         let key = format!(r"{h}\{UNINSTALL_KEY}");
-        let ok = reg(&["add", &key, "/v", "DisplayName", "/d", "LoneCode", "/f"]);
+        let ok = reg(&["add", &key, "/v", "DisplayName", "/d", "KlyvCode", "/f"]);
         if ok {
             hive = h;
             let app_s = app.to_string_lossy();
@@ -243,12 +243,12 @@ fn install(exe: &Path, args: &[String]) -> i32 {
             "delete",
             &format!(r"HKCU\Software\Classes\.{e}\OpenWithProgids"),
             "/v",
-            "LoneCode.File",
+            "KlyvCode.File",
             "/f",
         ]);
         reg(&[
             "delete",
-            &format!(r"HKCU\Software\Classes\.{e}\OpenWithList\LoneCode-App.exe"),
+            &format!(r"HKCU\Software\Classes\.{e}\OpenWithList\KlyvCode-App.exe"),
             "/f",
         ]);
     }
@@ -258,13 +258,13 @@ fn install(exe: &Path, args: &[String]) -> i32 {
         let icon = format!("{},0", quote(&app.to_string_lossy()));
         let mut keys: Vec<String> = Vec::new();
         let mut vals: Vec<(String, String)> = Vec::new();
-        let k_prog = format!(r"{c}\LoneCode.File");
+        let k_prog = format!(r"{c}\KlyvCode.File");
         reg(&[
             "add",
             &k_prog,
             "/ve",
             "/d",
-            "File di codice (LoneCode)",
+            "File di codice (KlyvCode)",
             "/f",
         ]);
         reg(&[
@@ -284,14 +284,14 @@ fn install(exe: &Path, args: &[String]) -> i32 {
             "/f",
         ]);
         keys.push(k_prog);
-        let k_app = format!(r"{c}\Applications\LoneCode-App.exe");
+        let k_app = format!(r"{c}\Applications\KlyvCode-App.exe");
         reg(&[
             "add",
             &k_app,
             "/v",
             "FriendlyAppName",
             "/d",
-            "LoneCode",
+            "KlyvCode",
             "/f",
         ]);
         reg(&[
@@ -303,8 +303,8 @@ fn install(exe: &Path, args: &[String]) -> i32 {
             "/f",
         ]);
         keys.push(k_app);
-        let k_menu = format!(r"{c}\*\shell\LoneCode");
-        reg(&["add", &k_menu, "/ve", "/d", "Apri con LoneCode", "/f"]);
+        let k_menu = format!(r"{c}\*\shell\KlyvCode");
+        reg(&["add", &k_menu, "/ve", "/d", "Apri con KlyvCode", "/f"]);
         reg(&["add", &k_menu, "/v", "Icon", "/d", &icon, "/f"]);
         reg(&[
             "add",
@@ -316,13 +316,13 @@ fn install(exe: &Path, args: &[String]) -> i32 {
         ]);
         keys.push(k_menu);
         for e in open_with_exts() {
-            let k = format!(r"{c}\.{e}\OpenWithList\LoneCode-App.exe");
+            let k = format!(r"{c}\.{e}\OpenWithList\KlyvCode-App.exe");
             if reg(&["add", &k, "/f"]) {
                 keys.push(k);
             }
             let kv = format!(r"{c}\.{e}\OpenWithProgids");
-            if reg(&["add", &kv, "/v", "LoneCode.File", "/t", "REG_NONE", "/f"]) {
-                vals.push((kv, "LoneCode.File".into()));
+            if reg(&["add", &kv, "/v", "KlyvCode.File", "/t", "REG_NONE", "/f"]) {
+                vals.push((kv, "KlyvCode.File".into()));
             }
         }
         let _ = record(&dest, |l| {
@@ -340,16 +340,29 @@ fn install(exe: &Path, args: &[String]) -> i32 {
     }
     #[cfg(windows)]
     ui::assoc_changed();
+    // KlyvCode è il nuovo nome di LoneCode: la vecchia installazione non si tocca
+    // da qui, si avvisa soltanto (le impostazioni vengono copiate al primo avvio)
+    let old_lonecode = ["HKLM", "HKCU"].iter().any(|h| {
+        reg(&[
+            "query",
+            &format!(r"{h}\Software\Microsoft\Windows\CurrentVersion\Uninstall\LoneCode"),
+        ])
+    });
     let done = format!(
-        "LoneCode v.{version} è installato in:\n{}\n\nLo trovi nel menu Start{}.\nPer disinstallarlo: Pannello di controllo → Programmi → Disinstalla un programma → LoneCode, oppure Uninstall.exe nella cartella di installazione.\n\nI file installati sono elencati in {LIST_NAME}.",
+        "KlyvCode v.{version} è installato in:\n{}\n\nLo trovi nel menu Start{}.\nPer disinstallarlo: Pannello di controllo → Programmi → Disinstalla un programma → KlyvCode, oppure Uninstall.exe nella cartella di installazione.\n\nI file installati sono elencati in {LIST_NAME}.{}",
         dest.display(),
-        if desktop { " e sul desktop" } else { "" }
+        if desktop { " e sul desktop" } else { "" },
+        if old_lonecode {
+            "\n\nKlyvCode è il nuovo nome di LoneCode. La vecchia installazione di LoneCode è ancora presente: al primo avvio KlyvCode copia le tue impostazioni (l'originale resta). Quando hai controllato che è tutto a posto puoi togliere LoneCode da Pannello di controllo → Programmi: i tuoi progetti non vengono cancellati."
+        } else {
+            ""
+        }
     );
     if auto {
         println!("{done}");
         return 0;
     }
-    // da amministratore non si avvia LoneCode (girerebbe con privilegi elevati)
+    // da amministratore non si avvia KlyvCode (girerebbe con privilegi elevati)
     if has(args, "--elevated") {
         ui::info(&title, &format!("{done}\n\n{COMPILERS_HINT}"));
         return 0;
@@ -359,8 +372,8 @@ fn install(exe: &Path, args: &[String]) -> i32 {
         "Installazione completata",
         &format!("{done}\n\n{COMPILERS_HINT}"),
         &[
-            "Avvia LoneCode",
-            "Avvia LoneCode e installa i compilatori",
+            "Avvia KlyvCode",
+            "Avvia KlyvCode e installa i compilatori",
             "Chiudi",
         ],
         false,
@@ -379,14 +392,14 @@ fn install(exe: &Path, args: &[String]) -> i32 {
     0
 }
 
-const COMPILERS_HINT: &str = "I compilatori (Python, C/C++, Java, Rust…) non sono dentro l'installatore: LoneCode li installa quando vuoi, con la finestra «Installa compilatori» (scheda CodeFlow). Ogni linguaggio è una casella: scegli tu cosa installare, niente parte senza la tua conferma.";
+const COMPILERS_HINT: &str = "I compilatori (Python, C/C++, Java, Rust…) non sono dentro l'installatore: KlyvCode li installa quando vuoi, con la finestra «Installa compilatori» (scheda CodeFlow). Ogni linguaggio è una casella: scegli tu cosa installare, niente parte senza la tua conferma.";
 
-/// Crea `LoneCode.lnk` nella cartella speciale indicata e ne ritorna il percorso.
+/// Crea `KlyvCode.lnk` nella cartella speciale indicata e ne ritorna il percorso.
 fn shortcut(folder: &str, target: &Path, workdir: &Path) -> Option<PathBuf> {
     if !cfg!(windows) {
         return None;
     }
-    const PS: &str = "$f=[Environment]::GetFolderPath($env:LC_FOLDER); if(-not $f){exit 1}; $p=Join-Path $f 'LoneCode.lnk'; $s=(New-Object -ComObject WScript.Shell).CreateShortcut($p); $s.TargetPath=$env:LC_TARGET; $s.WorkingDirectory=$env:LC_WORKDIR; $s.IconLocation=$env:LC_TARGET+',0'; $s.Description='LoneCode'; $s.Save(); Write-Output $p";
+    const PS: &str = "$f=[Environment]::GetFolderPath($env:LC_FOLDER); if(-not $f){exit 1}; $p=Join-Path $f 'KlyvCode.lnk'; $s=(New-Object -ComObject WScript.Shell).CreateShortcut($p); $s.TargetPath=$env:LC_TARGET; $s.WorkingDirectory=$env:LC_WORKDIR; $s.IconLocation=$env:LC_TARGET+',0'; $s.Description='KlyvCode'; $s.Save(); Write-Output $p";
     let out = quiet(Command::new("powershell.exe").args([
         "-NoProfile",
         "-NonInteractive",
@@ -406,27 +419,27 @@ fn shortcut(folder: &str, target: &Path, workdir: &Path) -> Option<PathBuf> {
 
 // ---------------------------------------------------------- disinstallazione
 
-/// `%LOCALAPPDATA%\\LoneCode\\compilatori`, solo se è davvero la cartella dei
-/// compilatori di LoneCode (contiene `percorsi.txt`).
+/// `%LOCALAPPDATA%\\KlyvCode\\compilatori`, solo se è davvero la cartella dei
+/// compilatori di KlyvCode (contiene `percorsi.txt`).
 fn portable_compilers() -> Option<PathBuf> {
     let c = lonecode_run::bundled::user_root()?;
-    let ok = c.ends_with(Path::new("LoneCode").join(lonecode_run::bundled::DIR_NAME))
+    let ok = c.ends_with(Path::new("KlyvCode").join(lonecode_run::bundled::DIR_NAME))
         && c.join(lonecode_run::bundled::MANIFEST).is_file();
     ok.then_some(c)
 }
 
 /// Residui dell'APPLICAZIONE (mai dati personali): cartella WebView2 della finestra in
-/// `%LOCALAPPDATA%\\LoneCode\\WebView2` e file temporanei lasciati da versioni vecchie.
+/// `%LOCALAPPDATA%\\KlyvCode\\WebView2` e file temporanei lasciati da versioni vecchie.
 /// Restituisce cosa è stato tolto.
 fn remove_app_leftovers() -> Vec<String> {
     let mut out = Vec::new();
     if let Some(la) = std::env::var_os("LOCALAPPDATA").filter(|v| !v.is_empty()) {
-        let base = PathBuf::from(la).join("LoneCode");
+        let base = PathBuf::from(la).join("KlyvCode");
         let wv = base.join("WebView2");
         if wv.is_dir() && std::fs::remove_dir_all(&wv).is_ok() {
             out.push(wv.display().to_string());
         }
-        // la cartella LoneCode resta se contiene altro (per esempio i compilatori)
+        // la cartella KlyvCode resta se contiene altro (per esempio i compilatori)
         let _ = std::fs::remove_dir(&base);
     }
     let tmp = std::env::temp_dir();
@@ -464,19 +477,19 @@ fn dir_size(d: &Path) -> u64 {
 }
 
 fn uninstall(exe: &Path, args: &[String]) -> i32 {
-    let title = "Disinstalla LoneCode";
+    let title = "Disinstalla KlyvCode";
     // la copia temporanea riceve la cartella vera con --from
     let from_temp = arg_val(args, "--from").map(PathBuf::from);
     let dir = from_temp
         .clone()
         .unwrap_or_else(|| exe.parent().map(Path::to_path_buf).unwrap_or_default());
     let Some(list) = read_list(&dir) else {
-        ui::error(title, &format!("In «{}» non trovo {LIST_NAME}: non so quali file ha installato LoneCode, quindi non cancello nulla.", dir.display()));
+        ui::error(title, &format!("In «{}» non trovo {LIST_NAME}: non so quali file ha installato KlyvCode, quindi non cancello nulla.", dir.display()));
         return 1;
     };
     let auto = has(args, "--yes");
     if !auto && !has(args, "--confirmed") {
-        let r = ui::ask(title, "Vuoi disinstallare LoneCode?", &format!("Verranno tolti solo i file elencati in {LIST_NAME} (cartella {}), il collegamento nel menu Start e la voce nel Pannello di controllo. I tuoi progetti e le tue impostazioni non vengono toccati.", dir.display()), &["SI", "ANNULLA"], false);
+        let r = ui::ask(title, "Vuoi disinstallare KlyvCode?", &format!("Verranno tolti solo i file elencati in {LIST_NAME} (cartella {}), il collegamento nel menu Start e la voce nel Pannello di controllo. I tuoi progetti e le tue impostazioni non vengono toccati.", dir.display()), &["SI", "ANNULLA"], false);
         if r != Some(0) {
             return 0; // ANNULLA o finestra chiusa: non si fa nulla
         }
@@ -501,7 +514,7 @@ fn uninstall(exe: &Path, args: &[String]) -> i32 {
                 }
             }
         }
-        ui::error(title, &format!("Per togliere LoneCode da «{}» serve l'autorizzazione di amministratore, che non è stata data. Non ho cancellato nulla.", dir.display()));
+        ui::error(title, &format!("Per togliere KlyvCode da «{}» serve l'autorizzazione di amministratore, che non è stata data. Non ho cancellato nulla.", dir.display()));
         return 1;
     }
     let _ = std::fs::remove_file(&probe);
@@ -543,7 +556,7 @@ fn uninstall(exe: &Path, args: &[String]) -> i32 {
         r = remove_files(&p, &dir, Some(&uninst));
     }
     if !r.failed.is_empty() {
-        ui::error(title, &format!("Alcuni file non si possono togliere, forse perché LoneCode è aperto. Chiudilo e avvia di nuovo Uninstall.exe.\n\n{}\n\nL'elenco {LIST_NAME} resta, così puoi riprovare.", r.failed.join("\n")));
+        ui::error(title, &format!("Alcuni file non si possono togliere, forse perché KlyvCode è aperto. Chiudilo e avvia di nuovo Uninstall.exe.\n\n{}\n\nL'elenco {LIST_NAME} resta, così puoi riprovare.", r.failed.join("\n")));
         return 1;
     }
     for k in &p.reg_keys {
@@ -561,16 +574,16 @@ fn uninstall(exe: &Path, args: &[String]) -> i32 {
     let _ = std::fs::remove_file(dir.join(LIST_NAME));
     let _ = std::fs::remove_dir(&dir);
     let mut msg = format!(
-        "LoneCode è stato disinstallato ({} file tolti).",
+        "KlyvCode è stato disinstallato ({} file tolti).",
         r.files + usize::from(uninst_listed && !uninst.exists())
     );
     if dir.exists() {
         msg.push_str(&format!(
-            "\nLa cartella «{}» resta perché contiene altri file non installati da LoneCode.",
+            "\nLa cartella «{}» resta perché contiene altri file non installati da KlyvCode.",
             dir.display()
         ));
     }
-    msg.push_str("\nI tuoi progetti e le tue impostazioni non sono stati toccati (restano in %APPDATA%\\LoneCode: se non ti servono più puoi cancellarle a mano).");
+    msg.push_str("\nI tuoi progetti e le tue impostazioni non sono stati toccati (restano in %APPDATA%\\KlyvCode: se non ti servono più puoi cancellarle a mano).");
     // residui dell'applicazione (non dati personali): dati della finestra WebView2 (cache,
     // più l'elenco delle espressioni osservate nel debugger) e file temporanei di versioni vecchie
     let removed = remove_app_leftovers();
@@ -580,13 +593,13 @@ fn uninstall(exe: &Path, args: &[String]) -> i32 {
             removed.join(", ")
         ));
     }
-    // compilatori portatili scaricati da LoneCode: solo se lo chiedi
+    // compilatori portatili scaricati da KlyvCode: solo se lo chiedi
     if let Some(c) = portable_compilers() {
         let mb = dir_size(&c) / (1024 * 1024);
         let remove = match arg_val(args, "--compilatori") {
             Some(v) => v == "1",
             None if auto => false,
-            None => ui::ask(title, "Togliere anche i compilatori scaricati da LoneCode?", &format!("Nella cartella «{}» ci sono i compilatori in versione portatile che LoneCode ha scaricato (circa {mb} MB). Se scegli SI la cartella viene cancellata. I compilatori installati con winget restano: si tolgono da Impostazioni → App.", c.display()), &["SI", "NO"], false) == Some(0),
+            None => ui::ask(title, "Togliere anche i compilatori scaricati da KlyvCode?", &format!("Nella cartella «{}» ci sono i compilatori in versione portatile che KlyvCode ha scaricato (circa {mb} MB). Se scegli SI la cartella viene cancellata. I compilatori installati con winget restano: si tolgono da Impostazioni → App.", c.display()), &["SI", "NO"], false) == Some(0),
         };
         if remove {
             match std::fs::remove_dir_all(&c) {
@@ -603,9 +616,9 @@ fn uninstall(exe: &Path, args: &[String]) -> i32 {
             ));
         }
     }
-    // %LOCALAPPDATA%\LoneCode vuota (niente più compilatori né finestra): si toglie
+    // %LOCALAPPDATA%\KlyvCode vuota (niente più compilatori né finestra): si toglie
     if let Some(la) = std::env::var_os("LOCALAPPDATA").filter(|v| !v.is_empty()) {
-        let _ = std::fs::remove_dir(PathBuf::from(la).join("LoneCode"));
+        let _ = std::fs::remove_dir(PathBuf::from(la).join("KlyvCode"));
     }
     if !p.skipped.is_empty() {
         msg.push_str(&format!(

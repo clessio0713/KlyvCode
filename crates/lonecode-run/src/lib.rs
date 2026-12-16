@@ -1,4 +1,4 @@
-//! Esecuzione di processi e rilevamento toolchain di LoneCode.
+//! Esecuzione di processi e rilevamento toolchain di KlyvCode.
 //!
 //! IMPORTANTE: questo crate NON è una sandbox. Applica solo un timeout, un
 //! limite all'output catturato e l'ambiente ripulito; l'isolamento reale

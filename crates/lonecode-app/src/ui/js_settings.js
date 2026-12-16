@@ -1,6 +1,6 @@
 /* ===================== Centro Impostazioni =====================
    Una sola finestra con menu laterale, ricerca e categorie. Le preferenze
-   stanno nel profilo attivo (file «profiles» della cartella di LoneCode),
+   stanno nel profilo attivo (file «profiles» della cartella di KlyvCode),
    quindi restano su disco e sopravvivono al riavvio.
    Le quattro aree dell'interfaccia (editor, pannello inferiore, sidebar
    sinistra, pannello destro) hanno colori indipendenti, salvati in
@@ -130,7 +130,7 @@ async function scColorsDialog() {
   }});
   paint();
   const v = await dialog("Cambia colori — le quattro aree", [
-    el("p", {className: "note", textContent: "Le quattro aree sono indipendenti: puoi dare a ciascuna il colore che vuoi. L'anteprima qui sotto e l'interfaccia di LoneCode si aggiornano subito; i colori diventano permanenti solo con «Applica»."}),
+    el("p", {className: "note", textContent: "Le quattro aree sono indipendenti: puoi dare a ciascuna il colore che vuoi. L'anteprima qui sotto e l'interfaccia di KlyvCode si aggiornano subito; i colori diventano permanenti solo con «Applica»."}),
     mapBox, grid,
     el("div", {className: "row"}, [resetAll, el("span", {className: "note", textContent: "«Annulla» riporta l'interfaccia ai colori di prima."})])
   ], [{label: "Annulla", value: null}, {label: "Applica", cls: "primary", value: "apply"}], {wide: true});
@@ -214,7 +214,7 @@ function scKeysSection() {
   };
   q.oninput = draw; draw();
   const all = scBtn("Ripristina tutte le predefinite", async () => {
-    if (!(await confirmBox("Ripristinare le scorciatoie?", "Tutte le combinazioni del profilo «" + PROF.active + "» tornano quelle originali di LoneCode.", "Ripristina", true))) return;
+    if (!(await confirmBox("Ripristinare le scorciatoie?", "Tutte le combinazioni del profilo «" + PROF.active + "» tornano quelle originali di KlyvCode.", "Ripristina", true))) return;
     PROF.list[PROF.active].keys = {}; saveProfiles(); buildKeymap(); draw();
     toast("Scorciatoie ripristinate.");
   }, "danger");
@@ -247,13 +247,13 @@ async function scUpdateCheck(status, btn) {
     const v = await dialog("Aggiornamento disponibile", [
       el("p", {}, [el("b", {textContent: "Versione installata: "}), document.createTextNode("v." + cur)]),
       el("p", {}, [el("b", {textContent: "Nuova versione: "}), document.createTextNode("v." + s.release.version + (s.release.date ? " (" + s.release.date.slice(0, 10) + ")" : ""))]),
-      el("p", {className: "note", textContent: "Vuoi aggiornare? Il pacchetto viene scaricato dalla repository GitHub ufficiale, controllato con SHA-256 e installato con una copia di sicurezza; se qualcosa va storto LoneCode torna alla versione precedente. Progetti, file e impostazioni non vengono toccati."})
+      el("p", {className: "note", textContent: "Vuoi aggiornare? Il pacchetto viene scaricato dalla repository GitHub ufficiale, controllato con SHA-256 e installato con una copia di sicurezza; se qualcosa va storto KlyvCode torna alla versione precedente. Progetti, file e impostazioni non vengono toccati."})
     ], [{label: "Annulla", value: null}, {label: "Sì, aggiorna", cls: "primary", value: "yes"}], {wide: true});
     if (v === "yes") scNear(updateDialog)();
     return;
   }
   if (s.phase === "uptodate") {
-    status.textContent = "LoneCode è aggiornato (v." + cur + ").";
+    status.textContent = "KlyvCode è aggiornato (v." + cur + ").";
     await dialog("Nessun aggiornamento", [
       el("p", {}, [el("b", {textContent: "Versione installata: "}), document.createTextNode("v." + cur)]),
       el("p", {textContent: "Questa è già l'ultima versione pubblicata nella repository ufficiale."})
@@ -263,7 +263,7 @@ async function scUpdateCheck(status, btn) {
   status.textContent = "Stato del controllo: " + (UPD_LABEL[s.phase] || s.phase) + (s.message ? " — " + s.message : "");
   if (s.phase === "error") {
     const v = await dialog("Controllo non riuscito", [el("p", {textContent: s.message || "Non riesco a contattare la repository."}),
-      el("p", {className: "note", textContent: "Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova."})],
+      el("p", {className: "note", textContent: "Il controllo usa la repository GitHub ufficiale di KlyvCode: controlla la connessione a internet e riprova."})],
       [{label: "Chiudi", value: null}, {label: "Apri le opzioni di aggiornamento…", cls: "primary", value: "open"}], {wide: true});
     if (v === "open") scNear(updateDialog)();
   }
@@ -303,7 +303,7 @@ function scImport() {
     rd.onload = () => {
       try {
         const d = JSON.parse(String(rd.result));
-        if (!d || d.kind !== "lonecode-settings" || !d.profiles || !d.profiles.list || !d.profiles.list[d.profiles.active]) throw new Error("Il file non contiene impostazioni di LoneCode.");
+        if (!d || d.kind !== "lonecode-settings" || !d.profiles || !d.profiles.list || !d.profiles.list[d.profiles.active]) throw new Error("Il file non contiene impostazioni di KlyvCode.");
         PROF = d.profiles; saveProfiles(); applySettings();
         if (d.language && window.LC_LANG) LC_LANG.set(d.language);
         toast("Impostazioni importate dal file.");
@@ -315,7 +315,7 @@ function scImport() {
   inp.click();
 }
 async function scResetAll() {
-  if (!(await confirmBox("Ripristinare tutte le impostazioni?", "Tornano i valori predefiniti di LoneCode: colori delle quattro aree, tema, font, editor, terminale, salvataggio e scorciatoie del profilo «" + PROF.active + "».\n\nNon vengono toccati progetti, file, codice, repository Git o documenti.", "Ripristina", true))) return;
+  if (!(await confirmBox("Ripristinare tutte le impostazioni?", "Tornano i valori predefiniti di KlyvCode: colori delle quattro aree, tema, font, editor, terminale, salvataggio e scorciatoie del profilo «" + PROF.active + "».\n\nNon vengono toccati progetti, file, codice, repository Git o documenti.", "Ripristina", true))) return;
   PROF.list[PROF.active].settings = {};
   PROF.list[PROF.active].keys = {};
   saveProfiles(); applySettings();
@@ -328,7 +328,7 @@ async function scSysInfo() {
   try { a = await callJ("account"); } catch (e) { /* non rilevabile */ }
   try { d = await callJ("diag_info"); } catch (e) { /* non disponibile */ }
   const lines = [
-    "LoneCode " + APP_TITLE,
+    "KlyvCode " + APP_TITLE,
     "Versione del programma: " + (d && d.version ? d.version : (APP_TITLE.split("v.")[1] || "?")),
     "Sistema: " + (navigator.platform || "?"),
     "Browser: " + navigator.userAgent,
@@ -337,7 +337,7 @@ async function scSysInfo() {
     d && d.port ? "Server locale: porta " + d.port : ""
   ].filter(Boolean);
   await dialog("Informazioni sul sistema", [el("pre", {className: "lcmsg", textContent: lines.join("\n")}),
-    el("p", {className: "note", textContent: "Le impostazioni stanno nella cartella di LoneCode (%APPDATA%\\LoneCode su Windows). Nessun dato esce dal computer."})],
+    el("p", {className: "note", textContent: "Le impostazioni stanno nella cartella di KlyvCode (%APPDATA%\\KlyvCode su Windows). Nessun dato esce dal computer."})],
     [{label: "Chiudi", cls: "primary", value: true}], {wide: true});
 }
 
@@ -420,7 +420,7 @@ function settingsDialog(startPage) {
     p.appendChild(scSec("Lingua dell'interfaccia", [
       scRow("Lingua", sel, "La scelta si applica subito e resta salvata dopo la chiusura"),
       scRow("Lingue disponibili", el("span", {className: "note", textContent: SC_LANGS.map((x) => x[1]).join(", ")}), "Le traduzioni già presenti sono mantenute"),
-      el("div", {className: "scnote", textContent: "Il codice nell'editor, l'output dei programmi e il testo dei file non vengono tradotti: cambia solo l'interfaccia di LoneCode."})
+      el("div", {className: "scnote", textContent: "Il codice nell'editor, l'output dei programmi e il testo dei file non vengono tradotti: cambia solo l'interfaccia di KlyvCode."})
     ]));
   });
 
@@ -492,7 +492,7 @@ function settingsDialog(startPage) {
       scRow("Cronologia delle esecuzioni", [scBtn("Apri…", scNear(runHistoryDialog), "sm")])
     ]));
     p.appendChild(scSec("Compilatori e interpreti", [
-      scRow("Rilevati sul computer", [scBtn("Compilatori e interpreti…", scNear(compilersDialog), "sm"), scBtn("Installa…", scNear(() => compilersInstallDialog(false)), "sm")], "LoneCode non installa nulla da solo: chiede sempre conferma"),
+      scRow("Rilevati sul computer", [scBtn("Compilatori e interpreti…", scNear(compilersDialog), "sm"), scBtn("Installa…", scNear(() => compilersInstallDialog(false)), "sm")], "KlyvCode non installa nulla da solo: chiede sempre conferma"),
       scRow("Catalogo linguaggi", [scBtn("Apri il Catalogo", scNear(() => openTool("cat")), "sm")], "Quali strumenti sono presenti e come si esegue ogni linguaggio"),
       el("div", {className: "scnote", textContent: "I percorsi di compilatori e interpreti sono quelli del sistema (PATH) e si gestiscono dal Catalogo; non c'è un campo manuale separato, per non duplicare la stessa impostazione in due posti."})
     ]));
@@ -512,7 +512,7 @@ function settingsDialog(startPage) {
     ]));
     p.appendChild(scSec("Uso", [
       scRow("Svuota l'output adesso", [scBtn("Pulisci output", clear, "sm")], "Non ferma il programma in esecuzione"),
-      el("div", {className: "scnote", textContent: "Il terminale di LoneCode mostra l'output dei programmi che esegui (e i comandi del terminale integrato). La shell è quella di Windows e non si sceglie da qui; la cronologia dei comandi non viene salvata su disco."})
+      el("div", {className: "scnote", textContent: "Il terminale di KlyvCode mostra l'output dei programmi che esegui (e i comandi del terminale integrato). La shell è quella di Windows e non si sceglie da qui; la cronologia dei comandi non viene salvata su disco."})
     ]));
   });
 
@@ -525,7 +525,7 @@ function settingsDialog(startPage) {
       scRow("Versioni precedenti del file", [scBtn("Apri la cronologia", scNear(() => { showRight(true, "hist"); }), "sm")], "Ogni salvataggio conserva la versione precedente sul disco"),
       scRow("Conferma prima di chiudere un file non salvato", scSw("confirmClose"))
     ]));
-    p.appendChild(el("div", {className: "scnote", textContent: "LoneCode non elimina mai da solo progetti, file o cartelle. Le bozze e la cronologia restano nella cartella di LoneCode; le cartelle non vengono escluse automaticamente perché il backup lavora solo sui file aperti."}));
+    p.appendChild(el("div", {className: "scnote", textContent: "KlyvCode non elimina mai da solo progetti, file o cartelle. Le bozze e la cronologia restano nella cartella di KlyvCode; le cartelle non vengono escluse automaticamente perché il backup lavora solo sui file aperti."}));
   });
 
   /* --- Scorciatoie --- */
@@ -539,7 +539,7 @@ function settingsDialog(startPage) {
   });
 
   /* --- Guida e tutorial --- */
-  page("guida", "Guida e tutorial", "?", "LoneCode Guide: tutorial passo passo per Developer, Education e Beginner", (p) => {
+  page("guida", "Guida e tutorial", "?", "KlyvCode Guide: tutorial passo passo per Developer, Education e Beginner", (p) => {
     if (typeof guideSettingsPage === "function") guideSettingsPage(p);
   });
 
@@ -550,10 +550,10 @@ function settingsDialog(startPage) {
 
   /* --- Aggiornamenti --- */
   page("aggiornamenti", "Aggiornamenti", "⟳", "Controllo della repository GitHub ufficiale", (p) => {
-    const status = el("div", {className: "scnote", textContent: "Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale."});
+    const status = el("div", {className: "scnote", textContent: "Premi «Controlla aggiornamenti»: KlyvCode confronta la versione installata con l'ultima release ufficiale."});
     const btn = el("button", {className: "btn primary", type: "button", textContent: "CONTROLLA AGGIORNAMENTI"});
     btn.onclick = () => scUpdateCheck(status, btn);
-    p.appendChild(scSec("Aggiornamenti di LoneCode", [
+    p.appendChild(scSec("Aggiornamenti di KlyvCode", [
       scRow("Versione installata", el("span", {textContent: "v." + (APP_TITLE.split("v.")[1] || "?")}), APP_TITLE),
       scRow("Controllo", btn, "Contatta GitHub solo quando lo premi"),
       scRow("Repository e opzioni", [scBtn("Apri le opzioni…", scNear(updateDialog), "sm")], "Repository ufficiale, controllo all'avvio, stato del download")
@@ -567,14 +567,14 @@ function settingsDialog(startPage) {
     p.appendChild(scSec("Diagnostica e informazioni", [
       scRow("Diagnostica interna", [scBtn("Apri…", scNear(diagInfoDialog), "sm")], "Registro, errori dell'interfaccia e stato dei processi"),
       scRow("Informazioni sul sistema", [scBtn("Mostra…", scNear(scSysInfo), "sm")], "Versione, sistema, account e cartella dei dati"),
-      scRow("Cartella dei dati", el("span", {className: "note", textContent: "%APPDATA%\\LoneCode"}), "Impostazioni, bozze e cronologia")
+      scRow("Cartella dei dati", el("span", {className: "note", textContent: "%APPDATA%\\KlyvCode"}), "Impostazioni, bozze e cronologia")
     ]));
     p.appendChild(scSec("Impostazioni", [
       scRow("Esporta", [scBtn("Esporta tutte le impostazioni…", scExport, "sm")], "Un file JSON con profili, scorciatoie, colori e lingua"),
       scRow("Importa", [scBtn("Importa da un file…", scImport, "sm")], "Sostituisce i profili del computer con quelli del file"),
       scRow("Ripristino completo", [scBtn("RIPRISTINA TUTTE LE IMPOSTAZIONI PREDEFINITE", scResetAll, "danger")], "Chiede conferma; non tocca progetti, file, codice o repository Git")
     ]));
-    p.appendChild(el("div", {className: "scnote", textContent: "LoneCode salva le preferenze nella cartella di LoneCode e le ricarica all'avvio. Se un valore manca o è danneggiato, usa il valore predefinito senza fermarsi."}));
+    p.appendChild(el("div", {className: "scnote", textContent: "KlyvCode salva le preferenze nella cartella di KlyvCode e le ricarica all'avvio. Se un valore manca o è danneggiato, usa il valore predefinito senza fermarsi."}));
   });
 
   show(typeof startPage === "string" && tabs[startPage] ? startPage : "generali");

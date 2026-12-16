@@ -1,9 +1,9 @@
-//! Linguaggi aggiunti dall'utente (oltre al catalogo di LoneCode).
+//! Linguaggi aggiunti dall'utente (oltre al catalogo di KlyvCode).
 //!
 //! Salvati in `linguaggi.cfg` nella cartella delle impostazioni, una riga per
 //! linguaggio: `nome<TAB>programma<TAB>link<TAB>id-winget`. Non contengono
 //! nessun segreto. Il programma serve solo a capire se il linguaggio è
-//! installato (si cerca nel PATH); LoneCode non lo esegue.
+//! installato (si cerca nel PATH); KlyvCode non lo esegue.
 
 use std::path::{Path, PathBuf};
 
@@ -42,7 +42,7 @@ pub fn validate(
         return Err("nome non valido (1-30 caratteri, senza tabulazioni)".into());
     }
     if builtin.iter().any(|b| b.eq_ignore_ascii_case(name)) {
-        return Err(format!("«{name}» è già nell'elenco di LoneCode"));
+        return Err(format!("«{name}» è già nell'elenco di KlyvCode"));
     }
     if !plain(program, 40)
         || !program

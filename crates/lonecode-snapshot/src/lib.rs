@@ -1,4 +1,4 @@
-//! Snapshot e ripristino dei progetti di LoneCode.
+//! Snapshot e ripristino dei progetti di KlyvCode.
 //!
 //! Ogni snapshot copia i file del progetto (esclusi `target`, `.git`,
 //! `node_modules`, link simbolici e la cartella degli snapshot stessa) e un

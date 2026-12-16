@@ -1,12 +1,12 @@
 //! Rete di Education.
 //!
-//! **Server** (server scolastico dedicato, `lonecode edu-server`): HTTP sulla rete della scuola, porta
+//! **Server** (server scolastico dedicato, `klyvcode edu-server`): HTTP sulla rete della scuola, porta
 //! predefinita 8740. Ogni richiesta è `POST /edu/<azione>` con i campi come modulo e il
 //! token di sessione nell'intestazione `Authorization: Bearer …`. Le richieste dei
 //! browser (con intestazione `Origin`) sono rifiutate: parlano con il server solo i
-//! programmi LoneCode, così una pagina web aperta sulla rete non può usare la sessione.
+//! programmi KlyvCode, così una pagina web aperta sulla rete non può usare la sessione.
 //!
-//! **Client** (ogni LoneCode, docente o studente): parla con il server per conto
+//! **Client** (ogni KlyvCode, docente o studente): parla con il server per conto
 //! dell'interfaccia. Il token di sessione resta nella cartella privata delle
 //! impostazioni (su Windows cifrato con DPAPI, legato all'account di Windows). Se il
 //! server non risponde, le consegne e i messaggi vanno in una coda su disco e partono
@@ -131,7 +131,7 @@ fn handle(mut s: TcpStream, dbm: &Mutex<Db>, dir: &Path) {
         Err(e) => return resp(&mut s, 400, &err_json(&e)),
     };
     if h.contains_key("origin") {
-        return resp(&mut s, 403, &err_json("richiesta da una pagina web rifiutata: il server di Education risponde solo a LoneCode"));
+        return resp(&mut s, 403, &err_json("richiesta da una pagina web rifiutata: il server di Education risponde solo a KlyvCode"));
     }
     if method != "POST" {
         return resp(&mut s, 405, &err_json("usa POST"));
@@ -238,13 +238,13 @@ pub fn local_ips() -> Vec<String> {
     v
 }
 
-/// Server scolastico dedicato: `lonecode edu-server [--port N] [--dir CARTELLA]`.
+/// Server scolastico dedicato: `klyvcode edu-server [--port N] [--dir CARTELLA]`.
 pub fn run_headless(port: u16, dir: &Path) -> Result<(), String> {
     let s = start(dir, port)?;
     for n in &s.notes {
         println!("{n}");
     }
-    println!("LoneCode Education: server avviato sulla porta {}", s.port);
+    println!("KlyvCode Education: server avviato sulla porta {}", s.port);
     println!("Dati: {}", s.dir.display());
     for ip in local_ips() {
         println!("Indirizzo da dare a docenti e studenti: {ip}:{}", s.port);
@@ -317,7 +317,7 @@ pub fn call(
         .ok_or_else(|| CallErr::Net("risposta non valida".into()))?;
     let j = json::parse(body).map_err(|_| {
         CallErr::Net(
-            "risposta non valida dal server (è davvero un server LoneCode Education?)".into(),
+            "risposta non valida dal server (è davvero un server KlyvCode Education?)".into(),
         )
     })?;
     if j.get("ok").and_then(Json::as_bool) == Some(true) {

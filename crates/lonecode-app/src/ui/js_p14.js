@@ -38,7 +38,7 @@ async function labCreateFile(dir, name, text) {
   const r = await api("save", {path, content: text}); if (!r.ok) { showMsg(r.error); return null; }
   return path;
 }
-const LAB_SAMPLE = {title: "Python: primi esercizi", author: "LoneCode (esempio)", exercises: [
+const LAB_SAMPLE = {title: "Python: primi esercizi", author: "KlyvCode (esempio)", exercises: [
   {title: "Ciao mondo", ext: "py", points: 1, text: "Scrivi un programma che stampa esattamente:\nCiao mondo!", starter: "# Scrivi qui il tuo programma\n", hints: ["Si usa la funzione print().", "Il testo va tra virgolette: print(\"...\")"], solution: "print(\"Ciao mondo!\")\n", tests: [{input: "", expected: "Ciao mondo!"}]},
   {title: "Somma di due numeri", ext: "py", points: 2, text: "Leggi due numeri interi (uno per riga) e stampa la loro somma.\nEsempio: con 3 e 4 stampa 7.", starter: "a = int(input())\n# leggi anche b e stampa la somma\n", hints: ["input() legge una riga come testo: int(...) la trasforma in numero.", "print(a + b)"], solution: "a = int(input())\nb = int(input())\nprint(a + b)\n", tests: [{input: "3\n4\n", expected: "7"}, {input: "-5\n5\n", expected: "0"}, {input: "100\n23\n", expected: "123"}]},
   {title: "Pari o dispari", ext: "py", points: 2, text: "Leggi un numero intero e stampa «pari» se è pari, «dispari» altrimenti.", starter: "n = int(input())\n", hints: ["Il resto della divisione per 2 si scrive n % 2.", "if n % 2 == 0: ... else: ..."], solution: "n = int(input())\nprint(\"pari\" if n % 2 == 0 else \"dispari\")\n", tests: [{input: "4\n", expected: "pari"}, {input: "7\n", expected: "dispari"}, {input: "0\n", expected: "pari"}]},
@@ -116,7 +116,7 @@ function rLab(b) {
   $("rside").classList.add("wide");
   if (!LAB.c) {
     b.appendChild(el("div", {className: "grp", style: "display:flex;align-items:center;gap:8px"}, ["Laboratorio", typeof helpQ === "function" ? helpQ("e-paths", "Guida: percorsi, esercizi e verifica delle risposte") : ""]));
-    b.appendChild(el("div", {className: "note", textContent: "Laboratorio: raccolte di esercizi con verifica automatica. Lo studente scrive il programma, LoneCode lo esegue con gli input del docente e confronta l'output."}));
+    b.appendChild(el("div", {className: "note", textContent: "Laboratorio: raccolte di esercizi con verifica automatica. Lo studente scrive il programma, KlyvCode lo esegue con gli input del docente e confronta l'output."}));
     b.appendChild(el("button", {className: "btn primary", textContent: "Apri raccolta…", onclick: labPick}));
     b.appendChild(el("button", {className: "btn", textContent: "Crea la raccolta di esempio (Python)", onclick: labSample}));
     b.appendChild(el("button", {className: "btn", textContent: "Nuova raccolta (docente)…", onclick: () => labEditor(null)}));

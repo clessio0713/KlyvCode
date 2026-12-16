@@ -608,7 +608,7 @@ pub fn detect(file: &Path, work: Option<&Path>) -> Detect {
 
 pub fn css_test_page(css: &str) -> String {
     format!(
-        "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><title>Prova di {css}</title><link rel=\"stylesheet\" href=\"{css}\"></head><body>\n<header><h1>Titolo (h1)</h1><nav><a href=\"#\">Collegamento</a> · <a href=\"#\">Altro</a></nav></header>\n<main><h2>Sottotitolo (h2)</h2><p>Un paragrafo di testo con <strong>grassetto</strong>, <em>corsivo</em> e <code>codice</code>.</p>\n<ul><li>Elemento di un elenco</li><li>Secondo elemento</li></ul>\n<form><label>Campo <input placeholder=\"testo\"></label> <button type=\"button\">Pulsante</button></form>\n<table><tr><th>Colonna</th><th>Valore</th></tr><tr><td>uno</td><td>1</td></tr></table>\n<div class=\"box\">div.box</div></main><footer>Pagina di prova generata da LoneCode (non salvata)</footer></body></html>\n"
+        "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><title>Prova di {css}</title><link rel=\"stylesheet\" href=\"{css}\"></head><body>\n<header><h1>Titolo (h1)</h1><nav><a href=\"#\">Collegamento</a> · <a href=\"#\">Altro</a></nav></header>\n<main><h2>Sottotitolo (h2)</h2><p>Un paragrafo di testo con <strong>grassetto</strong>, <em>corsivo</em> e <code>codice</code>.</p>\n<ul><li>Elemento di un elenco</li><li>Secondo elemento</li></ul>\n<form><label>Campo <input placeholder=\"testo\"></label> <button type=\"button\">Pulsante</button></form>\n<table><tr><th>Colonna</th><th>Valore</th></tr><tr><td>uno</td><td>1</td></tr></table>\n<div class=\"box\">div.box</div></main><footer>Pagina di prova generata da KlyvCode (non salvata)</footer></body></html>\n"
     )
 }
 

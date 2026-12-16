@@ -1,12 +1,12 @@
-//! Sicurezza di LoneCode stesso (punto 19 del Prompt Master).
+//! Sicurezza di KlyvCode stesso (punto 19 del Prompt Master).
 //!
 //! - Cartelle temporanee private: nome non prevedibile, create solo se non esistono
 //!   già (nessuno può prepararle prima), su Linux/Mac leggibili solo dall'utente.
 //! - File privati (l'indirizzo con il token, le impostazioni): fuori dalla cartella
 //!   temporanea comune e, su Linux/Mac, con permessi 0600; cartella delle impostazioni 0700.
-//! - File riservati (.env, chiavi, credenziali): LoneCode non ne tiene copie
+//! - File riservati (.env, chiavi, credenziali): KlyvCode non ne tiene copie
 //!   nella cronologia locale né nelle bozze di recupero.
-//! - «Verifica la sicurezza di LoneCode»: controlli veri su questo computer, con
+//! - «Verifica la sicurezza di KlyvCode»: controlli veri su questo computer, con
 //!   la possibilità (dopo conferma) di cancellare copie riservate rimaste da versioni vecchie.
 
 use crate::server::json_str;
@@ -83,7 +83,7 @@ pub fn at_startup(url: &str) {
         harden_dir(&d);
         let _ = write_private(&d.join("indirizzo.txt"), url.as_bytes());
     }
-    // il file nella cartella temporanea l'aveva scritto LoneCode (versioni fino alla 0.1.33): lo tolgo solo se è suo
+    // il file nella cartella temporanea l'aveva scritto KlyvCode (versioni fino alla 0.1.33): lo tolgo solo se è suo
     let old = old_url_file();
     if std::fs::read_to_string(&old)
         .is_ok_and(|t| t.starts_with("http://127.0.0.1:") && t.contains("/?t="))
@@ -149,14 +149,14 @@ fn walk_files(d: &Path, out: &mut Vec<PathBuf>, depth: usize) {
 pub fn report() -> String {
     let mut c: Vec<Check> = Vec::new();
     c.push(Check { name: "Server locale", ok: Some(true), note: "ascolta solo su 127.0.0.1 (non è raggiungibile da altri computer), porta casuale, intestazione Host controllata contro il DNS rebinding. Verificato dai test automatici del programma.".into() });
-    c.push(Check { name: "Accesso all'interfaccia", ok: Some(true), note: "ogni richiesta vuole il token segreto di questa sessione (64 caratteri casuali, confronto a tempo costante) e un'origine uguale a quella di LoneCode: un sito web aperto nel browser non può comandare LoneCode.".into() });
+    c.push(Check { name: "Accesso all'interfaccia", ok: Some(true), note: "ogni richiesta vuole il token segreto di questa sessione (64 caratteri casuali, confronto a tempo costante) e un'origine uguale a quella di KlyvCode: un sito web aperto nel browser non può comandare KlyvCode.".into() });
     let cfg = crate::store::dir();
     match &cfg {
         Some(d) => {
             #[cfg(unix)]
             let (ok, note) = match mode_of(d) {
                 Some(m) if m & 0o077 == 0 => (Some(true), format!("{} — permessi {m:o}: solo tu puoi leggerla", d.display())),
-                Some(m) => (Some(false), format!("{} — permessi {m:o}: altri utenti del computer possono leggerla (LoneCode la protegge all'avvio)", d.display())),
+                Some(m) => (Some(false), format!("{} — permessi {m:o}: altri utenti del computer possono leggerla (KlyvCode la protegge all'avvio)", d.display())),
                 None => (None, format!("{} — non ancora creata", d.display())),
             };
             #[cfg(not(unix))]
@@ -197,14 +197,14 @@ pub fn report() -> String {
         c.push(Check {
             name: "Password e token nelle impostazioni",
             ok: Some(found.is_empty()),
-            note: if found.is_empty() { format!("nessuno trovato in {} file (LoneCode non salva password né token: quelli di Git si usano una volta e poi si dimenticano)", files.len()) } else { format!("possibili segreti in: {} — controlla questi file (i valori non vengono mostrati)", found.join(", ")) },
+            note: if found.is_empty() { format!("nessuno trovato in {} file (KlyvCode non salva password né token: quelli di Git si usano una volta e poi si dimenticano)", files.len()) } else { format!("possibili segreti in: {} — controlla questi file (i valori non vengono mostrati)", found.join(", ")) },
         });
         let (hist, drafts) = sensitive_copies(d);
         c.push(Check {
             name: "Copie di file riservati",
             ok: Some(hist.is_empty() && drafts.is_empty()),
             note: if hist.is_empty() && drafts.is_empty() {
-                "nessuna: per .env, chiavi e file di credenziali LoneCode non tiene versioni nella cronologia né bozze di recupero".into()
+                "nessuna: per .env, chiavi e file di credenziali KlyvCode non tiene versioni nella cronologia né bozze di recupero".into()
             } else {
                 format!("{} cronologie e {} bozze di file riservati rimaste da versioni precedenti: {}. Puoi cancellarle con il pulsante qui sotto.", hist.len(), drafts.len(), hist.iter().chain(drafts.iter()).map(|x| x.0.rsplit(['/', '\\']).next().unwrap_or("")).collect::<Vec<_>>().join(", "))
             },
@@ -217,7 +217,7 @@ pub fn report() -> String {
         ok: Some(!old_exists),
         note: if old_exists { format!("c'è ancora {} (di una versione vecchia o di un'altra sessione aperta): conteneva il token in una cartella comune. Si toglie da solo al prossimo avvio.", old.display()) } else { "salvato solo nella cartella privata delle impostazioni (indirizzo.txt), non nella cartella temporanea comune".into() },
     });
-    // cartelle temporanee di LoneCode
+    // cartelle temporanee di KlyvCode
     let mut tmp = 0;
     #[cfg_attr(not(unix), allow(unused_mut))]
     let mut open_tmp = 0;
@@ -280,7 +280,7 @@ pub fn delete_sensitive_copies() -> Result<usize, String> {
     let (hist, drafts) = sensitive_copies(&cfg);
     let mut n = 0;
     for (_, p) in hist {
-        // solo dentro la cronologia di LoneCode
+        // solo dentro la cronologia di KlyvCode
         if p.starts_with(cfg.join("history")) && std::fs::remove_dir_all(&p).is_ok() {
             n += 1;
         }

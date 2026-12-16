@@ -1,7 +1,7 @@
-//! Compilatori «portatili» di LoneCode (punto 21 del Prompt Master).
+//! Compilatori «portatili» di KlyvCode (punto 21 del Prompt Master).
 //!
 //! Una cartella `compilatori` (accanto al programma, oppure in
-//! `%LOCALAPPDATA%\LoneCode\compilatori`) contiene compilatori e interpreti scaricati
+//! `%LOCALAPPDATA%\KlyvCode\compilatori`) contiene compilatori e interpreti scaricati
 //! da `scarica-compilatori.ps1`, che scrive anche `percorsi.txt`: una riga per
 //! cartella da mettere nel PATH e per variabile d'ambiente da impostare, separate
 //! da TAB:
@@ -13,8 +13,8 @@
 //!
 //! I percorsi sono sempre RELATIVI alla cartella `compilatori` e non possono
 //! uscirne (niente `..`, niente percorsi assoluti); le variabili ammesse sono un
-//! elenco fisso. All'avvio LoneCode mette queste cartelle all'inizio del PATH del
-//! proprio processo: i programmi avviati da LoneCode (Esegui, terminale, compila)
+//! elenco fisso. All'avvio KlyvCode mette queste cartelle all'inizio del PATH del
+//! proprio processo: i programmi avviati da KlyvCode (Esegui, terminale, compila)
 //! le ereditano. Nulla viene scritto nel sistema.
 
 use std::path::{Component, Path, PathBuf};
@@ -206,8 +206,8 @@ pub fn last() -> Applied {
         .unwrap_or_default()
 }
 
-/// Le cartelle `compilatori` che LoneCode guarda: accanto al programma e in
-/// `%LOCALAPPDATA%\LoneCode` (dove li scarica quando LoneCode è installato).
+/// Le cartelle `compilatori` che KlyvCode guarda: accanto al programma e in
+/// `%LOCALAPPDATA%\KlyvCode` (dove li scarica quando KlyvCode è installato).
 pub fn default_roots() -> Vec<PathBuf> {
     let mut v = Vec::new();
     if let Some(d) = std::env::current_exe()
@@ -217,18 +217,22 @@ pub fn default_roots() -> Vec<PathBuf> {
         v.push(d.join(DIR_NAME));
     }
     if let Some(d) = user_root() {
+        // compilatori scaricati quando il programma si chiamava LoneCode: si usano
+        // dove sono, senza copiare gigabyte
+        let old = d.parent().and_then(Path::parent).map(|p| p.join("LoneCode").join(DIR_NAME));
         v.push(d);
+        v.extend(old.filter(|o| o.is_dir()));
     }
     v
 }
 
-/// `%LOCALAPPDATA%\LoneCode\compilatori` (su Linux/macOS `~/.local/share/LoneCode/compilatori`).
+/// `%LOCALAPPDATA%\KlyvCode\compilatori` (su Linux/macOS `~/.local/share/KlyvCode/compilatori`).
 pub fn user_root() -> Option<PathBuf> {
     std::env::var_os("LOCALAPPDATA")
         .filter(|d| !d.is_empty())
         .map(PathBuf::from)
         .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local").join("share")))
-        .map(|d| d.join("LoneCode").join(DIR_NAME))
+        .map(|d| d.join("KlyvCode").join(DIR_NAME))
 }
 
 // ------------------------------------------------ PATH aggiornato dopo winget
@@ -277,8 +281,8 @@ pub fn expand_vars(s: &str, get: impl Fn(&str) -> Option<String>) -> String {
 }
 
 /// Dopo un'installazione con winget il PATH di Windows cambia, ma il processo di
-/// LoneCode ha ancora quello vecchio: lo si rilegge dal registro (sistema e utente)
-/// così il nuovo compilatore si vede subito, senza riaprire LoneCode.
+/// KlyvCode ha ancora quello vecchio: lo si rilegge dal registro (sistema e utente)
+/// così il nuovo compilatore si vede subito, senza riaprire KlyvCode.
 /// Vero se il PATH è stato aggiornato.
 pub fn refresh_path_from_registry() -> bool {
     if !cfg!(windows) {
@@ -308,7 +312,7 @@ pub fn refresh_path_from_registry() -> bool {
         .map(|p| expand_vars(&p, get))
         .collect::<Vec<_>>()
         .join(";");
-    // ordine: compilatori di LoneCode, PATH del registro, poi quello che c'era già
+    // ordine: compilatori di KlyvCode, PATH del registro, poi quello che c'era già
     let mut first = last().dirs;
     first.extend(std::env::split_paths(std::ffi::OsStr::new(&reg)));
     let old = std::env::var_os("PATH").unwrap_or_default();

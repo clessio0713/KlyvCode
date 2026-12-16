@@ -1,5 +1,5 @@
 /* ===================== Punto 15: Correttore intelligente =====================
-   Controlli fatti da LoneCode (checker.rs) mentre scrivi, senza compilatori né rete: i risultati vanno
+   Controlli fatti da KlyvCode (checker.rs) mentre scrivi, senza compilatori né rete: i risultati vanno
    nel pannello Problemi (origine «Correttore») e sottolineati nell'editor. Ogni avviso spiega il perché;
    le correzioni si applicano solo con anteprima e conferma (Ctrl+Z annulla). */
 const SMART = {timer: 0, seq: 0};
@@ -76,5 +76,5 @@ const SENS_TOLD = new Set();
 function sensitiveNotice(t) {
   if (!t || !t.path || !SENSITIVE_RE.test(t.path) || SENS_TOLD.has(t.path)) return;
   SENS_TOLD.add(t.path);
-  toast("«" + baseName(t.path) + "» contiene di solito password o chiavi: LoneCode non ne tiene copie nella cronologia né nelle bozze, e non va messo in Git.", "", null, 9000);
+  toast("«" + baseName(t.path) + "» contiene di solito password o chiavi: KlyvCode non ne tiene copie nella cronologia né nelle bozze, e non va messo in Git.", "", null, 9000);
 }

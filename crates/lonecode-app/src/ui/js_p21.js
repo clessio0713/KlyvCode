@@ -11,7 +11,7 @@ async function compilersInstallDialog(fromSetup) {
   let alive = true, running = false, stop = false;
   const body = el("div", {});
   const covered = info.rows.reduce((n, r) => n + r.covers.length, 0);
-  body.appendChild(el("p", {textContent: (fromSetup ? "LoneCode è installato. " : "") + "LoneCode conosce " + info.total + " linguaggi: qui sotto ci sono i compilatori e gli interpreti per " + covered + " di questi (" + info.rows.length + " installazioni, alcune valgono per più linguaggi). Per gli altri " + info.others.length + " non serve installare niente, o non si può da qui: il perché è in fondo. Quelli con ✓ sono già sul computer e vengono saltati."}));
+  body.appendChild(el("p", {textContent: (fromSetup ? "KlyvCode è installato. " : "") + "KlyvCode conosce " + info.total + " linguaggi: qui sotto ci sono i compilatori e gli interpreti per " + covered + " di questi (" + info.rows.length + " installazioni, alcune valgono per più linguaggi). Per gli altri " + info.others.length + " non serve installare niente, o non si può da qui: il perché è in fondo. Quelli con ✓ sono già sul computer e vengono saltati."}));
   if (!info.windows) body.appendChild(el("p", {className: "note", style: "color:var(--err2)", textContent: "L'installazione automatica funziona su Windows. Su questo sistema usa il gestore di pacchetti (apt, brew…) o i link «sito ufficiale»."}));
   const list = el("div", {className: "plist"});
   const rows = [];
@@ -22,7 +22,7 @@ async function compilersInstallDialog(fromSetup) {
     const also = r.covers.filter((c) => c !== r.lang);
     const [c, cl] = chk(r.lang + (also.length ? " — per " + r.covers.join(", ") : ""));
     c.checked = can && !COMP_NOT_DEFAULT.includes(r.lang); c.disabled = !can;
-    const how = r.found ? "✓ già presente" + (r.portable ? " (portatile di LoneCode)" : "") + ": " + r.path
+    const how = r.found ? "✓ già presente" + (r.portable ? " (portatile di KlyvCode)" : "") + ": " + r.path
       : r.method === "winget" ? "winget: " + r.id + " · circa " + mb(r.size_mb)
       : r.method === "script" ? "versione portatile dal sito ufficiale, controllata con SHA-256 · circa " + mb(r.size_mb)
       : "si installa a mano dal sito ufficiale";
@@ -61,7 +61,7 @@ async function compilersInstallDialog(fromSetup) {
   info.others.forEach((o) => ol.appendChild(el("div", {style: "break-inside:avoid;margin-bottom:3px"}, [el("b", {textContent: o.lang + ": "}), document.createTextNode(o.why)])));
   others.appendChild(ol);
   body.appendChild(others);
-  body.appendChild(el("div", {className: "note", textContent: "Le versioni portatili vanno in " + (info.install_root || "una cartella «compilatori» di LoneCode") + ": niente installazione nel sistema; LoneCode le mette nel PATH solo dei programmi che avvia lui. Quelle con winget si installano in Windows come un programma normale (si tolgono da Impostazioni → App)."}));
+  body.appendChild(el("div", {className: "note", textContent: "Le versioni portatili vanno in " + (info.install_root || "una cartella «compilatori» di KlyvCode") + ": niente installazione nel sistema; KlyvCode le mette nel PATH solo dei programmi che avvia lui. Quelle con winget si installano in Windows come un programma normale (si tolgono da Impostazioni → App)."}));
   body.appendChild(confL);
   body.appendChild(el("div", {className: "row"}, [go, halt]));
   body.appendChild(bar);
@@ -78,7 +78,7 @@ async function compilersInstallDialog(fromSetup) {
       if (!alive || stop) break;
       x.state.textContent = "⏳ in corso…"; x.state.style.color = "";
       setMsg("Installo " + x.r.lang + " (" + (bar.value + 1) + " di " + todo.length + ")…");
-      let res; try { res = await api("lang_install", {lang: x.r.lang, confirm: "1"}); } catch (e) { res = {ok: false, error: "LoneCode non risponde: " + e.message}; }
+      let res; try { res = await api("lang_install", {lang: x.r.lang, confirm: "1"}); } catch (e) { res = {ok: false, error: "KlyvCode non risponde: " + e.message}; }
       bar.value += 1;
       x.det.textContent = res.ok ? res.text : res.error;
       x.det.style.display = res.ok ? "none" : "";

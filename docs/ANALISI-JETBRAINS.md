@@ -1,6 +1,6 @@
-# LoneCode — Analisi «livello JetBrains» e avanzamento
+# KlyvCode — Analisi «livello JetBrains» e avanzamento
 
-Autore del progetto: Clessio Barone. Data: 6 dicembre 2026. Base analizzata: LoneCode v.0.1.43 (circa 36.000 righe: Rust per server locale, esecuzione, Git, LSP, debugger, sicurezza; HTML/JS per l'interfaccia in WebView2).
+Autore del progetto: Clessio Barone. Data: 6 dicembre 2026. Base analizzata: KlyvCode v.0.1.43 (circa 36.000 righe: Rust per server locale, esecuzione, Git, LSP, debugger, sicurezza; HTML/JS per l'interfaccia in WebView2).
 
 I prodotti JetBrains sono solo un riferimento per le funzioni. Non viene copiato codice, architettura proprietaria, nome o grafica.
 
@@ -57,13 +57,13 @@ Legenda: ✅ funziona ed è verificato da test · 🟡 c'è ma è limitato · �
 1. **Fase 1 – IDE professionale**: completata con v.0.1.44 per le parti mancanti elencate sopra. Restano fuori: estrai costante e cambia firma senza server LSP.
 2. **Fase 2 – Language Services**: scheda unica per linguaggio con le capacità reali (riconosciuto, evidenziato, IntelliSense, esecuzione, debug, test, formatter); DAP per Go (delve) e altri debugger; Test Explorer per JUnit e dotnet test.
 3. **Fase 3 – Strumenti professionali**: Git blame, cherry-pick, rebase guidato; Database Manager solo per database con integrazione reale (SQLite per primo); analisi di qualità del progetto con regole spiegabili; profiler oltre Python.
-4. **Fase 4 – AI**: solo con il consenso esplicito e trasparente dell'utente (il codice esce dal computer), chiave non salvata in chiaro; LoneCode deve funzionare uguale senza AI.
+4. **Fase 4 – AI**: solo con il consenso esplicito e trasparente dell'utente (il codice esce dal computer), chiave non salvata in chiaro; KlyvCode deve funzionare uguale senza AI.
 5. **Fase 5 – Ecosistema**: runtime dei plugin isolato, attività di progetto, build e sviluppo remoto/container opzionali.
 
 ## 3. Avanzamento v.0.1.44 (Fase 1)
 
 ### Implementato e verificato
-- Indice dei simboli del progetto (`symbols.rs`): Python, JavaScript/TypeScript, Rust, Go, Java, C#, Kotlin, C/C++, PHP, Ruby, Lua (Swift, Dart e Scala con le stesse regole delle graffe). Contenitori, righe di inizio e fine, classi base; memoria per file con rilettura dei soli file cambiati. Test su sorgenti di esempio di ogni linguaggio e sui sorgenti di LoneCode stesso.
+- Indice dei simboli del progetto (`symbols.rs`): Python, JavaScript/TypeScript, Rust, Go, Java, C#, Kotlin, C/C++, PHP, Ruby, Lua (Swift, Dart e Scala con le stesse regole delle graffe). Contenitori, righe di inizio e fine, classi base; memoria per file con rilettura dei soli file cambiati. Test su sorgenti di esempio di ogni linguaggio e sui sorgenti di KlyvCode stesso.
 - API `sym_project`, `sym_hierarchy`, `sym_impls`, `sym_file`.
 - LSP: `implementation`, `workspace_symbol`, gerarchia delle chiamate (`prepareCallHierarchy`, `incomingCalls`, `outgoingCalls`); i server che non sanno fare una cosa lo dicono in una frase chiara. Test reale con pyright.
 - Interfaccia: percorso nel codice, Cerca simbolo nel progetto (Ctrl+Alt+O), Vai all'implementazione (Ctrl+Alt+B), Gerarchia del tipo (Ctrl+Maiusc+H), Gerarchia delle chiamate (Ctrl+Alt+H), modelli di codice (Tab, Ctrl+Alt+J, gestione), Formatta al salvataggio, Cambia valore nel debugger.

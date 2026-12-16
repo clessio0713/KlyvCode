@@ -1,4 +1,4 @@
-//! Azioni di LoneCode usate dall'applicazione: ognuna chiama i crate reali e
+//! Azioni di KlyvCode usate dall'applicazione: ognuna chiama i crate reali e
 //! restituisce testo semplice.
 
 use crate::setup;
@@ -140,12 +140,12 @@ fn lang_install(p: &Params) -> Res {
     let id = match method {
         How::Manual => {
             return Err(format!(
-                "{language} non si installa da LoneCode: scaricalo da {manual}"
+                "{language} non si installa da KlyvCode: scaricalo da {manual}"
             ))
         }
         How::Script(key) => {
             if !flag(p, "confirm") {
-                return Err(format!("serve la tua conferma: LoneCode scaricherà {language} dal sito ufficiale (versione portatile, controllata con SHA-256) nella cartella {}", crate::compilers::install_root().map_or("compilatori".into(), |d| d.display().to_string())));
+                return Err(format!("serve la tua conferma: KlyvCode scaricherà {language} dal sito ufficiale (versione portatile, controllata con SHA-256) nella cartella {}", crate::compilers::install_root().map_or("compilatori".into(), |d| d.display().to_string())));
             }
             return crate::compilers::install_script(&language, key).and_then(reply);
         }
@@ -186,9 +186,9 @@ fn lang_install(p: &Params) -> Res {
         reply(format!(
             "{language} installato.{}\n{}",
             if seen {
-                " LoneCode lo trova già: puoi usarlo subito."
+                " KlyvCode lo trova già: puoi usarlo subito."
             } else {
-                " Se LoneCode non lo vede ancora, chiudi e riapri LoneCode (alcuni installatori aggiornano il PATH solo dopo)."
+                " Se KlyvCode non lo vede ancora, chiudi e riapri KlyvCode (alcuni installatori aggiornano il PATH solo dopo)."
             },
             tail(&out.stdout)
         ))
@@ -292,7 +292,7 @@ fn create(p: &Params) -> Res {
 
 pub fn dispatch(name: &str, p: &Params) -> Res {
     match name {
-        "version" => reply(format!("LoneCode {}", crate::VERSION)),
+        "version" => reply(format!("KlyvCode {}", crate::VERSION)),
         "home" => reply(default_dir().display().to_string()),
         "account" => reply(crate::account::to_json(&crate::account::detect())),
         "toolchains" => {
@@ -733,7 +733,7 @@ mod tests {
 
     #[test]
     fn version_and_setup_and_toolchains() {
-        assert_eq!(text("version", &[]), format!("LoneCode {}", crate::VERSION));
+        assert_eq!(text("version", &[]), format!("KlyvCode {}", crate::VERSION));
         assert!(text("setup", &[]).contains("linguaggi presenti"));
         assert!(!text("toolchains", &[]).is_empty());
         assert!(!text("home", &[]).is_empty());

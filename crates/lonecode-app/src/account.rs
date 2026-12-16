@@ -1,4 +1,4 @@
-//! Rilevamento automatico dell'account dell'utente che sta usando LoneCode.
+//! Rilevamento automatico dell'account dell'utente che sta usando KlyvCode.
 //!
 //! Su Windows si usano le API di sistema (nessun nome o percorso scritto nel
 //! codice, nessun input dell'utente):

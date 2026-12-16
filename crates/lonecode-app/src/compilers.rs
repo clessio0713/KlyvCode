@@ -61,13 +61,13 @@ fn writable(d: &Path) -> bool {
 }
 
 /// Dove `scarica-compilatori.ps1` mette i compilatori portatili: accanto al programma
-/// se LoneCode NON è installato (cartella estratta dallo zip) e la cartella è
-/// scrivibile; altrimenti in `%LOCALAPPDATA%\LoneCode\compilatori`.
+/// se KlyvCode NON è installato (cartella estratta dallo zip) e la cartella è
+/// scrivibile; altrimenti in `%LOCALAPPDATA%\KlyvCode\compilatori`.
 pub fn install_root() -> Option<PathBuf> {
     if let Some(d) = exe_dir() {
         let installed = d.join(lonecode_setup_list()).is_file();
         let here = d.join(bundled::DIR_NAME);
-        if !installed && (here.is_dir() || d.join("LoneCode-App.exe").is_file()) && writable(&here)
+        if !installed && (here.is_dir() || d.join("KlyvCode-App.exe").is_file()) && writable(&here)
         {
             return Some(here);
         }
@@ -75,12 +75,12 @@ pub fn install_root() -> Option<PathBuf> {
     bundled::user_root()
 }
 
-/// Nome dell'elenco scritto dall'installatore (LoneCode-Setup.exe).
+/// Nome dell'elenco scritto dall'installatore (KlyvCode-Setup.exe).
 fn lonecode_setup_list() -> &'static str {
     "file_installati.txt"
 }
 
-/// Lo script è DENTRO LoneCode (così c'è sempre, anche dopo un aggiornamento):
+/// Lo script è DENTRO KlyvCode (così c'è sempre, anche dopo un aggiornamento):
 /// quando serve viene scritto in una cartella temporanea privata e poi cancellato.
 pub const SCRIPT_TEXT: &str = include_str!("../../../scarica-compilatori.ps1");
 
@@ -97,7 +97,7 @@ pub fn tail(t: &str, n: usize) -> String {
     v[v.len().saturating_sub(n)..].join("\n")
 }
 
-/// Vero se LoneCode trova ora il programma di quel linguaggio.
+/// Vero se KlyvCode trova ora il programma di quel linguaggio.
 pub fn detected(language: &str) -> bool {
     setup::find(language).is_some_and(|e| setup::detect(e).is_some())
 }
@@ -160,7 +160,7 @@ pub fn install_script(language: &str, key: &str) -> Result<String, String> {
             "lo scaricamento di {language} ha impiegato più di un'ora ed è stato fermato"
         ));
     }
-    // il PATH di LoneCode si aggiorna subito con le cartelle nuove
+    // il PATH di KlyvCode si aggiorna subito con le cartelle nuove
     bundled::apply(&roots());
     if out.exit_code != Some(0) {
         return Err(format!(
@@ -175,7 +175,7 @@ pub fn install_script(language: &str, key: &str) -> Result<String, String> {
         "{language} è pronto in {} (versione portatile).{}\n{}",
         dest.display(),
         if detected(language) {
-            " LoneCode lo trova già: puoi usarlo subito."
+            " KlyvCode lo trova già: puoi usarlo subito."
         } else {
             ""
         },
@@ -255,7 +255,7 @@ pub fn api(name: &str, _p: &crate::actions::Params) -> Option<Result<String, Str
     Some(match name {
         "comp_list" => Ok(list_json()),
         "comp_refresh" => {
-            // dopo un'installazione fatta fuori da LoneCode: rilegge PATH e cartelle portatili
+            // dopo un'installazione fatta fuori da KlyvCode: rilegge PATH e cartelle portatili
             lonecode_run::bundled::refresh_path_from_registry();
             bundled::apply(&roots());
             append_known_dirs();

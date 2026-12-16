@@ -1,7 +1,7 @@
 //! Laboratorio didattico (punto 14 del Prompt Master).
 //!
 //! Una «raccolta» di esercizi è un file `*.lclab.json` (lo crea il docente con
-//! LoneCode o a mano). Ogni esercizio ha testo, linguaggio, codice di partenza,
+//! KlyvCode o a mano). Ogni esercizio ha testo, linguaggio, codice di partenza,
 //! suggerimenti, una soluzione facoltativa e dei casi di prova
 //! (input → output atteso). La verifica è vera: il programma dello studente
 //! viene compilato una volta ed eseguito per ogni caso con quell'input, e

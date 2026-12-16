@@ -1,6 +1,6 @@
 /* ===================== Intelligenza artificiale FACOLTATIVA =====================
    Spenta finché l'utente non la accende (Impostazioni → Intelligenza artificiale). Nessuna funzione di
-   LoneCode ne dipende; nessun popup la propone. Il server rifiuta ogni richiesta quando è spenta.
+   KlyvCode ne dipende; nessun popup la propone. Il server rifiuta ogni richiesta quando è spenta.
    Prima di ogni invio si vede esattamente cosa parte e verso chi; la risposta è solo testo: il codice
    generato non viene mai eseguito. Le chiavi non tornano mai all'interfaccia. */
 
@@ -30,7 +30,7 @@ async function aiSettingsPage(p) {
     let st; try { st = await aiStatus(true); } catch (e) { box.appendChild(el("div", {className: "scnote", textContent: e.message})); return; }
     const master = el("input", {type: "checkbox", checked: st.enabled, onchange: async () => { try { AI_ST = await callJ("ai_set", {enabled: master.checked ? "1" : "0"}); toast(master.checked ? "AI accesa: scegli e configura un provider." : "AI spenta: nessuna richiesta partirà verso i servizi AI."); draw(); } catch (e) { toast(e.message); } }});
     box.appendChild(scSec("Stato", [
-      scRow("Usa l'intelligenza artificiale", el("label", {className: "chk"}, [master, master.checked ? " Accesa" : " Spenta (consigliato se non ti serve)"]), "Facoltativa: LoneCode funziona tutto anche senza. Quando è spenta non parte nessuna richiesta verso i provider."),
+      scRow("Usa l'intelligenza artificiale", el("label", {className: "chk"}, [master, master.checked ? " Accesa" : " Spenta (consigliato se non ti serve)"]), "Facoltativa: KlyvCode funziona tutto anche senza. Quando è spenta non parte nessuna richiesta verso i provider."),
       el("div", {className: "scnote", textContent: "Non serve per Developer, Education, Beginner o la Guida. Se la accendi: scegli un provider, inserisci la tua chiave (o usa un modello locale con Ollama) e scegli il modello. Ogni invio mostra prima il testo che parte; il codice generato non viene mai eseguito da solo."})
     ]));
     if (!st.enabled) {
@@ -43,14 +43,14 @@ async function aiSettingsPage(p) {
     st.providers.forEach((pr) => box.appendChild(aiProviderSection(pr, st, draw)));
     const agents = el("div", {className: "note", textContent: "Ricerca degli agenti installati…"});
     box.appendChild(scSec("Agenti completi (Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot CLI)", [agents,
-      el("div", {className: "scnote", textContent: "Un provider dà accesso a un MODELLO tramite API (risponde a una domanda alla volta). Un agente è un PROGRAMMA completo che lavora da solo nella cartella del progetto (legge e modifica i file, esegue comandi) con le sue regole e i suoi permessi. LoneCode non imita gli agenti: se sono installati, li apre in una finestra di terminale nella cartella del progetto; l'accesso si configura nell'agente stesso. GitHub Copilot non offre un'API per editor di terze parti come LoneCode: è disponibile solo come agente da riga di comando (Copilot CLI), se installato."})]));
+      el("div", {className: "scnote", textContent: "Un provider dà accesso a un MODELLO tramite API (risponde a una domanda alla volta). Un agente è un PROGRAMMA completo che lavora da solo nella cartella del progetto (legge e modifica i file, esegue comandi) con le sue regole e i suoi permessi. KlyvCode non imita gli agenti: se sono installati, li apre in una finestra di terminale nella cartella del progetto; l'accesso si configura nell'agente stesso. GitHub Copilot non offre un'API per editor di terze parti come KlyvCode: è disponibile solo come agente da riga di comando (Copilot CLI), se installato."})]));
     try {
       const ag = await callJ("ai_agents"); agents.textContent = "";
       ag.forEach((a) => agents.appendChild(el("div", {className: "row", style: "gap:6px;margin:3px 0;align-items:center"}, [el("b", {textContent: a.name}), el("span", {className: "note", textContent: a.installed ? "installato" : "non installato"}),
         a.installed ? el("button", {className: "btn sm", textContent: "Apri nella cartella del progetto", onclick: () => aiAgentOpen(a)}) : el("button", {className: "btn sm", textContent: "Come installarlo", onclick: () => { try { window.open(a.site, "_blank"); } catch (e) { /* niente */ } showText(a.name, "Pagina ufficiale:\n" + a.site); }})])));
     } catch (e) { agents.textContent = e.message; }
     box.appendChild(scSec("Registro e privacy", [scRow("Registro delle richieste", [scBtn("Mostra…", async () => { try { const t = await callJ("ai_log"); showText("Registro AI (senza contenuto)", t ? t.split("\n").map((l) => { const [ts, ...r] = l.split("\t"); return fmtTime(+ts * 1000) + "  " + r.join("  "); }).join("\n") : "Nessuna richiesta."); } catch (e) { toast(e.message); } }, "sm")], "Data, provider, modello e numero di caratteri: mai il testo inviato"),
-      el("div", {className: "scnote", textContent: "Chiavi: mai scritte in chiaro. «Salva cifrata» usa la cifratura di Windows legata al tuo account (DPAPI); «Solo per questa sessione» la tiene in memoria fino alla chiusura; in alternativa LoneCode legge la variabile d'ambiente indicata. «Scollega» toglie la chiave da LoneCode. I file non vengono mai inviati senza che tu li veda e confermi."})]));
+      el("div", {className: "scnote", textContent: "Chiavi: mai scritte in chiaro. «Salva cifrata» usa la cifratura di Windows legata al tuo account (DPAPI); «Solo per questa sessione» la tiene in memoria fino alla chiusura; in alternativa KlyvCode legge la variabile d'ambiente indicata. «Scollega» toglie la chiave da KlyvCode. I file non vengono mai inviati senza che tu li veda e confermi."})]));
   };
   draw();
 }
@@ -70,8 +70,8 @@ function aiProviderSection(pr, st, redraw) {
       rows.push(scRow("Chiave API", [key,
         scBtn(st.canSave ? "Salva cifrata" : "Salva cifrata (solo Windows)", async () => { if (!key.value) return; try { toast(await callJ("ai_key_set", {provider: pr.id, key: key.value, where: "saved"})); key.value = ""; redraw(); } catch (e) { toast(e.message); } }, "sm"),
         scBtn("Solo per questa sessione", async () => { if (!key.value) return; try { toast(await callJ("ai_key_set", {provider: pr.id, key: key.value, where: "session"})); key.value = ""; redraw(); } catch (e) { toast(e.message); } }, "sm"),
-        scBtn("Scollega", async () => { if (!(await confirmBox("Scollega " + pr.name, "Togliere la chiave di " + pr.name + " da LoneCode (salvata e di sessione)? La variabile d'ambiente " + pr.env + ", se c'è, resta: è del sistema.", "Scollega", true))) return; try { toast(await callJ("ai_key_clear", {provider: pr.id})); redraw(); } catch (e) { toast(e.message); } }, "sm")], ""));
-      rows.push(scRow("Stato della chiave", status, "Oppure imposta la variabile d'ambiente " + pr.env + " (LoneCode la legge e basta)"));
+        scBtn("Scollega", async () => { if (!(await confirmBox("Scollega " + pr.name, "Togliere la chiave di " + pr.name + " da KlyvCode (salvata e di sessione)? La variabile d'ambiente " + pr.env + ", se c'è, resta: è del sistema.", "Scollega", true))) return; try { toast(await callJ("ai_key_clear", {provider: pr.id})); redraw(); } catch (e) { toast(e.message); } }, "sm")], ""));
+      rows.push(scRow("Stato della chiave", status, "Oppure imposta la variabile d'ambiente " + pr.env + " (KlyvCode la legge e basta)"));
     }
     rows.push(scRow("Prova", [scBtn("Prova la connessione", async () => { if (!(await save())) return; const ok = await confirmBox("Prova " + pr.name, "Verrà inviata a " + pr.name + " la frase di prova «Rispondi solo con la parola: pronto».", "Invia la prova"); if (!ok) return; try { const t = await callJ("ai_chat", {provider: pr.id, model: model.value, system: "Sei un assistente.", prompt: "Rispondi solo con la parola: pronto", confirm: "1"}); toast(pr.name + " risponde: " + t.slice(0, 80)); } catch (e) { toast(e.message); } }, "sm")], "Una sola richiesta minima"));
   }
@@ -79,7 +79,7 @@ function aiProviderSection(pr, st, redraw) {
 }
 async function aiAgentOpen(a) {
   if (!cwd) { toast("Scegli prima una cartella di lavoro: l'agente lavora nella cartella del progetto."); return; }
-  if (!(await confirmBox(a.name, a.name + " si aprirà in una finestra di terminale nella cartella:\n\n" + cwd + "\n\nÈ un agente completo: può leggere e modificare i file del progetto ed eseguire comandi, secondo le sue regole e i permessi che gli darai. LoneCode non controlla cosa fa: fai un commit o uno snapshot prima, se vuoi poter tornare indietro.", "Apri " + a.name))) return;
+  if (!(await confirmBox(a.name, a.name + " si aprirà in una finestra di terminale nella cartella:\n\n" + cwd + "\n\nÈ un agente completo: può leggere e modificare i file del progetto ed eseguire comandi, secondo le sue regole e i permessi che gli darai. KlyvCode non controlla cosa fa: fai un commit o uno snapshot prima, se vuoi poter tornare indietro.", "Apri " + a.name))) return;
   try { toast(await callJ("ai_agent_open", {cmd: a.cmd, dir: cwd, confirm: "1"})); } catch (e) { toast(e.message); }
 }
 
@@ -87,7 +87,7 @@ async function aiAgentOpen(a) {
 async function aiAssistant(actionId) {
   let st; try { st = await aiStatus(true); } catch (e) { toast(e.message); return; }
   if (!st.enabled || !aiActive(st).length) {
-    const v = await dialog("Assistente AI (facoltativo)", [el("p", {textContent: !st.enabled ? "L'intelligenza artificiale è spenta." : "Nessun provider AI è attivo."}), el("div", {className: "note", textContent: "Non serve per usare LoneCode: è un aiuto in più. Si accende in Impostazioni → Intelligenza artificiale, scegliendo un provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, un servizio compatibile) o un modello locale con Ollama."})],
+    const v = await dialog("Assistente AI (facoltativo)", [el("p", {textContent: !st.enabled ? "L'intelligenza artificiale è spenta." : "Nessun provider AI è attivo."}), el("div", {className: "note", textContent: "Non serve per usare KlyvCode: è un aiuto in più. Si accende in Impostazioni → Intelligenza artificiale, scegliendo un provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, un servizio compatibile) o un modello locale con Ollama."})],
       [{label: "Chiudi", value: null}, {label: "Apri le impostazioni AI", cls: "primary", value: true}]);
     if (v) settingsDialog("ai");
     return;
@@ -121,7 +121,7 @@ async function aiAssistant(actionId) {
   dialog("Assistente AI (facoltativo)", [el("div", {className: "row", style: "flex-wrap:wrap;gap:6px"}, [labelOf("Provider ", p1), labelOf("Confronta con ", p2)]), el("div", {className: "row", style: "flex-wrap:wrap;gap:6px"}, [labelOf("Cosa fare ", act), labelOf("Codice ", ctx)]), req,
     el("details", {}, [el("summary", {textContent: "Cosa verrà inviato (anteprima esatta)"}), preview]), n,
     el("div", {className: "row"}, [el("button", {className: "btn primary", textContent: "Invia", onclick: send})]), cmp,
-    el("div", {className: "note", textContent: "Le risposte dell'AI possono contenere errori: controllale. Il codice proposto non viene mai eseguito da solo: lo inserisci tu, se vuoi, e lo provi con Esegui. LoneCode funziona tutto anche senza AI."})],
+    el("div", {className: "note", textContent: "Le risposte dell'AI possono contenere errori: controllale. Il codice proposto non viene mai eseguito da solo: lo inserisci tu, se vuoi, e lo provi con Esegui. KlyvCode funziona tutto anche senza AI."})],
     [{label: "Chiudi", value: null}], {huge: true, noEnter: true});
 }
 function aiPaletteCmds() {

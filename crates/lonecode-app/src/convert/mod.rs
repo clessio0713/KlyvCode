@@ -243,7 +243,7 @@ pub fn convert(src: &str, from: &str, to: &str, opt: &Options) -> Converted {
         "php" => vec![
             "Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenze si fermano con OverflowError); in Python non c'è limite.".into(),
             "Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva).".into(),
-            "Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\\Py) che riproducono Python: servono al programma, non vanno tolte.".into(),
+            "Il file contiene in testa le funzioni di supporto (spazio dei nomi KlyvCode\\Py) che riproducono Python: servono al programma, non vanno tolte.".into(),
         ],
         "js" | "ts" => vec![
             "Numeri interi: JavaScript li rappresenta esatti fino a 2^53 (9.007.199.254.740.991); oltre perdono precisione, in Python no.".into(),
@@ -495,7 +495,7 @@ pub fn api_run(p: &crate::actions::Params) -> Result<crate::actions::Reply, Stri
             _ => "// ",
         };
         let mut h = vec![format!(
-            "{pre}Convertito da LoneCode da «{src_name}» ({}) a {}.",
+            "{pre}Convertito da KlyvCode da «{src_name}» ({}) a {}.",
             crate::catalog::by_ext(&from).map(|l| l.name).unwrap_or(""),
             crate::catalog::by_ext(&to).map(|l| l.name).unwrap_or("")
         )];

@@ -1,4 +1,4 @@
-# LoneCode language pack: 中文（简体） (zh)
+# KlyvCode language pack: 中文（简体） (zh)
 # riga: testo italiano<TAB>traduzione; «^» davanti = vale anche come inizio di un testo più lungo
 Comandi	命令
 Pannello	面板
@@ -111,7 +111,7 @@ CodeFlow: attività del progetto	CodeFlow：项目活动
 CodeFlow: modifiche messe da parte (stash)	CodeFlow：暂存的更改 (stash)
 Strumenti: Snapshot	工具：快照
 Strumenti: Catalogo linguaggi	工具：语言目录
-Aggiornamenti di LoneCode…	LoneCode 更新…
+Aggiornamenti di KlyvCode…	KlyvCode 更新…
 Esegui: compila (Debug) — C, C++, Rust, Go	运行：编译 (Debug) — C、C++、Rust、Go
 Esegui: compila (Release) — C, C++, Rust, Go	运行：编译 (Release) — C、C++、Rust、Go
 Vista: anteprima HTML (si aggiorna mentre scrivi)	视图：HTML 预览（输入时更新）
@@ -167,7 +167,7 @@ Vista: mostra/nascondi spazi, tabulazioni e a capo	视图：显示/隐藏空格�
 Modifica: formatta documento	编辑：格式化文档
 File: fine riga (LF / CRLF / CR)…	文件：行尾（LF / CRLF / CR）…
 File: codifica (UTF-8, UTF-16, Latin-1…)…	文件：编码（UTF-8、UTF-16、Latin-1…）…
-Aiuto: diagnostica interna di LoneCode	帮助：LoneCode 内部诊断
+Aiuto: diagnostica interna di KlyvCode	帮助：KlyvCode 内部诊断
 CodeFlow: Converti codice…	CodeFlow：转换代码…
 CodeFlow: Clona repository…	CodeFlow：克隆仓库…
 CodeFlow: Repository recenti…	CodeFlow：最近的仓库…
@@ -232,7 +232,7 @@ Schede: riapri l'ultima chiusa	标签页：重新打开最后关闭的
 Schede: chiudi tutte	标签页：全部关闭
 Schede: chiudi le altre	标签页：关闭其他
 Aiuto: scorciatoie e limiti noti	帮助：快捷键和已知限制
-Aiuto: manuale di LoneCode	帮助：LoneCode 手册
+Aiuto: manuale di KlyvCode	帮助：KlyvCode 手册
 Documentazione: documenta la funzione sotto il cursore	文档：为光标处的函数编写文档
 Documentazione: genera la documentazione del progetto…	文档：生成项目文档…
 Documentazione: crea README.md del progetto	文档：创建项目的 README.md
@@ -305,7 +305,7 @@ Aggiornamento disponibile	有可用更新
 ^Versione installata:	已安装版本：
 ^Nuova versione:	新版本：
 Sì, aggiorna	是，更新
-^LoneCode è aggiornato (v.	LoneCode 已是最新版本 (v.
+^KlyvCode è aggiornato (v.	KlyvCode 已是最新版本 (v.
 Nessun aggiornamento	没有更新
 Questa è già l'ultima versione pubblicata nella repository ufficiale.	这已经是官方仓库中发布的最新版本。
 ^Stato del controllo:	检查状态：
@@ -320,7 +320,7 @@ Eliminare le bozze?	删除草稿？
 Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati.	待处理的未保存更改将丢失。磁盘上的文件不受影响。
 Bozze eliminate.	草稿已删除。
 Impostazioni esportate in «lonecode-impostazioni.json».	设置已导出到 «lonecode-impostazioni.json»。
-Il file non contiene impostazioni di LoneCode.	该文件不包含 LoneCode 设置。
+Il file non contiene impostazioni di KlyvCode.	该文件不包含 KlyvCode 设置。
 Impostazioni importate dal file.	已从文件导入设置。
 ^Importazione non riuscita:	导入失败：
 Ripristinare tutte le impostazioni?	恢复所有设置？
@@ -449,7 +449,7 @@ Compilatori e interpreti	编译器和解释器
 Rilevati sul computer	在本机上检测到
 Compilatori e interpreti…	编译器和解释器…
 Installa…	安装…
-LoneCode non installa nulla da solo: chiede sempre conferma	LoneCode 从不自行安装任何东西：总会请求确认
+KlyvCode non installa nulla da solo: chiede sempre conferma	KlyvCode 从不自行安装任何东西：总会请求确认
 Catalogo linguaggi	语言目录
 Apri il Catalogo	打开目录
 Quali strumenti sono presenti e come si esegue ogni linguaggio	有哪些工具以及每种语言如何运行
@@ -483,16 +483,16 @@ Funzioni AI: stato reale nell'architettura attuale	AI 功能：当前架构中�
 Intelligenza artificiale	人工智能
 Stato	状态
 Non disponibile in questa versione	此版本不可用
-LoneCode non contiene funzioni AI	LoneCode 不包含 AI 功能
+KlyvCode non contiene funzioni AI	KlyvCode 不包含 AI 功能
 Estensioni installate e stato del sistema di plugin	已安装的扩展和插件系统状态
 Installate	已安装
 Nessuna estensione installata	未安装扩展
 La cartella delle estensioni è vuota	扩展文件夹为空
 Aggiornamenti	更新
 Controllo della repository GitHub ufficiale	检查官方 GitHub 仓库
-Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale.	点击「检查更新」：LoneCode 会将已安装版本与最新的官方发布版本进行比较。
+Premi «Controlla aggiornamenti»: KlyvCode confronta la versione installata con l'ultima release ufficiale.	点击「检查更新」：KlyvCode 会将已安装版本与最新的官方发布版本进行比较。
 CONTROLLA AGGIORNAMENTI	检查更新
-Aggiornamenti di LoneCode	LoneCode 更新
+Aggiornamenti di KlyvCode	KlyvCode 更新
 Controllo	检查
 Contatta GitHub solo quando lo premi	仅在你点击时连接 GitHub
 Repository e opzioni	仓库和选项
@@ -534,7 +534,7 @@ Dipendenze mancanti	缺少依赖项
 Esegui npm install	运行 npm install
 Avviare il server PHP?	启动 PHP 服务器？
 Avviare il progetto?	启动项目？
-Non chiedermelo più per questo progetto (finché non chiudi LoneCode)	此项目不再询问（直到关闭 LoneCode）
+Non chiedermelo più per questo progetto (finché non chiudi KlyvCode)	此项目不再询问（直到关闭 KlyvCode）
 Vista divisa	拆分视图
 Scegli uno strumento e premi il pulsante	选择一个工具并按下按钮
 Centro Impostazioni (Ctrl+,)	设置中心 (Ctrl+,)
@@ -651,10 +651,10 @@ Configurazione di esecuzione salvata nel progetto	项目中保存的运行配置
 Argomenti	参数
 Variabili d'ambiente	环境变量
 queste variabili fanno caricare altro codice prima del programma. Se il progetto non l'hai preparato tu, annulla e controlla «Esegui: configurazione	这些变量会让其他代码在程序之前加载。如果项目不是你准备的，请取消并检查“运行：配置
-Non chiedermelo più per questo file (finché non chiudi LoneCode)	此文件不再询问（直到关闭 LoneCode）
+Non chiedermelo più per questo file (finché non chiudi KlyvCode)	此文件不再询问（直到关闭 KlyvCode）
 Eseguire il file	运行文件
 sta per essere eseguito con i tuoi permessi, come se lo lanciassi tu da un terminale. Non è isolato	即将以你的权限运行，就像你自己在终端中启动一样。不是隔离的
-Se serve un compilatore o un interprete che non hai, LoneCode non lo installa da solo: te lo segnala (vedi Catalogo)	如果需要你没有的编译器或解释器，LoneCode 不会自行安装，而是会提示你（见目录）
+Se serve un compilatore o un interprete che non hai, KlyvCode non lo installa da solo: te lo segnala (vedi Catalogo)	如果需要你没有的编译器或解释器，KlyvCode 不会自行安装，而是会提示你（见目录）
 Avvio di	正在启动
 compilazione se serve)	必要时编译）
 In esecuzione	运行中
@@ -781,7 +781,7 @@ Più recenti prima	最新的在前
 Più vecchi prima	最旧的在前
 Per nome	按名称
 Per dimensione	按大小
-Gli snapshot stanno in .lonecode-snapshots dentro il progetto. Ripristinare chiede conferma e salva prima lo stato attuale in uno snapshot di sicurezza; se qualcosa va storto a metà, LoneCode rimette i file com'erano. Nessuno snapshot viene eliminato automaticamente	快照保存在项目中的 .lonecode-snapshots 里。恢复前会确认，并先把当前状态保存为安全快照；如果中途出错，LoneCode 会把文件恢复原样。不会自动删除任何快照
+Gli snapshot stanno in .lonecode-snapshots dentro il progetto. Ripristinare chiede conferma e salva prima lo stato attuale in uno snapshot di sicurezza; se qualcosa va storto a metà, KlyvCode rimette i file com'erano. Nessuno snapshot viene eliminato automaticamente	快照保存在项目中的 .lonecode-snapshots 里。恢复前会确认，并先把当前状态保存为安全快照；如果中途出错，KlyvCode 会把文件恢复原样。不会自动删除任何快照
 Nessuno snapshot: creane uno a sinistra	没有快照：在左侧创建一个
 non valido	无效
 Snapshot interrotto o danneggiato (manca o è illeggibile l'elenco dei file): non si può usare per ripristinare	快照中断或损坏（文件列表缺失或无法读取）：不能用于恢复
@@ -809,7 +809,7 @@ Solo con strumento installato	仅显示已安装工具的
 Cerca nel catalogo	在目录中搜索
 Nuova categoria	新建类别
 Nome della categoria	类别名称
-il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug e gli strumenti necessari. LoneCode non installa nulla da solo: se manca uno strumento, il link/winget è solo un suggerimento che decidi tu. Le categorie che crei e gli spostamenti restano salvati	命令在 PATH 中。“卡片”显示每种语言的扩展名、着色、格式化、运行、诊断、调试以及所需工具。LoneCode 不会自行安装任何东西：如果缺少工具，链接/winget 只是建议，由你决定。你创建的类别和移动都会保存
+il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug e gli strumenti necessari. KlyvCode non installa nulla da solo: se manca uno strumento, il link/winget è solo un suggerimento che decidi tu. Le categorie che crei e gli spostamenti restano salvati	命令在 PATH 中。“卡片”显示每种语言的扩展名、着色、格式化、运行、诊断、调试以及所需工具。KlyvCode 不会自行安装任何东西：如果缺少工具，链接/winget 只是建议，由你决定。你创建的类别和移动都会保存
 I linguaggi di	以下类别的语言
 tornano alla loro categoria originale	会回到原来的类别
 Strumento trovato	已找到工具
@@ -819,7 +819,7 @@ Crea un nuovo file	创建新文件
 Sposta in un'altra categoria	移到其他类别
 Sposta	移动
 Scheda	卡片
-Cosa sa fare LoneCode con	LoneCode 能对以下语言做什么
+Cosa sa fare KlyvCode con	KlyvCode 能对以下语言做什么
 e quali strumenti servono	以及需要哪些工具
 Confermo: scarica e installa il software scelto (Windows: winget)	我确认：下载并安装所选软件（Windows：winget）
 Installa	安装
@@ -902,7 +902,7 @@ Le schede con modifiche non salvate restano aperte	有未保存更改的标签�
 non apribile	无法打开
 Da Windows sono arrivati file che non posso aprire	从 Windows 收到了无法打开的文件
 Aperti	已打开
-Nessun file viene eseguito: LoneCode apre solo file di testo nell'editor	不会运行任何文件：LoneCode 只在编辑器中打开文本文件
+Nessun file viene eseguito: KlyvCode apre solo file di testo nell'editor	不会运行任何文件：KlyvCode 只在编辑器中打开文本文件
 Aperto da Windows	从 Windows 打开
 Cartella in cui crearlo	创建位置的文件夹
 Nome del progetto	项目名称
@@ -914,13 +914,13 @@ Progetto	项目
 operazione non riuscita	操作失败
 Programma non raggiungibile	无法连接程序
 modalità	模式
-Processi avviati da LoneCode in esecuzione	LoneCode 启动的正在运行的进程
+Processi avviati da KlyvCode in esecuzione	KlyvCode 启动的正在运行的进程
 Server dei linguaggi attivi	活动的语言服务器
 Cartelle temporanee di esecuzione presenti	现有的临时运行文件夹
 rimaste da sessioni precedenti)	之前会话遗留）
 ATTENZIONE: catena non valida)	警告：链无效）
 nessuna misura	没有测量
-Reazione a un tasto (parte di LoneCode)	按键响应（LoneCode 部分）
+Reazione a un tasto (parte di KlyvCode)	按键响应（KlyvCode 部分）
 Programma: attivo da	程序：已运行
 non disponibile	不可用
 Richieste più lente	最慢的请求
@@ -935,7 +935,7 @@ Codifica di salvataggio	保存编码
 Fine riga di salvataggio	保存换行符
 Scegli	选择
 Il testo nell'editor non cambia: cambia come viene scritto sul disco al prossimo salvataggio	编辑器中的文本不会改变：改变的是下次保存时写入磁盘的方式
-LoneCode è stato chiuso	LoneCode 已关闭
+KlyvCode è stato chiuso	KlyvCode 已关闭
 Ci sono file con modifiche non salvate	有文件存在未保存的更改
 ). Le bozze restano recuperabili al prossimo avvio	）。草稿可在下次启动时恢复
 Uscire comunque	仍然退出
@@ -1082,7 +1082,7 @@ Controlla: se la riga è dentro un blocco senza graffe (es. condizione di un if/
 Nome della nuova funzione	新函数的名称
 Attenzione: non passo parametri né valori di ritorno. Le variabili usate dalle righe estratte e definite fuori non saranno visibili nella nuova funzione: sistemale a mano. La funzione viene messa in cima al file	注意：我不会传递参数或返回值。被提取的行所使用但在外部定义的变量在新函数中不可见：请手动修正。函数会放在文件开头
 non c'è un controllo del compilatore configurato (disponibili: Python, JS, Rust, Go, C, C++, shell, PHP, Ruby, Lua)	没有配置编译器检查（可用：Python、JS、Rust、Go、C、C++、shell、PHP、Ruby、Lua）
-vedi le segnalazioni del Correttore di LoneCode	查看 LoneCode 检查器的报告
+vedi le segnalazioni del Correttore di KlyvCode	查看 KlyvCode 检查器的报告
 Controllo in corso	正在检查
 Diagnostica	诊断
 Nessun problema trovato da	未发现问题：
@@ -1091,7 +1091,7 @@ ma non so leggere l'output	但无法读取输出
 Nessun problema trovato	未发现问题
 Controlla il file aperto	检查打开的文件
 Toglie dall'elenco i problemi di Esegui e Test (non tocca i file)	从列表中移除运行和测试的问题（不改动文件）
-Raccoglie: Correttore di LoneCode (mentre scrivi), controllo del compilatore/interprete reale, server dei linguaggi (LSP), errori dell'ultima esecuzione (Esegui) e test falliti. Niente viene modificato da solo	汇总：LoneCode 检查器（输入时）、真实编译器/解释器检查、语言服务器 (LSP)、上次运行的错误以及失败的测试。不会自动修改任何内容
+Raccoglie: Correttore di KlyvCode (mentre scrivi), controllo del compilatore/interprete reale, server dei linguaggi (LSP), errori dell'ultima esecuzione (Esegui) e test falliti. Niente viene modificato da solo	汇总：KlyvCode 检查器（输入时）、真实编译器/解释器检查、语言服务器 (LSP)、上次运行的错误以及失败的测试。不会自动修改任何内容
 Correggi tutto	全部修复
 Applica insieme le correzioni sicure del Correttore, con anteprima	一并应用检查器的安全修复，带预览
 Tutte le gravità	所有严重级别
@@ -1325,7 +1325,7 @@ Minimappa nascosta	隐藏缩略图
 Il file ha blocchi ripiegati: espandili per modificarlo dalla vista divisa	文件中有折叠的块：展开后才能在拆分视图中编辑
 La cronologia degli appunti è vuota: copia (Ctrl+C) o taglia (Ctrl+X) del testo nell'editor	剪贴板历史为空：请在编辑器中复制 (Ctrl+C) 或剪切 (Ctrl+X) 文本
 Cronologia degli appunti	剪贴板历史
-Gli ultimi 20 testi copiati o tagliati nell'editor in questa sessione. Restano solo in memoria (non vanno sul disco, perché potrebbero contenere password) e spariscono chiudendo LoneCode	本次会话中在编辑器里复制或剪切的最近 20 段文本。只保存在内存中（不写入磁盘，因为可能含有密码），关闭 LoneCode 后消失
+Gli ultimi 20 testi copiati o tagliati nell'editor in questa sessione. Restano solo in memoria (non vanno sul disco, perché potrebbero contenere password) e spariscono chiudendo KlyvCode	本次会话中在编辑器里复制或剪切的最近 20 段文本。只保存在内存中（不写入磁盘，因为可能含有密码），关闭 KlyvCode 后消失
 Cronologia degli appunti svuotata	剪贴板历史已清空
 Seleziona le righe da formattare (per tutto il file c'è «Formatta il documento»)	选择要格式化的行（整个文件可用“格式化文档”）
 Per questo tipo di file non c'è un server dei linguaggi: usa «Formatta il documento	此类文件没有语言服务器：请使用“格式化文档
@@ -1339,8 +1339,8 @@ Interrompo	正在中断
 Operazione completata	操作已完成
 Operazione annullata	操作已取消
 Operazione non riuscita (codice	操作失败（代码
-LoneCode userà Git (reale) con questo comando	LoneCode 将用以下命令调用（真实的）Git
-Password e token non vengono salvati da LoneCode. Per i server che chiedono l'accesso usa il gestore delle credenziali di Git o la tua chiave SSH	LoneCode 不保存密码和令牌。对需要访问权限的服务器，请使用 Git 的凭据管理器或你的 SSH 密钥
+KlyvCode userà Git (reale) con questo comando	KlyvCode 将用以下命令调用（真实的）Git
+Password e token non vengono salvati da KlyvCode. Per i server che chiedono l'accesso usa il gestore delle credenziali di Git o la tua chiave SSH	KlyvCode 不保存密码和令牌。对需要访问权限的服务器，请使用 Git 的凭据管理器或你的 SSH 密钥
 Operazione non riuscita	操作失败
 Suggerimento: autenticazione non riuscita. Per HTTPS inserisci un token personale (campo «Token») o configura il gestore delle credenziali di Git; per SSH carica la chiave nell'agente SSH	提示：身份验证失败。HTTPS 请输入个人令牌（“Token”字段）或配置 Git 凭据管理器；SSH 请将密钥加载到 SSH 代理
 Suggerimento: server non raggiungibile. Controlla la connessione e l'indirizzo	提示：无法连接服务器。请检查网络连接和地址
@@ -1361,10 +1361,10 @@ Conferma la clonazione	确认克隆
 Repository clonata in	仓库已克隆到
 Linguaggi	语言
 Configurazione	配置
-LoneCode non installa dipendenze da solo	LoneCode 不会自行安装依赖
+KlyvCode non installa dipendenze da solo	KlyvCode 不会自行安装依赖
 Clonazione completata	克隆完成
-Apri in LoneCode	在 LoneCode 中打开
-Nessuna repository recente: appaiono qui quelle clonate o aperte da LoneCode	没有最近的仓库：LoneCode 克隆或打开过的仓库会显示在这里
+Apri in KlyvCode	在 KlyvCode 中打开
+Nessuna repository recente: appaiono qui quelle clonate o aperte da KlyvCode	没有最近的仓库：KlyvCode 克隆或打开过的仓库会显示在这里
 non è un repository Git)	不是 Git 仓库）
 non più disponibile (spostata o cancellata)	已不可用（被移动或删除）
 Togli dall'elenco	从列表中移除
@@ -1390,7 +1390,7 @@ nuovo ramo sul server)	服务器上的新分支）
 Il server ha	服务器上有
 commit che non hai: il push verrà probabilmente rifiutato. Fai prima «Pull	个你没有的提交：推送很可能被拒绝。请先“拉取
 Non c'è niente da inviare	没有可推送的内容
-Password e token non vengono salvati da LoneCode	LoneCode 不保存密码和令牌
+Password e token non vengono salvati da KlyvCode	KlyvCode 不保存密码和令牌
 Aggiungi/togli remoto	添加/移除远程
 Scarica gli aggiornamenti senza toccare i tuoi file	下载更新，不改动你的文件
 Scarica e unisce gli aggiornamenti	下载并合并更新
@@ -1433,7 +1433,7 @@ Installa compilatori	安装编译器
 Python, C/C++, Java, Rust, C#… una casella per linguaggio, installati solo con la tua conferma	Python、C/C++、Java、Rust、C#…每种语言一个复选框，仅在你确认后安装
 Crea programma	创建程序
 Compila il file aperto in versione Release e prepara una cartella da distribuire, con le DLL necessarie	以 Release 版编译打开的文件，并准备一个可分发的文件夹，附带所需 DLL
-Controlla, scarica e installa nuove versioni di LoneCode (solo quando lo chiedi)	检查、下载并安装 LoneCode 新版本（仅在你要求时）
+Controlla, scarica e installa nuove versioni di KlyvCode (solo quando lo chiedi)	检查、下载并安装 KlyvCode 新版本（仅在你要求时）
 Colori del logo	徽标颜色
 Clic per cambiare il linguaggio di questa scheda	单击更改此标签页的语言
 Apri un file per cambiarne il linguaggio	打开文件以更改其语言
@@ -1451,7 +1451,7 @@ Comando da cercare nel PATH	要在 PATH 中查找的命令
 Estensioni dei file (separate da virgola)	文件扩展名（用逗号分隔）
 Link di download (facoltativo, https://…)	下载链接（可选，https://…）
 Colori e file di	颜色与文件：
-LoneCode avvierà	LoneCode 将启动
+KlyvCode avvierà	KlyvCode 将启动
 in background, il server dei linguaggi ufficiale per questo tipo di file. Gira con i tuoi permessi sulla cartella del progetto e viene chiuso quando esci. Senza, resta la ricerca testuale	在后台运行此类文件的官方语言服务器。它以你的权限在项目文件夹上运行，退出时关闭。没有它时只能使用文本搜索
 analisi in corso	正在分析
 non trova una definizione per questo simbolo	找不到此符号的定义
@@ -1463,27 +1463,27 @@ file. Non salvato: Ctrl+Z annulla	个文件。未保存：Ctrl+Z 撤销
 Non riesco a leggere	无法读取
 Le modifiche vanno nell'editor e non vengono salvate: Ctrl+Z annulla	更改会进入编辑器且不保存：Ctrl+Z 撤销
 Il server chiede anche di creare, rinominare o cancellare	服务器还要求创建、重命名或删除
-file: LoneCode non lo fa da solo, mostra solo le modifiche al testo	个文件：LoneCode 不会自行执行，只显示文本更改
+file: KlyvCode non lo fa da solo, mostra solo le modifiche al testo	个文件：KlyvCode 不会自行执行，只显示文本更改
 non cambia il testo	不会更改文本
 applicata. Non salvato: Ctrl+Z annulla	已应用。未保存：Ctrl+Z 撤销
-Per questo tipo di file non c'è un server dei linguaggi previsto: restano le correzioni rapide di LoneCode (Ctrl+.)	此类文件没有对应的语言服务器：仍可使用 LoneCode 的快速修复（Ctrl+.）
+Per questo tipo di file non c'è un server dei linguaggi previsto: restano le correzioni rapide di KlyvCode (Ctrl+.)	此类文件没有对应的语言服务器：仍可使用 KlyvCode 的快速修复（Ctrl+.）
 non propone azioni qui (prova sulla riga di un errore o selezionando del codice)	在此没有可用操作（请在错误所在行或选中代码后再试）
 Proposte dal server del linguaggio. Prima di applicarle vedi le differenze	由语言服务器提出。应用前可以看到差异
-Serve il server dei linguaggi di questo file: intanto c'è «Organizza gli import» di LoneCode in Correzioni rapide (Ctrl+.)	需要此文件的语言服务器：在此之前可以使用快速修复中 LoneCode 的“整理导入”（Ctrl+.）
+Serve il server dei linguaggi di questo file: intanto c'è «Organizza gli import» di KlyvCode in Correzioni rapide (Ctrl+.)	需要此文件的语言服务器：在此之前可以使用快速修复中 KlyvCode 的“整理导入”（Ctrl+.）
 gli import sono già in ordine	导入已经有序
 Organizza gli import	整理导入
 Import organizzati. Non salvato: Ctrl+Z annulla	已整理导入。未保存：Ctrl+Z 撤销
 non installato	未安装
-non ancora provato da LoneCode	LoneCode 尚未测试
+non ancora provato da KlyvCode	KlyvCode 尚未测试
 Si riavvia (con la tua conferma) alla prossima richiesta	下次请求时会（经你确认后）重新启动
 Messaggi	消息
 messaggi del server	服务器消息
 Come installarlo	如何安装
 Si installa con	安装命令
-Dopo l'installazione riapri LoneCode (o il terminale) perché trovi il programma nel PATH	安装后请重新打开 LoneCode（或终端），以便在 PATH 中找到该程序
+Dopo l'installazione riapri KlyvCode (o il terminale) perché trovi il programma nel PATH	安装后请重新打开 KlyvCode（或终端），以便在 PATH 中找到该程序
 Ultimo errore	最近的错误
 Server dei linguaggi (LSP)	语言服务器 (LSP)
-Danno definizione, riferimenti, informazioni, completamento, rinomina, azioni rapide e diagnostica precisi. LoneCode usa i server veri installati sul computer e li avvia solo dopo la tua conferma; senza, resta la ricerca testuale. «Non ancora provato» vuol dire che LoneCode li sa avviare ma non li ha verificati con test automatici	它们提供精确的定义、引用、信息、补全、重命名、快速操作和诊断。LoneCode 使用电脑上安装的真实服务器，只有在你确认后才启动；没有它们时只能使用文本搜索。“尚未测试”表示 LoneCode 能启动它们，但还没有用自动测试验证过
+Danno definizione, riferimenti, informazioni, completamento, rinomina, azioni rapide e diagnostica precisi. KlyvCode usa i server veri installati sul computer e li avvia solo dopo la tua conferma; senza, resta la ricerca testuale. «Non ancora provato» vuol dire che KlyvCode li sa avviare ma non li ha verificati con test automatici	它们提供精确的定义、引用、信息、补全、重命名、快速操作和诊断。KlyvCode 使用电脑上安装的真实服务器，只有在你确认后才启动；没有它们时只能使用文本搜索。“尚未测试”表示 KlyvCode 能启动它们，但还没有用自动测试验证过
 Nessuna posizione precedente	没有上一个位置
 Nessuna posizione successiva	没有下一个位置
 proprietà	属性
@@ -1617,12 +1617,12 @@ Modalità	模式
 clic per cambiare	单击更改
 Puoi cambiarla quando vuoi: i file, le impostazioni e i progetti restano uguali. È salvata nel profilo attivo	可以随时更改：文件、设置和项目都保持不变。保存在当前配置文件中
 Scegli una cartella	选择文件夹
-È dove LoneCode salva i tuoi file. Scrivila nel campo in alto a sinistra e premi «Vai», oppure crea un progetto nuovo da un modello	这是 LoneCode 保存文件的地方。在左上角输入后按“转到”，或从模板新建项目
+È dove KlyvCode salva i tuoi file. Scrivila nel campo in alto a sinistra e premi «Vai», oppure crea un progetto nuovo da un modello	这是 KlyvCode 保存文件的地方。在左上角输入后按“转到”，或从模板新建项目
 Nuovo progetto da modello	从模板新建项目
 Crea un file	创建文件
 Nuovo file»: scegli il linguaggio (per iniziare va benissimo Python) e un nome. L'estensione giusta si aggiunge da sola	新建文件”：选择语言（入门用 Python 很合适）和名称。正确的扩展名会自动添加
 Scrivi il codice	编写代码
-Scrivi nell'editor, o parti da un esempio commentato. Mentre scrivi, LoneCode suggerisce i nomi e, dopo «(», i parametri delle funzioni	在编辑器中编写，或从带注释的示例开始。输入时 LoneCode 会提示名称，输入“(”后会提示函数参数
+Scrivi nell'editor, o parti da un esempio commentato. Mentre scrivi, KlyvCode suggerisce i nomi e, dopo «(», i parametri delle funzioni	在编辑器中编写，或从带注释的示例开始。输入时 KlyvCode 会提示名称，输入“(”后会提示函数参数
 Apri un esempio	打开示例
 Ctrl+S oppure il pulsante «Salva». Il pallino ● sulla scheda vuol dire «modifiche non salvate	Ctrl+S 或“保存”按钮。标签页上的圆点 ● 表示“有未保存的更改
 Premi «▶ Esegui» (F5): il risultato compare nel terminale in basso. Se il programma chiede qualcosa, scrivi nel campo sotto e premi Invio	按“▶ 运行”(F5)：结果显示在下方终端中。如果程序要求输入，在下方字段中输入并按 Enter
@@ -1723,7 +1723,7 @@ Nella cartella di lavoro non ci sono raccolte. Puoi creare quella di esempio o u
 Raccolte di esercizi	练习集
 aprilo con «Apri raccolta…» oppure scegli un altro nome	用“打开练习集…”打开，或选择其他名称
 Python: primi esercizi	Python：入门练习
-LoneCode (esempio)	LoneCode（示例）
+KlyvCode (esempio)	KlyvCode（示例）
 Scrivi un programma che stampa esattamente	编写一个程序，准确输出
 Si usa la funzione print()	使用 print() 函数
 Il testo va tra virgolette: print("...")	文本要放在引号中：print("...")
@@ -1762,7 +1762,7 @@ Per questo esercizio non ci sono suggerimenti	此练习没有提示
 Nome dello studente (va nel file)	学生姓名（写入文件）
 Risultati esportati	结果已导出
 si apre con Excel o LibreOffice)	可用 Excel 或 LibreOffice 打开）
-Laboratorio: raccolte di esercizi con verifica automatica. Lo studente scrive il programma, LoneCode lo esegue con gli input del docente e confronta l'output	实验室：带自动验证的练习集。学生编写程序，LoneCode 用教师的输入运行并比较输出
+Laboratorio: raccolte di esercizi con verifica automatica. Lo studente scrive il programma, KlyvCode lo esegue con gli input del docente e confronta l'output	实验室：带自动验证的练习集。学生编写程序，KlyvCode 用教师的输入运行并比较输出
 Apri raccolta	打开练习集
 Crea la raccolta di esempio (Python)	创建示例练习集（Python）
 Nuova raccolta (docente)	新建练习集（教师）
@@ -1821,7 +1821,7 @@ Correttore	检查器
 Correttore: correggi tutto (solo correzioni sicure)	检查器：全部修复（仅安全修复）
 Correttore mentre scrivi: acceso	输入时检查：开
 Correttore mentre scrivi: spento (resta «Controlla il file»)	输入时检查：关（仍可“检查文件”）
-contiene di solito password o chiavi: LoneCode non ne tiene copie nella cronologia né nelle bozze, e non va messo in Git	通常包含密码或密钥：LoneCode 不会在历史或草稿中保留副本，也不应放入 Git
+contiene di solito password o chiavi: KlyvCode non ne tiene copie nella cronologia né nelle bozze, e non va messo in Git	通常包含密码或密钥：KlyvCode 不会在历史或草稿中保留副本，也不应放入 Git
 Inizio	开始
 Fine	结束
 Apri un file salvato	打开已保存的文件
@@ -1834,7 +1834,7 @@ Salva come immagine SVG	另存为 SVG 图片
 Solo Python	仅限 Python
 Il debugger visuale registra i programmi Python (.py): apri un file Python	可视化调试器记录 Python 程序 (.py)：请打开 Python 文件
 Per C, C++ e Rust c'è il debugger normale (gdb) nel pannello Debug; il diagramma di flusso (pannello «Flusso») funziona anche per C, C++, Java, C#, JavaScript, Go e Rust	C、C++ 和 Rust 可使用调试面板中的普通调试器 (gdb)；流程图（“流程”面板）也支持 C、C++、Java、C#、JavaScript、Go 和 Rust
-LoneCode esegue il programma una volta, per davvero, e registra ogni passo: la riga, le variabili, le funzioni in corso e l'output. Poi puoi andare avanti e indietro con calma (anche tornare indietro, cosa che un debugger normale non fa)	LoneCode 会真实地运行程序一次，并记录每一步：所在行、变量、正在执行的函数和输出。之后你可以从容地前进和后退（甚至后退，这是普通调试器做不到的）
+KlyvCode esegue il programma una volta, per davvero, e registra ogni passo: la riga, le variabili, le funzioni in corso e l'output. Poi puoi andare avanti e indietro con calma (anche tornare indietro, cosa che un debugger normale non fa)	KlyvCode 会真实地运行程序一次，并记录每一步：所在行、变量、正在执行的函数和输出。之后你可以从容地前进和后退（甚至后退，这是普通调试器做不到的）
 Input del programma (una riga per ogni input(); facoltativo)	程序输入（每个 input() 一行；可选）
 Il programma gira con i tuoi permessi, per al massimo 20 secondi. Funziona con un file Python alla volta	程序以你的权限运行，最多 20 秒。一次只能处理一个 Python 文件
 Registra ed esplora	录制并浏览
@@ -1863,15 +1863,15 @@ Registra di nuovo	重新录制
 Cerca nel manuale (es. breakpoint, zip, laboratorio)	搜索手册（例如 breakpoint、zip、实验室）
 Introduzione	简介
 Nessun capitolo contiene	没有章节包含
-Manuale di LoneCode	LoneCode 手册
+Manuale di KlyvCode	KlyvCode 手册
 Troppi file con lo stesso nome in questa cartella	此文件夹中同名文件太多
 Apri il file con la funzione da documentare	打开包含要编写文档的函数的文件
 Commento di documentazione nello stile del linguaggio, con i parametri già elencati. Dopo «Applica» sostituisci le frasi «Descrivi…» e «descrizione…» con le tue	按语言风格生成的文档注释，参数已列出。“应用”后把“描述…”等占位文字换成你自己的
 Scegli prima la cartella del progetto	请先选择项目文件夹
-Markdown (.md) — si legge su GitHub e in LoneCode	Markdown (.md) — 可在 GitHub 和 LoneCode 中阅读
+Markdown (.md) — si legge su GitHub e in KlyvCode	Markdown (.md) — 可在 GitHub 和 KlyvCode 中阅读
 Pagina web (.html) — si apre con il browser e si stampa	网页 (.html) — 用浏览器打开并可打印
 Documentazione del progetto	项目文档
-LoneCode legge i file del progetto (Python, C, C++, Java, C#, JavaScript/TypeScript, Go, Rust, Kotlin, PHP, Swift, Dart, Scala), trova funzioni e metodi con i loro commenti di documentazione e crea un documento nuovo con indice e descrizioni. Nessun file esistente viene modificato	LoneCode 会读取项目文件（Python、C、C++、Java、C#、JavaScript/TypeScript、Go、Rust、Kotlin、PHP、Swift、Dart、Scala），找出函数和方法及其文档注释，并生成带目录和说明的新文档。不会修改任何现有文件
+KlyvCode legge i file del progetto (Python, C, C++, Java, C#, JavaScript/TypeScript, Go, Rust, Kotlin, PHP, Swift, Dart, Scala), trova funzioni e metodi con i loro commenti di documentazione e crea un documento nuovo con indice e descrizioni. Nessun file esistente viene modificato	KlyvCode 会读取项目文件（Python、C、C++、Java、C#、JavaScript/TypeScript、Go、Rust、Kotlin、PHP、Swift、Dart、Scala），找出函数和方法及其文档注释，并生成带目录和说明的新文档。不会修改任何现有文件
 sono escluse node_modules, target, build, dist, .git e le cartelle nascoste)	不含 node_modules、target、build、dist、.git 和隐藏文件夹）
 Analizza	分析
 Analisi del progetto	项目分析
@@ -1884,15 +1884,15 @@ Creato	已创建
 Per aggiornarlo rigeneralo: viene creato un file nuovo, quello vecchio resta	要更新请重新生成：会创建新文件，旧文件保留
 README.md esiste già: l'ho aperto, non l'ho cambiato	README.md 已存在：已打开，未修改
 README.md creato: completa le parti da descrivere	README.md 已创建：请补充需要描述的部分
-LoneCode è installato	LoneCode 已安装
-LoneCode conosce	LoneCode 支持
+KlyvCode è installato	KlyvCode 已安装
+KlyvCode conosce	KlyvCode 支持
 linguaggi: qui sotto ci sono i compilatori e gli interpreti per	种语言：下面列出了以下语言的编译器和解释器：
 di questi	其中
 installazioni, alcune valgono per più linguaggi). Per gli altri	次安装，有些适用于多种语言）。其余的
 non serve installare niente, o non si può da qui: il perché è in fondo. Quelli con ✓ sono già sul computer e vengono saltati	无需安装，或无法从这里安装：原因见底部。带 ✓ 的已在电脑上，会被跳过
 L'installazione automatica funziona su Windows. Su questo sistema usa il gestore di pacchetti (apt, brew…) o i link «sito ufficiale	自动安装仅适用于 Windows。在此系统上请使用包管理器（apt、brew…）或“官方网站”链接
 già presente	已存在
-portatile di LoneCode)	LoneCode 便携版）
+portatile di KlyvCode)	KlyvCode 便携版）
 versione portatile dal sito ufficiale, controllata con SHA-256 · circa	来自官方网站的便携版，经 SHA-256 校验 · 约
 si installa a mano dal sito ufficiale	需从官方网站手动安装
 Scelti	已选择
@@ -1905,12 +1905,12 @@ Spunta anche Swift, Crystal, Clang, Wolfram e Docker (grandi, o con bisogno di a
 Gli altri	其他
 linguaggi del catalogo (niente da installare da qui)	个目录中的语言（无需从这里安装）
 Le versioni portatili vanno in	便携版放在
-una cartella «compilatori» di LoneCode	LoneCode 的“compilatori”文件夹
-niente installazione nel sistema; LoneCode le mette nel PATH solo dei programmi che avvia lui. Quelle con winget si installano in Windows come un programma normale (si tolgono da Impostazioni → App)	不安装到系统中；LoneCode 只把它们加入自己启动的程序的 PATH。通过 winget 安装的会像普通程序一样装进 Windows（可在“设置 → 应用”中卸载）
+una cartella «compilatori» di KlyvCode	KlyvCode 的“compilatori”文件夹
+niente installazione nel sistema; KlyvCode le mette nel PATH solo dei programmi che avvia lui. Quelle con winget si installano in Windows come un programma normale (si tolgono da Impostazioni → App)	不安装到系统中；KlyvCode 只把它们加入自己启动的程序的 PATH。通过 winget 安装的会像普通程序一样装进 Windows（可在“设置 → 应用”中卸载）
 Mi fermo dopo quello in corso	当前项完成后停止
 ⏳ in corso	⏳ 进行中
 Installo	正在安装
-LoneCode non risponde	LoneCode 无响应
+KlyvCode non risponde	KlyvCode 无响应
 ✗ non riuscito	✗ 失败
 Clic per vedere i dettagli	单击查看详情
 Compilatori	编译器
@@ -1936,7 +1936,7 @@ Tipo di documento	文档类型
 Colori della sintassi	语法着色
 Compila Debug/Release	编译 Debug/Release
 Strumenti necessari	所需工具
-Nessuno: LoneCode apre, colora e salva questi file da solo	无：LoneCode 自己就能打开、着色并保存这些文件
+Nessuno: KlyvCode apre, colora e salva questi file da solo	无：KlyvCode 自己就能打开、着色并保存这些文件
 Per installarlo: «Compilatori e interpreti	安装方法：“编译器和解释器
 Non viene installato nulla senza la tua conferma	未经你确认不会安装任何东西
 Cambia tema	更换主题
@@ -2021,8 +2021,8 @@ Senza finestra nera della console (programmi con interfaccia grafica)	不显示�
 Crea anche un file .zip della cartella	同时创建该文件夹的 .zip 文件
 Viene creata la cartella	将创建文件夹
 per distribuire il programma copia tutta la cartella	分发程序时请复制整个文件夹
-La cartella esiste già (creata da LoneCode): verrà sostituita	文件夹已存在（由 LoneCode 创建）：将被替换
-ATTENZIONE: esiste già una cartella con questo nome non creata da LoneCode: scegli un altro nome	警告：已存在一个同名文件夹，且不是由 LoneCode 创建：请选择其他名称
+La cartella esiste già (creata da KlyvCode): verrà sostituita	文件夹已存在（由 KlyvCode 创建）：将被替换
+ATTENZIONE: esiste già una cartella con questo nome non creata da KlyvCode: scegli un altro nome	警告：已存在一个同名文件夹，且不是由 KlyvCode 创建：请选择其他名称
 Manca	缺少
 Rileva e installa i linguaggi (con conferma)	检测并安装语言（需确认）
 Compila in versione Release e prepara la cartella	以 Release 版编译并准备文件夹
@@ -2047,8 +2047,8 @@ Legge Cargo.toml/Cargo.lock, package.json/package-lock.json, requirements.txt, p
 File .env, chiavi, database di password, file temporanei, eseguibili inattesi; se la cartella è un repository Git, anche file sensibili tracciati o non esclusi dal .gitignore. Non cancella né sposta nulla	.env 文件、密钥、密码库、临时文件、意外的可执行文件；如果文件夹是 Git 仓库，还包括被跟踪或未被 .gitignore 排除的敏感文件。不会删除或移动任何东西
 Aggiorna stato	刷新状态
 Mostra quali protezioni sono davvero attive quando esegui un programma e quali non esistono su questo sistema	显示运行程序时哪些保护真正生效，以及哪些在本系统上不存在
-Verifica la sicurezza di LoneCode	检查 LoneCode 的安全性
-Controlla LoneCode stesso su questo computer: server locale, accesso, cartella delle impostazioni, password o token salvati per sbaglio, copie di file riservati, cartelle temporanee, rete. Non cambia nulla senza la tua conferma	检查本机上的 LoneCode 本身：本地服务器、访问、设置文件夹、误存的密码或令牌、机密文件副本、临时文件夹、网络。未经你确认不会做任何更改
+Verifica la sicurezza di KlyvCode	检查 KlyvCode 的安全性
+Controlla KlyvCode stesso su questo computer: server locale, accesso, cartella delle impostazioni, password o token salvati per sbaglio, copie di file riservati, cartelle temporanee, rete. Non cambia nulla senza la tua conferma	检查本机上的 KlyvCode 本身：本地服务器、访问、设置文件夹、误存的密码或令牌、机密文件副本、临时文件夹、网络。未经你确认不会做任何更改
 Aggiorna registro	刷新日志
 Eventi registrati solo su questo PC (scansioni, problemi trovati, esaminati, controlli delle dipendenze, errori). Le credenziali vengono oscurate e i percorsi completi non vengono salvati. Nessuna telemetria	仅在本机记录的事件（扫描、发现的问题、已审查项、依赖检查、错误）。凭据会被隐藏，不保存完整路径。无遥测
 Scansione in corso	正在扫描
@@ -2082,22 +2082,22 @@ Lo strumento contatta il servizio ufficiale	该工具会连接官方服务
 ) per scaricare il database delle vulnerabilità e invia l'elenco dei nomi e delle versioni delle dipendenze. Il codice sorgente NON viene inviato	）下载漏洞数据库，并发送依赖的名称和版本列表。不会发送源代码
 Procedere	继续
 in corso (fino a 4 minuti)	进行中（最多 4 分钟）
-Sicurezza di LoneCode	LoneCode 安全性
+Sicurezza di KlyvCode	KlyvCode 安全性
 punto da sistemare	项待处理
 punti da sistemare	项待处理
-Sicurezza di LoneCode: tutto a posto	LoneCode 安全性：一切正常
+Sicurezza di KlyvCode: tutto a posto	KlyvCode 安全性：一切正常
 Copie di file riservati	机密文件副本
 Cancella le copie dei file riservati	删除机密文件副本
 Cancellare le copie	删除副本
-Vengono cancellate dalla cronologia locale e dalle bozze di LoneCode le copie di .env, chiavi e file di credenziali. I tuoi file nel progetto NON vengono toccati	会从 LoneCode 的本地历史和草稿中删除 .env、密钥和凭据文件的副本。项目中的文件不受影响
+Vengono cancellate dalla cronologia locale e dalle bozze di KlyvCode le copie di .env, chiavi e file di credenziali. I tuoi file nel progetto NON vengono toccati	会从 KlyvCode 的本地历史和草稿中删除 .env、密钥和凭据文件的副本。项目中的文件不受影响
 L'operazione non si può annullare	此操作无法撤销
 Cancellate	已删除
 Protezioni durante l'esecuzione	运行时保护
-LoneCode NON offre un isolamento completo: esegui solo codice di cui ti fidi	LoneCode 不提供完全隔离：只运行你信任的代码
+KlyvCode NON offre un isolamento completo: esegui solo codice di cui ti fidi	KlyvCode 不提供完全隔离：只运行你信任的代码
 Registro sicurezza	安全日志
 ATTENZIONE: il registro risulta modificato o danneggiato	警告：日志似乎已被修改或损坏
 Nessun evento registrato	没有记录的事件
-Le quattro aree sono indipendenti: puoi dare a ciascuna il colore che vuoi. L'anteprima qui sotto e l'interfaccia di LoneCode si aggiornano subito; i colori diventano permanenti solo con «Applica	四个区域相互独立：可以分别设置颜色。下方预览和 LoneCode 界面会立即更新；只有点“应用”后颜色才会永久保存
+Le quattro aree sono indipendenti: puoi dare a ciascuna il colore che vuoi. L'anteprima qui sotto e l'interfaccia di KlyvCode si aggiornano subito; i colori diventano permanenti solo con «Applica	四个区域相互独立：可以分别设置颜色。下方预览和 KlyvCode 界面会立即更新；只有点“应用”后颜色才会永久保存
 Annulla» riporta l'interfaccia ai colori di prima	取消”会让界面恢复之前的颜色
 Colori delle quattro aree applicati e salvati	四个区域的颜色已应用并保存
 Cerca un comando o una combinazione	搜索命令或组合键
@@ -2110,14 +2110,14 @@ cambia prima quella	请先修改那个
 Nessun comando trovato	未找到命令
 Ripristinare le scorciatoie	恢复快捷键
 Tutte le combinazioni del profilo	配置文件中的所有组合键
-tornano quelle originali di LoneCode	将恢复为 LoneCode 的原始设置
+tornano quelle originali di KlyvCode	将恢复为 KlyvCode 的原始设置
 Scorciatoie ripristinate	快捷键已恢复
 Vale per il profilo attivo	适用于当前配置文件
 Controllo in corso: contatto la repository GitHub ufficiale	正在检查：连接官方 GitHub 仓库
 Nuova versione disponibile: v	有新版本可用：v
 Nuova versione	新版本
-Vuoi aggiornare? Il pacchetto viene scaricato dalla repository GitHub ufficiale, controllato con SHA-256 e installato con una copia di sicurezza; se qualcosa va storto LoneCode torna alla versione precedente. Progetti, file e impostazioni non vengono toccati	要更新吗？安装包从官方 GitHub 仓库下载，经 SHA-256 校验，并在备份后安装；如果出错，LoneCode 会回到上一版本。项目、文件和设置不受影响
-LoneCode è aggiornato (v	LoneCode 已是最新（v
+Vuoi aggiornare? Il pacchetto viene scaricato dalla repository GitHub ufficiale, controllato con SHA-256 e installato con una copia di sicurezza; se qualcosa va storto KlyvCode torna alla versione precedente. Progetti, file e impostazioni non vengono toccati	要更新吗？安装包从官方 GitHub 仓库下载，经 SHA-256 校验，并在备份后安装；如果出错，KlyvCode 会回到上一版本。项目、文件和设置不受影响
+KlyvCode è aggiornato (v	KlyvCode 已是最新（v
 Questa è già l'ultima versione pubblicata nella repository ufficiale	这已经是官方仓库发布的最新版本
 Stato del controllo	检查状态
 Non riesco a contattare la repository	无法连接仓库
@@ -2129,19 +2129,19 @@ Eliminare le bozze	删除草稿
 Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati	待处理的未保存更改将丢失。磁盘上的文件不受影响
 Bozze eliminate	草稿已删除
 Impostazioni esportate in «lonecode-impostazioni.json	设置已导出到“lonecode-impostazioni.json
-Il file non contiene impostazioni di LoneCode	该文件不包含 LoneCode 设置
+Il file non contiene impostazioni di KlyvCode	该文件不包含 KlyvCode 设置
 Impostazioni importate dal file	已从文件导入设置
 Importazione non riuscita	导入失败
 Ripristinare tutte le impostazioni	恢复所有设置
-Tornano i valori predefiniti di LoneCode: colori delle quattro aree, tema, font, editor, terminale, salvataggio e scorciatoie del profilo	将恢复 LoneCode 的默认值：四个区域的颜色、主题、字体、编辑器、终端、保存和配置文件的快捷键
+Tornano i valori predefiniti di KlyvCode: colori delle quattro aree, tema, font, editor, terminale, salvataggio e scorciatoie del profilo	将恢复 KlyvCode 的默认值：四个区域的颜色、主题、字体、编辑器、终端、保存和配置文件的快捷键
 Non vengono toccati progetti, file, codice, repository Git o documenti	不会改动项目、文件、代码、Git 仓库或文档
 Impostazioni predefinite ripristinate. I tuoi file non sono stati toccati	已恢复默认设置。你的文件未被改动
 Versione del programma	程序版本
 Account	账户
 Cartella personale	个人文件夹
-Le impostazioni stanno nella cartella di LoneCode (%APPDATA%\LoneCode su Windows). Nessun dato esce dal computer	设置保存在 LoneCode 文件夹中（Windows 上为 %APPDATA%\LoneCode）。数据不会离开本机
+Le impostazioni stanno nella cartella di KlyvCode (%APPDATA%\KlyvCode su Windows). Nessun dato esce dal computer	设置保存在 KlyvCode 文件夹中（Windows 上为 %APPDATA%\KlyvCode）。数据不会离开本机
 Da modello	从模板
-Il codice nell'editor, l'output dei programmi e il testo dei file non vengono tradotti: cambia solo l'interfaccia di LoneCode	编辑器中的代码、程序输出和文件文本不会被翻译：只改变 LoneCode 的界面
+Il codice nell'editor, l'output dei programmi e il testo dei file non vengono tradotti: cambia solo l'interfaccia di KlyvCode	编辑器中的代码、程序输出和文件文本不会被翻译：只改变 KlyvCode 的界面
 Editor, pannello inferiore, sidebar sinistra e pannello destro: ognuno con il suo colore, indipendente e salvato	编辑器、底部面板、左侧边栏和右侧面板：各自有独立且会保存的颜色
 Il testo delle quattro aree diventa chiaro o scuro da solo in base al colore scelto, così resta leggibile. I colori della sintassi si scuriscono quando l'editor ha uno sfondo chiaro	四个区域的文字会根据所选颜色自动变亮或变暗，保持可读。编辑器为浅色背景时语法颜色会变深
 In pixel, da 8 a	以像素为单位，8 到
@@ -2149,16 +2149,16 @@ A capo automatico (Word Wrap): l'editor disegna cursore, selezione e minimappa u
 Argomenti, cartella e variabili	参数、文件夹和变量
 I percorsi di compilatori e interpreti sono quelli del sistema (PATH) e si gestiscono dal Catalogo; non c'è un campo manuale separato, per non duplicare la stessa impostazione in due posti	编译器和解释器的路径使用系统路径 (PATH)，在目录中管理；没有单独的手动字段，以免同一设置在两处重复
 Output del terminale svuotato	终端输出已清空
-Il terminale di LoneCode mostra l'output dei programmi che esegui (e i comandi del terminale integrato). La shell è quella di Windows e non si sceglie da qui; la cronologia dei comandi non viene salvata su disco	LoneCode 的终端显示你运行的程序输出（以及内置终端的命令）。shell 是 Windows 自带的，不在此选择；命令历史不会保存到磁盘
-LoneCode non elimina mai da solo progetti, file o cartelle. Le bozze e la cronologia restano nella cartella di LoneCode; le cartelle non vengono escluse automaticamente perché il backup lavora solo sui file aperti	LoneCode 绝不会自行删除项目、文件或文件夹。草稿和历史保存在 LoneCode 文件夹中；由于备份只处理已打开的文件，因此不会自动排除文件夹
+Il terminale di KlyvCode mostra l'output dei programmi che esegui (e i comandi del terminale integrato). La shell è quella di Windows e non si sceglie da qui; la cronologia dei comandi non viene salvata su disco	KlyvCode 的终端显示你运行的程序输出（以及内置终端的命令）。shell 是 Windows 自带的，不在此选择；命令历史不会保存到磁盘
+KlyvCode non elimina mai da solo progetti, file o cartelle. Le bozze e la cronologia restano nella cartella di KlyvCode; le cartelle non vengono escluse automaticamente perché il backup lavora solo sui file aperti	KlyvCode 绝不会自行删除项目、文件或文件夹。草稿和历史保存在 KlyvCode 文件夹中；由于备份只处理已打开的文件，因此不会自动排除文件夹
 Non esistono provider, modelli o prompt collegati: per non simulare nulla, qui non ci sono campi che sembrano funzionare e non fanno niente. Il correttore e le spiegazioni degli errori sono locali e non usano servizi esterni. Se in futuro arriverà un servizio AI, la configurazione starà in questa categoria, con la chiave salvata solo sul computer	没有连接任何服务商、模型或提示词：为了不做任何假装，这里没有看似可用实则无效的字段。检查器和错误解释都是本地的，不使用外部服务。将来如果加入 AI 服务，其配置会放在此类别中，密钥只保存在本机
-LoneCode sa leggere e verificare il manifesto e i permessi di un'estensione (crate lonecode-plugins), ma non esegue ancora codice di terze parti: per questo non ci sono pulsanti Installa/Attiva/Disinstalla che non farebbero nulla. Le funzioni del Catalogo linguaggi non sono estensioni	LoneCode 能读取并验证扩展的清单和权限（crate lonecode-plugins），但还不会运行第三方代码：因此没有不起作用的“安装/启用/卸载”按钮。语言目录中的功能不是扩展
-Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale	按“检查更新”：LoneCode 会将已安装版本与最新官方发布版比较
+KlyvCode sa leggere e verificare il manifesto e i permessi di un'estensione (crate lonecode-plugins), ma non esegue ancora codice di terze parti: per questo non ci sono pulsanti Installa/Attiva/Disinstalla che non farebbero nulla. Le funzioni del Catalogo linguaggi non sono estensioni	KlyvCode 能读取并验证扩展的清单和权限（crate lonecode-plugins），但还不会运行第三方代码：因此没有不起作用的“安装/启用/卸载”按钮。语言目录中的功能不是扩展
+Premi «Controlla aggiornamenti»: KlyvCode confronta la versione installata con l'ultima release ufficiale	按“检查更新”：KlyvCode 会将已安装版本与最新官方发布版比较
 Apri le opzioni	打开选项
 Se scegli «Sì, aggiorna» si apre la procedura completa: download dalla repository ufficiale, verifica SHA-256, copia di sicurezza e ritorno alla versione precedente se qualcosa va storto. Impostazioni, progetti e file non vengono toccati	选择“是，更新”会打开完整流程：从官方仓库下载、SHA-256 校验、备份，出错时回到上一版本。设置、项目和文件不受影响
 Esporta tutte le impostazioni	导出所有设置
 Importa da un file	从文件导入
-LoneCode salva le preferenze nella cartella di LoneCode e le ricarica all'avvio. Se un valore manca o è danneggiato, usa il valore predefinito senza fermarsi	LoneCode 把偏好保存在其文件夹中，启动时重新加载。如果某个值缺失或损坏，会使用默认值而不会中断
+KlyvCode salva le preferenze nella cartella di KlyvCode e le ricarica all'avvio. Se un valore manca o è danneggiato, usa il valore predefinito senza fermarsi	KlyvCode 把偏好保存在其文件夹中，启动时重新加载。如果某个值缺失或损坏，会使用默认值而不会中断
 Nessuna impostazione contiene	没有设置包含
 Modello: Tab passa al punto successivo, Esc o un clic fuori termina	模板：Tab 跳到下一处，Esc 或在外部单击结束
 Non ci sono modelli per i file	没有适用于以下文件的模板
@@ -2191,8 +2191,8 @@ Pronto da installare	可以安装
 Installazione in corso	正在安装
 Completato: riavvia per usarlo	已完成：重新启动后生效
 Ripristino eseguito	已恢复
-LoneCode è installato con LoneCode-Setup (o in una cartella protetta come Programmi): l'aggiornamento scarica l'installatore nuovo, ne controlla l'SHA-256 e lo avvia solo quando premi «Installa». Così anche il disinstallatore resta aggiornato	LoneCode 是用 LoneCode-Setup 安装的（或位于“Program Files”等受保护文件夹中）：更新会下载新的安装程序，校验其 SHA-256，只有在你按“安装”时才启动。这样卸载程序也会保持最新
-LoneCode è in una tua cartella: l'aggiornamento sostituisce i programmi accanto all'eseguibile, con copia di sicurezza e ritorno automatico alla versione precedente se qualcosa va storto	LoneCode 位于你自己的文件夹中：更新会替换可执行文件旁的程序，并带备份，出错时自动回到上一版本
+KlyvCode è installato con KlyvCode-Setup (o in una cartella protetta come Programmi): l'aggiornamento scarica l'installatore nuovo, ne controlla l'SHA-256 e lo avvia solo quando premi «Installa». Così anche il disinstallatore resta aggiornato	KlyvCode 是用 KlyvCode-Setup 安装的（或位于“Program Files”等受保护文件夹中）：更新会下载新的安装程序，校验其 SHA-256，只有在你按“安装”时才启动。这样卸载程序也会保持最新
+KlyvCode è in una tua cartella: l'aggiornamento sostituisce i programmi accanto all'eseguibile, con copia di sicurezza e ritorno automatico alla versione precedente se qualcosa va storto	KlyvCode 位于你自己的文件夹中：更新会替换可执行文件旁的程序，并带备份，出错时自动回到上一版本
 proprietario/nome (la repository GitHub delle release)	所有者/名称（发布版所在的 GitHub 仓库）
 Repository GitHub delle release	发布版的 GitHub 仓库
 Controlla all'avvio (al massimo una volta al giorno; di default spento)	启动时检查（每天最多一次；默认关闭）
@@ -2200,7 +2200,7 @@ Salva impostazioni	保存设置
 Impostazioni di aggiornamento salvate	更新设置已保存
 Scaricati	已下载
 Nuova versione: v	新版本：v
-Questa release non contiene LoneCode-Setup.exe e il suo file .sha256: scarica l'installatore dalla pagina della release	此发布版不包含 LoneCode-Setup.exe 及其 .sha256 文件：请从发布页面下载安装程序
+Questa release non contiene KlyvCode-Setup.exe e il suo file .sha256: scarica l'installatore dalla pagina della release	此发布版不包含 KlyvCode-Setup.exe 及其 .sha256 文件：请从发布页面下载安装程序
 Questa release non contiene il pacchetto e il file dell'hash richiesti: non si può installare da qui	此发布版不含所需的安装包和哈希文件：无法从这里安装
 Hai scelto di saltare questa versione: il controllo all'avvio non la segnala	你已选择跳过此版本：启动检查不会提示
 Non saltarla più	不再跳过
@@ -2211,15 +2211,15 @@ Contatta GitHub (solo questa richiesta)	连接 GitHub（仅本次请求）
 Imposta prima la repository	请先设置仓库
 Scarica e verifica v	下载并校验 v
 Ci sono file con modifiche non salvate. Salvale prima di aggiornare e riavviare	有文件存在未保存的更改。更新并重启前请先保存
-scaricato da GitHub, SHA-256 verificato). LoneCode si chiude per lasciargli aggiornare i file; i tuoi progetti e le impostazioni restano	从 GitHub 下载，SHA-256 已校验）。LoneCode 会关闭以便更新文件；你的项目和设置保持不变
-LoneCode si è chiuso per l'aggiornamento: segui le finestre dell'installatore	LoneCode 已为更新关闭：请按安装程序窗口操作
+scaricato da GitHub, SHA-256 verificato). KlyvCode si chiude per lasciargli aggiornare i file; i tuoi progetti e le impostazioni restano	从 GitHub 下载，SHA-256 已校验）。KlyvCode 会关闭以便更新文件；你的项目和设置保持不变
+KlyvCode si è chiuso per l'aggiornamento: segui le finestre dell'installatore	KlyvCode 已为更新关闭：请按安装程序窗口操作
 Riavvia e aggiorna	重启并更新
 Ci sono file con modifiche non salvate: salvale, poi riavvia	有文件存在未保存的更改：请保存后再重启
 Riavvio… se la nuova versione non parte, ripristino la precedente	正在重启…如果新版本无法启动，会恢复上一版本
 Nessun dato personale o di progetto viene inviato. Il pacchetto si installa solo se l'hash SHA-256 coincide con quello pubblicato nella release. La firma digitale non è supportata. I tuoi progetti e le impostazioni non vengono toccati. Guida: GUIDA-AGGIORNAMENTI.md	不会发送任何个人或项目数据。只有当 SHA-256 哈希与发布版中公布的一致时才会安装。不支持数字签名。你的项目和设置不受影响。指南：GUIDA-AGGIORNAMENTI.md
 Aggiornamento disponibile: v	有可用更新：v
 CodeFlow → Aggiornamenti)	CodeFlow → 更新）
-Novità di LoneCode v	LoneCode 新功能 v
+Novità di KlyvCode v	KlyvCode 新功能 v
 Aggiornamento completato. Ecco cosa c'è di nuovo	更新完成。新内容如下
 la release non ha note)	发布版没有说明）
 anteprima di	预览：
@@ -2249,24 +2249,24 @@ Ricarica la pagina	重新加载页面
 Apre la pagina nel browser predefinito (indirizzo di questo PC)	在默认浏览器中打开页面（本机地址）
 La pagina usa CDN	页面使用 CDN
 ): sono bloccate finché non le consenti	）：在你允许之前会被阻止
-La pagina gira in un riquadro isolato: non può leggere LoneCode	页面在隔离框架中运行：无法读取 LoneCode
-Gli script della pagina girano isolati: non possono leggere LoneCode né i tuoi file	页面脚本在隔离环境中运行：无法读取 LoneCode 或你的文件
+La pagina gira in un riquadro isolato: non può leggere KlyvCode	页面在隔离框架中运行：无法读取 KlyvCode
+Gli script della pagina girano isolati: non possono leggere KlyvCode né i tuoi file	页面脚本在隔离环境中运行：无法读取 KlyvCode 或你的文件
 manca il parametro	缺少参数
 non è un file	不是文件
 non è un file di testo UTF	不是 UTF 文本文件
 linguaggio non presente nell'elenco	该语言不在列表中
 il sito ufficiale del linguaggio	该语言的官方网站
 non si installa con winget: scaricalo da	无法用 winget 安装：请从以下位置下载
-non si installa da LoneCode: scaricalo da	无法从 LoneCode 安装：请从以下位置下载
-serve la tua conferma: LoneCode scaricherà	需要你的确认：LoneCode 将下载
+non si installa da KlyvCode: scaricalo da	无法从 KlyvCode 安装：请从以下位置下载
+serve la tua conferma: KlyvCode scaricherà	需要你的确认：KlyvCode 将下载
 dal sito ufficiale (versione portatile, controllata con SHA-256) nella cartella	从官方网站（便携版，经 SHA-256 校验）到文件夹
 serve la tua conferma: verrà eseguito «winget install -e --id	需要你的确认：将运行“winget install -e --id
 che scarica e installa software	它会下载并安装软件
 winget esiste solo su Windows: su questo sistema scarica	winget 只存在于 Windows：在此系统上请下载
 winget non trovato: è incluso in Windows 10/11 aggiornato (App Installer). Puoi anche scaricare il linguaggio dal sito ufficiale	未找到 winget：它包含在已更新的 Windows 10/11 中（应用安装程序）。也可以从官方网站下载该语言
 winget ha impiegato più di 30 minuti ed è stato fermato	winget 运行超过 30 分钟，已停止
-LoneCode lo trova già: puoi usarlo subito	LoneCode 已能找到它：可以立即使用
-Se LoneCode non lo vede ancora, chiudi e riapri LoneCode (alcuni installatori aggiornano il PATH solo dopo)	如果 LoneCode 还看不到它，请关闭并重新打开 LoneCode（有些安装程序之后才更新 PATH）
+KlyvCode lo trova già: puoi usarlo subito	KlyvCode 已能找到它：可以立即使用
+Se KlyvCode non lo vede ancora, chiudi e riapri KlyvCode (alcuni installatori aggiornano il PATH solo dopo)	如果 KlyvCode 还看不到它，请关闭并重新打开 KlyvCode（有些安装程序之后才更新 PATH）
 winget non è riuscito (codice	winget 失败（代码
 winget non trova il pacchetto (forse ha cambiato nome): usa il sito ufficiale	winget 找不到该包（可能已改名）：请使用官方网站
 nessuna cartella delle impostazioni disponibile	没有可用的设置文件夹
@@ -2303,7 +2303,7 @@ ripristino non riuscito	恢复失败
 ) e anche il ritorno allo stato precedente	）以及回到之前的状态
 ): i tuoi file di prima sono nello snapshot	）：你之前的文件在快照中
 Prima del ripristino di	恢复之前：
-creato automaticamente da LoneCode	由 LoneCode 自动创建
+creato automaticamente da KlyvCode	由 KlyvCode 自动创建
 file da	个文件，来自
 Lo stato di prima è salvato nello snapshot	之前的状态已保存在快照中
 puoi tornare indietro ripristinando quello	恢复该快照即可回退
@@ -2464,7 +2464,7 @@ __init__» non chiama super().__init__(…): in Java il costruttore della classe
 __init__» usa self prima di super().__init__(…): in Java non è permesso	__init__”在 super().__init__(…) 之前使用了 self：Java 不允许
 i valori predefiniti dei parametri diventano versioni del metodo con meno parametri (Java non li ha)	参数默认值会变成参数更少的方法重载（Java 没有默认参数）
 la variabile globale	全局变量
-funzioni di supporto aggiunte da LoneCode: riproducono il comportamento di Python	LoneCode 添加的辅助函数：用于复现 Python 的行为
+funzioni di supporto aggiunte da KlyvCode: riproducono il comportamento di Python	KlyvCode 添加的辅助函数：用于复现 Python 的行为
 numero intero oltre 2^53: in JavaScript perde precisione	超过 2^53 的整数：在 JavaScript 中会丢失精度
 dizionari con chiavi che sono liste o tuple: non convertibili in JavaScript (Map confronta le liste per riferimento)	键为列表或元组的字典：无法转换为 JavaScript（Map 按引用比较列表）
 operazioni sui bit: in JavaScript valgono su 32 bit, in Python su interi di qualsiasi grandezza	位运算：JavaScript 中作用于 32 位，Python 中作用于任意大小的整数
@@ -2519,8 +2519,8 @@ deriva da	派生自
 che non è nel programma	但它不在程序中
 libreria standard di Python	Python 标准库
 non ancora convertibile (il convertitore sa tradurre math, random e sys.exit)	暂时无法转换（转换器能翻译 math、random 和 sys.exit）
-non c'è un equivalente che LoneCode sappia convertire in modo affidabile	没有 LoneCode 能可靠转换的对应项
-non è una libreria che LoneCode sa convertire; se è un tuo file .py, i progetti con più file non sono ancora convertibili	不是 LoneCode 能转换的库；如果是你自己的 .py 文件，多文件项目暂时还不能转换
+non c'è un equivalente che KlyvCode sappia convertire in modo affidabile	没有 KlyvCode 能可靠转换的对应项
+non è una libreria che KlyvCode sa convertire; se è un tuo file .py, i progetti con più file non sono ancora convertibili	不是 KlyvCode 能转换的库；如果是你自己的 .py 文件，多文件项目暂时还不能转换
 gestioni delle eccezioni	异常处理
 conversione da	转换：从
 non ancora disponibile	暂不可用
@@ -2540,7 +2540,7 @@ il documento è vuoto: scrivi o apri un programma da convertire	文档为空：�
 programma troppo grande per la conversione (oltre 2 MB)	程序太大，无法转换（超过 2 MB）
 manca il linguaggio di destinazione	缺少目标语言
 il programma usa numeri casuali: i due output non possono coincidere, confronto non eseguito	程序使用了随机数：两次输出不可能一致，未进行比较
-Convertito da LoneCode da	由 LoneCode 转换自
+Convertito da KlyvCode da	由 KlyvCode 转换自
 da controllare (riga	需检查（第
 rientro non coerente con le righe precedenti	缩进与前面的行不一致
 ): non convertibili	）：无法转换
@@ -2595,7 +2595,7 @@ Serve Java 17 o più recente installato sul PC che riceve il programma (comando 
 non si può creare il programma per	无法为以下系统生成程序
 da qui	（从这里）
 la compilazione è finita ma non trovo	编译已完成，但找不到
-il file deve poter essere eseguito: il .zip creato da LoneCode conserva questo permesso. Se copi la cartella in un altro modo, dal Terminale: chmod +x	该文件必须可执行：LoneCode 生成的 .zip 会保留此权限。如果用其他方式复制文件夹，请在终端中执行：chmod +x
+il file deve poter essere eseguito: il .zip creato da KlyvCode conserva questo permesso. Se copi la cartella in un altro modo, dal Terminale: chmod +x	该文件必须可执行：KlyvCode 生成的 .zip 会保留此权限。如果用其他方式复制文件夹，请在终端中执行：chmod +x
 ATTENZIONE: il file prodotto non sembra un programma per	警告：生成的文件似乎不是以下系统的程序
 ATTENZIONE: il file prodotto non è per	警告：生成的文件不适用于
 Librerie: nessuna libreria esterna (programma statico): parte su qualunque Linux con lo stesso processore	库：无外部库（静态程序）：可在任何相同处理器的 Linux 上启动
@@ -2627,7 +2627,7 @@ per i file	对于文件
 non conosco un formattatore: il testo resta com'è	不知道可用的格式化工具：文本保持不变
 nessun formattatore installato per	没有为以下语言安装格式化工具
 Installa uno di questi	请安装以下任意一个
-LoneCode non installa nulla da solo)	LoneCode 不会自行安装任何东西）
+KlyvCode non installa nulla da solo)	KlyvCode 不会自行安装任何东西）
 il token si può usare solo con indirizzi https:// (con ssh usa la tua chiave)	令牌只能用于 https:// 地址（ssh 请使用你的密钥）
 il token contiene caratteri non ammessi (sono ammessi lettere, numeri, «_», «-» e «.»)	令牌包含不允许的字符（允许字母、数字、“_”“-”和“.”）
 nome utente non valido per il token	令牌的用户名无效
@@ -2702,7 +2702,7 @@ il programma non è fermo: le variabili si cambiano quando è fermo	程序未暂
 valore non valido	值无效
 manca il file	缺少文件
 manca la riga	缺少行
-Creato da LoneCode	由 LoneCode 创建
+Creato da KlyvCode	由 KlyvCode 创建
 serve Zig (ziglang.org)	需要 Zig（ziglang.org）
 serve GHC (ghcup, www.haskell.org/ghcup)	需要 GHC（ghcup，www.haskell.org/ghcup）
 serve l'SDK Dart (dart.dev)	需要 Dart SDK（dart.dev）
@@ -2719,11 +2719,11 @@ serve OCaml (ocaml.org, con opam)	需要 OCaml（ocaml.org，配合 opam）
 i file .bat e .cmd non vanno compilati: funzionano già su ogni Windows. Basta copiare il file	.bat 和 .cmd 文件无需编译：在所有 Windows 上都能运行。复制文件即可
 gli script della shell Linux non diventano programmi per Windows: servirebbe bash (WSL o Git Bash) sul PC di arrivo	Linux shell 脚本不能变成 Windows 程序：目标电脑上需要 bash（WSL 或 Git Bash）
 R non ha uno strumento affidabile per creare un .exe: chi riceve il programma deve installare R	R 没有可靠的工具生成 .exe：接收程序的人必须安装 R
-Julia richiede PackageCompiler.jl (da usare dentro Julia, molto pesante): non è gestito da LoneCode	Julia 需要 PackageCompiler.jl（在 Julia 内使用，非常庞大）：LoneCode 不处理
+Julia richiede PackageCompiler.jl (da usare dentro Julia, molto pesante): non è gestito da KlyvCode	Julia 需要 PackageCompiler.jl（在 Julia 内使用，非常庞大）：KlyvCode 不处理
 Elixir ed Erlang si distribuiscono come «release» di un progetto mix/rebar3 (mix release): non da un singolo file	Elixir 和 Erlang 以 mix/rebar3 项目的“release”发布（mix release）：不能从单个文件生成
 Clojure: crea un .jar con il suo strumento (per esempio uberjar) e poi usa jpackage	Clojure：用其工具生成 .jar（例如 uberjar），再使用 jpackage
-Groovy: compila in un .jar con le librerie di Groovy e poi usa jpackage; non è gestito da LoneCode	Groovy：连同 Groovy 库编译成 .jar，再使用 jpackage；LoneCode 不处理
-per Scheme e Lisp ogni implementazione ha un suo modo (per esempio SBCL save-lisp-and-die): non è gestito da LoneCode	Scheme 和 Lisp 的每种实现方式不同（例如 SBCL 的 save-lisp-and-die）：LoneCode 不处理
+Groovy: compila in un .jar con le librerie di Groovy e poi usa jpackage; non è gestito da KlyvCode	Groovy：连同 Groovy 库编译成 .jar，再使用 jpackage；KlyvCode 不处理
+per Scheme e Lisp ogni implementazione ha un suo modo (per esempio SBCL save-lisp-and-die): non è gestito da KlyvCode	Scheme 和 Lisp 的每种实现方式不同（例如 SBCL 的 save-lisp-and-die）：KlyvCode 不处理
 per questo linguaggio non c'è uno strumento affidabile per creare un .exe: chi riceve il programma deve installare l'interprete	此语言没有可靠的工具生成 .exe：接收程序的人必须安装解释器
 CoffeeScript: compilalo in JavaScript (coffee -c) e usa «Crea programma» sul file .js	CoffeeScript：先编译为 JavaScript（coffee -c），再对 .js 文件使用“创建程序”
 Mojo non funziona su Windows	Mojo 不支持 Windows
@@ -2734,7 +2734,7 @@ questo file non è un programma	此文件不是程序
 installalo da «Compilatori e interpreti» (Ctrl+Shift+P)	请从“编译器和解释器”安装（Ctrl+Shift+P）
 file non trovato. Salva il file e riprova	找不到文件。请保存文件后重试
 manca PyInstaller (lo strumento che mette Python dentro il programma). Installalo una volta da un terminale con	缺少 PyInstaller（把 Python 打包进程序的工具）。请在终端中运行一次以下命令安装
-m pip install pyinstaller  (serve internet; LoneCode non lo scarica da solo)	m pip install pyinstaller （需要联网；LoneCode 不会自行下载）
+m pip install pyinstaller  (serve internet; KlyvCode non lo scarica da solo)	m pip install pyinstaller （需要联网；KlyvCode 不会自行下载）
 serve prima Python	需要先安装 Python
 serve Python	需要 Python
 Il programma sarà una cartella con Nome.exe e la sottocartella _internal (Python e librerie): vanno copiati insieme	程序将是一个包含 名称.exe 和 _internal 子文件夹（Python 及库）的文件夹：必须一起复制
@@ -2750,7 +2750,7 @@ serve Scala CLI (scala-cli.virtuslab.org); la prima volta scarica i suoi compone
 serve un JDK 17 o più recente (per esempio Temurin)	需要 JDK 17 或更高版本（例如 Temurin）
 Viene creato un .jar con tutte le librerie e poi jpackage ci mette dentro anche Java	先生成包含所有库的 .jar，然后 jpackage 再把 Java 打包进去
 Deno crea un unico .exe (circa 80-100 MB, contiene il motore JavaScript): è l'unico modo che ha	Deno 会生成单个 .exe（约 80-100 MB，内含 JavaScript 引擎）：这是它唯一的方式
-Il programma parte senza permessi speciali, come quando lo esegui in LoneCode	程序在没有特殊权限的情况下启动，就像在 LoneCode 中运行一样
+Il programma parte senza permessi speciali, come quando lo esegui in KlyvCode	程序在没有特殊权限的情况下启动，就像在 KlyvCode 中运行一样
 serve OCRAN: installalo una volta da un terminale con «gem install ocran» (serve internet)	需要 OCRAN：在终端中运行一次“gem install ocran”安装（需要联网）
 OCRAN crea un unico .exe con Ruby dentro. Le gem usate dal programma vanno indicate a mano (opzioni di ocran)	OCRAN 会生成内含 Ruby 的单个 .exe。程序使用的 gem 需要手动指定（ocran 选项）
 pp crea un unico .exe con Perl e i moduli usati	pp 会生成包含 Perl 及所用模块的单个 .exe
@@ -2773,8 +2773,8 @@ troppi file (oltre 50.000): controlla la cartella del progetto	文件过多（�
 jpackage ha finito ma non trovo	jpackage 已完成，但找不到
 Per creare il programma manca	创建程序缺少
 la creazione del programma	程序创建
-esiste già e non l'ha creata LoneCode: non la tocco. Scegli un altro nome o spostala	已存在且不是 LoneCode 创建的：我不会动它。请换个名称或将其移走
-esiste già e non l'ha creato LoneCode: non lo sovrascrivo. Scegli un altro nome o spostalo	已存在且不是 LoneCode 创建的：我不会覆盖它。请换个名称或将其移走
+esiste già e non l'ha creata KlyvCode: non la tocco. Scegli un altro nome o spostala	已存在且不是 KlyvCode 创建的：我不会动它。请换个名称或将其移走
+esiste già e non l'ha creato KlyvCode: non lo sovrascrivo. Scegli un altro nome o spostalo	已存在且不是 KlyvCode 创建的：我不会覆盖它。请换个名称或将其移走
 cargo ha finito ma non trovo	cargo 已完成，但找不到
 PyInstaller ha finito ma non trovo	PyInstaller 已完成，但找不到
 la cartella _internal deve restare accanto)	_internal 文件夹必须放在旁边）
@@ -2852,7 +2852,7 @@ nessun output)	无输出）
 terminato con codice	结束，代码
 impossibile avviare il programma	无法启动程序
 non è un programma da lanciare da riga di comando (si apre in un browser o richiede un bundler)	不是从命令行启动的程序（需在浏览器中打开或需要打包工具）
-serve un passaggio di collegamento, un simulatore o una piattaforma specifica che LoneCode non gestisce ancora	需要链接步骤、模拟器或特定平台，LoneCode 尚不支持
+serve un passaggio di collegamento, un simulatore o una piattaforma specifica che KlyvCode non gestisce ancora	需要链接步骤、模拟器或特定平台，KlyvCode 尚不支持
 ha bisogno di un server o di un ambiente dedicato, non di un comando di avvio semplice	需要服务器或专用环境，而不是简单的启动命令
 è un formato di testo o di configurazione, non un programma	是文本或配置格式，不是程序
 non ha l'estensione, quindi non so che linguaggio sia. Rinominalo (pulsante «Rinomina»), per esempio	没有扩展名，因此无法判断是什么语言。请重命名（“重命名”按钮），例如
@@ -2895,14 +2895,14 @@ I programmi vengono fermati dopo	程序将在以下时间后停止：
 Nessun limite: imposta «Tempo massimo» nelle impostazioni per fermare i programmi bloccati	无限制：在设置中设定“最长时间”可停止卡住的程序
 I programmi ricevono solo le variabili di sistema necessarie: token o password nelle variabili d'ambiente (es. GITHUB_TOKEN) non vengono passati	程序只接收必要的系统变量：环境变量中的令牌或密码（如 GITHUB_TOKEN）不会传递
 Limite dell'output in memoria	内存中输出的限制
-L'output molto lungo viene troncato in memoria per non bloccare LoneCode	过长的输出会在内存中截断，以免 LoneCode 卡住
+L'output molto lungo viene troncato in memoria per non bloccare KlyvCode	过长的输出会在内存中截断，以免 KlyvCode 卡住
 Conferma prima di eseguire	运行前确认
 Ogni esecuzione parte solo da un tuo comando; il codice non viene mai eseguito all'apertura del file	每次运行都只由你的命令触发；打开文件时绝不会运行代码
 I file compilati vanno in cartelle temporanee lonecode-run-* che vengono cancellate alla fine	编译后的文件放在临时文件夹 lonecode-run-* 中，结束时会删除
 Isolamento della rete	网络隔离
 solo da riga di comando	仅限命令行
 Su Linux «lonecode sandbox» isola rete, processi e IPC con i namespace. «Esegui» nell'interfaccia NON isola la rete	在 Linux 上，“lonecode sandbox”用命名空间隔离网络、进程和 IPC。界面中的“运行”不会隔离网络
-Su Windows 10/11 LoneCode non isola la rete: un programma eseguito può usare Internet come qualsiasi altro programma	在 Windows 10/11 上 LoneCode 不隔离网络：运行的程序可以像其他程序一样使用互联网
+Su Windows 10/11 KlyvCode non isola la rete: un programma eseguito può usare Internet come qualsiasi altro programma	在 Windows 10/11 上 KlyvCode 不隔离网络：运行的程序可以像其他程序一样使用互联网
 Namespace non disponibili su questo sistema	此系统不支持命名空间
 Isolamento del filesystem	文件系统隔离
 Il programma eseguito può leggere e scrivere i file a cui hai accesso tu. Esegui solo codice di cui ti fidi	运行的程序可以读写你有权访问的文件。请只运行你信任的代码
@@ -2927,19 +2927,19 @@ controllo vulnerabilità note	已知漏洞检查
 controllo vulnerabilità non eseguito	未执行漏洞检查
 non riesco a creare una cartella temporanea privata	无法创建私有临时文件夹
 ascolta solo su 127.0.0.1 (non è raggiungibile da altri computer), porta casuale, intestazione Host controllata contro il DNS rebinding. Verificato dai test automatici del programma	仅监听 127.0.0.1（其他电脑无法访问），随机端口，检查 Host 头以防 DNS 重绑定。已通过程序的自动测试验证
-ogni richiesta vuole il token segreto di questa sessione (64 caratteri casuali, confronto a tempo costante) e un'origine uguale a quella di LoneCode: un sito web aperto nel browser non può comandare LoneCode	每个请求都需要本次会话的密钥令牌（64 个随机字符，恒定时间比较）以及与 LoneCode 相同的来源：浏览器中打开的网站无法控制 LoneCode
+ogni richiesta vuole il token segreto di questa sessione (64 caratteri casuali, confronto a tempo costante) e un'origine uguale a quella di KlyvCode: un sito web aperto nel browser non può comandare KlyvCode	每个请求都需要本次会话的密钥令牌（64 个随机字符，恒定时间比较）以及与 KlyvCode 相同的来源：浏览器中打开的网站无法控制 KlyvCode
 solo tu puoi leggerla	只有你能读取
-altri utenti del computer possono leggerla (LoneCode la protegge all'avvio)	电脑的其他用户可以读取（LoneCode 启动时会加以保护）
+altri utenti del computer possono leggerla (KlyvCode la protegge all'avvio)	电脑的其他用户可以读取（KlyvCode 启动时会加以保护）
 non ancora creata	尚未创建
 nella cartella del tuo utente di Windows (gli altri utenti non hanno accesso)	位于你的 Windows 用户文件夹中（其他用户无权访问）
 Cartella delle impostazioni	设置文件夹
 non trovata	未找到
 Password e token nelle impostazioni	设置中的密码和令牌
 nessuno trovato in	未发现，检查范围：
-file (LoneCode non salva password né token: quelli di Git si usano una volta e poi si dimenticano)	个文件（LoneCode 不保存密码或令牌：Git 的令牌用一次后即丢弃）
+file (KlyvCode non salva password né token: quelli di Git si usano una volta e poi si dimenticano)	个文件（KlyvCode 不保存密码或令牌：Git 的令牌用一次后即丢弃）
 possibili segreti in	可能含有机密的位置：
 controlla questi file (i valori non vengono mostrati)	请检查这些文件（不显示具体值）
-nessuna: per .env, chiavi e file di credenziali LoneCode non tiene versioni nella cronologia né bozze di recupero	无：对于 .env、密钥和凭据文件，LoneCode 不在历史中保留版本，也不保存恢复草稿
+nessuna: per .env, chiavi e file di credenziali KlyvCode non tiene versioni nella cronologia né bozze di recupero	无：对于 .env、密钥和凭据文件，KlyvCode 不在历史中保留版本，也不保存恢复草稿
 cronologie e	个历史记录和
 bozze di file riservati rimaste da versioni precedenti	个早期版本遗留的机密文件草稿
 Puoi cancellarle con il pulsante qui sotto	可以用下方按钮删除
@@ -2967,9 +2967,9 @@ Versione GNU: funziona senza Visual Studio	GNU 版本：无需 Visual Studio
 Contiene anche gfortran per il Fortran	还包含用于 Fortran 的 gfortran
 Serve anche Java	还需要 Java
 Su Windows Swift vuole anche Visual Studio (Build Tools) di Microsoft: winget può chiederlo a parte	在 Windows 上 Swift 还需要 Microsoft Visual Studio（Build Tools）：winget 可能会单独要求安装
-Si installa con GHCup dal sito ufficiale (un comando di PowerShell): LoneCode non lo fa da solo	需通过官网的 GHCup 安装（一条 PowerShell 命令）：LoneCode 不会自动完成
+Si installa con GHCup dal sito ufficiale (un comando di PowerShell): KlyvCode non lo fa da solo	需通过官网的 GHCup 安装（一条 PowerShell 命令）：KlyvCode 不会自动完成
 Elixir ha bisogno anche di Erlang/OTP (è nell'elenco)	Elixir 还需要 Erlang/OTP（在列表中）
-LoneCode lo usa per eseguire i file TypeScript	LoneCode 用它运行 TypeScript 文件
+KlyvCode lo usa per eseguire i file TypeScript	KlyvCode 用它运行 TypeScript 文件
 Si installa con npm: serve prima Node.js	通过 npm 安装：需要先安装 Node.js
 Windows PowerShell 5 è già in Windows: questo è PowerShell	Windows 已自带 Windows PowerShell 5：这里指的是 PowerShell
 Scala CLI scarica da solo Java e Scala la prima volta che lo usi	Scala CLI 首次使用时会自动下载 Java 和 Scala
@@ -2981,7 +2981,7 @@ GnuCOBOL per Windows si scarica a mano (non è su winget)	GnuCOBOL 的 Windows �
 Clang compila l'Objective-C; per le librerie di Apple (Foundation) su Windows serve anche GNUstep	Clang 可编译 Objective-C；在 Windows 上使用 Apple 库（Foundation）还需要 GNUstep
 Su Windows Odin vuole Visual Studio (Build Tools) di Microsoft: si installa a mano	在 Windows 上 Odin 需要 Microsoft Visual Studio（Build Tools）：需手动安装
 Bash e AWK (Git per Windows)	Bash 和 AWK（Git for Windows）
-Git per Windows contiene Bash, AWK e gli altri comandi Unix: LoneCode li trova da solo	Git for Windows 包含 Bash、AWK 及其他 Unix 命令：LoneCode 会自动找到它们
+Git per Windows contiene Bash, AWK e gli altri comandi Unix: KlyvCode li trova da solo	Git for Windows 包含 Bash、AWK 及其他 Unix 命令：KlyvCode 会自动找到它们
 Gratis per uso personale, ma va attivato con un account Wolfram dopo l'installazione	个人使用免费，但安装后需用 Wolfram 账户激活
 Si installa con pip in una cartella sua: serve prima Python	通过 pip 安装到独立文件夹：需要先安装 Python
 Docker Desktop vuole WSL 2 e di solito un riavvio del PC	Docker Desktop 需要 WSL 2，通常还要重启电脑
@@ -3029,7 +3029,7 @@ pacchetto vuoto o troppo grande	包为空或过大
 VERIFICA FALLITA: l'hash del pacchetto	验证失败：包的哈希
 ) non coincide con quello pubblicato	）与发布的不一致
 ). Non installo	）。不会安装
-LoneCode è installato con l'installatore, ma la release non contiene	LoneCode 是通过安装程序安装的，但该发布不包含
+KlyvCode è installato con l'installatore, ma la release non contiene	KlyvCode 是通过安装程序安装的，但该发布不包含
 scarica l'installatore nuovo dalla pagina della release, oppure chiedi a chi pubblica di aggiungerlo (vedi GUIDA-AGGIORNAMENTI.md)	请从发布页面下载新的安装程序，或请发布者添加（见 GUIDA-AGGIORNAMENTI.md）
 installatore vuoto o troppo grande	安装程序为空或过大
 ). Non lo avvio	）。不会启动
@@ -3043,9 +3043,9 @@ pacchetto senza file VERSION: non compatibile	包没有 VERSION 文件：不兼�
 il pacchetto è la versione	包的版本为
 piattaforma non compatibile: il pacchetto è per	平台不兼容：包适用于
 questa è	当前为
-il pacchetto non contiene nessun programma di LoneCode	包中没有任何 LoneCode 程序
+il pacchetto non contiene nessun programma di KlyvCode	包中没有任何 KlyvCode 程序
 non posso scrivere in	无法写入
-). Se LoneCode è in una cartella protetta (es. Programmi) sposta la cartella in una tua (Documenti, Desktop) oppure avvia l'aggiornamento da un account con i permessi	）。如果 LoneCode 位于受保护的文件夹（如 Program Files），请把文件夹移到你自己的位置（文档、桌面），或用有权限的账户启动更新
+). Se KlyvCode è in una cartella protetta (es. Programmi) sposta la cartella in una tua (Documenti, Desktop) oppure avvia l'aggiornamento da un account con i permessi	）。如果 KlyvCode 位于受保护的文件夹（如 Program Files），请把文件夹移到你自己的位置（文档、桌面），或用有权限的账户启动更新
 copia di sicurezza di	备份副本：
 è in uso o protetto	正在使用或受保护
 scrittura di	写入
@@ -3060,18 +3060,18 @@ aggiornamento alla versione	更新到版本
 Aggiornamento alla versione	更新到版本
 cartella di installazione sconosciuta	安装文件夹未知
 scrivi la repository come «proprietario/nome», per esempio mario/lonecode	请按“所有者/名称”填写仓库，例如 mario/lonecode
-LoneCode è aggiornato	LoneCode 已是最新版本
+KlyvCode è aggiornato	KlyvCode 已是最新版本
 controllo non riuscito	检查失败
 un'operazione è già in corso	已有操作正在进行
 prima controlla gli aggiornamenti	请先检查更新
 Installatore di v	安装程序 v
-scaricato e verificato (SHA-256 coincidente). «Installa» lo avvia: LoneCode si chiude e l'installatore aggiorna i file (Windows chiederà il permesso di amministratore se LoneCode è in Programmi)	已下载并验证（SHA-256 一致）。点击“安装”启动：LoneCode 会关闭，由安装程序更新文件（如果 LoneCode 位于 Program Files，Windows 会请求管理员权限）
+scaricato e verificato (SHA-256 coincidente). «Installa» lo avvia: KlyvCode si chiude e l'installatore aggiorna i file (Windows chiederà il permesso di amministratore se KlyvCode è in Programmi)	已下载并验证（SHA-256 一致）。点击“安装”启动：KlyvCode 会关闭，由安装程序更新文件（如果 KlyvCode 位于 Program Files，Windows 会请求管理员权限）
 scaricata e verificata (SHA-256 coincidente). Pronta da installare	已下载并验证（SHA-256 一致）。可以安装
 nessun aggiornamento pronto	没有已就绪的更新
 scarica e verifica prima l'aggiornamento	请先下载并验证更新
 non riesco ad avviare l'installatore	无法启动安装程序
 avviato l'installatore di v	已启动安装程序 v
-avviato: segui le sue finestre. LoneCode si chiude per lasciargli aggiornare i file	已启动：请按其窗口操作。LoneCode 会关闭以便更新文件
+avviato: segui le sue finestre. KlyvCode si chiude per lasciargli aggiornare i file	已启动：请按其窗口操作。KlyvCode 会关闭以便更新文件
 il pacchetto non contiene	包中不包含
 il programma che stai usando: non installo (al riavvio partirebbe ancora la versione vecchia)	你正在使用的程序：不会安装（重启后仍会启动旧版本）
 installata. Riavvia per usarla	已安装。重启后即可使用
@@ -3080,10 +3080,10 @@ versione non valida	版本无效
 Riavvio con la nuova versione	正在以新版本重启
 nuova versione avviata e confermata	新版本已启动并确认
 la nuova versione non è partita; ripristino	新版本未能启动；正在恢复
-La nuova versione non è partita: ho ripristinato la precedente. Riavvia LoneCode	新版本未能启动：已恢复上一版本。请重启 LoneCode
+La nuova versione non è partita: ho ripristinato la precedente. Riavvia KlyvCode	新版本未能启动：已恢复上一版本。请重启 KlyvCode
 la nuova versione non si è avviata: versione precedente ripristinata	新版本未能启动：已恢复上一版本
 nome non valido (1-30 caratteri, senza tabulazioni)	名称无效（1-30 个字符，不含制表符）
-è già nell'elenco di LoneCode	已在 LoneCode 的列表中
+è già nell'elenco di KlyvCode	已在 KlyvCode 的列表中
 programma non valido: scrivi solo il nome del comando, per esempio «php» (lettere, numeri, . _ + -)	程序无效：只填写命令名称，例如“php”（字母、数字、. _ + -）
 Il debugger visuale registra i programmi Python (.py). Per C, C++ e Rust usa il debugger normale (gdb) nel pannello Debug	可视化调试器记录 Python 程序（.py）。C、C++ 和 Rust 请使用调试面板中的普通调试器（gdb）
 Python non trovato: installalo da «Compilatori e interpreti	未找到 Python：请从“编译器和解释器
@@ -3385,9 +3385,9 @@ Inserisci modello	插入模板
 Abbreviazione	缩写
 Installare comunque	仍然安装
 Avviare l'installatore	启动安装程序
-Viene avviato LoneCode-Setup.exe v	将启动 LoneCode-Setup.exe v
+Viene avviato KlyvCode-Setup.exe v	将启动 KlyvCode-Setup.exe v
 Avvia l'installatore	启动安装程序
-Installatore avviato: LoneCode si chiude	安装程序已启动：LoneCode 即将关闭
+Installatore avviato: KlyvCode si chiude	安装程序已启动：KlyvCode 即将关闭
 Riavvia comunque	仍然重启
 dal pannello Anteprima	从预览面板
 risorse esterne	外部资源
@@ -3619,7 +3619,7 @@ Accesso all'interfaccia	界面访问
 presenti adesso	当前存在
 Rete	网络
 host non consentito	主机不允许
-token mancante o errato: apri LoneCode dal programma	令牌缺失或错误：请从程序中打开 LoneCode
+token mancante o errato: apri KlyvCode dal programma	令牌缺失或错误：请从程序中打开 KlyvCode
 non consentito da una pagina web	不允许从网页发起
 troppi dati	数据过多
 file in coda	个文件在队列中
@@ -3683,7 +3683,7 @@ Account creato	账户已创建
 Sei il primo docente di questo server: sei l'amministratore (autorizzi gli altri docenti)	你是此服务器的第一位教师：你是管理员（负责批准其他教师）
 Account creato: l'amministratore deve autorizzarlo prima che tu possa accedere	账户已创建：管理员批准后你才能登录
 Codice di recupero (mostrato solo ora)	恢复码（仅此一次显示）
-Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. LoneCode non lo salva in chiaro e non può mostrarlo di nuovo	请记下并妥善保管：忘记密码时用它重置。LoneCode 不以明文保存，也无法再次显示
+Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. KlyvCode non lo salva in chiaro e non può mostrarlo di nuovo	请记下并妥善保管：忘记密码时用它重置。KlyvCode 不以明文保存，也无法再次显示
 L'ho scritto	我已记下
 nuova password	新密码
 Recupero dell'accesso (docenti)	恢复访问（教师）
@@ -3702,7 +3702,7 @@ Password temporanea	临时密码
 Password attuale	当前密码
 Password cambiata	密码已修改
 esercizio	练习
-in LoneCode	在 LoneCode 中
+in KlyvCode	在 KlyvCode 中
 dopo l'interruzione della rete	网络中断之后
 Caricamento	正在加载
 In attesa di invio	等待发送
@@ -3713,7 +3713,7 @@ Ho letto: togli l'avviso	已读：移除提示
 Server	服务器
 senza rete	离线
 Apri l'area docente	打开教师区
-Il docente vede soltanto: che sei collegato a LoneCode	教师只能看到：你已连接到 LoneCode
+Il docente vede soltanto: che sei collegato a KlyvCode	教师只能看到：你已连接到 KlyvCode
 le tue consegne e i messaggi. Non vede lo schermo, altri programmi o i tuoi file	你的提交和消息。看不到屏幕、其他程序或你的文件
 Non sei ancora in una classe: chiedi al docente di aggiungerti	你还不在任何班级中：请教师把你加入
 Compiti	作业
@@ -3790,7 +3790,7 @@ Attività della classe	班级动态
 Studenti	学生
 media dei voti della classe	班级平均分
 Studenti che hanno consegnato	已提交的学生
-Solo l'attività didattica dentro LoneCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	仅显示 LoneCode 内的学习活动（学生在自己的面板中也能看到）：连接、打开的练习、提交。每 20 秒更新
+Solo l'attività didattica dentro KlyvCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	仅显示 KlyvCode 内的学习活动（学生在自己的面板中也能看到）：连接、打开的练习、提交。每 20 秒更新
 Ultima consegna	最近提交
 Tutta la classe	全班
 Avviso o messaggio	通知或消息
@@ -3803,7 +3803,7 @@ Disattiva	停用
 Togli amministratore	取消管理员
 Rendi amministratore	设为管理员
 Collegato a	已连接到
-Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di LoneCode non li toccano	学校服务器在学校电脑上用“lonecode edu-server”启动（选项 --port 和 --dir）。数据保存在该文件夹中，每天一份备份；LoneCode 更新不会影响它们
+Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di KlyvCode non li toccano	学校服务器在学校电脑上用“lonecode edu-server”启动（选项 --port 和 --dir）。数据保存在该文件夹中，每天一份备份；KlyvCode 更新不会影响它们
 Nuovo codice di recupero	新恢复码
 Il codice precedente non vale più. Conservalo in un posto sicuro	之前的恢复码已失效。请妥善保管
 voto (vuoto = senza voto)	分数（留空 = 不打分）
@@ -3885,13 +3885,13 @@ intestazioni troppo grandi	请求头过大
 connessione chiusa	连接已关闭
 richiesta troppo grande	请求过大
 richiesta incompleta	请求不完整
-richiesta da una pagina web rifiutata: il server di Education risponde solo a LoneCode	已拒绝来自网页的请求：Education 服务器只响应 LoneCode
+richiesta da una pagina web rifiutata: il server di Education risponde solo a KlyvCode	已拒绝来自网页的请求：Education 服务器只响应 KlyvCode
 percorso sconosciuto	未知路径
 dati non salvati	数据未保存
 ): forse il server è già avviato o un altro programma la usa	）：可能服务器已启动，或其他程序占用了它
 non raggiungibile	无法访问
 risposta non valida	响应无效
-risposta non valida dal server (è davvero un server LoneCode Education?)	服务器响应无效（确定是 LoneCode Education 服务器吗？）
+risposta non valida dal server (è davvero un server KlyvCode Education?)	服务器响应无效（确定是 KlyvCode Education 服务器吗？）
 protezione del token (DPAPI) non riuscita	令牌保护（DPAPI）失败
 token non leggibile (creato da un altro account di Windows?)	令牌无法读取（由其他 Windows 账户创建？）
 risposta senza token	响应中没有令牌
@@ -3905,7 +3905,7 @@ compito non valido	作业无效
 Repository ufficiale delle release	官方发布仓库
 la repository degli aggiornamenti è fissa (	更新仓库是固定的（
 ) e non si può cambiare	），无法更改
-Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	检查使用 LoneCode 的官方 GitHub 仓库：请检查网络连接后重试
+Il controllo usa la repository GitHub ufficiale di KlyvCode: controlla la connessione a internet e riprova	检查使用 KlyvCode 的官方 GitHub 仓库：请检查网络连接后重试
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
 CodeFlow: Crea interfaccia grafica	CodeFlow：创建图形界面
 Crea interfaccia grafica	创建图形界面
@@ -4028,7 +4028,7 @@ Ora	时间
 parametro	参数
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
 Salva (Ctrl+S)	保存 (Ctrl+S)
-Esci da LoneCode	退出 LoneCode
+Esci da KlyvCode	退出 KlyvCode
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
 è una parola riservata di Go: rinominato	是 Go 的保留字：已重命名为
 in Go le chiavi di un dizionario devono essere numeri o testi	在 Go 中字典的键必须是数字或文本
@@ -4069,7 +4069,7 @@ nessuna: nella pagina sys.exit ferma il programma	无：在页面中 sys.exit �
 Il programma gira nel browser: input() usa una finestra di richiesta (una per ogni valore) e non può leggere file del computer	程序在浏览器中运行：input() 使用提示窗口（每个值一个），无法读取计算机上的文件
 Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenze si fermano con OverflowError); in Python non c'è limite	整数：PHP 使用 64 位；超过 2^63 时计算变为小数（幂运算以 OverflowError 停止）；Python 没有上限
 Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	文本：长度、索引和切片按字符计算，与 Python 相同；英文字母以外的大小写需要 mbstring 扩展（通常已启用）
-Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	文件开头是重现 Python 的辅助函数（命名空间 LoneCode\Py）：程序需要它们，不要删除
+Il file contiene in testa le funzioni di supporto (spazio dei nomi KlyvCode\Py) che riproducono Python: servono al programma, non vanno tolte	文件开头是重现 Python 的辅助函数（命名空间 KlyvCode\Py）：程序需要它们，不要删除
 la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	页面在浏览器中测试：用“运行”打开（内置预览）；自动比较适用于命令行程序
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
 è una parola riservata di Rust (o del supporto): rinominato	是 Rust（或支持代码）的保留字：已重命名为
@@ -4135,13 +4135,13 @@ Serve GCC o Clang (il programma usa le «statement expression» di GNU C); con G
 Numeri interi: C usa 64 bit (int64_t); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. Maiuscole e minuscole valgono per l'alfabeto inglese e le lettere accentate dell'Europa occidentale	整数：C 使用 64 位 (int64_t)；如果乘法超过 2^63，程序会以 OverflowError 停止；Python 没有限制。大小写转换适用于英文字母和西欧带重音的字母
 Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None come valore non è ancora convertibile	Python 的异常使用 setjmp/longjmp：含 try 的函数中的变量是 volatile。支持代码的声明在文件开头，函数在末尾：程序需要它们，请勿删除。None 作为值暂不能转换
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
-il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug, gli strumenti necessari e permette di spostarlo in un'altra categoria. «Scarica» apre nel browser la pagina di download ufficiale del linguaggio: LoneCode non installa nulla da solo. Le categorie che crei e gli spostamenti restano salvati	命令在 PATH 中。«详情» 显示每种语言的扩展名、颜色、格式化、运行、诊断、调试、所需工具，并可将其移到其他类别。«下载» 在浏览器中打开该语言的官方下载页面：LoneCode 不会自行安装任何东西。你创建的类别和移动都会保存
+il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug, gli strumenti necessari e permette di spostarlo in un'altra categoria. «Scarica» apre nel browser la pagina di download ufficiale del linguaggio: KlyvCode non installa nulla da solo. Le categorie che crei e gli spostamenti restano salvati	命令在 PATH 中。«详情» 显示每种语言的扩展名、颜色、格式化、运行、诊断、调试、所需工具，并可将其移到其他类别。«下载» 在浏览器中打开该语言的官方下载页面：KlyvCode 不会自行安装任何东西。你创建的类别和移动都会保存
 quali strumenti servono e in che categoria sta	需要哪些工具以及属于哪个类别
 ⤓ Scarica	⤓ 下载
 Apre nel browser la pagina ufficiale di download	在浏览器中打开官方下载页面
-Non serve scaricare nulla: LoneCode apre questi file da solo	无需下载：LoneCode 可直接打开这些文件
+Non serve scaricare nulla: KlyvCode apre questi file da solo	无需下载：KlyvCode 可直接打开这些文件
 Sposta in	移到
-non c'è niente da scaricare, LoneCode apre questi file da solo	没有需要下载的内容，LoneCode 可直接打开这些文件
+non c'è niente da scaricare, KlyvCode apre questi file da solo	没有需要下载的内容，KlyvCode 可直接打开这些文件
 Aperta nel browser la pagina ufficiale di	已在浏览器中打开以下语言的官方页面：
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行首   $  行尾   \b  单词边界
 In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile	文件末尾是支持函数（列表、字典、像 Python 一样打印）：程序需要它们，请勿删除。需要 Rust 1.77 或更高版本；None 可用于对象（空引用、is None）；数字、文本和列表暂不能转换
@@ -4193,7 +4193,7 @@ Windows Forms (incluso in .NET, solo Windows)	Windows Forms（.NET 自带，仅�
 l'SDK .NET (dotnet) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori	未安装 .NET SDK (dotnet)：界面会创建但无法在此测试；请从 CodeFlow → 安装编译器 安装
 C# con Windows Forms	C# 与 Windows Forms
 Visual Basic con Windows Forms	Visual Basic 与 Windows Forms
-e premi Esegui: LoneCode crea il progetto Windows Forms e avvia la finestra	然后按“运行”：LoneCode 会创建 Windows Forms 项目并打开窗口
+e premi Esegui: KlyvCode crea il progetto Windows Forms e avvia la finestra	然后按“运行”：KlyvCode 会创建 Windows Forms 项目并打开窗口
 Windows con l'SDK .NET 8 o più recente	Windows 及 .NET 8 或更高版本的 SDK
 il programma non si converte in	程序无法转换为
 System.Math (incluso in .NET)	System.Math（.NET 自带）
@@ -4248,7 +4248,7 @@ Togliere la chiave di	移除以下密钥：
 se c'è, resta: è del sistema	如存在则保留：它属于系统
 Stato della chiave	密钥状态
 Oppure imposta la variabile d'ambiente	或设置环境变量
-LoneCode la legge e basta)	LoneCode 只读取它)
+KlyvCode la legge e basta)	KlyvCode 只读取它)
 Prova	测试
 Prova la connessione	测试连接
 Verrà inviata a	将发送到
@@ -4302,7 +4302,7 @@ Che cos'è un progetto	什么是项目
 Campo della cartella, in alto a sinistra	左上的文件夹栏
 Salvare i file sparsi sul Desktop	把文件随意保存在桌面上
 contenitore di file	文件的容器
-Come è fatto LoneCode	LoneCode 的布局
+Come è fatto KlyvCode	KlyvCode 的布局
 Tutta la finestra	整个窗口
 A sinistra: la cartella di lavoro e i file	左侧：工作文件夹和文件
 Al centro: l'editor, dove scrivi	中间：编辑器，在这里编写
@@ -4430,7 +4430,7 @@ Hai i file che ti servono aperti in schede	需要的文件都在标签页中打�
 Aprire un file binario come testo	把二进制文件当文本打开
 Usa il Visualizzatore esadecimale	使用十六进制查看器
 Riconoscimento dei linguaggi e Catalogo	语言识别与目录
-Sapere come LoneCode riconosce i formati	了解 LoneCode 如何识别格式
+Sapere come KlyvCode riconosce i formati	了解 KlyvCode 如何识别格式
 Piede della finestra (linguaggio) e Catalogo	窗口底栏（语言）和目录
 Linguaggio sbagliato	语言不对
 Editor, modifica e salvataggio	编辑器、编辑与保存
@@ -4473,7 +4473,7 @@ Installare senza internet	没有网络时安装
 Apri le dipendenze	打开依赖
 Eseguire comandi nella cartella del progetto	在项目文件夹中运行命令
 Palette → «Terminale: nuovo» (Ctrl+Alt+T)	命令面板 → 「终端：新建」（Ctrl+Alt+T）
-Esegui comandi senza uscire da LoneCode	无需离开 LoneCode 即可运行命令
+Esegui comandi senza uscire da KlyvCode	无需离开 KlyvCode 即可运行命令
 Programmi a schermo intero (vim, top)	全屏程序（vim、top）
 Compilazione e distribuzione	编译与发布
 Hai il programma compilato	你得到了编译好的程序
@@ -4503,7 +4503,7 @@ Sapere cosa fanno oggi le estensioni	了解扩展目前能做什么
 Pannello laterale → «Estensioni	侧边面板 → 「扩展
 Aspettarsi che un'estensione funzioni	期待扩展能运行
 Capire subito com'è fatto un progetto	立刻了解项目的结构
-Apri il Hub e scegli «LoneCode Auto-Detect	打开 Hub 并选择「LoneCode Auto-Detect
+Apri il Hub e scegli «KlyvCode Auto-Detect	打开 Hub 并选择「KlyvCode Auto-Detect
 Conosci la struttura del progetto	你了解了项目结构
 Progetto enorme	超大项目
 L'analisi si ferma a 20 000 file e lo dice	分析在 20 000 个文件处停止并提示
@@ -4521,7 +4521,7 @@ Hai la risposta dell'AI accanto al tuo codice	AI 的回复就在你的代码旁�
 Risposta sbagliata	回答错误
 Usare un agente completo sul progetto	在项目上使用完整代理
 Agente non trovato	未找到代理
-Installalo e riavvia LoneCode	安装后重启 LoneCode
+Installalo e riavvia KlyvCode	安装后重启 KlyvCode
 Fai una domanda: «Come creo un file Python	提一个问题：「如何创建 Python 文件
 Cerca nella guida	在指南中搜索
 Tutorial preferiti	收藏的教程
@@ -4573,8 +4573,8 @@ Apri il tutorial	打开教程
 Suggerimento: c'è un tutorial sulla Sicurezza	提示：有一个关于安全的教程
 Suggerimento: c'è un tutorial sui test	提示：有一个关于测试的教程
 Suggerimento: c'è un tutorial sul debugger	提示：有一个关于调试器的教程
-LoneCode Guide: centro assistenza e tutorial	LoneCode Guide：帮助中心与教程
-LoneCode Guide: guida della modalità attuale	LoneCode Guide：当前模式的指南
+KlyvCode Guide: centro assistenza e tutorial	KlyvCode Guide：帮助中心与教程
+KlyvCode Guide: guida della modalità attuale	KlyvCode Guide：当前模式的指南
 Formattare e validare	格式化与校验
 Dati e conversioni	数据与转换
 Testo e confronto	文本与比较
@@ -4783,7 +4783,7 @@ fermato a 20 000)	在 20 000 处停止)
 nessun file modificato, niente installato	未修改任何文件，未安装任何东西
 Framework e librerie principali	主要框架和库
 Build e distribuzione	构建与发布
-Debugger disponibili in LoneCode	LoneCode 中可用的调试器
+Debugger disponibili in KlyvCode	KlyvCode 中可用的调试器
 Dipendenze dichiarate	已声明的依赖
 Comandi del progetto	项目命令
 Analizza la cartella di lavoro	分析工作文件夹
@@ -4899,7 +4899,7 @@ lascia vuoto per non cambiarla	留空则不修改
 Solo per questa sessione (in memoria)	仅本次会话（在内存中）
 Salvata cifrata (DPAPI, account di Windows)	加密保存（DPAPI，Windows 账户）
 File del database	数据库文件
-Il file deve esistere: LoneCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura	文件必须已存在：LoneCode 不会误建数据库。读取查询以只读方式打开文件
+Il file deve esistere: KlyvCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura	文件必须已存在：KlyvCode 不会误建数据库。读取查询以只读方式打开文件
 Dove tenerla	保存位置
 La password non finisce mai nella riga di comando né nel file delle connessioni: passa al programma ufficiale come variabile d'ambiente	密码不会出现在命令行或连接文件中：它以环境变量的形式传给官方程序
 Programma usato	使用的程序
@@ -4916,7 +4916,7 @@ Password tolta	密码已移除
 Togli la connessione	移除连接
 Togliere la connessione	移除连接
 Si toglie solo la voce	只移除条目
-da LoneCode (e la sua password). Il database non viene toccato	（及其密码）从 LoneCode 中移除。数据库不受影响
+da KlyvCode (e la sua password). Il database non viene toccato	（及其密码）从 KlyvCode 中移除。数据库不受影响
 Manca il programma per questo tipo di database (vedi «Modifica»)	缺少此类数据库的程序（见「编辑」）
 Tabelle e viste	表和视图
 Nessuna tabella	没有表
@@ -4930,7 +4930,7 @@ Prime righe	前几行
 Scegli o crea una connessione	选择或新建连接
 Modificare il database	修改数据库
 Questa query può modificare dati o struttura di	此查询可能修改以下数据库的数据或结构：
-Non si può annullare da LoneCode	无法在 LoneCode 中撤销
+Non si può annullare da KlyvCode	无法在 KlyvCode 中撤销
 righe (mostrate le prime 1000)	行（显示前 1000 行）
 sola lettura	只读
 righe modificate	已修改行数
@@ -4960,7 +4960,7 @@ nessun messaggio)	无消息)
 collegamento	正在连接
 Collegati prima	请先连接
 Invia (Ctrl+Invio)	发送（Ctrl+Enter）
-La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di LoneCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto	连接从一个只能打开 WebSocket 连接的隔离框架发起：LoneCode 页面本身无法访问网络。每个服务器都会请求许可。→ 已发送，← 已接收
+La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di KlyvCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto	连接从一个只能打开 WebSocket 连接的隔离框架发起：KlyvCode 页面本身无法访问网络。每个服务器都会请求许可。→ 已发送，← 已接收
 Client WebSocket	WebSocket 客户端
 Collegati a un server WebSocket (ws:// o wss://), invia messaggi e guarda le risposte in tempo reale	连接 WebSocket 服务器（ws:// 或 wss://），发送消息并实时查看回复
 rete: solo verso il server che autorizzi	网络：仅连接你授权的服务器
@@ -5017,13 +5017,13 @@ Chiede anche	还请求
 il motore isolato NON li concede (niente rete, file o processi)	隔离引擎不会授予这些权限（无网络、文件或进程）
 L'approvazione vale per il codice di questa versione	批准仅适用于此版本的代码
 Attiva	启用
-Si cancella la copia installata in LoneCode (cartella	删除安装在 LoneCode 中的副本（文件夹
+Si cancella la copia installata in KlyvCode (cartella	删除安装在 KlyvCode 中的副本（文件夹
 ). La cartella da cui l'hai installata non viene toccata	）。你安装时使用的源文件夹不受影响
 Disinstalla	卸载
 Aggiorna un'estensione	更新扩展
 Installa un'estensione	安装扩展
 Cartella dell'estensione (con manifest.toml)	扩展文件夹（含 manifest.toml）
-Viene copiata nella cartella delle estensioni di LoneCode e resta spenta finché non la attivi	会被复制到 LoneCode 的扩展文件夹，在你启用之前保持关闭
+Viene copiata nella cartella delle estensioni di KlyvCode e resta spenta finché non la attivi	会被复制到 KlyvCode 的扩展文件夹，在你启用之前保持关闭
 Installa da una cartella	从文件夹安装
 Aggiorna da una cartella	从文件夹更新
 Crea un'estensione di esempio	创建示例扩展
@@ -5045,7 +5045,7 @@ indirizzo del server non valido	服务器地址无效
 porta non valida	端口无效
 utente o nome del database non validi	用户或数据库名称无效
 password non valida	密码无效
-Password tenuta solo in memoria fino alla chiusura di LoneCode	密码仅保存在内存中，直到关闭 LoneCode
+Password tenuta solo in memoria fino alla chiusura di KlyvCode	密码仅保存在内存中，直到关闭 KlyvCode
 salvare la password cifrata è possibile solo su Windows (DPAPI): qui usala solo per la sessione	仅在 Windows 上可以加密保存密码（DPAPI）：此处请仅在本次会话中使用
 Password salvata cifrata con l'account di Windows	密码已用 Windows 账户加密保存
 per SQLite serve Python (che contiene il modulo sqlite3) oppure il programma sqlite	SQLite 需要 Python（自带 sqlite3 模块）或 sqlite
@@ -5109,12 +5109,12 @@ Programmare vuol dire scrivere istruzioni precise che il computer esegue una dop
 Le istruzioni si scrivono qui, nell'editor: è il grande riquadro al centro	指令写在这里，即中间的大编辑框
 Un'istruzione per riga è la regola più semplice; le righe rientrate (spostate a destra) appartengono al blocco sopra	最简单的规则是每行一条指令；缩进（向右移）的行属于上面的代码块
 Quando il programma è pronto, il pulsante «▶ Esegui» lo fa partire e il risultato compare in basso	程序写好后，按「▶ 运行」启动，结果显示在下方
-Sai che un programma è una lista di istruzioni e dove scriverla in LoneCode	你知道程序是一串指令，也知道在 LoneCode 里写在哪里
+Sai che un programma è una lista di istruzioni e dove scriverla in KlyvCode	你知道程序是一串指令，也知道在 KlyvCode 里写在哪里
 Pensare che il computer «capisca» cosa intendi	以为计算机能「明白」你的意思
 Il computer fa esattamente ciò che scrivi: ogni virgola e parentesi conta	计算机完全按你写的执行：每个逗号和括号都很重要
-Sapere perché esistono tanti linguaggi e dove vederli in LoneCode	了解为什么有这么多语言，以及在 LoneCode 中哪里能看到它们
+Sapere perché esistono tanti linguaggi e dove vederli in KlyvCode	了解为什么有这么多语言，以及在 KlyvCode 中哪里能看到它们
 Un linguaggio di programmazione è un insieme di parole e regole per scrivere istruzioni: Python, JavaScript, C, Java	编程语言是一套用来书写指令的词汇和规则：Python、JavaScript、C、Java
-LoneCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso	LoneCode 能识别 90 多种：在下方面板的「目录」里可以看到
+KlyvCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso	KlyvCode 能识别 90 多种：在下方面板的「目录」里可以看到
 Ogni riga del Catalogo dice se il linguaggio si può eseguire sul tuo computer e, con «⤓ Scarica», porta alla pagina ufficiale per installarlo	目录的每一行都会说明该语言能否在你的电脑上运行，「⤓ 下载」会打开官方安装页面
 Per iniziare va benissimo Python: è leggibile e si usa ovunque, dalla scuola all'intelligenza artificiale	入门用 Python 非常合适：易读，而且从学校到人工智能都在用
 Sai che i linguaggi sono diversi modi di scrivere istruzioni e dove vederli tutti	你知道语言是书写指令的不同方式，也知道去哪里查看全部语言
@@ -5123,22 +5123,22 @@ Capire che il codice si salva in file, come i documenti	理解代码像文档一
 Le schede sopra l'editor mostrano i file aperti	编辑器上方的标签页显示打开的文件
 Il codice si scrive in un file di testo con un nome, per esempio «ciao.py». Ogni file aperto ha una scheda	代码写在有名字的文本文件里，例如「ciao.py」。每个打开的文件都有一个标签页
 Il contenuto del file è quello che vedi nell'editor	文件的内容就是你在编辑器里看到的
-In basso a destra LoneCode mostra il linguaggio riconosciuto dal nome del file	LoneCode 在右下角显示根据文件名识别出的语言
+In basso a destra KlyvCode mostra il linguaggio riconosciuto dal nome del file	KlyvCode 在右下角显示根据文件名识别出的语言
 ciao.py  →  un file Python	ciao.py  →  一个 Python 文件
 index.html  →  una pagina web	index.html  →  一个网页
 main.c  →  un programma in C	main.c  →  一个 C 程序
 Sai che ogni programma vive in uno o più file e dove vederli	你知道每个程序都存放在一个或多个文件里，也知道去哪里看
 Scrivere codice in Word o in un programma di videoscrittura	在 Word 或文字处理软件里写代码
-Usa un editor di codice come LoneCode: Word aggiunge formattazione che rompe il codice	请使用 LoneCode 这样的代码编辑器：Word 会加入破坏代码的格式
+Usa un editor di codice come KlyvCode: Word aggiunge formattazione che rompe il codice	请使用 KlyvCode 这样的代码编辑器：Word 会加入破坏代码的格式
 un contenitore di testo con un nome, salvato sul disco	一个有名字、保存在磁盘上的文本容器
 Capire la parte del nome dopo il punto e perché è importante	理解文件名中点后面的部分及其重要性
 Si sceglie quando crei un file con «+ Nuovo file	在用「+ 新建文件」创建文件时选择
 L'estensione è la parte finale del nome dopo il punto: .py per Python, .js per JavaScript, .html per le pagine web	扩展名是文件名中点后面的最后部分：Python 用 .py，JavaScript 用 .js，网页用 .html
-Con «+ Nuovo file» scegli il linguaggio e LoneCode aggiunge da solo l'estensione giusta	用「+ 新建文件」选择语言，LoneCode 会自动加上正确的扩展名
-Dall'estensione LoneCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui	LoneCode 根据扩展名决定代码颜色和运行方式；识别出的语言显示在这里
-Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: LoneCode li riconosce lo stesso	有些文件名称固定、没有扩展名，比如 Dockerfile 或 Makefile：LoneCode 也能识别
+Con «+ Nuovo file» scegli il linguaggio e KlyvCode aggiunge da solo l'estensione giusta	用「+ 新建文件」选择语言，KlyvCode 会自动加上正确的扩展名
+Dall'estensione KlyvCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui	KlyvCode 根据扩展名决定代码颜色和运行方式；识别出的语言显示在这里
+Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: KlyvCode li riconosce lo stesso	有些文件名称固定、没有扩展名，比如 Dockerfile 或 Makefile：KlyvCode 也能识别
 saluti.py (Python) · pagina.html (web) · dati.json (dati)	saluti.py（Python）· pagina.html（网页）· dati.json（数据）
-Sai leggere un'estensione e lasciare che LoneCode la metta giusta	你能读懂扩展名，并让 LoneCode 正确设置它
+Sai leggere un'estensione e lasciare che KlyvCode la metta giusta	你能读懂扩展名，并让 KlyvCode 正确设置它
 Salvare «programma.py.txt	保存为「programma.py.txt
 Togli il .txt finale: il file deve finire con .py	去掉末尾的 .txt：文件必须以 .py 结尾
 Cambiare estensione e aspettarsi che cambi linguaggio	改了扩展名就以为语言也变了
@@ -5154,14 +5154,14 @@ Crea una cartella per ogni progetto: tutto resta in ordine	每个项目建一个
 la cartella con tutto il necessario per un programma	包含程序所需一切的文件夹
 Orientarsi nella finestra: dove sono le cose principali	熟悉窗口：主要功能在哪里
 In alto: «▶ Esegui» fa partire il programma, «Salva» salva il file	顶部：「▶ 运行」启动程序，「保存」保存文件
-Comandi» apre l'elenco di tutto quello che LoneCode sa fare, con una ricerca	命令」打开 LoneCode 全部功能的列表，可搜索
+Comandi» apre l'elenco di tutto quello che KlyvCode sa fare, con una ricerca	命令」打开 KlyvCode 全部功能的列表，可搜索
 In basso: il pannello con Catalogo, CodeFlow e gli altri strumenti	底部：包含目录、CodeFlow 和其他工具的面板
 Sai dove sono editor, file, Esegui, Salva, comandi e guida	你知道编辑器、文件、运行、保存、命令和指南在哪里
 Usa «Comandi» e scrivi cosa vuoi fare (es. «nuovo file»)	使用「命令」并输入想做的事（例如「新建文件」）
 In alto a sinistra: campo cartella e «+ Nuovo file	左上：文件夹栏和「+ 新建文件
 Scrivi la cartella di lavoro (es. Documenti\Prove) e premi «Vai	输入工作文件夹（例如 文档\测试）并按「前往
 Scegli il linguaggio (es. Python) e scrivi il nome, per esempio «ciao». L'estensione si aggiunge da sola	选择语言（例如 Python）并输入名称，比如「ciao」。扩展名会自动加上
-Se un file con quel nome esiste già, LoneCode non lo sovrascrive: te lo dice	如果同名文件已存在，LoneCode 不会覆盖，而是提示你
+Se un file con quel nome esiste già, KlyvCode non lo sovrascrive: te lo dice	如果同名文件已存在，KlyvCode 不会覆盖，而是提示你
 Il file si apre in una nuova scheda: puoi scrivere	文件在新标签页中打开：可以开始写了
 Nome: ciao  →  diventa ciao.py	名称：ciao  →  变成 ciao.py
 Hai un file vuoto aperto, pronto per il codice	你打开了一个空文件，可以写代码了
@@ -5169,7 +5169,7 @@ Scegliere il linguaggio giusto per quello che vuoi fare	为你想做的事选择
 Catalogo (pannello in basso) e finestra «+ Nuovo file	目录（下方面板）和「+ 新建文件」窗口
 Per imparare: Python. Per pagine web: HTML, CSS e JavaScript. Per videogiochi e programmi veloci: C#, C++ o Rust	学习用：Python。做网页：HTML、CSS 和 JavaScript。做游戏和高速程序：C#、C++ 或 Rust
 Nel Catalogo vedi se il linguaggio si può già eseguire sul tuo computer	在目录中可以看到该语言是否已能在你的电脑上运行
-Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; LoneCode non installa niente senza chiedere	如果缺少编译器，「⤓ 下载」会打开官方页面；LoneCode 不会未经询问就安装任何东西
+Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; KlyvCode non installa niente senza chiedere	如果缺少编译器，「⤓ 下载」会打开官方页面；KlyvCode 不会未经询问就安装任何东西
 Quando crei il file con «+ Nuovo file» scegli quel linguaggio	用「+ 新建文件」创建文件时选择该语言
 Hai scelto un linguaggio e sai se è pronto da usare	你已选好语言，并知道它是否可以使用
 Guarda il Catalogo: dice cosa manca e dove scaricarlo	查看目录：它会说明缺少什么以及在哪里下载
@@ -5180,15 +5180,15 @@ Premi «▶ Esegui»: in basso compare Ciao, mondo	按「▶ 运行」：下方�
 Python distingue maiuscole e minuscole: si scrive print	Python 区分大小写：要写成 print
 Il pallino ● sulla scheda vuol dire «modifiche non salvate	标签页上的圆点 ● 表示「有未保存的修改
 Ogni salvataggio conserva anche la versione precedente: si ritrova in Pannello → Cronologia	每次保存都会保留上一个版本：可在 面板 → 历史 中找到
-Se LoneCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate	如果 LoneCode 意外关闭，重新启动时会提供未保存修改的草稿
+Se KlyvCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate	如果 KlyvCode 意外关闭，重新启动时会提供未保存修改的草稿
 Il pallino sparisce: il file è salvato sul disco	圆点消失：文件已保存到磁盘
-LoneCode chiede conferma prima di chiudere un file non salvato	关闭未保存的文件前 LoneCode 会请求确认
+KlyvCode chiede conferma prima di chiudere un file non salvato	关闭未保存的文件前 KlyvCode 会请求确认
 Campo cartella in alto a sinistra e «Apri file	左上的文件夹栏和「打开文件
 Oppure usa «Apri file…» per scegliere un file preciso	或者用「打开文件…」选择特定文件
-LoneCode ricorda l'ultima cartella e i file aperti per la volta successiva	LoneCode 会记住上次的文件夹和打开的文件
+KlyvCode ricorda l'ultima cartella e i file aperti per la volta successiva	KlyvCode 会记住上次的文件夹和打开的文件
 I file del progetto sono di nuovo davanti a te	项目文件又回到你面前
 Far partire il programma e vedere il risultato	运行程序并查看结果
-Premi «▶ Esegui» (o F5): LoneCode salva e avvia il programma	按「▶ 运行」（或 F5）：LoneCode 会保存并启动程序
+Premi «▶ Esegui» (o F5): KlyvCode salva e avvia il programma	按「▶ 运行」（或 F5）：KlyvCode 会保存并启动程序
 Funziona per i linguaggi installati sul computer (il Catalogo dice quali). Le pagine HTML si aprono nell'anteprima integrata	适用于电脑上已安装的语言（目录会显示哪些）。HTML 页面在内置预览中打开
 Il risultato compare nel terminale in basso; se il programma chiede qualcosa, scrivi la risposta e premi Invio	结果显示在下方终端；如果程序询问内容，输入回答并按回车
 Manca l'interprete o il compilatore: guarda il Catalogo	缺少解释器或编译器：请查看目录
@@ -5237,7 +5237,7 @@ Deve essere un file .lclab.json valido: chiedi al docente	必须是有效的 .lc
 Scegli l'esercizio nell'elenco e leggi il testo	在列表中选择练习并阅读题目
 Premi «Apri / inizia»: si apre il file con il codice di partenza	按「打开 / 开始」：打开带起始代码的文件
 Ctrl+Z annulla; la cronologia del file conserva le versioni salvate	Ctrl+Z 撤销；文件历史保留已保存的版本
-Premi «Verifica»: LoneCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso	按「检查」：LoneCode 用教师给的输入运行你的程序，并把输出与预期比较
+Premi «Verifica»: KlyvCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso	按「检查」：KlyvCode 用教师给的输入运行你的程序，并把输出与预期比较
 La verifica è vera: il programma viene davvero compilato ed eseguito per ogni caso di prova	检查是真实的：程序会针对每个测试用例真正编译并运行
 Per ogni caso vedi se è superato e, se no, la differenza tra il tuo output e quello atteso	每个用例都会显示是否通过；未通过则显示你的输出与预期的差异
 Correggi e verifica di nuovo: conta il punteggio migliore	修改后再次检查：按最高分计
@@ -5275,16 +5275,16 @@ I file molto grandi o binari si aprono in modo protetto; per vederne i byte c'è
 Il linguaggio del file aperto è scritto qui; clic per cambiarlo solo per questa scheda	打开文件的语言写在这里；点击可只为此标签页更改
 Il Catalogo elenca linguaggi, formati e file di progetto (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), con strumenti e stato	目录列出语言、格式和项目文件（Dockerfile、Makefile、CMakeLists.txt、.gitignore、.env…），以及工具和状态
 Il catalogo è espandibile: puoi aggiungere linguaggi tuoi e spostarli tra categorie	目录可扩展：你可以添加自己的语言并在分类间移动
-Sai cosa riconosce LoneCode e cosa serve per eseguire ogni linguaggio	你知道 LoneCode 能识别什么，以及运行每种语言需要什么
+Sai cosa riconosce KlyvCode e cosa serve per eseguire ogni linguaggio	你知道 KlyvCode 能识别什么，以及运行每种语言需要什么
 Clic sul nome del linguaggio in basso e scegli quello giusto	点击底部的语言名称并选择正确的语言
 Suggerimenti mentre scrivi (Ctrl+Spazio), selezione multipla (Ctrl+D), modalità colonna, segnalibri, ripiegamento dei blocchi	输入时提示（Ctrl+空格）、多重选择（Ctrl+D）、列模式、书签、代码折叠
 Ctrl+F cerca nel file; Ctrl+Maiusc+F cerca in tutti i file	Ctrl+F 在文件中搜索；Ctrl+Shift+F 在所有文件中搜索
 Salva con Ctrl+S: ogni salvataggio conserva la versione precedente (Pannello → Cronologia)	用 Ctrl+S 保存：每次保存都保留上一版本（面板 → 历史）
-LoneCode si accorge se un altro programma cambia il file e chiede cosa fare	如果其他程序修改了文件，LoneCode 会察觉并询问如何处理
+KlyvCode si accorge se un altro programma cambia il file e chiede cosa fare	如果其他程序修改了文件，KlyvCode 会察觉并询问如何处理
 Palette → «Modifica: formatta documento» e Universal Developer Hub	命令面板 →「编辑：格式化文档」和 Universal Developer Hub
 Alt+Maiusc+F formatta il file con il formatter reale del linguaggio (se installato)	Alt+Shift+F 用该语言真正的格式化工具格式化文件（如已安装）
 Nel Hub trovi formattatori e validatori per JSON, XML, YAML, SQL, CSS, HTML e JavaScript	Hub 中有 JSON、XML、YAML、SQL、CSS、HTML 和 JavaScript 的格式化与校验工具
-LoneCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni	LoneCode 会提示并说明如何安装；Hub 中有无需安装的工具
+KlyvCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni	KlyvCode 会提示并说明如何安装；Hub 中有无需安装的工具
 Trasformare un programma Python in un altro linguaggio	把 Python 程序转换成另一种语言
 CodeFlow → «Converti codice…» (anche dalla palette)	CodeFlow →「转换代码…」（也可从命令面板）
 Destinazioni: JavaScript, TypeScript, pagina web, PHP, Java, Go, Rust, C, C# e Visual Basic. Il controllo usa il compilatore vero; «Verifica il comportamento» esegue i due programmi e li confronta	目标：JavaScript、TypeScript、网页、PHP、Java、Go、Rust、C、C# 和 Visual Basic。检查使用真正的编译器；「验证行为」会运行两个程序并比较
@@ -5316,7 +5316,7 @@ Prima fai pull per prendere le novità del remoto	先 pull 获取远程的更新
 Legge Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod e .csproj; i comandi ufficiali partono nel terminale solo dopo conferma	读取 Cargo.toml、package.json、requirements.txt、pyproject.toml、go.mod 和 .csproj；官方命令仅在确认后才在终端运行
 I file delle dipendenze non vengono mai modificati da soli	依赖文件从不会被自动修改
 Sai quali librerie usa il progetto e come aggiornarle	你知道项目使用哪些库以及如何更新
-Le installazioni richiedono la rete: LoneCode lo dice prima	安装需要网络：LoneCode 会提前告知
+Le installazioni richiedono la rete: KlyvCode lo dice prima	安装需要网络：KlyvCode 会提前告知
 Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro	用 Ctrl+Alt+T 打开终端：会请求确认并在工作文件夹中启动
 Scrivi i comandi nel campo in basso del terminale	在终端底部的输入框中输入命令
 Non funzionano in questo terminale: usa un terminale del sistema	在这个终端中无法使用：请用系统终端
@@ -5328,7 +5328,7 @@ Argomenti, cartella e variabili d'ambiente si salvano per ogni file nel progetto
 Il programma parte con la configurazione giusta	程序以正确的配置启动
 Imposta un tempo massimo in Impostazioni → Esecuzione	在 设置 → 运行 中设置时间上限
 F6 avvia il debug (Python, JavaScript, Java, C, C++, Rust, Go): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate	F6 开始调试（Python、JavaScript、Java、C、C++、Rust、Go）：单步进入、单步跳过、跳出、继续、变量、调用栈、监视表达式
-Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, LoneCode non lo simula	Python 还有可在时间上前进后退的可视化调试器。没有调试器的地方，LoneCode 不会伪造
+Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, KlyvCode non lo simula	Python 还有可在时间上前进后退的可视化调试器。没有调试器的地方，KlyvCode 不会伪造
 Il programma si ferma sul breakpoint e vedi le variabili	程序在断点处停下，你可以看到变量
 Il file va salvato e la riga deve contenere codice eseguibile	文件必须已保存，且该行必须包含可执行代码
 Apri il Test Explorer: cerca ed esegue i test (pytest, cargo test, go test, npm test…)	打开测试资源管理器：查找并运行测试（pytest、cargo test、go test、npm test…）
@@ -5343,7 +5343,7 @@ Leggi la spiegazione: puoi segnarlo come risolto	阅读解释：可以标记为�
 Installare, attivare e usare le estensioni in modo sicuro	安全地安装、启用和使用扩展
 Pannello laterale → «Estensioni» (anche Impostazioni → Estensioni)	侧边面板 →「扩展」（也可在 设置 → 扩展）
 Apri il pannello laterale sulla scheda «Estensioni	打开侧边面板的「扩展」标签页
-Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in LoneCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro	从文件夹安装…」把扩展（含 manifest.toml 和 main.js 的文件夹）复制到 LoneCode，保持关闭。「创建示例扩展」会在工作文件夹中写入一个供试用
+Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in KlyvCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro	从文件夹安装…」把扩展（含 manifest.toml 和 main.js 的文件夹）复制到 KlyvCode，保持关闭。「创建示例扩展」会在工作文件夹中写入一个供试用
 Attiva…» mostra cosa potrà fare (leggere o sostituire la selezione, aggiungere comandi alla palette, mostrare messaggi): approvi solo quello	启用…」显示它能做什么（读取或替换选中内容、向命令面板添加命令、显示消息）：你只批准这些
 Le estensioni girano in un riquadro isolato del browser: niente rete, niente file, niente impostazioni. Se il loro codice cambia, tornano spente finché non le riapprovi	扩展在浏览器的隔离框架中运行：无网络、无文件、无设置。代码变化后会关闭，直到你再次批准
 I comandi delle estensioni attive compaiono nella palette (Ctrl+Maiusc+P) come «Estensione	已启用扩展的命令会出现在命令面板（Ctrl+Shift+P）中，名为「扩展
@@ -5377,7 +5377,7 @@ Chiudi altri programmi e aumenta il numero di esecuzioni	关闭其他程序并�
 Apri Performance Analyzer	打开 Performance Analyzer
 Vedi linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger. Non installa e non modifica niente	你可以看到语言、框架、库、包管理器、主要文件、命令、测试、构建和调试器。不安装也不修改任何东西
 Nella categoria «Intelligenza artificiale» accendi l'interruttore (è spento all'inizio)	在「人工智能」类别中打开开关（初始为关闭）
-Finché è spento, LoneCode non invia niente a nessun servizio AI	关闭期间，LoneCode 不会向任何 AI 服务发送内容
+Finché è spento, KlyvCode non invia niente a nessun servizio AI	关闭期间，KlyvCode 不会向任何 AI 服务发送内容
 Attiva un provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, compatibile OpenAI o Ollama locale), inserisci la chiave e scegli il modello	启用一个服务商（Claude、ChatGPT/Codex、Gemini、Mistral、DeepSeek、兼容 OpenAI 的服务或本地 Ollama），输入密钥并选择模型
 La chiave si salva cifrata (Windows) o solo per la sessione, oppure si usa la variabile d'ambiente; «Scollega» la toglie	密钥可加密保存（Windows）或仅在本次会话中使用，也可用环境变量；「断开」可移除
 L'assistente AI è pronto; puoi spegnerlo quando vuoi	AI 助手已就绪；随时可以关闭
@@ -5390,14 +5390,14 @@ L'AI può sbagliare: verifica sempre con Esegui e i test	AI 可能出错：务�
 Agenti: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI	代理：Claude Code、OpenAI Codex、Gemini CLI、Copilot CLI
 Impostazioni → Intelligenza artificiale → Agenti	设置 → 人工智能 → 代理
 Un agente è un programma a sé che lavora nella cartella del progetto (legge, modifica, esegue comandi). Si installa dal sito ufficiale	代理是在项目文件夹中工作的独立程序（读取、修改、运行命令），需从官方网站安装
-Se è installato, LoneCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma	如果已安装，LoneCode 会在你确认后，在工作文件夹的终端窗口中打开它
+Se è installato, KlyvCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma	如果已安装，KlyvCode 会在你确认后，在工作文件夹的终端窗口中打开它
 Prima di usarlo fai un commit o uno snapshot: così puoi tornare indietro	使用前先提交或做快照：这样可以回退
 L'agente lavora sul progetto in una finestra separata	代理在单独的窗口中处理项目
 ★ Preferiti	★ 收藏
 Hai completato gran parte del percorso Beginner. Quando vuoi puoi passare a Education (strumenti completi con spiegazioni) o a Developer	你已完成大部分 Beginner 路径。随时可以切换到 Education（完整工具加解释）或 Developer
 dettagliato	详细
 Prova con parole diverse (es. «file», «eseguire», «errore», «esercizio», «progressi», «git»)	换些词试试（例如「文件」「运行」「错误」「练习」「进度」「git」）
-LoneCode Guide – Il tuo assistente per imparare a utilizzare LoneCode	LoneCode Guide – 帮你学会使用 LoneCode 的助手
+KlyvCode Guide – Il tuo assistente per imparare a utilizzare KlyvCode	KlyvCode Guide – 帮你学会使用 KlyvCode 的助手
 Tutorial interrotto: lo riprendi dalla guida («Riprendi»)	教程已中断：可在指南中继续（「继续」）
 L'elemento indicato non è visibile adesso (forse è nascosto nella modalità attuale o il pannello è chiuso)	指定的元素当前不可见（可能在当前模式下被隐藏或面板已关闭）
 Tutorial passo passo per Beginner, Education, Developer e AI; funziona senza internet e senza AI	面向 Beginner、Education、Developer 和 AI 的分步教程；无需网络、无需 AI
@@ -5409,3 +5409,158 @@ Suggerimento: c'è un tutorial su CodeFlow e Git	提示：有一个关于 CodeFl
 Suggerimento: c'è un tutorial sul Catalogo dei linguaggi	提示：有一个关于语言目录的教程
 Suggerimento: c'è un tutorial su come svolgere e verificare gli esercizi	提示：有一个关于完成并检查练习的教程
 Suggerimento: c'è un tutorial per accedere a Education	提示：有一个关于登录 Education 的教程
+File	文件
+Nuovo file…	新建文件…
+Nuova cartella…	新建文件夹…
+Salva con nome…	另存为…
+Salva tutto	全部保存
+Pulisci codice (svuota l'editor)	清空代码（清空编辑器）
+Fine riga (LF / CRLF / CR)…	行尾（LF / CRLF / CR）…
+Codifica (UTF-8, UTF-16, Latin-1…)…	编码（UTF-8、UTF-16、Latin-1…）…
+Chiudi scheda	关闭标签页
+Riapri l'ultima chiusa	重新打开最近关闭的
+Incolla dalla cronologia degli appunti…	从剪贴板历史粘贴…
+Commenta/decommenta righe	注释/取消注释行
+Duplica riga	复制行
+Elimina riga	删除行
+Sposta riga su	上移行
+Sposta riga giù	下移行
+Aumenta rientro	增加缩进
+Riduci rientro	减少缩进
+Righe e testo	行和文本
+Ordina A→Z (selezione o tutto il file)	排序 A→Z（选区或整个文件）
+Ordina Z→A	排序 Z→A
+Rimuovi le righe doppie	删除重复行
+Rimuovi le righe vuote	删除空行
+Unisci le righe selezionate	合并所选行
+Minuscole	小写
+Iniziali Maiuscole	首字母大写
+Macro	宏
+Registra	录制
+Ferma la registrazione	停止录制
+Riproduci l'ultima	播放最近一个
+Gestisci/salvate…	管理/已保存…
+Selezione	选择
+Selezione multipla — aggiungi la prossima occorrenza	多重选择 — 添加下一个匹配项
+Selezione multipla — tutte le occorrenze	多重选择 — 所有匹配项
+Modalità colonna (Alt+Maiusc+frecce, Alt+trascina)	列模式（Alt+Shift+方向键，Alt+拖动）
+Inserisci in colonna…	按列插入…
+Suggerimenti	建议
+Mostra i parametri della funzione (cursore dentro le parentesi)	显示函数参数（光标在括号内）
+Visualizza	视图
+Mostra/nascondi la barra laterale	显示/隐藏侧边栏
+Pannello laterale	侧面板
+Mostra/nascondi	显示/隐藏
+Anteprima HTML (si aggiorna mentre scrivi)	HTML 预览（随输入更新）
+Dividi/chiudi la vista divisa	拆分/关闭拆分视图
+Apri nell'editor principale il file della vista divisa	在主编辑器中打开拆分视图的文件
+Mostra/nascondi la minimappa	显示/隐藏缩略图
+Mostra/nascondi il percorso nel codice (breadcrumbs)	显示/隐藏代码路径（面包屑）
+Mostra/nascondi spazi, tabulazioni e a capo	显示/隐藏空格、制表符和换行
+Ingrandisci testo (Ctrl++ o Ctrl+rotellina)	放大文本（Ctrl++ 或 Ctrl+滚轮）
+Riduci testo (Ctrl+-)	缩小文本（Ctrl+-）
+Dimensione testo predefinita (Ctrl+0)	默认文本大小（Ctrl+0）
+Elenco funzioni	函数列表
+Cronologia del file	文件历史
+Pannello Debug	调试面板
+Cambia tema…	更改主题…
+Navigazione	导航
+Posizione precedente	上一个位置
+Posizione successiva	下一个位置
+Metti/togli sulla riga	在该行设置/取消
+Successivo	下一个
+Precedente	上一个
+Elenco…	列表…
+Togli tutti	全部移除
+Ripiegamento	折叠
+Ripiega tutto	全部折叠
+Espandi tutto	全部展开
+Trova successivo	查找下一个
+Trova precedente	查找上一个
+Sostituisci nei file trovati…	在找到的文件中替换…
+Configurazione (argomenti, cartella, variabili)…	配置（参数、文件夹、变量）…
+Compila (Debug) — C, C++, Rust, Go	编译（Debug）— C、C++、Rust、Go
+Compila (Release) — C, C++, Rust, Go	编译（Release）— C、C++、Rust、Go
+Crea programma da distribuire (Release)…	创建可分发的程序（Release）…
+Avvia (Python, JavaScript, C, C++, Rust)	启动（Python、JavaScript、C、C++、Rust）
+Breakpoint sulla riga corrente	在当前行设置断点
+Condizione del breakpoint sulla riga corrente…	当前行断点的条件…
+Aggiungi espressione da osservare (Watch)…	添加监视表达式（Watch）…
+Cambia il valore di una variabile…	更改变量的值…
+Passo passo avanti e indietro (Python)…	前进和后退单步（Python）…
+Cerca ed esegui	查找并运行
+Test Explorer	测试资源管理器
+CodeFlow	CodeFlow
+CodeFlow (codice, versioni, Git e repository)	CodeFlow（代码、版本、Git 和仓库）
+Versioni del file aperto (confronta, ripristina)	打开文件的版本（比较、恢复）
+Clona repository…	克隆仓库…
+Repository recenti…	最近的仓库…
+Apri repository locale…	打开本地仓库…
+Converti codice…	转换代码…
+Crea interfaccia grafica…	创建图形界面…
+Scheda del linguaggio del file aperto	打开文件的语言卡片
+Generale	常规
+Salva lo stato ora	立即保存状态
+Nuovo da modello…	从模板新建…
+Correggi tutto (correzioni sicure)…	全部修复（安全修复）…
+Education	Education
+Classe, compiti e consegne	班级、作业和提交
+Esercizi con verifica automatica	带自动检查的练习
+Apri raccolta di esercizi…	打开练习集…
+Nuova raccolta (docente)…	新建练习集（教师）…
+Primi passi (guida per chi inizia)	入门（新手指南）
+Esempi commentati…	带注释的示例…
+Riferimenti rapidi (Python, JS, C, Rust, Git, SQL, regex)	快速参考（Python、JS、C、Rust、Git、SQL、正则）
+Utili	实用工具
+JSON (controlla, formatta, CSV)	JSON（检查、格式化、CSV）
+XML (controlla, formatta)	XML（检查、格式化）
+SQL (formatta)	SQL（格式化）
+Base64, URL, HTML, hash, UUID, maiuscole/minuscole	Base64、URL、HTML、哈希、UUID、大小写
+Generatore di classi/strutture	类/结构生成器
+Finestra	窗口
+Salva il layout…	保存布局…
+Richiama un layout…	载入布局…
+Personalizza i menu…	自定义菜单…
+Aiuto	帮助
+Centro assistenza e tutorial…	帮助中心和教程…
+Scorciatoie e limiti noti	快捷键和已知限制
+Diagnostica interna di KlyvCode	KlyvCode 内部诊断
+Developer	Developer
+Universal Developer Hub (tutti gli strumenti)…	Universal Developer Hub（全部工具）…
+Strumenti dell'Hub	Hub 工具
+CSV / JSON → SQL	CSV / JSON → SQL
+CURL ↔ codice	cURL ↔ 代码
+Generatore di .gitignore	.gitignore 生成器
+KlyvCode Auto-Detect	KlyvCode Auto-Detect
+Database Explorer	数据库浏览器
+Performance Analyzer	性能分析器
+Documenta la funzione sotto il cursore	为光标处的函数编写文档
+Genera la documentazione del progetto…	生成项目文档…
+Crea README.md del progetto	创建项目的 README.md
+Ferma tutti	全部停止
+Jellykit per sviluppatori (sito)	Jellykit 开发者（网站）
+Assistente…	助手…
+Progetti	项目
+Nuovo…	新建…
+Impostazioni…	设置…
+Dipendenze (elenco, installa, aggiorna, aggiungi)…	依赖项（列表、安装、更新、添加）…
+Aggiungi cartella…	添加文件夹…
+Togli cartella…	移除文件夹…
+Personalizza i menu	自定义菜单
+Togli la spunta alle voci che non usi. Le voci nascoste restano nella palette dei comandi (Ctrl+Maiusc+P). Le scelte sono salvate nel profilo attivo.	取消勾选你不用的项目。隐藏的项目仍在命令面板中（Ctrl+Shift+P）。选择会保存在当前配置文件中。
+Comandi personalizzati	自定义命令
+Aggiungi al menu	添加到菜单
+Ripristina menu iniziali	恢复初始菜单
+Menu salvati.	菜单已保存。
+Menu ripristinati.	菜单已恢复。
+Salva layout	保存布局
+Nome del layout	布局名称
+Il mio layout	我的布局
+Richiama layout	载入布局
+Solo editor	仅编辑器
+Finestra: personalizza i menu…	窗口：自定义菜单…
+Finestra: salva il layout…	窗口：保存布局…
+Finestra: richiama un layout…	窗口：载入布局…
+Vista: mostra/nascondi la barra laterale	视图：显示/隐藏侧边栏
+Trascina per cambiare la larghezza della barra laterale	拖动以更改侧边栏宽度
+Menu	菜单

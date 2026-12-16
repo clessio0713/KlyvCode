@@ -8,7 +8,7 @@ use crate::actions::{Params, Reply};
 use crate::server::json_str;
 use std::path::{Path, PathBuf};
 
-/// Interfacce che LoneCode sa generare: (id, nome, framework).
+/// Interfacce che KlyvCode sa generare: (id, nome, framework).
 pub const KINDS: &[(&str, &str, &str)] = &[
     ("web", "Pagina web", "HTML, CSS e JavaScript (si apre nel browser)"),
     ("py", "Python", "tkinter (incluso in Python)"),
@@ -236,7 +236,7 @@ pub fn build_files(sp: &Spec, m: &super::ir::Module, info: &super::infer::Info, 
             (
                 format!("interfaccia/{g}"),
                 if kind == "cs" { "C# con Windows Forms" } else { "Visual Basic con Windows Forms" },
-                format!("Apri interfaccia/{g} e premi Esegui: LoneCode crea il progetto Windows Forms e avvia la finestra ({lang})."),
+                format!("Apri interfaccia/{g} e premi Esegui: KlyvCode crea il progetto Windows Forms e avvia la finestra ({lang})."),
                 "Windows con l'SDK .NET 8 o più recente",
             )
         }
@@ -317,7 +317,7 @@ pub fn build_files(sp: &Spec, m: &super::ir::Module, info: &super::infer::Info, 
         "config.json".into(),
         format!(
             "{{\n  \"creato_con\": {},\n  \"interfaccia\": {},\n  \"framework\": {},\n  \"file_principale\": {},\n  \"dipendenze\": {},\n  \"avvio\": {}\n}}\n",
-            json_str(&format!("LoneCode {}", crate::VERSION)),
+            json_str(&format!("KlyvCode {}", crate::VERSION)),
             json_str(kind),
             json_str(framework),
             json_str(&main),
@@ -328,7 +328,7 @@ pub fn build_files(sp: &Spec, m: &super::ir::Module, info: &super::infer::Info, 
     files.push((
         "LEGGIMI.txt".into(),
         format!(
-            "Interfaccia grafica di «{name}» creata da LoneCode {}.\r\n\r\nAvvio: {avvio}\r\nServe: {dip}.\r\n\r\nCartelle:\r\n  originale\\     il programma com'era (non modificato)\r\n  convertito\\    il programma convertito, se l'interfaccia usa un altro linguaggio\r\n  interfaccia\\   il codice dell'interfaccia\r\n  risorse\\       colori, dimensioni e disposizione scelti\r\n  collegamenti.json  quale controllo è collegato a quale input() o funzione\r\n  config.json        framework, dipendenze e file da avviare\r\n\r\nPer cambiare l'interfaccia: apri originale\\{name} in LoneCode e usa di nuovo\r\n«Crea interfaccia grafica»: le scelte fatte qui vengono riproposte e i file nuovi\r\nvanno in una cartella nuova (questa non viene toccata).\r\n",
+            "Interfaccia grafica di «{name}» creata da KlyvCode {}.\r\n\r\nAvvio: {avvio}\r\nServe: {dip}.\r\n\r\nCartelle:\r\n  originale\\     il programma com'era (non modificato)\r\n  convertito\\    il programma convertito, se l'interfaccia usa un altro linguaggio\r\n  interfaccia\\   il codice dell'interfaccia\r\n  risorse\\       colori, dimensioni e disposizione scelti\r\n  collegamenti.json  quale controllo è collegato a quale input() o funzione\r\n  config.json        framework, dipendenze e file da avviare\r\n\r\nPer cambiare l'interfaccia: apri originale\\{name} in KlyvCode e usa di nuovo\r\n«Crea interfaccia grafica»: le scelte fatte qui vengono riproposte e i file nuovi\r\nvanno in una cartella nuova (questa non viene toccata).\r\n",
             crate::VERSION
         ),
     ));

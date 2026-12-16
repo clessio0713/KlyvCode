@@ -475,7 +475,7 @@ pub fn project(
     );
     let version = crate::VERSION;
     let text = if !html {
-        let mut s = format!("# Documentazione di {title}\n\nGenerata con LoneCode v.{version} il {date} dai commenti di documentazione del codice. Non modificare questo file a mano: rigeneralo dopo aver cambiato i commenti.\n\n");
+        let mut s = format!("# Documentazione di {title}\n\nGenerata con KlyvCode v.{version} il {date} dai commenti di documentazione del codice. Non modificare questo file a mano: rigeneralo dopo aver cambiato i commenti.\n\n");
         s.push_str(&format!(
             "**Riepilogo:** {} file · {nf} funzioni · {nd} documentate ({pct}%)\n\n## Indice\n\n",
             docs.len()
@@ -516,7 +516,7 @@ pub fn project(
         }
         s
     } else {
-        let mut s = format!("<!doctype html>\n<html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Documentazione di {t}</title>\n<style>body{{font-family:system-ui,Segoe UI,sans-serif;max-width:960px;margin:0 auto;padding:24px;line-height:1.5;color:#1d1d1f;background:#fff}}h1{{border-bottom:3px solid #2fbf71}}h2{{margin-top:40px;border-bottom:1px solid #ddd}}h3{{font-size:1.05em;margin-bottom:4px}}pre{{background:#f4f5f7;padding:10px;border-radius:6px;overflow:auto}}.doc{{white-space:pre-wrap}}.none{{color:#b00;font-style:italic}}.meta{{color:#666}}nav li{{margin:2px 0}}</style></head><body>\n<h1>Documentazione di {t}</h1>\n<p class=\"meta\">Generata con LoneCode v.{version} il {d} dai commenti di documentazione del codice.</p>\n", t = html_esc(title), d = html_esc(date));
+        let mut s = format!("<!doctype html>\n<html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Documentazione di {t}</title>\n<style>body{{font-family:system-ui,Segoe UI,sans-serif;max-width:960px;margin:0 auto;padding:24px;line-height:1.5;color:#1d1d1f;background:#fff}}h1{{border-bottom:3px solid #2fbf71}}h2{{margin-top:40px;border-bottom:1px solid #ddd}}h3{{font-size:1.05em;margin-bottom:4px}}pre{{background:#f4f5f7;padding:10px;border-radius:6px;overflow:auto}}.doc{{white-space:pre-wrap}}.none{{color:#b00;font-style:italic}}.meta{{color:#666}}nav li{{margin:2px 0}}</style></head><body>\n<h1>Documentazione di {t}</h1>\n<p class=\"meta\">Generata con KlyvCode v.{version} il {d} dai commenti di documentazione del codice.</p>\n", t = html_esc(title), d = html_esc(date));
         s.push_str(&format!("<p><b>Riepilogo:</b> {} file · {nf} funzioni · {nd} documentate ({pct}%)</p>\n<nav><h2>Indice</h2><ul>\n", docs.len()));
         for d in &docs {
             s.push_str(&format!(
@@ -953,11 +953,11 @@ pub fn readme(dir: &Path, author: &str) -> Result<String, String> {
     s.push_str("\n## Come si avvia\n\n");
     if run.is_empty() {
         s.push_str(
-            "Spiega come si avvia (in LoneCode: apri il file principale e premi Esegui, F5).\n",
+            "Spiega come si avvia (in KlyvCode: apri il file principale e premi Esegui, F5).\n",
         );
     } else {
         s.push_str(&format!(
-            "```\n{}\n```\n\nIn LoneCode: apri il file principale{} e premi **Esegui** (F5).\n",
+            "```\n{}\n```\n\nIn KlyvCode: apri il file principale{} e premi **Esegui** (F5).\n",
             run.join("\n"),
             main.map(|m| format!(" (`{m}`)")).unwrap_or_default()
         ));
@@ -966,7 +966,7 @@ pub fn readme(dir: &Path, author: &str) -> Result<String, String> {
     for t in &top {
         s.push_str(&format!("- `{t}` — \n"));
     }
-    s.push_str("\n## Documentazione del codice\n\nIn LoneCode: palette dei comandi → «Documentazione: genera la documentazione del progetto».\n");
+    s.push_str("\n## Documentazione del codice\n\nIn KlyvCode: palette dei comandi → «Documentazione: genera la documentazione del progetto».\n");
     if !author.trim().is_empty() {
         s.push_str(&format!("\n## Autore\n\n{}\n", author.trim()));
     }
@@ -1020,7 +1020,7 @@ pub fn api(name: &str, p: &crate::actions::Params) -> Option<Result<String, Stri
     })
 }
 
-/// Manuale di LoneCode (lo stesso file `docs/MANUALE.md` distribuito con il programma).
+/// Manuale di KlyvCode (lo stesso file `docs/MANUALE.md` distribuito con il programma).
 pub const MANUAL: &str = include_str!("../../../docs/MANUALE.md");
 
 #[cfg(test)]
@@ -1164,7 +1164,7 @@ mod tests {
         assert!(stub("a.py", "x = 1\n", 1).is_err());
         // il manuale c'è e ha i capitoli principali
         for k in [
-            "# Manuale di LoneCode",
+            "# Manuale di KlyvCode",
             "## Primi passi",
             "Correttore",
             "Laboratorio",

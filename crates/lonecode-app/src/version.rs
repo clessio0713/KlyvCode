@@ -1,19 +1,19 @@
-//! Versione di LoneCode: unica fonte = `version` del workspace in Cargo.toml
+//! Versione di KlyvCode: unica fonte = `version` del workspace in Cargo.toml
 //! (letta a compilazione come `crate::VERSION`). Qui solo confronto e regole di
 //! numerazione (§16): 0.MINOR.PATCH con PATCH fino a 50; dopo 0.x.50 → 0.(x+1).0. Si va solo avanti.
 
 use std::cmp::Ordering;
 
-/// Titolo visibile: «LoneCode v.0.2.17».
+/// Titolo visibile: «KlyvCode v.0.2.18».
 pub fn title() -> String {
-    format!("LoneCode v.{}", crate::VERSION)
+    format!("KlyvCode v.{}", crate::VERSION)
 }
 
 /// Legge «X.Y.Z» (accetta un prefisso «v» o «v.»). Niente suffissi: una versione
 /// con parti extra o non numeriche è rifiutata.
 pub fn parse(s: &str) -> Option<(u32, u32, u32)> {
     let s = s.trim();
-    let s = s.strip_prefix("LoneCode").unwrap_or(s).trim();
+    let s = s.strip_prefix("KlyvCode").unwrap_or(s).trim();
     let s = s.strip_prefix('v').unwrap_or(s);
     let s = s.strip_prefix('.').unwrap_or(s);
     let mut it = s.split('.');
@@ -79,7 +79,7 @@ mod tests {
         assert!(!is_newer("0.1.16", "0.1.16"));
         assert!(!is_newer("0.1.15", "0.1.16"));
         assert_eq!(parse("v.0.1.16"), Some((0, 1, 16)));
-        assert_eq!(parse("LoneCode v.0.1.16"), Some((0, 1, 16)));
+        assert_eq!(parse("KlyvCode v.0.1.16"), Some((0, 1, 16)));
         assert_eq!(parse("0.1"), None);
         assert_eq!(parse("0.1.2.3"), None);
         assert_eq!(parse("0.1.x"), None);
@@ -105,8 +105,8 @@ mod tests {
 
     #[test]
     fn running_version_is_the_prompt_version_and_title_has_v_dot() {
-        assert_eq!(crate::VERSION, "0.2.17");
-        assert_eq!(title(), "LoneCode v.0.2.17");
+        assert_eq!(crate::VERSION, "0.2.18");
+        assert_eq!(title(), "KlyvCode v.0.2.18");
         // la versione va solo avanti: mai sotto l'ultima pubblicata
         assert!(is_newer(crate::VERSION, "0.1.35"));
     }

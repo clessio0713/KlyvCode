@@ -1,4 +1,4 @@
-//! Scanner di credenziali esposte di LoneCode.
+//! Scanner di credenziali esposte di KlyvCode.
 //!
 //! Riconosce alcuni formati noti e assegnazioni sospette. NON è esaustivo:
 //! produce falsi negativi (formati non coperti) e può produrre falsi positivi.

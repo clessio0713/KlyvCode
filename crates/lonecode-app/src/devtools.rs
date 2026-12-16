@@ -8,7 +8,7 @@
 //!   «Codice in immagine»); un file esistente non viene mai sovrascritto.
 //! - `ssh_keygen`: chiavi SSH con lo `ssh-keygen` ufficiale (OpenSSH), con conferma,
 //!   senza sovrascrivere chiavi esistenti.
-//! - `auto_detect`: LoneCode Auto-Detect, analisi in sola lettura di un progetto
+//! - `auto_detect`: KlyvCode Auto-Detect, analisi in sola lettura di un progetto
 //!   (linguaggi, framework, gestori di pacchetti, file principali, comandi, test, build).
 //!   Non installa e non modifica niente.
 
@@ -500,7 +500,7 @@ pub fn auto_detect(dir: &Path) -> Result<Detect, String> {
             push(&mut d.main, m);
         }
     }
-    // debugger disponibili in LoneCode (dove esiste davvero)
+    // debugger disponibili in KlyvCode (dove esiste davvero)
     for (lang, how) in [("Python", "Python (debugger passo passo e debugger visuale)"), ("JavaScript", "JavaScript (Node.js)"), ("TypeScript", "TypeScript (Node.js)"), ("C", "C (gdb)"), ("C++", "C++ (gdb)"), ("Rust", "Rust (gdb)")] {
         if d.langs.contains_key(lang) {
             push(&mut d.debug, how);
@@ -640,10 +640,10 @@ mod tests {
     fn hex_view_base64_and_new_files() {
         let d = tmpdir("hex");
         let f = d.join("dati.bin");
-        std::fs::write(&f, b"Ciao\x00\x01\xffLoneCode!!!!!!!!!!!").unwrap();
+        std::fs::write(&f, b"Ciao\x00\x01\xffKlyvCode!!!!!!!!!!!").unwrap();
         let (t, size) = hex_dump(&f, 0, 4096).unwrap();
         assert_eq!(size, 26);
-        assert!(t.starts_with("00000000  43 69 61 6f 00 01 ff 4c  6f 6e 65 43 6f 64 65 21  Ciao...LoneCode!"), "{t}");
+        assert!(t.starts_with("00000000  43 69 61 6f 00 01 ff 4b  6c 79 76 43 6f 64 65 21  Ciao...KlyvCode!"), "{t}");
         assert!(t.lines().nth(1).unwrap().starts_with("00000010  21 21"));
         assert!(hex_dump(&d, 0, 16).is_err());
         assert_eq!(b64_decode("Q2lhbw==").unwrap(), b"Ciao");

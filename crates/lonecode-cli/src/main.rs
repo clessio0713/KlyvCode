@@ -1,4 +1,4 @@
-//! `lonecode`: strumenti a riga di comando che usano i crate di LoneCode.
+//! `klyvcode`: strumenti a riga di comando che usano i crate di KlyvCode.
 //! Non è l'IDE: è un accesso testuale alle funzioni già implementate.
 
 use lonecode_app::setup;
@@ -12,13 +12,13 @@ use std::process::ExitCode;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-const USAGE: &str = "LoneCode v.{VERSION}
+const USAGE: &str = "KlyvCode v.{VERSION}
 
 Uso:
   lonecode --version                          mostra la versione
   lonecode toolchains
-  lonecode compilatori [--cmd]                compilatori portatili di LoneCode (--cmd: righe «set» per cmd.exe)
-  lonecode edu-server [--port 8740] [--dir CARTELLA]  server scolastico di LoneCode Education (rete della scuola)
+  lonecode compilatori [--cmd]                compilatori portatili di KlyvCode (--cmd: righe «set» per cmd.exe)
+  lonecode edu-server [--port 8740] [--dir CARTELLA]  server scolastico di KlyvCode Education (rete della scuola)
   lonecode setup [--install]                  linguaggi mancanti (--install: winget, solo Windows)
   lonecode scan <cartella>                    esce con 1 se trova credenziali
   lonecode search <cartella> <testo> [-i] [-w]  -i ignora maiuscole, -w parola intera
@@ -63,11 +63,11 @@ fn run(args: &[String]) -> Result<u8, String> {
     let a: Vec<&str> = args.iter().map(String::as_str).collect();
     match a.as_slice() {
         ["--version"] | ["-V"] | ["version"] => {
-            println!("LoneCode v.{VERSION}");
+            println!("KlyvCode v.{VERSION}");
             Ok(0)
         }
         ["edu-server", rest @ ..] => {
-            // server scolastico dedicato di LoneCode Education
+            // server scolastico dedicato di KlyvCode Education
             let mut port = lonecode_app::edu::net::DEFAULT_PORT;
             let mut dir: Option<std::path::PathBuf> = None;
             let mut i = 0;
@@ -94,7 +94,7 @@ fn run(args: &[String]) -> Result<u8, String> {
         ["compilatori"] => {
             let a = lonecode_run::bundled::last();
             if a.roots.is_empty() {
-                println!("Nessuna cartella «compilatori» con percorsi.txt (cercate: accanto a lonecode.exe e in %LOCALAPPDATA%\\LoneCode).");
+                println!("Nessuna cartella «compilatori» con percorsi.txt (cercate: accanto a klyvcode.exe e in %LOCALAPPDATA%\\KlyvCode).");
                 return Ok(0);
             }
             for r in &a.roots {
@@ -113,7 +113,7 @@ fn run(args: &[String]) -> Result<u8, String> {
             Ok(0)
         }
         ["compilatori", "--cmd"] => {
-            // per lonecode-terminale.bat: il PATH di questo processo contiene già le cartelle
+            // per klyvcode-terminale.bat: il PATH di questo processo contiene già le cartelle
             let a = lonecode_run::bundled::last();
             if !a.dirs.is_empty() {
                 if let Some(p) = std::env::var_os("PATH") {
@@ -357,14 +357,14 @@ fn setup_install() -> Result<u8, String> {
 }
 
 fn main() -> ExitCode {
-    // compilatori portatili di LoneCode (cartelle «compilatori» con percorsi.txt)
+    // compilatori portatili di KlyvCode (cartelle «compilatori» con percorsi.txt)
     lonecode_run::bundled::apply(&lonecode_run::bundled::default_roots());
     let args: Vec<String> = std::env::args().skip(1).collect();
     let result = run(&args);
     // Su Windows, con il doppio clic la finestra si chiuderebbe subito: senza
     // argomenti si attende Invio dopo aver mostrato l'elenco dei comandi.
     if cfg!(windows) && args.is_empty() {
-        eprintln!("\nQuesto è un programma da terminale. Aprilo con 'lonecode-terminale.bat' oppure dal Prompt dei comandi.");
+        eprintln!("\nQuesto è un programma da terminale. Aprilo con 'klyvcode-terminale.bat' oppure dal Prompt dei comandi.");
         eprint!("Premi Invio per chiudere...");
         let mut s = String::new();
         let _ = std::io::stdin().read_line(&mut s);

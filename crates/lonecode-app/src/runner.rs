@@ -448,7 +448,7 @@ pub struct Prepared {
 pub fn why_not(ext: &str) -> &'static str {
     match ext.to_ascii_lowercase().as_str() {
         "html" | "htm" | "css" | "vue" | "svelte" | "svg" | "jsx" => ": non è un programma da lanciare da riga di comando (si apre in un browser o richiede un bundler)",
-        "asm" | "s" | "m" | "mm" | "vhd" | "vhdl" | "smali" => ": serve un passaggio di collegamento, un simulatore o una piattaforma specifica che LoneCode non gestisce ancora",
+        "asm" | "s" | "m" | "mm" | "vhd" | "vhdl" | "smali" => ": serve un passaggio di collegamento, un simulatore o una piattaforma specifica che KlyvCode non gestisce ancora",
         "ipynb" | "sas" | "do" | "ado" | "plsql" | "pks" | "pkb" | "cypher" | "cql" | "rq" | "sparql" | "prisma" | "graphql" | "gql" => ": ha bisogno di un server o di un ambiente dedicato, non di un comando di avvio semplice",
         "md" | "markdown" | "json" | "jsonc" | "yaml" | "yml" | "toml" | "xml" | "ini" | "cfg" | "conf" | "csv" | "tsv" | "tex" | "rst" | "adoc" | "proto" | "properties" | "tf" | "hcl" | "nix" | "dockerfile" => ": è un formato di testo o di configurazione, non un programma",
         _ => "",
@@ -757,7 +757,7 @@ pub fn csproj_for(cs_file: &str, major: u32) -> String {
         .replace('<', "&lt;")
         .replace('"', "&quot;");
     if uses_winforms(cs_file) {
-        // finestra Windows Forms (per esempio l'interfaccia creata da LoneCode)
+        // finestra Windows Forms (per esempio l'interfaccia creata da KlyvCode)
         return format!("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net{major}.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><EnableWindowsTargeting>true</EnableWindowsTargeting><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateDocumentationFile>false</GenerateDocumentationFile></PropertyGroup><ItemGroup><Compile Include=\"{esc}\" /></ItemGroup></Project>");
     }
     format!("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net{major}.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateDocumentationFile>false</GenerateDocumentationFile></PropertyGroup><ItemGroup><Compile Include=\"{esc}\" /></ItemGroup></Project>")

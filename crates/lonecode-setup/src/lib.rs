@@ -1,12 +1,12 @@
-//! Installazione e disinstallazione di LoneCode.
+//! Installazione e disinstallazione di KlyvCode.
 //!
 //! L'installatore copia i programmi nella cartella scelta e scrive, PRIMA di ogni
 //! copia, l'elenco `file_installati.txt`. Il disinstallatore legge SOLO quell'elenco
 //! e cancella SOLO le voci che superano i controlli:
 //! - `FILE=`: deve stare dentro la cartella di installazione (`DIR=`) ed essere un
 //!   file con uno dei nomi che l'installatore copia;
-//! - `SHORTCUT=`: solo un collegamento chiamato `LoneCode.lnk`;
-//! - `REG=` / `REGVAL=`: solo chiavi del registro di LoneCode in un elenco fisso.
+//! - `SHORTCUT=`: solo un collegamento chiamato `KlyvCode.lnk`;
+//! - `REG=` / `REGVAL=`: solo chiavi del registro di KlyvCode in un elenco fisso.
 //!
 //! Qualsiasi altra riga viene ignorata e segnalata. Le impostazioni e i progetti
 //! dell'utente non sono mai nell'elenco, quindi non vengono mai toccati.
@@ -28,23 +28,23 @@ pub const AUTHOR: &str = "Clessio Barone";
 pub const UNINSTALLER: &str = "Uninstall.exe";
 
 /// File che l'installatore copia dalla cartella in cui si trova (se esistono).
-/// `LoneCode-App.exe` è obbligatorio.
+/// `KlyvCode-App.exe` è obbligatorio.
 pub const PAYLOAD: &[&str] = &[
-    "LoneCode-App.exe",
-    "LoneCode-IDE.exe",
-    "lonecode.exe",
+    "KlyvCode-App.exe",
+    "KlyvCode-IDE.exe",
+    "klyvcode.exe",
     "README.md",
     "GUIDA-AGGIORNAMENTI.md",
-    // punto 21: terminale con LoneCode (e i suoi compilatori) nel PATH
-    "lonecode-terminale.bat",
+    // punto 21: terminale con KlyvCode (e i suoi compilatori) nel PATH
+    "klyvcode-terminale.bat",
 ];
 
-/// Estensioni che Windows ESEGUE con il doppio clic: LoneCode non si registra mai
+/// Estensioni che Windows ESEGUE con il doppio clic: KlyvCode non si registra mai
 /// per queste (altrimenti Windows chiederebbe con quale app aprirle invece di eseguirle).
 pub use lonecode_app::catalog::SCRIPT_EXTS;
 
 /// Chiavi del registro che l'installatore può creare (e il disinstallatore togliere).
-pub const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\LoneCode";
+pub const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\KlyvCode";
 
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct List {
@@ -52,7 +52,7 @@ pub struct List {
     pub dir: PathBuf,
     pub files: Vec<PathBuf>,
     pub shortcuts: Vec<PathBuf>,
-    /// chiavi complete, es. `HKCU\Software\Classes\LoneCode.File`
+    /// chiavi complete, es. `HKCU\Software\Classes\KlyvCode.File`
     pub reg_keys: Vec<String>,
     /// (chiave, nome del valore)
     pub reg_values: Vec<(String, String)>,
@@ -62,7 +62,7 @@ pub struct List {
 
 impl List {
     pub fn render(&self) -> String {
-        let mut t = String::from("# LoneCode - elenco dei file installati.\r\n# Il disinstallatore (Uninstall.exe) cancella SOLO quello che e' scritto qui.\r\n# Non modificare questo file.\r\n");
+        let mut t = String::from("# KlyvCode - elenco dei file installati.\r\n# Il disinstallatore (Uninstall.exe) cancella SOLO quello che e' scritto qui.\r\n# Non modificare questo file.\r\n");
         t.push_str(&format!(
             "VERSION={}\r\nDIR={}\r\n",
             self.version,
@@ -133,10 +133,10 @@ pub fn file_allowed(f: &Path, dir: &Path) -> bool {
 }
 
 pub fn shortcut_allowed(s: &Path) -> bool {
-    !has_parent_refs(s) && s.file_name().and_then(|n| n.to_str()) == Some("LoneCode.lnk")
+    !has_parent_refs(s) && s.file_name().and_then(|n| n.to_str()) == Some("KlyvCode.lnk")
 }
 
-/// Chiavi del registro che appartengono a LoneCode.
+/// Chiavi del registro che appartengono a KlyvCode.
 pub fn reg_key_allowed(k: &str) -> bool {
     let (hive, rest) = match k.split_once('\\') {
         Some(x) => x,
@@ -147,16 +147,16 @@ pub fn reg_key_allowed(k: &str) -> bool {
     }
     let classes = |s: &str| rest.eq_ignore_ascii_case(&format!(r"Software\Classes\{s}"));
     if rest.eq_ignore_ascii_case(UNINSTALL_KEY)
-        || classes("LoneCode.File")
-        || classes(r"Applications\LoneCode-App.exe")
-        || classes(r"*\shell\LoneCode")
+        || classes("KlyvCode.File")
+        || classes(r"Applications\KlyvCode-App.exe")
+        || classes(r"*\shell\KlyvCode")
     {
         return true;
     }
-    // Software\Classes\.<ext>\OpenWithList\LoneCode-App.exe (mai per gli script)
+    // Software\Classes\.<ext>\OpenWithList\KlyvCode-App.exe (mai per gli script)
     if let Some(ext) = rest
         .strip_prefix(r"Software\Classes\.")
-        .and_then(|r| r.strip_suffix(r"\OpenWithList\LoneCode-App.exe"))
+        .and_then(|r| r.strip_suffix(r"\OpenWithList\KlyvCode-App.exe"))
     {
         return valid_ext(ext) && !SCRIPT_EXTS.contains(&ext.to_lowercase().as_str());
     }
@@ -167,7 +167,7 @@ pub fn reg_value_allowed(k: &str, v: &str) -> bool {
     let Some((hive, rest)) = k.split_once('\\') else {
         return false;
     };
-    if !matches!(hive, "HKCU" | "HKLM") || v != "LoneCode.File" {
+    if !matches!(hive, "HKCU" | "HKLM") || v != "KlyvCode.File" {
         return false;
     }
     rest.strip_prefix(r"Software\Classes\.")
@@ -196,17 +196,17 @@ pub fn open_with_exts() -> Vec<String> {
     v
 }
 
-/// Se la cartella scelta non si chiama già «LoneCode», si installa in una
-/// sottocartella «LoneCode» (es. `D:\` → `D:\LoneCode`).
+/// Se la cartella scelta non si chiama già «KlyvCode», si installa in una
+/// sottocartella «KlyvCode» (es. `D:\` → `D:\KlyvCode`).
 pub fn target_dir(chosen: &Path) -> PathBuf {
     let is_lc = chosen
         .file_name()
         .and_then(|n| n.to_str())
-        .is_some_and(|n| n.eq_ignore_ascii_case("LoneCode"));
+        .is_some_and(|n| n.eq_ignore_ascii_case("KlyvCode"));
     if is_lc {
         chosen.to_path_buf()
     } else {
-        chosen.join("LoneCode")
+        chosen.join("KlyvCode")
     }
 }
 
@@ -252,8 +252,8 @@ pub fn install_files_with(
 ) -> Result<List, InstallError> {
     let has_app =
         |n: &str| emb.iter().any(|(e, _)| *e == n) || (emb.is_empty() && src.join(n).is_file());
-    if !has_app("LoneCode-App.exe") && !has_app("LoneCode-IDE.exe") {
-        return Err(InstallError::Other(format!("nella cartella «{}» non trovo LoneCode-App.exe: esegui prima build-windows.bat e avvia l'installatore da lì", src.display())));
+    if !has_app("KlyvCode-App.exe") && !has_app("KlyvCode-IDE.exe") {
+        return Err(InstallError::Other(format!("nella cartella «{}» non trovo KlyvCode-App.exe: esegui prima build-windows.bat e avvia l'installatore da lì", src.display())));
     }
     if emb.is_empty() && lower(src) == lower(dir) {
         return Err(InstallError::Other("la cartella di installazione è la stessa da cui parte l'installatore: scegline un'altra".into()));
@@ -314,7 +314,7 @@ pub fn install_files_with(
             .map_err(|e| {
                 let _ = fs::remove_file(&tmp);
                 if e.kind() == io::ErrorKind::PermissionDenied {
-                    InstallError::Other(format!("non riesco a sostituire «{}»: forse LoneCode è aperto. Chiudilo e riprova.", d.display()))
+                    InstallError::Other(format!("non riesco a sostituire «{}»: forse KlyvCode è aperto. Chiudilo e riprova.", d.display()))
                 } else {
                     InstallError::Other(format!("copia di «{}»: {e}", d.display()))
                 }
@@ -426,15 +426,15 @@ mod tests {
         let src = d.join("build");
         fs::create_dir_all(&src).unwrap();
         for n in [
-            "LoneCode-App.exe",
-            "LoneCode-IDE.exe",
-            "lonecode.exe",
+            "KlyvCode-App.exe",
+            "KlyvCode-IDE.exe",
+            "klyvcode.exe",
             "README.md",
         ] {
             fs::write(src.join(n), format!("contenuto {n}")).unwrap();
         }
         fs::write(src.join("altro-file.txt"), "non va installato").unwrap();
-        let setup = src.join("LoneCode-Setup.exe");
+        let setup = src.join("KlyvCode-Setup.exe");
         fs::write(&setup, "setup").unwrap();
         setup
     }
@@ -444,7 +444,7 @@ mod tests {
         let d = tmp("full");
         let setup = fake_build(&d);
         let dest = target_dir(&d.join("Programmi"));
-        assert!(dest.ends_with("LoneCode"));
+        assert!(dest.ends_with("KlyvCode"));
         let l = install_files(&d.join("build"), &dest, &setup, "0.1.16").unwrap();
         assert_eq!(l.files.len(), 5, "4 file del pacchetto + Uninstall.exe");
         assert!(dest.join(UNINSTALLER).is_file() && dest.join(LIST_NAME).is_file());
@@ -456,7 +456,7 @@ mod tests {
             l.reg_keys.push(format!(r"HKCU\{UNINSTALL_KEY}"));
             l.reg_values.push((
                 r"HKCU\Software\Classes\.py\OpenWithProgids".into(),
-                "LoneCode.File".into(),
+                "KlyvCode.File".into(),
             ));
         })
         .unwrap();
@@ -487,24 +487,24 @@ mod tests {
     #[test]
     fn a_tampered_list_cannot_delete_other_files() {
         let d = tmp("tamper");
-        let dest = d.join("LoneCode");
+        let dest = d.join("KlyvCode");
         fs::create_dir_all(&dest).unwrap();
         let important = d.join("importante.docx");
         fs::write(&important, "dati").unwrap();
-        fs::write(dest.join("LoneCode-App.exe"), "x").unwrap();
+        fs::write(dest.join("KlyvCode-App.exe"), "x").unwrap();
         let text = format!(
-            "VERSION=0.1.16\nDIR={}\nFILE={}\nFILE={}\nFILE={}\nFILE={}\nSHORTCUT={}\nREG=HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\nREG=HKCU\\Software\\Classes\\.bat\\OpenWithList\\LoneCode-App.exe\nREGVAL=HKCU\\Software\\Classes\\.cmd\\OpenWithProgids|LoneCode.File\nREGVAL=HKCU\\Software\\Classes\\.py\\OpenWithProgids|Altro\nRIGA STRANA\n",
+            "VERSION=0.1.16\nDIR={}\nFILE={}\nFILE={}\nFILE={}\nFILE={}\nSHORTCUT={}\nREG=HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\nREG=HKCU\\Software\\Classes\\.bat\\OpenWithList\\KlyvCode-App.exe\nREGVAL=HKCU\\Software\\Classes\\.cmd\\OpenWithProgids|KlyvCode.File\nREGVAL=HKCU\\Software\\Classes\\.py\\OpenWithProgids|Altro\nRIGA STRANA\n",
             dest.display(),
             important.display(),
             dest.join("..").join("importante.docx").display(),
-            dest.join("sub").join("LoneCode-App.exe").display(),
-            dest.join("LoneCode-App.exe").display(),
+            dest.join("sub").join("KlyvCode-App.exe").display(),
+            dest.join("KlyvCode-App.exe").display(),
             d.join("Documenti.lnk").display(),
         );
         let p = plan(&List::parse(&text), &dest);
         assert_eq!(
             p.files,
-            vec![dest.join("LoneCode-App.exe")],
+            vec![dest.join("KlyvCode-App.exe")],
             "solo il file del pacchetto dentro la cartella"
         );
         assert!(p.shortcuts.is_empty() && p.reg_keys.is_empty() && p.reg_values.is_empty());
@@ -515,7 +515,7 @@ mod tests {
         let other = format!(
             "DIR={}\nFILE={}\n",
             d.join("Altrove").display(),
-            d.join("Altrove").join("LoneCode-App.exe").display()
+            d.join("Altrove").join("KlyvCode-App.exe").display()
         );
         assert!(plan(&List::parse(&other), &dest).files.is_empty());
         let _ = fs::remove_dir_all(&d);
@@ -525,12 +525,12 @@ mod tests {
     fn interrupted_install_is_still_listed_and_upgrade_keeps_one_entry_per_file() {
         let d = tmp("upg");
         let setup = fake_build(&d);
-        let dest = d.join("LoneCode");
+        let dest = d.join("KlyvCode");
         install_files(&d.join("build"), &dest, &setup, "0.1.16").unwrap();
         let l = install_files(&d.join("build"), &dest, &setup, "0.1.17").unwrap();
         assert_eq!(l.files.len(), 5, "nessun doppione");
         assert_eq!(read_list(&dest).unwrap().version, "0.1.17");
-        // senza LoneCode-App.exe nella cartella di origine: errore chiaro, niente copiato
+        // senza KlyvCode-App.exe nella cartella di origine: errore chiaro, niente copiato
         let empty = d.join("vuota");
         fs::create_dir_all(&empty).unwrap();
         assert!(
@@ -543,18 +543,18 @@ mod tests {
     #[test]
     fn all_in_one_installer_writes_embedded_programs() {
         let d = tmp("emb");
-        let setup = d.join("LoneCode-Setup.exe");
+        let setup = d.join("KlyvCode-Setup.exe");
         fs::write(&setup, "setup con dentro tutto").unwrap();
         let emb: &[(&str, &[u8])] = &[
-            ("LoneCode-App.exe", b"APP"),
-            ("lonecode.exe", b"CLI"),
+            ("KlyvCode-App.exe", b"APP"),
+            ("klyvcode.exe", b"CLI"),
             ("altro.dll", b"no"),
         ];
         // nessuna cartella di origine: basta l'installatore
-        let dest = d.join("LoneCode");
+        let dest = d.join("KlyvCode");
         let l = install_files_with(emb, &d.join("non-esiste"), &dest, &setup, "0.1.16").unwrap();
-        assert_eq!(fs::read(dest.join("LoneCode-App.exe")).unwrap(), b"APP");
-        assert_eq!(fs::read(dest.join("lonecode.exe")).unwrap(), b"CLI");
+        assert_eq!(fs::read(dest.join("KlyvCode-App.exe")).unwrap(), b"APP");
+        assert_eq!(fs::read(dest.join("klyvcode.exe")).unwrap(), b"CLI");
         assert!(
             !dest.join("altro.dll").exists(),
             "solo i nomi del pacchetto"
@@ -566,24 +566,24 @@ mod tests {
     #[test]
     fn registry_whitelist_and_script_extensions() {
         assert!(reg_key_allowed(&format!(r"HKLM\{UNINSTALL_KEY}")));
-        assert!(reg_key_allowed(r"HKCU\Software\Classes\LoneCode.File"));
-        assert!(reg_key_allowed(r"HKCU\Software\Classes\*\shell\LoneCode"));
+        assert!(reg_key_allowed(r"HKCU\Software\Classes\KlyvCode.File"));
+        assert!(reg_key_allowed(r"HKCU\Software\Classes\*\shell\KlyvCode"));
         assert!(reg_key_allowed(
-            r"HKCU\Software\Classes\.py\OpenWithList\LoneCode-App.exe"
+            r"HKCU\Software\Classes\.py\OpenWithList\KlyvCode-App.exe"
         ));
         assert!(!reg_key_allowed(
-            r"HKCU\Software\Classes\.bat\OpenWithList\LoneCode-App.exe"
+            r"HKCU\Software\Classes\.bat\OpenWithList\KlyvCode-App.exe"
         ));
         assert!(!reg_key_allowed(r"HKCU\Software\Classes\.py"));
         assert!(!reg_key_allowed(r"HKCU\Software"));
-        assert!(!reg_key_allowed(r"HKCR\LoneCode.File"));
+        assert!(!reg_key_allowed(r"HKCR\KlyvCode.File"));
         assert!(reg_value_allowed(
             r"HKCU\Software\Classes\.rs\OpenWithProgids",
-            "LoneCode.File"
+            "KlyvCode.File"
         ));
         assert!(!reg_value_allowed(
             r"HKCU\Software\Classes\.ps1\OpenWithProgids",
-            "LoneCode.File"
+            "KlyvCode.File"
         ));
         let exts = open_with_exts();
         assert!(exts.contains(&"py".to_string()) && exts.contains(&"rs".to_string()));
@@ -594,12 +594,12 @@ mod tests {
             );
         }
         let base = Path::new("unita").join("Programmi");
-        assert_eq!(target_dir(&base), base.join("LoneCode"));
+        assert_eq!(target_dir(&base), base.join("KlyvCode"));
         assert_eq!(
-            target_dir(&base.join("LoneCode")),
-            base.join("LoneCode"),
-            "già «LoneCode»: niente doppia cartella"
+            target_dir(&base.join("KlyvCode")),
+            base.join("KlyvCode"),
+            "già «KlyvCode»: niente doppia cartella"
         );
-        assert_eq!(target_dir(&base.join("lonecode")), base.join("lonecode"));
+        assert_eq!(target_dir(&base.join("klyvcode")), base.join("klyvcode"));
     }
 }

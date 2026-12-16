@@ -1,6 +1,6 @@
-# LoneCode — Analisi per l'evoluzione professionale (FASE 1 e FASE 2)
+# KlyvCode — Analisi per l'evoluzione professionale (FASE 1 e FASE 2)
 
-Autore del progetto: Clessio Barone. Data: 6 dicembre 2026. Base: LoneCode v.0.1.39 (v.0.1.38 pubblicata + CodeFlow, ancora da pubblicare).
+Autore del progetto: Clessio Barone. Data: 6 dicembre 2026. Base: KlyvCode v.0.1.39 (v.0.1.38 pubblicata + CodeFlow, ancora da pubblicare).
 
 Codice analizzato: 33.500 righe (Rust: server locale, motore di esecuzione, Git, sicurezza, snapshot, installatore; HTML/JS: interfaccia in WebView2). Nessun file modificato durante questa analisi.
 
@@ -91,7 +91,7 @@ Legenda dello **stato reale**: ✅ funziona ed è verificato da test o da prove 
 | Funzionalità | Stato reale | Problemi | Miglioramento | Diff. | Prior. |
 |---|---|---|---|---|---|
 | Profiler | 🟡 | Solo Python (cProfile), risultato come testo | Tabella ordinabile; memoria (tracemalloc), tempi e memoria di picco di ogni Esegui per tutti i linguaggi | M | 2 |
-| Diagnostica interna di LoneCode | ✅ | Tempi delle richieste, memoria | — | — | — |
+| Diagnostica interna di KlyvCode | ✅ | Tempi delle richieste, memoria | — | — | — |
 
 ### 12. Personalizzazione
 
@@ -109,7 +109,7 @@ Legenda dello **stato reale**: ✅ funziona ed è verificato da test o da prove 
 
 | Funzionalità | Stato reale | Problemi | Miglioramento | Diff. | Prior. |
 |---|---|---|---|---|---|
-| Aggiornamenti verificati | 🟡 | **Il controllo SHA-256 usa un'impronta pubblicata nella stessa release**: protegge da download rovinati, **non** da un account GitHub compromesso | **Firma Ed25519**: chiave pubblica dentro LoneCode, chiave privata solo sul tuo PC (cifrata); ogni release porta `.sig`; LoneCode rifiuta un aggiornamento senza firma valida | M | 1 |
+| Aggiornamenti verificati | 🟡 | **Il controllo SHA-256 usa un'impronta pubblicata nella stessa release**: protegge da download rovinati, **non** da un account GitHub compromesso | **Firma Ed25519**: chiave pubblica dentro KlyvCode, chiave privata solo sul tuo PC (cifrata); ogni release porta `.sig`; KlyvCode rifiuta un aggiornamento senza firma valida | M | 1 |
 | Download dei compilatori | 🟡 | Impronta dal sito ufficiale (stessa fonte del file) | Accettabile per fonti ufficiali; documentarlo così | B | 3 |
 | Chiavi API (per l'AI) | ❌ | | DPAPI di Windows, mai in chiaro, mai nei log | B | 1 (con l'AI) |
 | Programmi eseguiti | 🟡 | Girano con i tuoi permessi | Job Object di Windows: limite di memoria e tempo, chiusura di tutti i processi figli | M | 2 |

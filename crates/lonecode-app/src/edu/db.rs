@@ -819,7 +819,7 @@ impl Db {
             "status" => {
                 let has_admin = self.users.iter().any(|u| u.role == Role::Admin);
                 return Ok(format!(
-                    r#"{{"ok":true,"service":"LoneCode Education","version":{},"initialized":{}}}"#,
+                    r#"{{"ok":true,"service":"KlyvCode Education","version":{},"initialized":{}}}"#,
                     json_str(crate::VERSION),
                     has_admin
                 ));
@@ -1472,7 +1472,7 @@ impl Db {
                 Ok(format!(r#"{{"ok":true,"students":[{}]}}"#, v.join(",")))
             }
             "heartbeat" => {
-                // solo l'attività didattica dentro LoneCode, che lo studente vede (niente schermo, niente file)
+                // solo l'attività didattica dentro KlyvCode, che lo studente vede (niente schermo, niente file)
                 let state = opt(p, "state").chars().take(40).collect::<String>();
                 let detail = opt(p, "detail").chars().take(200).collect::<String>();
                 let t = now();

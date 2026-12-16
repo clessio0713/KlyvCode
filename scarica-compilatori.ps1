@@ -1,10 +1,10 @@
 <#
-  LoneCode - scarica-compilatori.ps1  (autore: Clessio Barone)
+  KlyvCode - scarica-compilatori.ps1  (autore: Clessio Barone)
 
   Scarica compilatori e interpreti in versione PORTATILE dai siti ufficiali e li
-  mette nella cartella indicata (di solito "compilatori" accanto a LoneCode,
-  oppure %LOCALAPPDATA%\LoneCode\compilatori). Non installa niente nel sistema:
-  niente registro, niente PATH di Windows. LoneCode legge "percorsi.txt" e mette
+  mette nella cartella indicata (di solito "compilatori" accanto a KlyvCode,
+  oppure %LOCALAPPDATA%\KlyvCode\compilatori). Non installa niente nel sistema:
+  niente registro, niente PATH di Windows. KlyvCode legge "percorsi.txt" e mette
   queste cartelle nel PATH solo dei programmi che avvia lui.
 
   Ogni file scaricato viene controllato con l'impronta (SHA-256 o SHA-512)
@@ -12,8 +12,8 @@
   scartato e quel linguaggio NON viene installato.
 
   Uso:
-    powershell -ExecutionPolicy Bypass -File scarica-compilatori.ps1 -Lingue go,java -Cartella C:\LoneCode\compilatori
-    powershell -ExecutionPolicy Bypass -File scarica-compilatori.ps1 -Lingue tutti   -Cartella C:\LoneCode\compilatori
+    powershell -ExecutionPolicy Bypass -File scarica-compilatori.ps1 -Lingue go,java -Cartella C:\KlyvCode\compilatori
+    powershell -ExecutionPolicy Bypass -File scarica-compilatori.ps1 -Lingue tutti   -Cartella C:\KlyvCode\compilatori
     powershell -ExecutionPolicy Bypass -File scarica-compilatori.ps1 -Elenco
 
   Codice di uscita: 0 = tutto installato; altrimenti il numero di linguaggi non riusciti.
@@ -55,7 +55,7 @@ $Catalogo = [ordered]@{
 if ($Elenco) {
     foreach ($k in $Catalogo.Keys) { Write-Host ("{0,-11} {1}" -f $k, $Catalogo[$k]) }
     Write-Host ""
-    Write-Host "Non disponibili in versione portatile (usa winget da LoneCode o il sito ufficiale):"
+    Write-Host "Non disponibili in versione portatile (usa winget da KlyvCode o il sito ufficiale):"
     Write-Host "Swift, Ruby, Lua, R, Elixir, Haskell, PowerShell 7 e gli altri strumenti installati con winget."
     exit 0
 }
@@ -67,7 +67,7 @@ $Cartella = [IO.Path]::GetFullPath($Cartella)
 New-Item -ItemType Directory -Force -Path $Cartella | Out-Null
 $Tmp = Join-Path $Cartella '.scaricamenti'
 $Manifest = Join-Path $Cartella 'percorsi.txt'
-$Ua = @{ 'User-Agent' = 'LoneCode-scarica-compilatori' }
+$Ua = @{ 'User-Agent' = 'KlyvCode-scarica-compilatori' }
 
 $richieste = @()
 foreach ($l in ($Lingue -split '[,; ]+')) {
@@ -174,7 +174,7 @@ function Registra([string]$lingua, [string[]]$righe) {
         $vecchie = @(Get-Content $Manifest | Where-Object { $_ -and -not $_.StartsWith('#') -and -not $_.StartsWith("$lingua`t") })
     }
     $testa = @(
-        '# LoneCode - compilatori portatili. Scritto da scarica-compilatori.ps1: non modificarlo a mano.',
+        '# KlyvCode - compilatori portatili. Scritto da scarica-compilatori.ps1: non modificarlo a mano.',
         '# Formato: linguaggio<TAB>PATH<TAB>cartella   oppure   linguaggio<TAB>ENV<TAB>VARIABILE<TAB>cartella'
     )
     $nuove = $righe | ForEach-Object { "$lingua`t$_" }
@@ -389,7 +389,7 @@ function Installa([string]$k) {
 
 # ------------------------------------------------------------------- avvio
 
-Write-Host "LoneCode - compilatori portatili in: $Cartella"
+Write-Host "KlyvCode - compilatori portatili in: $Cartella"
 Write-Host ("Da preparare: " + ($richieste -join ', '))
 Write-Host ""
 $falliti = @()

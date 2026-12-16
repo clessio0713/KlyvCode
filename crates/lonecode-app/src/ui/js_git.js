@@ -1,7 +1,7 @@
 "use strict";
 /* ===================== Git: clonazione, rete, cronologia, conflitti, repository recenti =====================
    Usa il Git vero tramite il server locale (gitnet.rs). Ogni operazione di rete mostra prima il comando
-   esatto e parte solo dopo la tua conferma. Password e token non vengono salvati da LoneCode. */
+   esatto e parte solo dopo la tua conferma. Password e token non vengono salvati da KlyvCode. */
 
 /* ---------- esecuzione di un'operazione di rete con avanzamento e Annulla ---------- */
 function gitProgressText(raw) {
@@ -48,9 +48,9 @@ async function gitNetRun(params, title) {
 async function gitNetConfirm(params, title, extra) {
   let pv;
   try { pv = await callJ("net_preview", params); } catch (e) { toast(e.message); return null; }
-  const kids = [el("p", {textContent: "LoneCode userà Git (reale) con questo comando:"}), el("pre", {textContent: pv.display})];
+  const kids = [el("p", {textContent: "KlyvCode userà Git (reale) con questo comando:"}), el("pre", {textContent: pv.display})];
   if (extra) kids.push(...[].concat(extra));
-  kids.push(el("div", {className: "note", textContent: "Password e token non vengono salvati da LoneCode. Per i server che chiedono l'accesso usa il gestore delle credenziali di Git o la tua chiave SSH."}));
+  kids.push(el("div", {className: "note", textContent: "Password e token non vengono salvati da KlyvCode. Per i server che chiedono l'accesso usa il gestore delle credenziali di Git o la tua chiave SSH."}));
   const go = await dialog(title, kids, [{label: "Annulla", value: false}, {label: "Conferma ed esegui", cls: "primary", value: true}], {wide: true});
   if (!go) return null;
   const r = await gitNetRun(params, pv.label);
@@ -102,9 +102,9 @@ async function cloneDialog() {
     kids.push(el("div", {className: "grp", textContent: info.files + (info.cut ? "+" : "") + " file"}));
     if (info.languages.length) kids.push(el("div", {textContent: "Linguaggi: " + info.languages.map((l) => l.name + " (" + l.files + ")").join(", ")}));
     if (info.configs.length) kids.push(el("div", {textContent: "Configurazione: " + info.configs.map((c) => c.file + " — " + c.what).join(" · ")}));
-    if (info.deps.length) kids.push(el("div", {className: "note", textContent: info.deps.join(" · ") + ". LoneCode non installa dipendenze da solo."}));
+    if (info.deps.length) kids.push(el("div", {className: "note", textContent: info.deps.join(" · ") + ". KlyvCode non installa dipendenze da solo."}));
   }
-  const open = await dialog("Clonazione completata", kids, [{label: "Chiudi", value: false}, {label: "Apri in LoneCode", cls: "primary", value: true}], {wide: true});
+  const open = await dialog("Clonazione completata", kids, [{label: "Chiudi", value: false}, {label: "Apri in KlyvCode", cls: "primary", value: true}], {wide: true});
   if (open) { await setCwd(dest); openTool("git"); }
 }
 
@@ -114,7 +114,7 @@ async function recentReposDialog() {
   async function load() {
     let l = []; try { l = await callJ("repo_recent_list"); } catch (e) { box.textContent = e.message; return; }
     box.textContent = "";
-    if (!l.length) box.appendChild(el("div", {className: "note", textContent: "Nessuna repository recente: appaiono qui quelle clonate o aperte da LoneCode."}));
+    if (!l.length) box.appendChild(el("div", {className: "note", textContent: "Nessuna repository recente: appaiono qui quelle clonate o aperte da KlyvCode."}));
     l.forEach((r) => {
       const row = el("div", {className: "row2"});
       row.appendChild(el("span", {className: "path", textContent: (r.exists ? "" : "⚠ ") + r.name + "  ·  " + r.path + (r.exists ? (r.repo ? "" : "  (non è un repository Git)") : "  — non più disponibile (spostata o cancellata)"), title: r.path}));
@@ -177,7 +177,7 @@ function gitExtras(f, st, dir) {
       }
       /* il token entra nei parametri solo al momento dell'invio */
       let pv2; try { pv2 = await callJ("net_preview", Object.assign({}, params)); } catch (e) { toast(e.message); return; }
-      const go = await dialog(label, [el("p", {textContent: "LoneCode userà Git (reale) con questo comando:"}), el("pre", {textContent: pv2.display}), ...ex, el("div", {className: "note", textContent: "Password e token non vengono salvati da LoneCode."})], [{label: "Annulla", value: false}, {label: "Conferma ed esegui", cls: "primary", value: true}], {wide: true});
+      const go = await dialog(label, [el("p", {textContent: "KlyvCode userà Git (reale) con questo comando:"}), el("pre", {textContent: pv2.display}), ...ex, el("div", {className: "note", textContent: "Password e token non vengono salvati da KlyvCode."})], [{label: "Annulla", value: false}, {label: "Conferma ed esegui", cls: "primary", value: true}], {wide: true});
       if (!go) return;
       if (snapBox && snapBox[0].checked && !(await cfSafety(op))) return;
       Object.assign(params, tf.get()); tf.clear();
@@ -274,5 +274,5 @@ function utiliRepoGroup(f) {
     el("button", {className: "btn", textContent: "Dipendenze del progetto…", title: "Elenco dai file Cargo.toml, package.json, requirements.txt, go.mod, .csproj… e comandi per installarle o aggiornarle (con conferma)", onclick: () => depsDialog()}),
     el("button", {className: "btn", textContent: "Installa compilatori…", title: "Python, C/C++, Java, Rust, C#… una casella per linguaggio, installati solo con la tua conferma", onclick: () => compilersInstallDialog(false)}),
     el("button", {className: "btn", textContent: "Crea programma…", title: "Compila il file aperto in versione Release e prepara una cartella da distribuire, con le DLL necessarie", onclick: () => packageDialog()}),
-    el("button", {className: "btn", textContent: "Aggiornamenti…", title: "Controlla, scarica e installa nuove versioni di LoneCode (solo quando lo chiedi)", onclick: () => updateDialog()})]));
+    el("button", {className: "btn", textContent: "Aggiornamenti…", title: "Controlla, scarica e installa nuove versioni di KlyvCode (solo quando lo chiedi)", onclick: () => updateDialog()})]));
 }

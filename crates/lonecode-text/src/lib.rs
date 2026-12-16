@@ -1,4 +1,4 @@
-//! Buffer di testo di LoneCode.
+//! Buffer di testo di KlyvCode.
 //!
 //! Implementazione di base (stringa UTF-8 con indici in caratteri) con
 //! undo/redo e modifica multi-cursore atomica. NOTA: per file con milioni di

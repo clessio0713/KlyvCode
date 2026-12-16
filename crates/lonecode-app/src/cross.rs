@@ -3,11 +3,11 @@
 //! Solo i linguaggi i cui strumenti lo sanno fare davvero: Go, Zig, C/C++ con
 //! Zig, Rust con cargo-zigbuild (non verso Mac), .NET, Deno, e i .jar di Java,
 //! Kotlin e Scala (con Java da installare sul PC di arrivo). Per gli altri
-//! LoneCode spiega che il programma va creato su quel sistema.
+//! KlyvCode spiega che il programma va creato su quel sistema.
 //!
 //! Librerie: per Linux si crea un programma statico (musl, nessuna libreria
 //! esterna); .NET mette le sue librerie (.so/.dylib) nella cartella. Alla fine
-//! LoneCode legge il file prodotto (ELF, Mach-O o PE) e scrive nel resoconto
+//! KlyvCode legge il file prodotto (ELF, Mach-O o PE) e scrive nel resoconto
 //! di quali librerie ha bisogno e se sono già presenti in quel sistema.
 
 use crate::package::{java_package, java_tool, s, step, Check, Lang, Tool, HINT_INSTALL, NATIVE};
@@ -52,7 +52,7 @@ impl Target {
             arm: cfg!(target_arch = "aarch64"),
         }
     }
-    /// «host» o vuoto = il sistema su cui gira LoneCode.
+    /// «host» o vuoto = il sistema su cui gira KlyvCode.
     pub fn parse(s: &str) -> Option<Self> {
         let (os, arm) = match s {
             "" | "host" => return Some(Self::host()),
@@ -585,7 +585,7 @@ pub fn produce(
         }
     }
     if t.os != Os::Windows {
-        req.push(format!("Su {} il file deve poter essere eseguito: il .zip creato da LoneCode conserva questo permesso. Se copi la cartella in un altro modo, dal Terminale: chmod +x \"{start}\"", if t.os == Os::Mac { "Mac" } else { "Linux" }));
+        req.push(format!("Su {} il file deve poter essere eseguito: il .zip creato da KlyvCode conserva questo permesso. Se copi la cartella in un altro modo, dal Terminale: chmod +x \"{start}\"", if t.os == Os::Mac { "Mac" } else { "Linux" }));
     }
     if t.os == Os::Mac {
         req.push("Al primo avvio il Mac può bloccarlo perché non è firmato da uno sviluppatore Apple: clic destro sul file → Apri, oppure dal Terminale: xattr -dr com.apple.quarantine <cartella del programma>".into());

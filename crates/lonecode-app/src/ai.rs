@@ -5,8 +5,8 @@
 //!   Impostazioni, ogni azione `ai_*` che parlerebbe con un servizio risponde con un
 //!   errore PRIMA di aprire qualunque connessione (il controllo sta qui, nel server,
 //!   non solo nell'interfaccia);
-//! - nessuna funzione di LoneCode dipende da questo modulo;
-//! - le chiavi non sono mai scritte in chiaro: (a) variabile d'ambiente (LoneCode la
+//! - nessuna funzione di KlyvCode dipende da questo modulo;
+//! - le chiavi non sono mai scritte in chiaro: (a) variabile d'ambiente (KlyvCode la
 //!   legge e basta), (b) salvata cifrata con DPAPI legata all'account di Windows
 //!   (solo Windows), (c) solo per la sessione, in memoria. Le chiavi non tornano mai
 //!   all'interfaccia e non compaiono nella riga di comando: a `curl` arrivano
@@ -19,7 +19,7 @@
 //! Provider: Anthropic Claude, OpenAI (modelli GPT e Codex via API), Google Gemini,
 //! Mistral AI, DeepSeek, qualunque servizio compatibile con l'API OpenAI (indirizzo
 //! scelto dall'utente) e modelli locali con Ollama. Gli agenti completi (Claude Code,
-//! OpenAI Codex CLI, Gemini CLI, GitHub Copilot CLI) sono programmi a parte: LoneCode
+//! OpenAI Codex CLI, Gemini CLI, GitHub Copilot CLI) sono programmi a parte: KlyvCode
 //! li riconosce se installati e li apre nel terminale integrato; non ne imita le funzioni.
 
 use crate::actions::{Params, Reply};
@@ -234,7 +234,7 @@ pub fn key_set(dir: &Path, id: &str, key: &str, where_: &str) -> Result<String, 
     match where_ {
         "session" => {
             SESSION_KEYS.lock().unwrap().get_or_insert_with(HashMap::new).insert(id.into(), key.into());
-            Ok("Chiave tenuta solo in memoria fino alla chiusura di LoneCode.".into())
+            Ok("Chiave tenuta solo in memoria fino alla chiusura di KlyvCode.".into())
         }
         "saved" => {
             if !CAN_SAVE {
@@ -258,7 +258,7 @@ pub fn key_clear(dir: &Path, id: &str) -> Result<String, String> {
     if f.exists() {
         std::fs::remove_file(&f).map_err(|e| format!("{}: {e}", f.display()))?;
     }
-    Ok("Chiave tolta da LoneCode.".into())
+    Ok("Chiave tolta da KlyvCode.".into())
 }
 
 // ---------------------------------------------------------------- trasporto (curl)
@@ -578,7 +578,7 @@ fn agents_json() -> String {
 
 /// Apre un agente (programma ufficiale da riga di comando) in una finestra di terminale del
 /// sistema, nella cartella del progetto: questi programmi ridisegnano lo schermo e nel terminale
-/// integrato di LoneCode non funzionerebbero. Solo i comandi dell'elenco AGENTS.
+/// integrato di KlyvCode non funzionerebbero. Solo i comandi dell'elenco AGENTS.
 pub fn agent_open(cmd: &str, dir: &Path) -> Result<String, String> {
     let (c, name, _) = AGENTS.iter().find(|(c, _, _)| *c == cmd).ok_or("agente sconosciuto")?;
     if !dir.is_dir() {

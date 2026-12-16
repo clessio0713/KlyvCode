@@ -1,8 +1,8 @@
-//! Anteprima delle pagine HTML dentro LoneCode.
+//! Anteprima delle pagine HTML dentro KlyvCode.
 //!
 //! La pagina viene servita dal server locale a `/preview/<id>/...` e mostrata
 //! in un riquadro «sandbox»: gli script girano, ma in un'origine isolata che
-//! non può leggere LoneCode né chiamare le sue azioni (che chiedono il token).
+//! non può leggere KlyvCode né chiamare le sue azioni (che chiedono il token).
 //! Si servono solo i file nella cartella della pagina (immagini, CSS, JS
 //! accanto) e mai fuori; la pagina principale usa il testo dell'editor, anche
 //! non salvato. Le risorse da internet sono bloccate (rete spenta per
@@ -18,7 +18,7 @@ pub const CSP: &str = "sandbox allow-scripts allow-forms allow-modals; default-s
 /// Come `CSP`, ma con le risorse da internet (CDN di Bootstrap, Tailwind, font) consentite:
 /// solo se l'utente lo sceglie per questa anteprima. Gli script restano isolati (sandbox).
 pub const CSP_NET: &str = "sandbox allow-scripts allow-forms allow-modals; default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval' https:; connect-src 'self' https:; base-uri 'self'; form-action 'none'";
-/// Script aggiunto alle pagine HTML dell'anteprima: manda a LoneCode (postMessage) gli errori
+/// Script aggiunto alle pagine HTML dell'anteprima: manda a KlyvCode (postMessage) gli errori
 /// JavaScript, le risorse non trovate e l'output di console, e la pagina in cui si trova.
 pub const HOOK: &str = "<script>(function(){var P=window.parent;function s(k,m){try{P.postMessage({lcpv:1,k:k,m:String(m).slice(0,2000),u:location.pathname},\"*\")}catch(e){}}window.addEventListener(\"error\",function(e){var t=e.target;if(t&&t!==window&&(t.src||t.href)){s(\"err\",\"risorsa non trovata: \"+(t.src||t.href).split(\"/\").slice(-2).join(\"/\"));return}s(\"err\",(e.message||\"errore\")+(e.filename?\" (\"+e.filename.split(\"/\").pop()+\":\"+e.lineno+\")\":\"\"))},true);window.addEventListener(\"unhandledrejection\",function(e){s(\"err\",\"Promise rifiutata: \"+(e.reason&&e.reason.message||e.reason))});[\"log\",\"info\",\"warn\",\"error\"].forEach(function(k){var o=console[k];console[k]=function(){s(k,[].map.call(arguments,function(a){try{return typeof a===\"object\"?JSON.stringify(a):String(a)}catch(x){return String(a)}}).join(\" \"));return o.apply(console,arguments)}});s(\"load\",document.title||\"\")})();</script>";
 const MAX_FILE: u64 = 32 * 1024 * 1024;
@@ -201,7 +201,7 @@ pub fn get(rest: &str) -> (u16, &'static str, Vec<u8>) {
     (s, t, b)
 }
 
-/// Pagine HTML con lo script che manda errori e console a LoneCode.
+/// Pagine HTML con lo script che manda errori e console a KlyvCode.
 fn with_hook(ctype: &str, body: Vec<u8>) -> Vec<u8> {
     if !ctype.starts_with("text/html") {
         return body;
@@ -384,7 +384,7 @@ mod tests {
         let id = rest.split('/').next().unwrap().to_string();
         let (st, ct, body) = get(rest);
         assert_eq!((st, ct), (200, "text/html; charset=utf-8"));
-        // la pagina è quella dell'editor; davanti c'è solo lo script che riporta gli errori a LoneCode
+        // la pagina è quella dell'editor; davanti c'è solo lo script che riporta gli errori a KlyvCode
         assert!(
             body.ends_with(b"<h1>non salvata</h1>"),
             "si vede il testo dell'editor"

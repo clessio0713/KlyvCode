@@ -30,7 +30,7 @@ addEventListener("message", (e) => {
     } catch (err) { say({ev: "error", msg: String(err && err.message || err)}); }
   } else if (m.cmd === "send") {
     if (ws && ws.readyState === 1) { ws.send(m.data); say({ev: "sent", data: m.data}); } else say({ev: "error", msg: "non collegato"});
-  } else if (m.cmd === "close" && ws) ws.close(1000, "chiuso da LoneCode");
+  } else if (m.cmd === "close" && ws) ws.close(1000, "chiuso da KlyvCode");
 });
 say({ev: "ready"});
 </script>"#;
@@ -40,11 +40,12 @@ pub const EXT_HTML: &str = r#"<!doctype html><meta charset="utf-8"><title>ext</t
 const P = parent, say = (m) => P.postMessage(m, "*"), wait = new Map(), cmds = {};
 let seq = 0;
 function call(fn, args) { return new Promise((res, rej) => { const id = ++seq; wait.set(id, [res, rej]); say({rpc: fn, args, id}); }); }
-window.lonecode = Object.freeze({
+window.klyvcode = Object.freeze({
   editor: Object.freeze({getText: () => call("editor.getText", []), getSelection: () => call("editor.getSelection", []), replaceSelection: (t) => call("editor.replaceSelection", [String(t)])}),
   commands: Object.freeze({register: (id, title, fn) => { cmds[String(id)] = fn; return call("commands.register", [String(id), String(title)]); }}),
   notify: (t) => call("notify", [String(t)])
 });
+window.lonecode = window.klyvcode; // nome di prima: le estensioni scritte per LoneCode funzionano ancora
 addEventListener("error", (e) => say({error: String(e.message || e)}));
 addEventListener("unhandledrejection", (e) => say({error: String(e.reason && e.reason.message || e.reason)}));
 addEventListener("message", (e) => {

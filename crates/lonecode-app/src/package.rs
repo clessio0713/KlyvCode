@@ -5,7 +5,7 @@
 //! gigante: il risultato è una cartella (e, se chiesto, anche un .zip).
 //!
 //! Sicurezza: scrive solo dentro `dist\Nome` (e `dist\Nome.zip`), sostituisce
-//! una cartella esistente solo se l'ha creata LoneCode, non include le DLL di
+//! una cartella esistente solo se l'ha creata KlyvCode, non include le DLL di
 //! Windows e non avvia mai il programma creato.
 
 use crate::actions::Params;
@@ -18,9 +18,9 @@ use std::sync::Mutex;
 use std::time::Duration;
 
 /// File con il resoconto, messo dentro la cartella del programma. Fa anche da
-/// «firma»: una cartella senza questo file non è stata creata da LoneCode.
+/// «firma»: una cartella senza questo file non è stata creata da KlyvCode.
 pub const INFO_FILE: &str = "pacchetto-info.txt";
-const MARK: &str = "Creato da LoneCode";
+const MARK: &str = "Creato da KlyvCode";
 const STEP_TIMEOUT: Duration = Duration::from_secs(20 * 60);
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -139,18 +139,18 @@ pub const NATIVE: &[NativeSpec] = &[
     },
 ];
 
-/// Linguaggi che LoneCode sa eseguire ma per cui non esiste un modo affidabile
+/// Linguaggi che KlyvCode sa eseguire ma per cui non esiste un modo affidabile
 /// di creare un programma per Windows: il motivo e l'alternativa.
 pub fn unsupported_reason(ext: &str) -> Option<&'static str> {
     Some(match ext {
         "bat" | "cmd" => "i file .bat e .cmd non vanno compilati: funzionano già su ogni Windows. Basta copiare il file.",
         "sh" | "zsh" | "fish" => "gli script della shell Linux non diventano programmi per Windows: servirebbe bash (WSL o Git Bash) sul PC di arrivo.",
         "r" => "R non ha uno strumento affidabile per creare un .exe: chi riceve il programma deve installare R.",
-        "jl" => "Julia richiede PackageCompiler.jl (da usare dentro Julia, molto pesante): non è gestito da LoneCode.",
+        "jl" => "Julia richiede PackageCompiler.jl (da usare dentro Julia, molto pesante): non è gestito da KlyvCode.",
         "ex" | "exs" | "erl" => "Elixir ed Erlang si distribuiscono come «release» di un progetto mix/rebar3 (mix release): non da un singolo file.",
         "clj" => "Clojure: crea un .jar con il suo strumento (per esempio uberjar) e poi usa jpackage.",
-        "groovy" => "Groovy: compila in un .jar con le librerie di Groovy e poi usa jpackage; non è gestito da LoneCode.",
-        "scm" | "ss" | "lisp" | "lsp" | "cl" => "per Scheme e Lisp ogni implementazione ha un suo modo (per esempio SBCL save-lisp-and-die): non è gestito da LoneCode.",
+        "groovy" => "Groovy: compila in un .jar con le librerie di Groovy e poi usa jpackage; non è gestito da KlyvCode.",
+        "scm" | "ss" | "lisp" | "lsp" | "cl" => "per Scheme e Lisp ogni implementazione ha un suo modo (per esempio SBCL save-lisp-and-die): non è gestito da KlyvCode.",
         "tcl" | "awk" | "raku" | "wl" | "wls" => "per questo linguaggio non c'è uno strumento affidabile per creare un .exe: chi riceve il programma deve installare l'interprete.",
         "coffee" => "CoffeeScript: compilalo in JavaScript (coffee -c) e usa «Crea programma» sul file .js.",
         "mojo" => "Mojo non funziona su Windows.",
@@ -187,7 +187,7 @@ impl Lang {
             Lang::Racket => "Racket",
         }
     }
-    /// Linguaggi che producono un .exe «nativo»: qui LoneCode cerca e copia le DLL.
+    /// Linguaggi che producono un .exe «nativo»: qui KlyvCode cerca e copia le DLL.
     fn native(self) -> bool {
         matches!(
             self,
@@ -483,7 +483,7 @@ pub fn check(file: &Path) -> Result<Check, String> {
             });
             let pyi_hint = match &py {
                 Some(p) => format!(
-                    "manca PyInstaller (lo strumento che mette Python dentro il programma). Installalo una volta da un terminale con: \"{}\" -m pip install pyinstaller  (serve internet; LoneCode non lo scarica da solo)",
+                    "manca PyInstaller (lo strumento che mette Python dentro il programma). Installalo una volta da un terminale con: \"{}\" -m pip install pyinstaller  (serve internet; KlyvCode non lo scarica da solo)",
                     p.display()
                 ),
                 None => "serve prima Python".into(),
@@ -548,7 +548,7 @@ pub fn check(file: &Path) -> Result<Check, String> {
             ));
             notes.push("Deno crea un unico .exe (circa 80-100 MB, contiene il motore JavaScript): è l'unico modo che ha.".into());
             notes.push(
-                "Il programma parte senza permessi speciali, come quando lo esegui in LoneCode."
+                "Il programma parte senza permessi speciali, come quando lo esegui in KlyvCode."
                     .into(),
             );
         }
@@ -1012,7 +1012,7 @@ fn work_dir() -> Result<Work, String> {
     )?))
 }
 
-/// La cartella esiste ed è stata creata da LoneCode (contiene il resoconto firmato)?
+/// La cartella esiste ed è stata creata da KlyvCode (contiene il resoconto firmato)?
 pub fn owned_by_lonecode(dir: &Path) -> bool {
     fs::read_to_string(dir.join(INFO_FILE)).is_ok_and(|t| t.starts_with(MARK))
 }
@@ -1020,7 +1020,7 @@ pub fn owned_by_lonecode(dir: &Path) -> bool {
 #[derive(Debug, Clone)]
 pub struct Options {
     pub name: String,
-    /// Sistema per cui creare il programma (di solito quello su cui gira LoneCode).
+    /// Sistema per cui creare il programma (di solito quello su cui gira KlyvCode).
     pub target: crate::cross::Target,
     /// Senza finestra nera della console (programmi con interfaccia grafica).
     pub windowed: bool,
@@ -1257,10 +1257,10 @@ pub fn build(file: &Path, opt: &Options, log: &dyn Fn(&str)) -> Result<Done, Str
     let out = c.out_dir(&name);
     let zip_path = c.root.join("dist").join(format!("{name}.zip"));
     if out.exists() && (!out.is_dir() || !owned_by_lonecode(&out)) {
-        return Err(format!("«{}» esiste già e non l'ha creata LoneCode: non la tocco. Scegli un altro nome o spostala.", out.display()));
+        return Err(format!("«{}» esiste già e non l'ha creata KlyvCode: non la tocco. Scegli un altro nome o spostala.", out.display()));
     }
     if opt.zip && zip_path.exists() && !owned_by_lonecode(&out) {
-        return Err(format!("«{}» esiste già e non l'ha creato LoneCode: non lo sovrascrivo. Scegli un altro nome o spostalo.", zip_path.display()));
+        return Err(format!("«{}» esiste già e non l'ha creato KlyvCode: non lo sovrascrivo. Scegli un altro nome o spostalo.", zip_path.display()));
     }
     log(&format!(
         "Linguaggio: {}  ·  progetto: {}",
@@ -2436,7 +2436,7 @@ mod tests {
         // senza compilatore C l'errore è «manca»; con il compilatore è il rifiuto della cartella
         let e = e.unwrap_err();
         assert!(
-            e.contains("non l'ha creata LoneCode") || e.contains("manca"),
+            e.contains("non l'ha creata KlyvCode") || e.contains("manca"),
             "{e}"
         );
         assert_eq!(
@@ -2479,7 +2479,7 @@ mod tests {
         );
         let z = done.zip.clone().unwrap();
         assert!(fs::metadata(&z).unwrap().len() > 0);
-        // una seconda volta sostituisce la cartella (è di LoneCode) senza lasciare file vecchi
+        // una seconda volta sostituisce la cartella (è di KlyvCode) senza lasciare file vecchi
         fs::write(done.out.join("vecchio.txt"), "x").unwrap();
         let again = build(&d.join("ciao.c"), &opt, &|_| {}).unwrap();
         assert!(!again.out.join("vecchio.txt").exists());

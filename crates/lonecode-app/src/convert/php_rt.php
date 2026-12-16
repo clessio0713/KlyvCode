@@ -1,5 +1,5 @@
-namespace LoneCode\Py {
-// ---- funzioni di supporto aggiunte da LoneCode: riproducono il comportamento di Python ----
+namespace KlyvCode\Py {
+// ---- funzioni di supporto aggiunte da KlyvCode: riproducono il comportamento di Python ----
 // (usano solo funzioni sempre presenti in PHP 8: niente mbstring obbligatorio)
 
 \ini_set("serialize_precision", "-1");

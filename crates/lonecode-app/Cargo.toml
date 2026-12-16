@@ -1,6 +1,6 @@
 [package]
 name = "lonecode-app"
-description = "Interfaccia di LoneCode: azioni condivise e server locale per l'applicazione"
+description = "Interfaccia di KlyvCode: azioni condivise e server locale per l'applicazione"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

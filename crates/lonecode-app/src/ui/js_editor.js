@@ -143,7 +143,7 @@ async function clipHistory() {
     const first = c.split("\n"), lab = first[0].trim().slice(0, 90) || "(spazi)";
     box.appendChild(el("div", {title: c.slice(0, 600), onclick: () => closeModal && closeModal(i)}, [el("span", {className: "mono", textContent: (i < 9 ? (i + 1) + ".  " : "") + lab}), el("small", {textContent: first.length > 1 ? first.length + " righe" : c.length + " caratteri"})]));
   });
-  const v = await dialog("Cronologia degli appunti", [box, el("div", {className: "note", textContent: "Gli ultimi 20 testi copiati o tagliati nell'editor in questa sessione. Restano solo in memoria (non vanno sul disco, perché potrebbero contenere password) e spariscono chiudendo LoneCode."})],
+  const v = await dialog("Cronologia degli appunti", [box, el("div", {className: "note", textContent: "Gli ultimi 20 testi copiati o tagliati nell'editor in questa sessione. Restano solo in memoria (non vanno sul disco, perché potrebbero contenere password) e spariscono chiudendo KlyvCode."})],
     [{label: "Svuota", value: "clear"}, {label: "Chiudi", cls: "primary", value: null}], {wide: true});
   if (v === "clear") { CLIPS.length = 0; toast("Cronologia degli appunti svuotata."); return; }
   if (typeof v === "number" && CLIPS[v] != null) { const a = t.ta; a.focus(); ins(a, CLIPS[v]); }

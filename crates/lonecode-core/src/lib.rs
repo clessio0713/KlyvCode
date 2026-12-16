@@ -1,4 +1,4 @@
-//! Core di LoneCode.
+//! Core di KlyvCode.
 //!
 //! Contiene tre elementi fondamentali, tutti basati solo sulla libreria standard:
 //! - [`EventBus`]: bus di eventi tipizzati tra componenti;

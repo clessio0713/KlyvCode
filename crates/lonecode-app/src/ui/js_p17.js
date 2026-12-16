@@ -1,5 +1,5 @@
 /* ===================== Punto 17: documentazione =====================
-   - Manuale di LoneCode (docs/MANUALE.md, lo stesso file distribuito con il programma): F1, con ricerca.
+   - Manuale di KlyvCode (docs/MANUALE.md, lo stesso file distribuito con il programma): F1, con ricerca.
    - Documentare il codice (docgen.rs): commento per la funzione sotto il cursore, documento del progetto
      (Markdown o HTML) con le funzioni non documentate, README di partenza. Mai sovrascrivere file. */
 let MANUAL_TEXT = null;
@@ -57,7 +57,7 @@ async function manualDialog(query) {
     if (!found.length) toc.appendChild(el("div", {className: "note", textContent: "Nessun capitolo contiene «" + q.value.trim() + "»."}));
   }
   q.oninput = () => { const f = secs.findIndex(match); if (q.value.trim() && f >= 0) show(f); else draw(); };
-  const pr = dialog("Manuale di LoneCode", [q, el("div", {style: "display:flex;gap:10px;margin-top:8px"}, [toc, view])], [{label: "Chiudi", value: null}], {wide: true});
+  const pr = dialog("Manuale di KlyvCode", [q, el("div", {style: "display:flex;gap:10px;margin-top:8px"}, [toc, view])], [{label: "Chiudi", value: null}], {wide: true});
   const mb = q.closest(".mbox"); if (mb) mb.style.width = "min(1100px, 96vw)";
   if (query) { const f = secs.findIndex(match); show(f >= 0 ? f : -1); } else show(-1);
   return pr;
@@ -91,8 +91,8 @@ async function docFunction() {
 /* ---------- documentazione del progetto ---------- */
 async function docProject() {
   if (!cwd) { showMsg("Scegli prima la cartella del progetto."); return; }
-  const fmt = el("select", {}, [["md", "Markdown (.md) — si legge su GitHub e in LoneCode"], ["html", "Pagina web (.html) — si apre con il browser e si stampa"]].map(([v, l]) => el("option", {value: v, textContent: l})));
-  const v = await dialog("Documentazione del progetto", [el("p", {textContent: "LoneCode legge i file del progetto (Python, C, C++, Java, C#, JavaScript/TypeScript, Go, Rust, Kotlin, PHP, Swift, Dart, Scala), trova funzioni e metodi con i loro commenti di documentazione e crea un documento nuovo con indice e descrizioni. Nessun file esistente viene modificato."}),
+  const fmt = el("select", {}, [["md", "Markdown (.md) — si legge su GitHub e in KlyvCode"], ["html", "Pagina web (.html) — si apre con il browser e si stampa"]].map(([v, l]) => el("option", {value: v, textContent: l})));
+  const v = await dialog("Documentazione del progetto", [el("p", {textContent: "KlyvCode legge i file del progetto (Python, C, C++, Java, C#, JavaScript/TypeScript, Go, Rust, Kotlin, PHP, Swift, Dart, Scala), trova funzioni e metodi con i loro commenti di documentazione e crea un documento nuovo con indice e descrizioni. Nessun file esistente viene modificato."}),
     labelOf("Formato ", fmt), el("div", {className: "note", textContent: "Cartella: " + cwd + " (sono escluse node_modules, target, build, dist, .git e le cartelle nascoste)."})],
     [{label: "Annulla", value: null}, {label: "Analizza", cls: "primary", value: true}], {wide: true});
   if (!v) return;

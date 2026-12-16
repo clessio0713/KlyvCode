@@ -79,7 +79,7 @@ pub fn logica(sp: &Spec, m: &Module, info: &Info, src_name: &str) -> Result<Stri
         .map(|h| gen_js::helper_code(h).0)
         .collect();
     Ok(format!(
-        "\"use strict\";\n// Logica di «{src}», convertita in JavaScript da LoneCode: la usa interfaccia.js.\n// programma(io) esegue tutto il programma; libreria(io) prepara le sue funzioni per i pulsanti.\nvar LoneCodeLogica = (function () {{\n  // sys.exit / exit(): ferma il programma senza chiudere la pagina\n  class Uscita extends Error {{ constructor(c) {{ super(\"exit\"); this.code = c; }} }}\n\n  function programma(__io) {{\n{shim}  const require = {{ main: module }};\n{full}\n  }}\n\n  function libreria(__io) {{\n{shim}  const require = {{ main: null }};\n{lib}\n    return {{ {exp} }};\n  }}\n\n  // valore → testo come str() di Python\n{helpers}\n\n  return {{ programma, libreria, testo: __str, Uscita }};\n}})();\n",
+        "\"use strict\";\n// Logica di «{src}», convertita in JavaScript da KlyvCode: la usa interfaccia.js.\n// programma(io) esegue tutto il programma; libreria(io) prepara le sue funzioni per i pulsanti.\nvar KlyvCodeLogica = (function () {{\n  // sys.exit / exit(): ferma il programma senza chiudere la pagina\n  class Uscita extends Error {{ constructor(c) {{ super(\"exit\"); this.code = c; }} }}\n\n  function programma(__io) {{\n{shim}  const require = {{ main: module }};\n{full}\n  }}\n\n  function libreria(__io) {{\n{shim}  const require = {{ main: null }};\n{lib}\n    return {{ {exp} }};\n  }}\n\n  // valore → testo come str() di Python\n{helpers}\n\n  return {{ programma, libreria, testo: __str, Uscita }};\n}})();\n",
         src = src_name.replace("*/", "* /"),
         shim = indent(SHIM, 4),
         full = indent(&full, 4),
@@ -223,7 +223,7 @@ pub fn page(sp: &Spec, css: &str, scripts: Option<(&str, &str)>) -> String {
         ),
     };
     format!(
-        "<!DOCTYPE html>\n<!-- Interfaccia generata da LoneCode: i controlli sono qui, i collegamenti in interfaccia.js, il programma in logica.js -->\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>{t}</title>\n{style}\n</head>\n<body>\n<main class=\"lc-app{lay}\">\n  <h1>{t}</h1>\n  <div class=\"lc-griglia\">\n{body}  </div>\n</main>\n{js}\n</body>\n</html>\n",
+        "<!DOCTYPE html>\n<!-- Interfaccia generata da KlyvCode: i controlli sono qui, i collegamenti in interfaccia.js, il programma in logica.js -->\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>{t}</title>\n{style}\n</head>\n<body>\n<main class=\"lc-app{lay}\">\n  <h1>{t}</h1>\n  <div class=\"lc-griglia\">\n{body}  </div>\n</main>\n{js}\n</body>\n</html>\n",
         t = esc(&sp.title),
         lay = if sp.layout == "due" { " lc-due" } else { "" },
     )
@@ -304,9 +304,9 @@ function mostraErrore(t) { errore.textContent = t; scrivi(t + "\n", "lc-err"); }
 function eseguiProgramma() {
   uscita.textContent = ""; errore.textContent = "";
   const io = { input: ingressi(), write: scrivi };
-  try { LoneCodeLogica.programma(io); }
+  try { KlyvCodeLogica.programma(io); }
   catch (e) {
-    if (e instanceof LoneCodeLogica.Uscita) { if (e.code !== 0) mostraErrore("Il programma è terminato con il codice " + e.code); }
+    if (e instanceof KlyvCodeLogica.Uscita) { if (e.code !== 0) mostraErrore("Il programma è terminato con il codice " + e.code); }
     else mostraErrore(testoErrore(e));
   }
 }
@@ -335,14 +335,14 @@ function chiama(f, scheda) {
   catch (e) { out.className = "lc-risultato lc-errore"; out.textContent = e.message; return; }
   try {
     const io = { input: ingressi(), write: scrivi };
-    if (!libreria) { ioLibreria = { input: (d) => io.input(d), write: scrivi }; libreria = LoneCodeLogica.libreria({ input: (d) => ioLibreria.input(d), write: (t, c) => ioLibreria.write(t, c) }); }
+    if (!libreria) { ioLibreria = { input: (d) => io.input(d), write: scrivi }; libreria = KlyvCodeLogica.libreria({ input: (d) => ioLibreria.input(d), write: (t, c) => ioLibreria.write(t, c) }); }
     ioLibreria.input = io.input;
     const fn = libreria[f.nome];
     if (typeof fn !== "function") throw new Error("la funzione «" + f.nome + "» non si trova nel programma");
     const r = fn(...argomenti);
-    out.textContent = f.restituisce ? "Risultato: " + LoneCodeLogica.testo(r, f.tipoRisultato) : "Fatto.";
+    out.textContent = f.restituisce ? "Risultato: " + KlyvCodeLogica.testo(r, f.tipoRisultato) : "Fatto.";
   } catch (e) {
-    const t = e instanceof LoneCodeLogica.Uscita ? "Il programma è terminato con il codice " + e.code : testoErrore(e);
+    const t = e instanceof KlyvCodeLogica.Uscita ? "Il programma è terminato con il codice " + e.code : testoErrore(e);
     out.className = "lc-risultato lc-errore"; out.textContent = t;
   }
 }
@@ -402,7 +402,7 @@ pub fn interfaccia(sp: &Spec) -> String {
         })
         .collect();
     format!(
-        "\"use strict\";\n// Collegamenti dell'interfaccia generati da LoneCode.\n// campi: un campo per ogni input() del programma (si riconosce dalla domanda);\n// funzioni: i pulsanti, con i parametri e il tipo del risultato.\nconst COLLEGAMENTI = {{\n  campi: [\n{}\n  ],\n  funzioni: [\n{}\n  ]\n}};\n{RUNTIME}",
+        "\"use strict\";\n// Collegamenti dell'interfaccia generati da KlyvCode.\n// campi: un campo per ogni input() del programma (si riconosce dalla domanda);\n// funzioni: i pulsanti, con i parametri e il tipo del risultato.\nconst COLLEGAMENTI = {{\n  campi: [\n{}\n  ],\n  funzioni: [\n{}\n  ]\n}};\n{RUNTIME}",
         campi.join(",\n"),
         funzioni.join(",\n")
     )

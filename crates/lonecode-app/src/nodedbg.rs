@@ -1,11 +1,11 @@
 //! Debugger per JavaScript (Node.js) con il protocollo di Node stesso (Chrome DevTools
 //! Protocol, lo stesso che usano VS Code e Chrome). Il programma parte con
 //! `node --inspect-brk=127.0.0.1:<porta>`: la porta ascolta solo su questo computer e
-//! LoneCode ci si collega con un piccolo client WebSocket (solo libreria standard).
+//! KlyvCode ci si collega con un piccolo client WebSocket (solo libreria standard).
 //!
 //! Niente è simulato: breakpoint (anche con condizione e «alla N-esima volta»), passo
 //! passo, variabili, call stack, espressioni e pausa sulle eccezioni sono quelli del motore
-//! V8 di Node. Il conteggio dei passaggi lo tiene LoneCode: il programma non viene toccato.
+//! V8 di Node. Il conteggio dei passaggi lo tiene KlyvCode: il programma non viene toccato.
 
 use crate::json::{self, Json};
 use crate::procs::Bp;

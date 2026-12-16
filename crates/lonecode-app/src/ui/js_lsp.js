@@ -12,7 +12,7 @@ async function lspReady(t, ask) {
   const i = await lspInfo(t); if (!i || !i.installed) return null;
   if (!i.running && !LSP.ok[i.name]) {
     if (!ask) return null;
-    if (!(await confirmBox("Avviare " + i.name + "?", "LoneCode avvierà «" + i.name + "» in background, il server dei linguaggi ufficiale per questo tipo di file. Gira con i tuoi permessi sulla cartella del progetto e viene chiuso quando esci. Senza, resta la ricerca testuale.", "Avvia"))) return null;
+    if (!(await confirmBox("Avviare " + i.name + "?", "KlyvCode avvierà «" + i.name + "» in background, il server dei linguaggi ufficiale per questo tipo di file. Gira con i tuoi permessi sulla cartella del progetto e viene chiuso quando esci. Senza, resta la ricerca testuale.", "Avvia"))) return null;
   }
   LSP.ok[i.name] = true; return i;
 }
@@ -109,14 +109,14 @@ async function lspCodeActionsList(t, ask) {
 async function lspRunAction(t, server, x) {
   setMsg(server + ": preparo «" + x.title + "»…");
   let r; try { r = await callJ("lsp_query", {path: t.path, text: t.ta.value, root: cwd || "", kind: "codeaction_apply", index: String(x.i), confirm: "1"}); } catch (e) { setMsg(""); showMsg(e.message); return; } finally { setMsg(""); }
-  const note = r.skipped ? "Il server chiede anche di creare, rinominare o cancellare " + r.skipped + " file: LoneCode non lo fa da solo, mostra solo le modifiche al testo." : "";
+  const note = r.skipped ? "Il server chiede anche di creare, rinominare o cancellare " + r.skipped + " file: KlyvCode non lo fa da solo, mostra solo le modifiche al testo." : "";
   if (!r.files.length) { toast(server + ": «" + x.title + "» non cambia il testo." + (r.skipped ? " " + note : "")); return; }
   if (await lspApplyFiles(x.title + " (" + server + ")", r.files, note)) toast("«" + x.title + "» applicata. Non salvato: Ctrl+Z annulla.");
 }
 async function lspCodeActions() {
   const t = curTab(); if (!t || !t.ta) { toast("Apri un file."); return; }
   const i = await lspInfo(t);
-  if (!i) { toast("Per questo tipo di file non c'è un server dei linguaggi previsto: restano le correzioni rapide di LoneCode (Ctrl+.)."); return; }
+  if (!i) { toast("Per questo tipo di file non c'è un server dei linguaggi previsto: restano le correzioni rapide di KlyvCode (Ctrl+.)."); return; }
   if (!i.installed) { lspServersDialog(); return; }
   setMsg(i.name + ": cerco le azioni…");
   const r = await lspCodeActionsList(t, true); setMsg("");
@@ -131,7 +131,7 @@ async function lspCodeActions() {
 async function lspOrganizeImports() {
   const t = curTab(); if (!t || !t.ta) { toast("Apri un file."); return; }
   const i = await lspInfo(t);
-  if (!i || !i.installed) { toast("Serve il server dei linguaggi di questo file: intanto c'è «Organizza gli import» di LoneCode in Correzioni rapide (Ctrl+.)."); return; }
+  if (!i || !i.installed) { toast("Serve il server dei linguaggi di questo file: intanto c'è «Organizza gli import» di KlyvCode in Correzioni rapide (Ctrl+.)."); return; }
   const r = await lspAsk("organize_imports"); if (!r || r.error) return;
   if (!r.data.files.length) { toast(r.server + ": gli import sono già in ordine."); return; }
   if (await lspApplyFiles("Organizza gli import (" + r.server + ")", r.data.files)) toast("Import organizzati. Non salvato: Ctrl+Z annulla.");
@@ -144,17 +144,17 @@ async function lspServersDialog() {
     box.textContent = "";
     l.forEach((s) => {
       const st = s.running ? "acceso" : s.path ? "installato" : "non installato";
-      const kids = [el("span", {className: "path", textContent: s.name + "  ·  ." + s.exts.join(" .") + "  ·  " + st + (s.tested ? "" : "  ·  non ancora provato da LoneCode")})];
+      const kids = [el("span", {className: "path", textContent: s.name + "  ·  ." + s.exts.join(" .") + "  ·  " + st + (s.tested ? "" : "  ·  non ancora provato da KlyvCode")})];
       if (s.running) kids.push(el("button", {className: "btn sm", textContent: "Ferma", title: "Si riavvia (con la tua conferma) alla prossima richiesta", onclick: async () => { try { toast(await call("lsp_stop", {name: s.name})); LSP.ok[s.name] = false; l = await callJ("lsp_servers"); draw(); } catch (e) { showMsg(e.message); } }}));
       if (s.running && s.log) kids.push(el("button", {className: "btn sm", textContent: "Messaggi", onclick: () => showText(s.name + ": messaggi del server", s.log, false)}));
-      if (!s.path) kids.push(el("button", {className: "btn sm", textContent: "Come installarlo", onclick: () => showText("Installare " + s.name, "Si installa con:\n\n" + s.install + "\n\nDopo l'installazione riapri LoneCode (o il terminale) perché trovi il programma nel PATH.", false)}));
+      if (!s.path) kids.push(el("button", {className: "btn sm", textContent: "Come installarlo", onclick: () => showText("Installare " + s.name, "Si installa con:\n\n" + s.install + "\n\nDopo l'installazione riapri KlyvCode (o il terminale) perché trovi il programma nel PATH.", false)}));
       box.appendChild(el("div", {className: "row2"}, kids));
       if (s.path) box.appendChild(el("div", {className: "note", textContent: s.path}));
       if (s.error) box.appendChild(el("div", {className: "note", style: "color:var(--err2)", textContent: "Ultimo errore: " + s.error}));
     });
   };
   draw();
-  await dialog("Server dei linguaggi (LSP)", [box, el("div", {className: "note", textContent: "Danno definizione, riferimenti, informazioni, completamento, rinomina, azioni rapide e diagnostica precisi. LoneCode usa i server veri installati sul computer e li avvia solo dopo la tua conferma; senza, resta la ricerca testuale. «Non ancora provato» vuol dire che LoneCode li sa avviare ma non li ha verificati con test automatici."})], [{label: "Chiudi", cls: "primary", value: true}], {wide: true});
+  await dialog("Server dei linguaggi (LSP)", [box, el("div", {className: "note", textContent: "Danno definizione, riferimenti, informazioni, completamento, rinomina, azioni rapide e diagnostica precisi. KlyvCode usa i server veri installati sul computer e li avvia solo dopo la tua conferma; senza, resta la ricerca testuale. «Non ancora provato» vuol dire che KlyvCode li sa avviare ma non li ha verificati con test automatici."})], [{label: "Chiudi", cls: "primary", value: true}], {wide: true});
 }
 /* diagnostica dal server: se è già acceso (o l'utente conferma, quando chiede lui il controllo) */
 async function lspDiag(t, ask) {

@@ -1,5 +1,5 @@
 @echo off
-REM Crea "LoneCode completo" (programma + compilatori portatili) nella cartella pacchetto-completo.
+REM Crea "KlyvCode completo" (programma + compilatori portatili) nella cartella pacchetto-completo.
 REM Prima esegui build-windows.bat. Servono internet e alcuni GB liberi su disco.
 cd /d "%~dp0"
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0crea-pacchetto-completo.ps1"

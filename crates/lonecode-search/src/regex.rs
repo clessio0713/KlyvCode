@@ -5,7 +5,7 @@
 //! quantificatori `* + ? {n} {n,} {n,m}` anche «pigri» (`*?`, `+?`…).
 //! NON supporta: riferimenti all'indietro, lookahead/lookbehind, flag inline,
 //! ricerche su più righe. Un limite di passi impedisce che un'espressione
-//! patologica (es. `(a*)*b`) blocchi LoneCode: in quel caso la ricerca si ferma
+//! patologica (es. `(a*)*b`) blocchi KlyvCode: in quel caso la ricerca si ferma
 //! con un errore chiaro invece di bloccarsi.
 
 use std::cell::Cell;
@@ -58,7 +58,7 @@ impl std::fmt::Display for RegexError {
             RegexError::Syntax(s) => write!(f, "espressione regolare non valida: {s}"),
             RegexError::TooComplex => write!(
                 f,
-                "espressione regolare troppo complessa (ricerca fermata per non bloccare LoneCode)"
+                "espressione regolare troppo complessa (ricerca fermata per non bloccare KlyvCode)"
             ),
         }
     }

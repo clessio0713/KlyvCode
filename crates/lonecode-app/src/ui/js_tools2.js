@@ -1,6 +1,6 @@
 /* ===================== Strumenti per sviluppatori: funzioni pure (Universal Developer Hub) =====================
    Solo calcolo, niente interfaccia e niente rete: ogni funzione è provata dai test di modulo del Hub
-   (hubSelfTest) e dai test automatici. Nessun codice copiato da altri siti: sono implementazioni di LoneCode. */
+   (hubSelfTest) e dai test automatici. Nessun codice copiato da altri siti: sono implementazioni di KlyvCode. */
 
 /* ---------- espressioni regolari ---------- */
 function rxTest(pattern, flags, text) {
@@ -657,7 +657,7 @@ const GITIGNORE = {
   "Windows": "Thumbs.db\nDesktop.ini\n$RECYCLE.BIN/",
   "macOS": ".DS_Store\n.AppleDouble\n._*",
   "Linux": "*~\n.directory",
-  "LoneCode": ".lonecode-snapshots/"
+  "KlyvCode": ".lonecode-snapshots/"
 };
 function gitignoreFor(names) { return names.filter((n) => GITIGNORE[n]).map((n) => "# " + n + "\n" + GITIGNORE[n]).join("\n\n") + "\n"; }
 

@@ -1,5 +1,5 @@
 @echo off
-REM Prova installazione, disinstallazione e modalita' portatile di LoneCode (punto 22.4).
+REM Prova installazione, disinstallazione e modalita' portatile di KlyvCode (punto 22.4).
 REM Prima esegui build-windows.bat. Lavora in una cartella di prova dentro %TEMP% e alla
 REM fine la cancella. Il rapporto va in verifica-rapporto.txt.
 cd /d "%~dp0"

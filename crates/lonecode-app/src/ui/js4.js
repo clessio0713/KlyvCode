@@ -1,5 +1,5 @@
 
-/* ===================== LoneCode: ripiegamento, vista divisa, macro, colonne, simboli, navigazione, correzioni ===================== */
+/* ===================== KlyvCode: ripiegamento, vista divisa, macro, colonne, simboli, navigazione, correzioni ===================== */
 const COL = {on: false, tab: null, a: {l: 0, c: 0}, b: {l: 0, c: 0}, busy: false, drag: false};
 const MAC = {rec: null, mute: 0, play: false, last: []};
 const SPLIT = {path: ""};

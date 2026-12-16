@@ -1,4 +1,4 @@
-//! Modello di sessione dell'editor di LoneCode: schede senza limite, split
+//! Modello di sessione dell'editor di KlyvCode: schede senza limite, split
 //! e ripristino della sessione.
 //!
 //! Questo è solo il modello dei dati (nessuna interfaccia grafica). Il

@@ -13,16 +13,16 @@ fn main() {
 }
 
 /// Installatore «tutto in uno»: se LONECODE_PAYLOAD_DIR indica la cartella con i
-/// programmi già compilati, questi vengono INCORPORATI in LoneCode-Setup.exe, che
+/// programmi già compilati, questi vengono INCORPORATI in KlyvCode-Setup.exe, che
 /// allora basta da solo (niente cartella, niente compilazione per chi installa).
 fn payload() {
     const NAMES: [&str; 6] = [
-        "LoneCode-App.exe",
-        "LoneCode-IDE.exe",
-        "lonecode.exe",
+        "KlyvCode-App.exe",
+        "KlyvCode-IDE.exe",
+        "klyvcode.exe",
         "README.md",
         "GUIDA-AGGIORNAMENTI.md",
-        "lonecode-terminale.bat",
+        "klyvcode-terminale.bat",
     ];
     println!("cargo:rerun-if-env-changed=LONECODE_PAYLOAD_DIR");
     let out = std::path::PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("payload.rs");

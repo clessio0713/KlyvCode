@@ -1,10 +1,10 @@
 "use strict";
 /* ===================== Esegui per il web =====================
-   Il pulsante Esegui (lo stesso di sempre, F5) chiede prima a LoneCode che cosa è il file
+   Il pulsante Esegui (lo stesso di sempre, F5) chiede prima a KlyvCode che cosa è il file
    (web_detect, in webrun.rs): pagina HTML, CSS, JavaScript da browser, SVG/XML/JSON,
    pagina PHP, progetto npm (React, Vue, Angular, Svelte, Vite, server Node.js) o componente
    senza progetto. Le pagine si aprono nell'anteprima integrata (pannello a destra) servite
-   da LoneCode stesso, con i file collegati, le altre pagine e gli errori JavaScript;
+   da KlyvCode stesso, con i file collegati, le altre pagine e gli errori JavaScript;
    PHP e progetti npm avviano il loro server su 127.0.0.1 e compaiono nel terminale.
    Tutto il resto (Python, Node.js da riga di comando, C, …) segue la strada di sempre. */
 
@@ -27,7 +27,7 @@ async function webRunTry(path) {
   return false;
 }
 
-/* pagine statiche: anteprima integrata servita da LoneCode (cartella del progetto, file collegati, pagine) */
+/* pagine statiche: anteprima integrata servita da KlyvCode (cartella del progetto, file collegati, pagine) */
 async function webStatic(path, d, net) {
   const t = tabs.find((x) => x.path === path);
   const params = {path, root: d.root, entry: d.entry, net: net ? "1" : ""};
@@ -64,7 +64,7 @@ async function webServer(path, d) {
   const what = d.kind === "php" ? "il server PHP locale (php -S)" : "il server di sviluppo («npm run " + d.script + "»)";
   const key = "web\n" + path + "\n" + d.kind + d.script;
   if (!PR.okRun.has(key)) {
-    const [rem, remL] = chk("Non chiedermelo più per questo progetto (finché non chiudi LoneCode)");
+    const [rem, remL] = chk("Non chiedermelo più per questo progetto (finché non chiudi KlyvCode)");
     const v = await dialog("Avviare " + (d.kind === "php" ? "il server PHP?" : "il progetto?"), [
       el("p", {textContent: (d.lang ? d.lang + ". " : "") + "Esegui avvia " + what + " nella cartella " + d.root + "."}),
       el("p", {textContent: "Il codice del progetto gira con i tuoi permessi, come se lo lanciassi tu da un terminale. Il server ascolta solo su questo PC (127.0.0.1), non sulla rete."}), remL],
@@ -100,7 +100,7 @@ async function webShowUrl(url, p) {
   setMsg("In esecuzione: " + url);
 }
 
-/* errori JavaScript, risorse mancanti e console delle pagine servite da LoneCode (script iniettato) */
+/* errori JavaScript, risorse mancanti e console delle pagine servite da KlyvCode (script iniettato) */
 window.addEventListener("message", (e) => {
   const f = $("pvframe"), m = e.data;
   if (!f || e.source !== f.contentWindow || !m || m.lcpv !== 1) return;
@@ -153,6 +153,6 @@ function rPrev(b) {
   const sandbox = PV.ext ? "allow-scripts allow-forms allow-modals allow-same-origin allow-popups" : "allow-scripts allow-forms allow-modals";
   b.appendChild(el("iframe", {sandbox, id: "pvframe", src: PV.ext ? PV.url : PV.url + "?v=" + PV.n, title: "Anteprima", style: "width:100%;flex:1 1 auto;min-height:30vh;border:1px solid var(--line);border-radius:6px;background:#fff"}));
   if (!PV.ext) b.appendChild(el("div", {id: "pvlog", style: "flex:0 0 auto;max-height:22vh;overflow:auto;margin-top:6px"}));
-  b.appendChild(el("div", {className: "note", textContent: PV.note + (PV.ext ? " La pagina gira in un riquadro isolato: non può leggere LoneCode." : " Gli script della pagina girano isolati: non possono leggere LoneCode né i tuoi file.")}));
+  b.appendChild(el("div", {className: "note", textContent: PV.note + (PV.ext ? " La pagina gira in un riquadro isolato: non può leggere KlyvCode." : " Gli script della pagina girano isolati: non possono leggere KlyvCode né i tuoi file.")}));
   if (!PV.ext) webDrawLog();
 }

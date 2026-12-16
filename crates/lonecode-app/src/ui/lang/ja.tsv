@@ -1,4 +1,4 @@
-# LoneCode language pack: 日本語 (ja)
+# KlyvCode language pack: 日本語 (ja)
 # riga: testo italiano<TAB>traduzione; «^» davanti = vale anche come inizio di un testo più lungo
 Comandi	コマンド
 Pannello	パネル
@@ -111,7 +111,7 @@ CodeFlow: attività del progetto	CodeFlow: プロジェクトのアクティビ�
 CodeFlow: modifiche messe da parte (stash)	CodeFlow: 退避した変更 (stash)
 Strumenti: Snapshot	ツール: スナップショット
 Strumenti: Catalogo linguaggi	ツール: 言語カタログ
-Aggiornamenti di LoneCode…	LoneCode の更新…
+Aggiornamenti di KlyvCode…	KlyvCode の更新…
 Esegui: compila (Debug) — C, C++, Rust, Go	実行: ビルド (Debug) — C、C++、Rust、Go
 Esegui: compila (Release) — C, C++, Rust, Go	実行: ビルド (Release) — C、C++、Rust、Go
 Vista: anteprima HTML (si aggiorna mentre scrivi)	表示: HTML プレビュー（入力中に更新）
@@ -167,7 +167,7 @@ Vista: mostra/nascondi spazi, tabulazioni e a capo	表示: 空白、タブ、改
 Modifica: formatta documento	編集: ドキュメントを整形
 File: fine riga (LF / CRLF / CR)…	ファイル: 改行コード（LF / CRLF / CR）…
 File: codifica (UTF-8, UTF-16, Latin-1…)…	ファイル: 文字コード（UTF-8、UTF-16、Latin-1…）…
-Aiuto: diagnostica interna di LoneCode	ヘルプ: LoneCode の内部診断
+Aiuto: diagnostica interna di KlyvCode	ヘルプ: KlyvCode の内部診断
 CodeFlow: Converti codice…	CodeFlow: コードを変換…
 CodeFlow: Clona repository…	CodeFlow: リポジトリをクローン…
 CodeFlow: Repository recenti…	CodeFlow: 最近使ったリポジトリ…
@@ -232,7 +232,7 @@ Schede: riapri l'ultima chiusa	タブ: 最後に閉じたタブを開き直す
 Schede: chiudi tutte	タブ: すべて閉じる
 Schede: chiudi le altre	タブ: ほかのタブを閉じる
 Aiuto: scorciatoie e limiti noti	ヘルプ: ショートカットと既知の制限
-Aiuto: manuale di LoneCode	ヘルプ: LoneCode マニュアル
+Aiuto: manuale di KlyvCode	ヘルプ: KlyvCode マニュアル
 Documentazione: documenta la funzione sotto il cursore	ドキュメント: カーソル位置の関数をドキュメント化
 Documentazione: genera la documentazione del progetto…	ドキュメント: プロジェクトのドキュメントを生成…
 Documentazione: crea README.md del progetto	ドキュメント: プロジェクトの README.md を作成
@@ -305,7 +305,7 @@ Aggiornamento disponibile	更新があります
 ^Versione installata:	インストール済みのバージョン:
 ^Nuova versione:	新しいバージョン:
 Sì, aggiorna	はい、更新する
-^LoneCode è aggiornato (v.	LoneCode は最新です (v.
+^KlyvCode è aggiornato (v.	KlyvCode は最新です (v.
 Nessun aggiornamento	更新はありません
 Questa è già l'ultima versione pubblicata nella repository ufficiale.	これはすでに公式リポジトリで公開されている最新バージョンです。
 ^Stato del controllo:	確認の状態:
@@ -320,7 +320,7 @@ Eliminare le bozze?	下書きを削除しますか？
 Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati.	保存されていない変更は失われます。ディスク上のファイルには触れません。
 Bozze eliminate.	下書きを削除しました。
 Impostazioni esportate in «lonecode-impostazioni.json».	設定を «lonecode-impostazioni.json» にエクスポートしました。
-Il file non contiene impostazioni di LoneCode.	このファイルには LoneCode の設定が含まれていません。
+Il file non contiene impostazioni di KlyvCode.	このファイルには KlyvCode の設定が含まれていません。
 Impostazioni importate dal file.	ファイルから設定をインポートしました。
 ^Importazione non riuscita:	インポートに失敗しました:
 Ripristinare tutte le impostazioni?	すべての設定を元に戻しますか？
@@ -449,7 +449,7 @@ Compilatori e interpreti	コンパイラーとインタープリター
 Rilevati sul computer	このコンピューターで検出
 Compilatori e interpreti…	コンパイラーとインタープリター…
 Installa…	インストール…
-LoneCode non installa nulla da solo: chiede sempre conferma	LoneCode が自分で何かをインストールすることはありません。必ず確認します
+KlyvCode non installa nulla da solo: chiede sempre conferma	KlyvCode が自分で何かをインストールすることはありません。必ず確認します
 Catalogo linguaggi	言語カタログ
 Apri il Catalogo	カタログを開く
 Quali strumenti sono presenti e come si esegue ogni linguaggio	どのツールがあり、各言語がどう実行されるか
@@ -483,16 +483,16 @@ Funzioni AI: stato reale nell'architettura attuale	AI 機能: 現在のアーキ
 Intelligenza artificiale	人工知能
 Stato	状態
 Non disponibile in questa versione	このバージョンでは利用できません
-LoneCode non contiene funzioni AI	LoneCode には AI 機能はありません
+KlyvCode non contiene funzioni AI	KlyvCode には AI 機能はありません
 Estensioni installate e stato del sistema di plugin	インストール済みの拡張機能とプラグインシステムの状態
 Installate	インストール済み
 Nessuna estensione installata	拡張機能はインストールされていません
 La cartella delle estensioni è vuota	拡張機能フォルダーは空です
 Aggiornamenti	更新
 Controllo della repository GitHub ufficiale	公式 GitHub リポジトリの確認
-Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale.	「更新を確認」を押すと、LoneCode がインストール済みのバージョンと最新の公式リリースを比較します。
+Premi «Controlla aggiornamenti»: KlyvCode confronta la versione installata con l'ultima release ufficiale.	「更新を確認」を押すと、KlyvCode がインストール済みのバージョンと最新の公式リリースを比較します。
 CONTROLLA AGGIORNAMENTI	更新を確認
-Aggiornamenti di LoneCode	LoneCode の更新
+Aggiornamenti di KlyvCode	KlyvCode の更新
 Controllo	確認
 Contatta GitHub solo quando lo premi	押したときだけ GitHub に接続します
 Repository e opzioni	リポジトリとオプション
@@ -534,7 +534,7 @@ Dipendenze mancanti	依存関係が不足しています
 Esegui npm install	npm install を実行
 Avviare il server PHP?	PHP サーバーを起動しますか？
 Avviare il progetto?	プロジェクトを起動しますか？
-Non chiedermelo più per questo progetto (finché non chiudi LoneCode)	このプロジェクトでは今後確認しない（LoneCode を閉じるまで）
+Non chiedermelo più per questo progetto (finché non chiudi KlyvCode)	このプロジェクトでは今後確認しない（KlyvCode を閉じるまで）
 Vista divisa	分割表示
 Scegli uno strumento e premi il pulsante	ツールを選んでボタンを押してください
 Centro Impostazioni (Ctrl+,)	設定センター (Ctrl+,)
@@ -651,10 +651,10 @@ Configurazione di esecuzione salvata nel progetto	プロジェクトに保存さ
 Argomenti	引数
 Variabili d'ambiente	環境変数
 queste variabili fanno caricare altro codice prima del programma. Se il progetto non l'hai preparato tu, annulla e controlla «Esegui: configurazione	これらの変数はプログラムの前に別のコードを読み込ませます。自分で用意したプロジェクトでなければ、キャンセルして「実行: 構成
-Non chiedermelo più per questo file (finché non chiudi LoneCode)	このファイルでは今後確認しない（LoneCode を閉じるまで）
+Non chiedermelo più per questo file (finché non chiudi KlyvCode)	このファイルでは今後確認しない（KlyvCode を閉じるまで）
 Eseguire il file	ファイルを実行
 sta per essere eseguito con i tuoi permessi, come se lo lanciassi tu da un terminale. Non è isolato	はあなたの権限で実行されます。ターミナルから自分で起動したのと同じで、隔離されていません
-Se serve un compilatore o un interprete che non hai, LoneCode non lo installa da solo: te lo segnala (vedi Catalogo)	必要なコンパイラーやインタープリターがない場合、LoneCode は自動ではインストールせず知らせます（カタログを参照）
+Se serve un compilatore o un interprete che non hai, KlyvCode non lo installa da solo: te lo segnala (vedi Catalogo)	必要なコンパイラーやインタープリターがない場合、KlyvCode は自動ではインストールせず知らせます（カタログを参照）
 Avvio di	起動中:
 compilazione se serve)	必要ならコンパイル）
 In esecuzione	実行中
@@ -781,7 +781,7 @@ Più recenti prima	新しい順
 Più vecchi prima	古い順
 Per nome	名前順
 Per dimensione	サイズ順
-Gli snapshot stanno in .lonecode-snapshots dentro il progetto. Ripristinare chiede conferma e salva prima lo stato attuale in uno snapshot di sicurezza; se qualcosa va storto a metà, LoneCode rimette i file com'erano. Nessuno snapshot viene eliminato automaticamente	スナップショットはプロジェクト内の .lonecode-snapshots に保存されます。復元時は確認のうえ、まず現在の状態を安全用スナップショットに保存します。途中で失敗した場合、LoneCode はファイルを元に戻します。スナップショットが自動で削除されることはありません
+Gli snapshot stanno in .lonecode-snapshots dentro il progetto. Ripristinare chiede conferma e salva prima lo stato attuale in uno snapshot di sicurezza; se qualcosa va storto a metà, KlyvCode rimette i file com'erano. Nessuno snapshot viene eliminato automaticamente	スナップショットはプロジェクト内の .lonecode-snapshots に保存されます。復元時は確認のうえ、まず現在の状態を安全用スナップショットに保存します。途中で失敗した場合、KlyvCode はファイルを元に戻します。スナップショットが自動で削除されることはありません
 Nessuno snapshot: creane uno a sinistra	スナップショットはありません。左で作成してください
 non valido	無効
 Snapshot interrotto o danneggiato (manca o è illeggibile l'elenco dei file): non si può usare per ripristinare	中断または破損したスナップショット（ファイル一覧がないか読めません）。復元には使えません
@@ -809,7 +809,7 @@ Solo con strumento installato	ツールがインストール済みのみ
 Cerca nel catalogo	カタログを検索
 Nuova categoria	新しいカテゴリ
 Nome della categoria	カテゴリ名
-il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug e gli strumenti necessari. LoneCode non installa nulla da solo: se manca uno strumento, il link/winget è solo un suggerimento che decidi tu. Le categorie che crei e gli spostamenti restano salvati	コマンドは PATH にあります。「カード」では各言語の拡張子、色分け、整形、実行、診断、デバッグ、必要なツールを表示します。LoneCode は自分では何もインストールしません。ツールがない場合、リンク/winget は判断材料の提案にすぎません。作成したカテゴリと移動は保存されます
+il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug e gli strumenti necessari. KlyvCode non installa nulla da solo: se manca uno strumento, il link/winget è solo un suggerimento che decidi tu. Le categorie che crei e gli spostamenti restano salvati	コマンドは PATH にあります。「カード」では各言語の拡張子、色分け、整形、実行、診断、デバッグ、必要なツールを表示します。KlyvCode は自分では何もインストールしません。ツールがない場合、リンク/winget は判断材料の提案にすぎません。作成したカテゴリと移動は保存されます
 I linguaggi di	次の言語:
 tornano alla loro categoria originale	元のカテゴリに戻ります
 Strumento trovato	ツールが見つかりました
@@ -819,7 +819,7 @@ Crea un nuovo file	新しいファイルを作成
 Sposta in un'altra categoria	別のカテゴリへ移動
 Sposta	移動
 Scheda	カード
-Cosa sa fare LoneCode con	LoneCode でできること:
+Cosa sa fare KlyvCode con	KlyvCode でできること:
 e quali strumenti servono	と必要なツール
 Confermo: scarica e installa il software scelto (Windows: winget)	確認: 選んだソフトウェアをダウンロードしてインストールする（Windows: winget）
 Installa	インストール
@@ -902,7 +902,7 @@ Le schede con modifiche non salvate restano aperte	未保存の変更がある�
 non apribile	開けません
 Da Windows sono arrivati file che non posso aprire	Windows から開けないファイルが届きました
 Aperti	開きました
-Nessun file viene eseguito: LoneCode apre solo file di testo nell'editor	ファイルは実行されません。LoneCode はテキスト ファイルをエディターで開くだけです
+Nessun file viene eseguito: KlyvCode apre solo file di testo nell'editor	ファイルは実行されません。KlyvCode はテキスト ファイルをエディターで開くだけです
 Aperto da Windows	Windows から開きました
 Cartella in cui crearlo	作成先のフォルダー
 Nome del progetto	プロジェクト名
@@ -914,13 +914,13 @@ Progetto	プロジェクト
 operazione non riuscita	操作に失敗しました
 Programma non raggiungibile	プログラムに接続できません
 modalità	モード
-Processi avviati da LoneCode in esecuzione	LoneCode が起動した実行中のプロセス
+Processi avviati da KlyvCode in esecuzione	KlyvCode が起動した実行中のプロセス
 Server dei linguaggi attivi	動作中の言語サーバー
 Cartelle temporanee di esecuzione presenti	実行用の一時フォルダー
 rimaste da sessioni precedenti)	以前のセッションの残り）
 ATTENZIONE: catena non valida)	注意: チェーンが無効）
 nessuna misura	計測なし
-Reazione a un tasto (parte di LoneCode)	キー入力への反応（LoneCode 部分）
+Reazione a un tasto (parte di KlyvCode)	キー入力への反応（KlyvCode 部分）
 Programma: attivo da	プログラム: 稼働時間
 non disponibile	利用できません
 Richieste più lente	最も遅いリクエスト
@@ -935,7 +935,7 @@ Codifica di salvataggio	保存時のエンコード
 Fine riga di salvataggio	保存時の改行コード
 Scegli	選択
 Il testo nell'editor non cambia: cambia come viene scritto sul disco al prossimo salvataggio	エディターのテキストは変わりません。次回保存時のディスクへの書き方が変わります
-LoneCode è stato chiuso	LoneCode は終了しました
+KlyvCode è stato chiuso	KlyvCode は終了しました
 Ci sono file con modifiche non salvate	未保存の変更があるファイルがあります
 ). Le bozze restano recuperabili al prossimo avvio	）。下書きは次回起動時に復元できます
 Uscire comunque	それでも終了
@@ -1082,7 +1082,7 @@ Controlla: se la riga è dentro un blocco senza graffe (es. condizione di un if/
 Nome della nuova funzione	新しい関数の名前
 Attenzione: non passo parametri né valori di ritorno. Le variabili usate dalle righe estratte e definite fuori non saranno visibili nella nuova funzione: sistemale a mano. La funzione viene messa in cima al file	注意: 引数や戻り値は渡しません。抽出した行が使い外側で定義された変数は新しい関数から見えないので、手で直してください。関数はファイルの先頭に置かれます
 non c'è un controllo del compilatore configurato (disponibili: Python, JS, Rust, Go, C, C++, shell, PHP, Ruby, Lua)	コンパイラー チェックは設定されていません（利用可能: Python、JS、Rust、Go、C、C++、shell、PHP、Ruby、Lua）
-vedi le segnalazioni del Correttore di LoneCode	LoneCode チェッカーの指摘を参照
+vedi le segnalazioni del Correttore di KlyvCode	KlyvCode チェッカーの指摘を参照
 Controllo in corso	チェック中
 Diagnostica	診断
 Nessun problema trovato da	問題は見つかりませんでした:
@@ -1091,7 +1091,7 @@ ma non so leggere l'output	が、出力を読み取れません
 Nessun problema trovato	問題は見つかりませんでした
 Controlla il file aperto	開いているファイルをチェック
 Toglie dall'elenco i problemi di Esegui e Test (non tocca i file)	一覧から実行とテストの問題を消します（ファイルには触れません）
-Raccoglie: Correttore di LoneCode (mentre scrivi), controllo del compilatore/interprete reale, server dei linguaggi (LSP), errori dell'ultima esecuzione (Esegui) e test falliti. Niente viene modificato da solo	集約: LoneCode チェッカー（入力中）、実際のコンパイラー/インタープリターのチェック、言語サーバー（LSP）、前回の実行エラー、失敗したテスト。自動では何も変更しません
+Raccoglie: Correttore di KlyvCode (mentre scrivi), controllo del compilatore/interprete reale, server dei linguaggi (LSP), errori dell'ultima esecuzione (Esegui) e test falliti. Niente viene modificato da solo	集約: KlyvCode チェッカー（入力中）、実際のコンパイラー/インタープリターのチェック、言語サーバー（LSP）、前回の実行エラー、失敗したテスト。自動では何も変更しません
 Correggi tutto	すべて修正
 Applica insieme le correzioni sicure del Correttore, con anteprima	チェッカーの安全な修正をまとめて適用します（プレビュー付き）
 Tutte le gravità	すべての重大度
@@ -1325,7 +1325,7 @@ Minimappa nascosta	ミニマップを非表示
 Il file ha blocchi ripiegati: espandili per modificarlo dalla vista divisa	ファイルに折りたたまれたブロックがあります。分割表示で編集するには展開してください
 La cronologia degli appunti è vuota: copia (Ctrl+C) o taglia (Ctrl+X) del testo nell'editor	クリップボード履歴は空です。エディターでテキストをコピー（Ctrl+C）か切り取り（Ctrl+X）してください
 Cronologia degli appunti	クリップボード履歴
-Gli ultimi 20 testi copiati o tagliati nell'editor in questa sessione. Restano solo in memoria (non vanno sul disco, perché potrebbero contenere password) e spariscono chiudendo LoneCode	このセッションでエディターでコピー/切り取りした最新 20 件のテキストです。メモリにのみ保持され（パスワードを含む可能性があるためディスクには保存しません）、LoneCode を閉じると消えます
+Gli ultimi 20 testi copiati o tagliati nell'editor in questa sessione. Restano solo in memoria (non vanno sul disco, perché potrebbero contenere password) e spariscono chiudendo KlyvCode	このセッションでエディターでコピー/切り取りした最新 20 件のテキストです。メモリにのみ保持され（パスワードを含む可能性があるためディスクには保存しません）、KlyvCode を閉じると消えます
 Cronologia degli appunti svuotata	クリップボード履歴を消去しました
 Seleziona le righe da formattare (per tutto il file c'è «Formatta il documento»)	整形する行を選択してください（ファイル全体は「ドキュメントを整形」）
 Per questo tipo di file non c'è un server dei linguaggi: usa «Formatta il documento	この種類のファイルには言語サーバーがありません。「ドキュメントを整形
@@ -1339,8 +1339,8 @@ Interrompo	中断中
 Operazione completata	操作が完了しました
 Operazione annullata	操作を取り消しました
 Operazione non riuscita (codice	操作に失敗しました（コード
-LoneCode userà Git (reale) con questo comando	LoneCode は次のコマンドで（本物の）Git を使います
-Password e token non vengono salvati da LoneCode. Per i server che chiedono l'accesso usa il gestore delle credenziali di Git o la tua chiave SSH	LoneCode はパスワードやトークンを保存しません。アクセスを求めるサーバーには Git の資格情報マネージャーか SSH キーを使ってください
+KlyvCode userà Git (reale) con questo comando	KlyvCode は次のコマンドで（本物の）Git を使います
+Password e token non vengono salvati da KlyvCode. Per i server che chiedono l'accesso usa il gestore delle credenziali di Git o la tua chiave SSH	KlyvCode はパスワードやトークンを保存しません。アクセスを求めるサーバーには Git の資格情報マネージャーか SSH キーを使ってください
 Operazione non riuscita	操作に失敗しました
 Suggerimento: autenticazione non riuscita. Per HTTPS inserisci un token personale (campo «Token») o configura il gestore delle credenziali di Git; per SSH carica la chiave nell'agente SSH	ヒント: 認証に失敗しました。HTTPS なら個人用トークン（「Token」欄）を入力するか Git の資格情報マネージャーを設定し、SSH ならキーを SSH エージェントに読み込んでください
 Suggerimento: server non raggiungibile. Controlla la connessione e l'indirizzo	ヒント: サーバーに接続できません。接続とアドレスを確認してください
@@ -1361,10 +1361,10 @@ Conferma la clonazione	クローンを確認
 Repository clonata in	リポジトリのクローン先:
 Linguaggi	言語
 Configurazione	構成
-LoneCode non installa dipendenze da solo	LoneCode は依存関係を自動ではインストールしません
+KlyvCode non installa dipendenze da solo	KlyvCode は依存関係を自動ではインストールしません
 Clonazione completata	クローンが完了しました
-Apri in LoneCode	LoneCode で開く
-Nessuna repository recente: appaiono qui quelle clonate o aperte da LoneCode	最近のリポジトリはありません。LoneCode でクローンまたは開いたものがここに表示されます
+Apri in KlyvCode	KlyvCode で開く
+Nessuna repository recente: appaiono qui quelle clonate o aperte da KlyvCode	最近のリポジトリはありません。KlyvCode でクローンまたは開いたものがここに表示されます
 non è un repository Git)	Git リポジトリではありません）
 non più disponibile (spostata o cancellata)	利用できません（移動または削除）
 Togli dall'elenco	一覧から外す
@@ -1390,7 +1390,7 @@ nuovo ramo sul server)	サーバー上の新しいブランチ）
 Il server ha	サーバーには
 commit che non hai: il push verrà probabilmente rifiutato. Fai prima «Pull	件のあなたにないコミットがあります。push はおそらく拒否されます。先に「Pull
 Non c'è niente da inviare	送信するものはありません
-Password e token non vengono salvati da LoneCode	LoneCode はパスワードやトークンを保存しません
+Password e token non vengono salvati da KlyvCode	KlyvCode はパスワードやトークンを保存しません
 Aggiungi/togli remoto	リモートの追加/削除
 Scarica gli aggiornamenti senza toccare i tuoi file	ファイルに触れずに更新をダウンロードします
 Scarica e unisce gli aggiornamenti	更新をダウンロードしてマージします
@@ -1433,7 +1433,7 @@ Installa compilatori	コンパイラーをインストール
 Python, C/C++, Java, Rust, C#… una casella per linguaggio, installati solo con la tua conferma	Python、C/C++、Java、Rust、C#… 言語ごとのチェック ボックス。確認後にのみインストール
 Crea programma	プログラムを作成
 Compila il file aperto in versione Release e prepara una cartella da distribuire, con le DLL necessarie	開いているファイルを Release 版でコンパイルし、必要な DLL を含む配布用フォルダーを用意します
-Controlla, scarica e installa nuove versioni di LoneCode (solo quando lo chiedi)	LoneCode の新しいバージョンを確認・ダウンロード・インストール（求めたときだけ）
+Controlla, scarica e installa nuove versioni di KlyvCode (solo quando lo chiedi)	KlyvCode の新しいバージョンを確認・ダウンロード・インストール（求めたときだけ）
 Colori del logo	ロゴの色
 Clic per cambiare il linguaggio di questa scheda	クリックしてこのタブの言語を変更
 Apri un file per cambiarne il linguaggio	言語を変えるにはファイルを開いてください
@@ -1451,7 +1451,7 @@ Comando da cercare nel PATH	PATH で探すコマンド
 Estensioni dei file (separate da virgola)	ファイル拡張子（カンマ区切り）
 Link di download (facoltativo, https://…)	ダウンロード リンク（任意、https://…）
 Colori e file di	色とファイル:
-LoneCode avvierà	LoneCode が起動します:
+KlyvCode avvierà	KlyvCode が起動します:
 in background, il server dei linguaggi ufficiale per questo tipo di file. Gira con i tuoi permessi sulla cartella del progetto e viene chiuso quando esci. Senza, resta la ricerca testuale	この種類のファイル用の公式言語サーバーをバックグラウンドで起動します。プロジェクト フォルダーであなたの権限で動作し、終了時に閉じます。なしの場合はテキスト検索のみです
 analisi in corso	解析中
 non trova una definizione per questo simbolo	はこのシンボルの定義を見つけられません
@@ -1463,27 +1463,27 @@ file. Non salvato: Ctrl+Z annulla	ファイル。未保存（Ctrl+Z で元に戻
 Non riesco a leggere	読み取れません:
 Le modifiche vanno nell'editor e non vengono salvate: Ctrl+Z annulla	変更はエディターに入り、保存はされません（Ctrl+Z で元に戻す）
 Il server chiede anche di creare, rinominare o cancellare	サーバーは作成・名前変更・削除も求めています:
-file: LoneCode non lo fa da solo, mostra solo le modifiche al testo	ファイル。LoneCode は自動では行わず、テキストの変更だけを表示します
+file: KlyvCode non lo fa da solo, mostra solo le modifiche al testo	ファイル。KlyvCode は自動では行わず、テキストの変更だけを表示します
 non cambia il testo	はテキストを変更しません
 applicata. Non salvato: Ctrl+Z annulla	を適用しました。未保存（Ctrl+Z で元に戻す）
-Per questo tipo di file non c'è un server dei linguaggi previsto: restano le correzioni rapide di LoneCode (Ctrl+.)	この種類のファイル用の言語サーバーはありません。LoneCode のクイック修正（Ctrl+.）は使えます
+Per questo tipo di file non c'è un server dei linguaggi previsto: restano le correzioni rapide di KlyvCode (Ctrl+.)	この種類のファイル用の言語サーバーはありません。KlyvCode のクイック修正（Ctrl+.）は使えます
 non propone azioni qui (prova sulla riga di un errore o selezionando del codice)	はここで操作を提案しません（エラー行やコードを選択して試してください）
 Proposte dal server del linguaggio. Prima di applicarle vedi le differenze	言語サーバーの提案です。適用前に差分を確認できます
-Serve il server dei linguaggi di questo file: intanto c'è «Organizza gli import» di LoneCode in Correzioni rapide (Ctrl+.)	このファイルの言語サーバーが必要です。それまではクイック修正（Ctrl+.）の LoneCode「インポートを整理」が使えます
+Serve il server dei linguaggi di questo file: intanto c'è «Organizza gli import» di KlyvCode in Correzioni rapide (Ctrl+.)	このファイルの言語サーバーが必要です。それまではクイック修正（Ctrl+.）の KlyvCode「インポートを整理」が使えます
 gli import sono già in ordine	import は既に整理済みです
 Organizza gli import	インポートを整理
 Import organizzati. Non salvato: Ctrl+Z annulla	インポートを整理しました。未保存（Ctrl+Z で元に戻す）
 non installato	未インストール
-non ancora provato da LoneCode	LoneCode では未検証
+non ancora provato da KlyvCode	KlyvCode では未検証
 Si riavvia (con la tua conferma) alla prossima richiesta	次の要求時に（確認のうえ）再起動します
 Messaggi	メッセージ
 messaggi del server	サーバーのメッセージ
 Come installarlo	インストール方法
 Si installa con	インストール方法:
-Dopo l'installazione riapri LoneCode (o il terminale) perché trovi il programma nel PATH	インストール後、PATH からプログラムを見つけられるよう LoneCode（またはターミナル）を開き直してください
+Dopo l'installazione riapri KlyvCode (o il terminale) perché trovi il programma nel PATH	インストール後、PATH からプログラムを見つけられるよう KlyvCode（またはターミナル）を開き直してください
 Ultimo errore	最後のエラー
 Server dei linguaggi (LSP)	言語サーバー（LSP）
-Danno definizione, riferimenti, informazioni, completamento, rinomina, azioni rapide e diagnostica precisi. LoneCode usa i server veri installati sul computer e li avvia solo dopo la tua conferma; senza, resta la ricerca testuale. «Non ancora provato» vuol dire che LoneCode li sa avviare ma non li ha verificati con test automatici	定義、参照、情報、補完、名前変更、クイック操作、診断を正確に提供します。LoneCode はコンピューターにインストールされた本物のサーバーを使い、確認後にだけ起動します。ない場合はテキスト検索のみです。「未検証」は、起動はできるが自動テストで確認していないという意味です
+Danno definizione, riferimenti, informazioni, completamento, rinomina, azioni rapide e diagnostica precisi. KlyvCode usa i server veri installati sul computer e li avvia solo dopo la tua conferma; senza, resta la ricerca testuale. «Non ancora provato» vuol dire che KlyvCode li sa avviare ma non li ha verificati con test automatici	定義、参照、情報、補完、名前変更、クイック操作、診断を正確に提供します。KlyvCode はコンピューターにインストールされた本物のサーバーを使い、確認後にだけ起動します。ない場合はテキスト検索のみです。「未検証」は、起動はできるが自動テストで確認していないという意味です
 Nessuna posizione precedente	前の位置はありません
 Nessuna posizione successiva	次の位置はありません
 proprietà	プロパティ
@@ -1617,12 +1617,12 @@ Modalità	モード
 clic per cambiare	クリックで変更
 Puoi cambiarla quando vuoi: i file, le impostazioni e i progetti restano uguali. È salvata nel profilo attivo	いつでも変更できます。ファイル、設定、プロジェクトは変わりません。現在のプロファイルに保存されます
 Scegli una cartella	フォルダーを選ぶ
-È dove LoneCode salva i tuoi file. Scrivila nel campo in alto a sinistra e premi «Vai», oppure crea un progetto nuovo da un modello	LoneCode がファイルを保存する場所です。左上の欄に入力して「移動」を押すか、テンプレートから新しいプロジェクトを作成してください
+È dove KlyvCode salva i tuoi file. Scrivila nel campo in alto a sinistra e premi «Vai», oppure crea un progetto nuovo da un modello	KlyvCode がファイルを保存する場所です。左上の欄に入力して「移動」を押すか、テンプレートから新しいプロジェクトを作成してください
 Nuovo progetto da modello	テンプレートから新しいプロジェクト
 Crea un file	ファイルを作成
 Nuovo file»: scegli il linguaggio (per iniziare va benissimo Python) e un nome. L'estensione giusta si aggiunge da sola	新規ファイル」: 言語（最初は Python がおすすめ）と名前を選びます。正しい拡張子は自動で付きます
 Scrivi il codice	コードを書く
-Scrivi nell'editor, o parti da un esempio commentato. Mentre scrivi, LoneCode suggerisce i nomi e, dopo «(», i parametri delle funzioni	エディターに書くか、コメント付きの例から始めます。入力中、LoneCode は名前を、「(」の後には関数の引数を提案します
+Scrivi nell'editor, o parti da un esempio commentato. Mentre scrivi, KlyvCode suggerisce i nomi e, dopo «(», i parametri delle funzioni	エディターに書くか、コメント付きの例から始めます。入力中、KlyvCode は名前を、「(」の後には関数の引数を提案します
 Apri un esempio	例を開く
 Ctrl+S oppure il pulsante «Salva». Il pallino ● sulla scheda vuol dire «modifiche non salvate	Ctrl+S または「保存」ボタン。タブの ● は「未保存の変更」を意味します
 Premi «▶ Esegui» (F5): il risultato compare nel terminale in basso. Se il programma chiede qualcosa, scrivi nel campo sotto e premi Invio	「▶ 実行」（F5）を押すと結果が下のターミナルに表示されます。プログラムが入力を求めたら下の欄に入力して Enter を押してください
@@ -1723,7 +1723,7 @@ Nella cartella di lavoro non ci sono raccolte. Puoi creare quella di esempio o u
 Raccolte di esercizi	演習集
 aprilo con «Apri raccolta…» oppure scegli un altro nome	「演習集を開く…」で開くか別の名前を選んでください
 Python: primi esercizi	Python: 最初の演習
-LoneCode (esempio)	LoneCode（例）
+KlyvCode (esempio)	KlyvCode（例）
 Scrivi un programma che stampa esattamente	次をそのまま出力するプログラムを書いてください:
 Si usa la funzione print()	print() 関数を使います
 Il testo va tra virgolette: print("...")	テキストは引用符で囲みます: print("...")
@@ -1762,7 +1762,7 @@ Per questo esercizio non ci sono suggerimenti	この演習にはヒントがあ�
 Nome dello studente (va nel file)	生徒の名前（ファイルに記録）
 Risultati esportati	結果をエクスポートしました
 si apre con Excel o LibreOffice)	Excel や LibreOffice で開けます）
-Laboratorio: raccolte di esercizi con verifica automatica. Lo studente scrive il programma, LoneCode lo esegue con gli input del docente e confronta l'output	ラボ: 自動検証付きの演習集。生徒がプログラムを書き、LoneCode が教員の入力で実行して出力を比較します
+Laboratorio: raccolte di esercizi con verifica automatica. Lo studente scrive il programma, KlyvCode lo esegue con gli input del docente e confronta l'output	ラボ: 自動検証付きの演習集。生徒がプログラムを書き、KlyvCode が教員の入力で実行して出力を比較します
 Apri raccolta	演習集を開く
 Crea la raccolta di esempio (Python)	サンプル演習集を作成（Python）
 Nuova raccolta (docente)	新しい演習集（教員）
@@ -1821,7 +1821,7 @@ Correttore	チェッカー
 Correttore: correggi tutto (solo correzioni sicure)	チェッカー: すべて修正（安全な修正のみ）
 Correttore mentre scrivi: acceso	入力中のチェッカー: オン
 Correttore mentre scrivi: spento (resta «Controlla il file»)	入力中のチェッカー: オフ（「ファイルをチェック」は使えます）
-contiene di solito password o chiavi: LoneCode non ne tiene copie nella cronologia né nelle bozze, e non va messo in Git	には通常パスワードやキーが含まれます。LoneCode は履歴や下書きにコピーを残さず、Git にも入れないでください
+contiene di solito password o chiavi: KlyvCode non ne tiene copie nella cronologia né nelle bozze, e non va messo in Git	には通常パスワードやキーが含まれます。KlyvCode は履歴や下書きにコピーを残さず、Git にも入れないでください
 Inizio	開始
 Fine	終了
 Apri un file salvato	保存済みのファイルを開いてください
@@ -1834,7 +1834,7 @@ Salva come immagine SVG	SVG 画像として保存
 Solo Python	Python のみ
 Il debugger visuale registra i programmi Python (.py): apri un file Python	ビジュアル デバッガーは Python プログラム（.py）を記録します。Python ファイルを開いてください
 Per C, C++ e Rust c'è il debugger normale (gdb) nel pannello Debug; il diagramma di flusso (pannello «Flusso») funziona anche per C, C++, Java, C#, JavaScript, Go e Rust	C・C++・Rust にはデバッグ パネルの通常のデバッガー（gdb）があります。フローチャート（「フロー」パネル）は C、C++、Java、C#、JavaScript、Go、Rust にも対応しています
-LoneCode esegue il programma una volta, per davvero, e registra ogni passo: la riga, le variabili, le funzioni in corso e l'output. Poi puoi andare avanti e indietro con calma (anche tornare indietro, cosa che un debugger normale non fa)	LoneCode はプログラムを実際に 1 回実行し、各ステップ（行、変数、実行中の関数、出力）を記録します。その後、ゆっくり前後に移動できます（通常のデバッガーにはできない後戻りも可能）
+KlyvCode esegue il programma una volta, per davvero, e registra ogni passo: la riga, le variabili, le funzioni in corso e l'output. Poi puoi andare avanti e indietro con calma (anche tornare indietro, cosa che un debugger normale non fa)	KlyvCode はプログラムを実際に 1 回実行し、各ステップ（行、変数、実行中の関数、出力）を記録します。その後、ゆっくり前後に移動できます（通常のデバッガーにはできない後戻りも可能）
 Input del programma (una riga per ogni input(); facoltativo)	プログラムの入力（input() ごとに 1 行、任意）
 Il programma gira con i tuoi permessi, per al massimo 20 secondi. Funziona con un file Python alla volta	プログラムはあなたの権限で最大 20 秒実行されます。一度に 1 つの Python ファイルに対応します
 Registra ed esplora	記録して確認
@@ -1863,15 +1863,15 @@ Registra di nuovo	もう一度記録
 Cerca nel manuale (es. breakpoint, zip, laboratorio)	マニュアルを検索（例: ブレークポイント、zip、ラボ）
 Introduzione	はじめに
 Nessun capitolo contiene	次を含む章はありません:
-Manuale di LoneCode	LoneCode マニュアル
+Manuale di KlyvCode	KlyvCode マニュアル
 Troppi file con lo stesso nome in questa cartella	このフォルダーに同じ名前のファイルが多すぎます
 Apri il file con la funzione da documentare	ドキュメントを書く関数のあるファイルを開いてください
 Commento di documentazione nello stile del linguaggio, con i parametri già elencati. Dopo «Applica» sostituisci le frasi «Descrivi…» e «descrizione…» con le tue	言語のスタイルに沿ったドキュメント コメントで、引数は列挙済みです。「適用」後に「説明…」などの文を自分の言葉に置き換えてください
 Scegli prima la cartella del progetto	先にプロジェクト フォルダーを選んでください
-Markdown (.md) — si legge su GitHub e in LoneCode	Markdown（.md）— GitHub と LoneCode で読めます
+Markdown (.md) — si legge su GitHub e in KlyvCode	Markdown（.md）— GitHub と KlyvCode で読めます
 Pagina web (.html) — si apre con il browser e si stampa	Web ページ（.html）— ブラウザーで開いて印刷できます
 Documentazione del progetto	プロジェクトのドキュメント
-LoneCode legge i file del progetto (Python, C, C++, Java, C#, JavaScript/TypeScript, Go, Rust, Kotlin, PHP, Swift, Dart, Scala), trova funzioni e metodi con i loro commenti di documentazione e crea un documento nuovo con indice e descrizioni. Nessun file esistente viene modificato	LoneCode はプロジェクトのファイル（Python、C、C++、Java、C#、JavaScript/TypeScript、Go、Rust、Kotlin、PHP、Swift、Dart、Scala）を読み、関数とメソッドをドキュメント コメント付きで見つけ、目次と説明付きの新しい文書を作ります。既存のファイルは変更しません
+KlyvCode legge i file del progetto (Python, C, C++, Java, C#, JavaScript/TypeScript, Go, Rust, Kotlin, PHP, Swift, Dart, Scala), trova funzioni e metodi con i loro commenti di documentazione e crea un documento nuovo con indice e descrizioni. Nessun file esistente viene modificato	KlyvCode はプロジェクトのファイル（Python、C、C++、Java、C#、JavaScript/TypeScript、Go、Rust、Kotlin、PHP、Swift、Dart、Scala）を読み、関数とメソッドをドキュメント コメント付きで見つけ、目次と説明付きの新しい文書を作ります。既存のファイルは変更しません
 sono escluse node_modules, target, build, dist, .git e le cartelle nascoste)	node_modules、target、build、dist、.git、隠しフォルダーは除外）
 Analizza	解析
 Analisi del progetto	プロジェクトの解析
@@ -1884,15 +1884,15 @@ Creato	作成しました
 Per aggiornarlo rigeneralo: viene creato un file nuovo, quello vecchio resta	更新するには作り直してください。新しいファイルが作成され、古いものは残ります
 README.md esiste già: l'ho aperto, non l'ho cambiato	README.md は既にあります。開きましたが変更していません
 README.md creato: completa le parti da descrivere	README.md を作成しました。説明が必要な部分を埋めてください
-LoneCode è installato	LoneCode はインストールされています
-LoneCode conosce	LoneCode が扱える言語:
+KlyvCode è installato	KlyvCode はインストールされています
+KlyvCode conosce	KlyvCode が扱える言語:
 linguaggi: qui sotto ci sono i compilatori e gli interpreti per	。以下は次の言語のコンパイラーとインタープリターです:
 di questi	のうち
 installazioni, alcune valgono per più linguaggi). Per gli altri	件のインストールで、複数の言語に使えるものもあります）。それ以外は
 non serve installare niente, o non si può da qui: il perché è in fondo. Quelli con ✓ sono già sul computer e vengono saltati	はインストール不要か、ここからはできません（理由は下にあります）。✓ のものは既にコンピューターにあるので飛ばします
 L'installazione automatica funziona su Windows. Su questo sistema usa il gestore di pacchetti (apt, brew…) o i link «sito ufficiale	自動インストールは Windows で動作します。このシステムではパッケージ マネージャー（apt、brew…）か「公式サイト」のリンクを使ってください
 già presente	インストール済み
-portatile di LoneCode)	LoneCode のポータブル版）
+portatile di KlyvCode)	KlyvCode のポータブル版）
 versione portatile dal sito ufficiale, controllata con SHA-256 · circa	公式サイトのポータブル版（SHA-256 で確認）· 約
 si installa a mano dal sito ufficiale	公式サイトから手動でインストールします
 Scelti	選択済み
@@ -1905,12 +1905,12 @@ Spunta anche Swift, Crystal, Clang, Wolfram e Docker (grandi, o con bisogno di a
 Gli altri	その他
 linguaggi del catalogo (niente da installare da qui)	個のカタログの言語（ここからインストールするものはありません）
 Le versioni portatili vanno in	ポータブル版の保存先:
-una cartella «compilatori» di LoneCode	LoneCode の「compilatori」フォルダー
-niente installazione nel sistema; LoneCode le mette nel PATH solo dei programmi che avvia lui. Quelle con winget si installano in Windows come un programma normale (si tolgono da Impostazioni → App)	システムにはインストールしません。LoneCode は自分が起動するプログラムの PATH にだけ追加します。winget のものは通常のプログラムとして Windows にインストールされます（設定 → アプリで削除）
+una cartella «compilatori» di KlyvCode	KlyvCode の「compilatori」フォルダー
+niente installazione nel sistema; KlyvCode le mette nel PATH solo dei programmi che avvia lui. Quelle con winget si installano in Windows come un programma normale (si tolgono da Impostazioni → App)	システムにはインストールしません。KlyvCode は自分が起動するプログラムの PATH にだけ追加します。winget のものは通常のプログラムとして Windows にインストールされます（設定 → アプリで削除）
 Mi fermo dopo quello in corso	現在のものの後で停止します
 ⏳ in corso	⏳ 実行中
 Installo	インストール中
-LoneCode non risponde	LoneCode が応答しません
+KlyvCode non risponde	KlyvCode が応答しません
 ✗ non riuscito	✗ 失敗
 Clic per vedere i dettagli	クリックで詳細を表示
 Compilatori	コンパイラー
@@ -1936,7 +1936,7 @@ Tipo di documento	ドキュメントの種類
 Colori della sintassi	構文の色分け
 Compila Debug/Release	Debug/Release でコンパイル
 Strumenti necessari	必要なツール
-Nessuno: LoneCode apre, colora e salva questi file da solo	なし: LoneCode 自身がこれらのファイルを開き、色分けし、保存します
+Nessuno: KlyvCode apre, colora e salva questi file da solo	なし: KlyvCode 自身がこれらのファイルを開き、色分けし、保存します
 Per installarlo: «Compilatori e interpreti	インストール方法: 「コンパイラーとインタープリター
 Non viene installato nulla senza la tua conferma	確認なしには何もインストールされません
 Cambia tema	テーマを変更
@@ -2021,8 +2021,8 @@ Senza finestra nera della console (programmi con interfaccia grafica)	黒いコ�
 Crea anche un file .zip della cartella	フォルダーの .zip ファイルも作成
 Viene creata la cartella	フォルダーを作成します
 per distribuire il programma copia tutta la cartella	プログラムを配布するにはフォルダーごとコピーしてください
-La cartella esiste già (creata da LoneCode): verrà sostituita	フォルダーは既にあります（LoneCode が作成）。置き換えます
-ATTENZIONE: esiste già una cartella con questo nome non creata da LoneCode: scegli un altro nome	注意: LoneCode が作成したのではない同名のフォルダーがあります。別の名前を選んでください
+La cartella esiste già (creata da KlyvCode): verrà sostituita	フォルダーは既にあります（KlyvCode が作成）。置き換えます
+ATTENZIONE: esiste già una cartella con questo nome non creata da KlyvCode: scegli un altro nome	注意: KlyvCode が作成したのではない同名のフォルダーがあります。別の名前を選んでください
 Manca	不足
 Rileva e installa i linguaggi (con conferma)	言語を検出してインストール（確認あり）
 Compila in versione Release e prepara la cartella	Release 版でコンパイルしてフォルダーを準備
@@ -2047,8 +2047,8 @@ Legge Cargo.toml/Cargo.lock, package.json/package-lock.json, requirements.txt, p
 File .env, chiavi, database di password, file temporanei, eseguibili inattesi; se la cartella è un repository Git, anche file sensibili tracciati o non esclusi dal .gitignore. Non cancella né sposta nulla	.env ファイル、キー、パスワード データベース、一時ファイル、想定外の実行ファイル。Git リポジトリなら、追跡されているか .gitignore で除外されていない機密ファイルも調べます。何も削除・移動しません
 Aggiorna stato	状態を更新
 Mostra quali protezioni sono davvero attive quando esegui un programma e quali non esistono su questo sistema	プログラム実行時に実際に有効な保護と、このシステムにない保護を表示します
-Verifica la sicurezza di LoneCode	LoneCode のセキュリティを確認
-Controlla LoneCode stesso su questo computer: server locale, accesso, cartella delle impostazioni, password o token salvati per sbaglio, copie di file riservati, cartelle temporanee, rete. Non cambia nulla senza la tua conferma	このコンピューター上の LoneCode 自体を確認します（ローカル サーバー、アクセス、設定フォルダー、誤って保存されたパスワードやトークン、機密ファイルのコピー、一時フォルダー、ネットワーク）。確認なしには何も変えません
+Verifica la sicurezza di KlyvCode	KlyvCode のセキュリティを確認
+Controlla KlyvCode stesso su questo computer: server locale, accesso, cartella delle impostazioni, password o token salvati per sbaglio, copie di file riservati, cartelle temporanee, rete. Non cambia nulla senza la tua conferma	このコンピューター上の KlyvCode 自体を確認します（ローカル サーバー、アクセス、設定フォルダー、誤って保存されたパスワードやトークン、機密ファイルのコピー、一時フォルダー、ネットワーク）。確認なしには何も変えません
 Aggiorna registro	ログを更新
 Eventi registrati solo su questo PC (scansioni, problemi trovati, esaminati, controlli delle dipendenze, errori). Le credenziali vengono oscurate e i percorsi completi non vengono salvati. Nessuna telemetria	この PC にのみ記録されるイベント（スキャン、見つかった問題、確認済み、依存関係の確認、エラー）。資格情報は伏せられ、完全なパスは保存しません。テレメトリーはありません
 Scansione in corso	スキャン中
@@ -2082,22 +2082,22 @@ Lo strumento contatta il servizio ufficiale	ツールは公式サービスに接
 ) per scaricare il database delle vulnerabilità e invia l'elenco dei nomi e delle versioni delle dipendenze. Il codice sorgente NON viene inviato	）から脆弱性データベースを取得し、依存関係の名前とバージョンの一覧を送ります。ソース コードは送りません
 Procedere	続行しますか
 in corso (fino a 4 minuti)	実行中（最大 4 分）
-Sicurezza di LoneCode	LoneCode のセキュリティ
+Sicurezza di KlyvCode	KlyvCode のセキュリティ
 punto da sistemare	件の要対応項目
 punti da sistemare	件の要対応項目
-Sicurezza di LoneCode: tutto a posto	LoneCode のセキュリティ: 問題ありません
+Sicurezza di KlyvCode: tutto a posto	KlyvCode のセキュリティ: 問題ありません
 Copie di file riservati	機密ファイルのコピー
 Cancella le copie dei file riservati	機密ファイルのコピーを削除
 Cancellare le copie	コピーを削除しますか
-Vengono cancellate dalla cronologia locale e dalle bozze di LoneCode le copie di .env, chiavi e file di credenziali. I tuoi file nel progetto NON vengono toccati	LoneCode のローカル履歴と下書きから .env、キー、資格情報ファイルのコピーを削除します。プロジェクト内のファイルには触れません
+Vengono cancellate dalla cronologia locale e dalle bozze di KlyvCode le copie di .env, chiavi e file di credenziali. I tuoi file nel progetto NON vengono toccati	KlyvCode のローカル履歴と下書きから .env、キー、資格情報ファイルのコピーを削除します。プロジェクト内のファイルには触れません
 L'operazione non si può annullare	この操作は元に戻せません
 Cancellate	削除しました
 Protezioni durante l'esecuzione	実行中の保護
-LoneCode NON offre un isolamento completo: esegui solo codice di cui ti fidi	LoneCode は完全な隔離を提供しません。信頼できるコードだけを実行してください
+KlyvCode NON offre un isolamento completo: esegui solo codice di cui ti fidi	KlyvCode は完全な隔離を提供しません。信頼できるコードだけを実行してください
 Registro sicurezza	セキュリティ ログ
 ATTENZIONE: il registro risulta modificato o danneggiato	注意: ログが変更または破損しているようです
 Nessun evento registrato	記録されたイベントはありません
-Le quattro aree sono indipendenti: puoi dare a ciascuna il colore che vuoi. L'anteprima qui sotto e l'interfaccia di LoneCode si aggiornano subito; i colori diventano permanenti solo con «Applica	4 つの領域は独立しており、それぞれ好きな色にできます。下のプレビューと LoneCode の画面はすぐ更新されますが、色が確定するのは「適用」を押したときだけです
+Le quattro aree sono indipendenti: puoi dare a ciascuna il colore che vuoi. L'anteprima qui sotto e l'interfaccia di KlyvCode si aggiornano subito; i colori diventano permanenti solo con «Applica	4 つの領域は独立しており、それぞれ好きな色にできます。下のプレビューと KlyvCode の画面はすぐ更新されますが、色が確定するのは「適用」を押したときだけです
 Annulla» riporta l'interfaccia ai colori di prima	キャンセル」で以前の色に戻ります
 Colori delle quattro aree applicati e salvati	4 つの領域の色を適用して保存しました
 Cerca un comando o una combinazione	コマンドまたはキーの組み合わせを検索
@@ -2110,14 +2110,14 @@ cambia prima quella	先にそちらを変更してください
 Nessun comando trovato	コマンドが見つかりません
 Ripristinare le scorciatoie	ショートカットを元に戻しますか
 Tutte le combinazioni del profilo	プロファイルのすべての組み合わせ
-tornano quelle originali di LoneCode	が LoneCode の初期設定に戻ります
+tornano quelle originali di KlyvCode	が KlyvCode の初期設定に戻ります
 Scorciatoie ripristinate	ショートカットを元に戻しました
 Vale per il profilo attivo	現在のプロファイルに適用
 Controllo in corso: contatto la repository GitHub ufficiale	確認中: 公式 GitHub リポジトリに接続しています
 Nuova versione disponibile: v	新しいバージョンがあります: v
 Nuova versione	新しいバージョン
-Vuoi aggiornare? Il pacchetto viene scaricato dalla repository GitHub ufficiale, controllato con SHA-256 e installato con una copia di sicurezza; se qualcosa va storto LoneCode torna alla versione precedente. Progetti, file e impostazioni non vengono toccati	更新しますか？パッケージは公式 GitHub リポジトリからダウンロードし、SHA-256 で確認してバックアップ付きでインストールします。問題が起きれば LoneCode は前のバージョンに戻ります。プロジェクト、ファイル、設定には触れません
-LoneCode è aggiornato (v	LoneCode は最新です（v
+Vuoi aggiornare? Il pacchetto viene scaricato dalla repository GitHub ufficiale, controllato con SHA-256 e installato con una copia di sicurezza; se qualcosa va storto KlyvCode torna alla versione precedente. Progetti, file e impostazioni non vengono toccati	更新しますか？パッケージは公式 GitHub リポジトリからダウンロードし、SHA-256 で確認してバックアップ付きでインストールします。問題が起きれば KlyvCode は前のバージョンに戻ります。プロジェクト、ファイル、設定には触れません
+KlyvCode è aggiornato (v	KlyvCode は最新です（v
 Questa è già l'ultima versione pubblicata nella repository ufficiale	これは公式リポジトリで公開された最新バージョンです
 Stato del controllo	確認の状態
 Non riesco a contattare la repository	リポジトリに接続できません
@@ -2129,19 +2129,19 @@ Eliminare le bozze	下書きを削除しますか
 Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati	保留中の未保存の変更は失われます。ディスク上のファイルには触れません
 Bozze eliminate	下書きを削除しました
 Impostazioni esportate in «lonecode-impostazioni.json	設定を「lonecode-impostazioni.json」にエクスポートしました
-Il file non contiene impostazioni di LoneCode	ファイルに LoneCode の設定が含まれていません
+Il file non contiene impostazioni di KlyvCode	ファイルに KlyvCode の設定が含まれていません
 Impostazioni importate dal file	ファイルから設定をインポートしました
 Importazione non riuscita	インポートに失敗しました
 Ripristinare tutte le impostazioni	すべての設定を元に戻しますか
-Tornano i valori predefiniti di LoneCode: colori delle quattro aree, tema, font, editor, terminale, salvataggio e scorciatoie del profilo	LoneCode の既定値に戻ります: 4 つの領域の色、テーマ、フォント、エディター、ターミナル、保存、プロファイルのショートカット
+Tornano i valori predefiniti di KlyvCode: colori delle quattro aree, tema, font, editor, terminale, salvataggio e scorciatoie del profilo	KlyvCode の既定値に戻ります: 4 つの領域の色、テーマ、フォント、エディター、ターミナル、保存、プロファイルのショートカット
 Non vengono toccati progetti, file, codice, repository Git o documenti	プロジェクト、ファイル、コード、Git リポジトリ、文書には触れません
 Impostazioni predefinite ripristinate. I tuoi file non sono stati toccati	既定の設定に戻しました。ファイルには触れていません
 Versione del programma	プログラムのバージョン
 Account	アカウント
 Cartella personale	個人フォルダー
-Le impostazioni stanno nella cartella di LoneCode (%APPDATA%\LoneCode su Windows). Nessun dato esce dal computer	設定は LoneCode のフォルダー（Windows では %APPDATA%\LoneCode）にあります。データがコンピューターの外に出ることはありません
+Le impostazioni stanno nella cartella di KlyvCode (%APPDATA%\KlyvCode su Windows). Nessun dato esce dal computer	設定は KlyvCode のフォルダー（Windows では %APPDATA%\KlyvCode）にあります。データがコンピューターの外に出ることはありません
 Da modello	テンプレートから
-Il codice nell'editor, l'output dei programmi e il testo dei file non vengono tradotti: cambia solo l'interfaccia di LoneCode	エディターのコード、プログラムの出力、ファイルのテキストは翻訳されません。変わるのは LoneCode の画面だけです
+Il codice nell'editor, l'output dei programmi e il testo dei file non vengono tradotti: cambia solo l'interfaccia di KlyvCode	エディターのコード、プログラムの出力、ファイルのテキストは翻訳されません。変わるのは KlyvCode の画面だけです
 Editor, pannello inferiore, sidebar sinistra e pannello destro: ognuno con il suo colore, indipendente e salvato	エディター、下パネル、左サイドバー、右パネル: それぞれ独立した色で保存されます
 Il testo delle quattro aree diventa chiaro o scuro da solo in base al colore scelto, così resta leggibile. I colori della sintassi si scuriscono quando l'editor ha uno sfondo chiaro	4 つの領域の文字は選んだ色に合わせて自動で明るく/暗くなり、読みやすさを保ちます。エディターの背景が明るいと構文の色は濃くなります
 In pixel, da 8 a	ピクセル単位、8 から
@@ -2149,16 +2149,16 @@ A capo automatico (Word Wrap): l'editor disegna cursore, selezione e minimappa u
 Argomenti, cartella e variabili	引数、フォルダー、変数
 I percorsi di compilatori e interpreti sono quelli del sistema (PATH) e si gestiscono dal Catalogo; non c'è un campo manuale separato, per non duplicare la stessa impostazione in due posti	コンパイラーとインタープリターのパスはシステム（PATH）のものをカタログで管理します。同じ設定が 2 か所に重複しないよう、別の手入力欄はありません
 Output del terminale svuotato	ターミナルの出力を消去しました
-Il terminale di LoneCode mostra l'output dei programmi che esegui (e i comandi del terminale integrato). La shell è quella di Windows e non si sceglie da qui; la cronologia dei comandi non viene salvata su disco	LoneCode のターミナルは実行したプログラムの出力（と内蔵ターミナルのコマンド）を表示します。シェルは Windows のものでここでは選べず、コマンド履歴はディスクに保存しません
-LoneCode non elimina mai da solo progetti, file o cartelle. Le bozze e la cronologia restano nella cartella di LoneCode; le cartelle non vengono escluse automaticamente perché il backup lavora solo sui file aperti	LoneCode がプロジェクト、ファイル、フォルダーを自分で削除することはありません。下書きと履歴は LoneCode のフォルダーに残ります。バックアップは開いているファイルだけが対象なので、フォルダーの自動除外はありません
+Il terminale di KlyvCode mostra l'output dei programmi che esegui (e i comandi del terminale integrato). La shell è quella di Windows e non si sceglie da qui; la cronologia dei comandi non viene salvata su disco	KlyvCode のターミナルは実行したプログラムの出力（と内蔵ターミナルのコマンド）を表示します。シェルは Windows のものでここでは選べず、コマンド履歴はディスクに保存しません
+KlyvCode non elimina mai da solo progetti, file o cartelle. Le bozze e la cronologia restano nella cartella di KlyvCode; le cartelle non vengono escluse automaticamente perché il backup lavora solo sui file aperti	KlyvCode がプロジェクト、ファイル、フォルダーを自分で削除することはありません。下書きと履歴は KlyvCode のフォルダーに残ります。バックアップは開いているファイルだけが対象なので、フォルダーの自動除外はありません
 Non esistono provider, modelli o prompt collegati: per non simulare nulla, qui non ci sono campi che sembrano funzionare e non fanno niente. Il correttore e le spiegazioni degli errori sono locali e non usano servizi esterni. Se in futuro arriverà un servizio AI, la configurazione starà in questa categoria, con la chiave salvata solo sul computer	接続されたプロバイダー、モデル、プロンプトはありません。見せかけを作らないよう、動くように見えて何もしない欄は置いていません。チェッカーとエラーの説明はローカルで、外部サービスは使いません。将来 AI サービスが加わる場合、その設定はこのカテゴリに置き、キーはコンピューターにのみ保存します
-LoneCode sa leggere e verificare il manifesto e i permessi di un'estensione (crate lonecode-plugins), ma non esegue ancora codice di terze parti: per questo non ci sono pulsanti Installa/Attiva/Disinstalla che non farebbero nulla. Le funzioni del Catalogo linguaggi non sono estensioni	LoneCode は拡張機能のマニフェストと権限（crate lonecode-plugins）を読み取って検証できますが、他者のコードはまだ実行しません。そのため、何もしない「インストール/有効化/アンインストール」ボタンは置いていません。言語カタログの機能は拡張機能ではありません
-Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale	「更新を確認」を押すと、LoneCode がインストール済みのバージョンを最新の公式リリースと比較します
+KlyvCode sa leggere e verificare il manifesto e i permessi di un'estensione (crate lonecode-plugins), ma non esegue ancora codice di terze parti: per questo non ci sono pulsanti Installa/Attiva/Disinstalla che non farebbero nulla. Le funzioni del Catalogo linguaggi non sono estensioni	KlyvCode は拡張機能のマニフェストと権限（crate lonecode-plugins）を読み取って検証できますが、他者のコードはまだ実行しません。そのため、何もしない「インストール/有効化/アンインストール」ボタンは置いていません。言語カタログの機能は拡張機能ではありません
+Premi «Controlla aggiornamenti»: KlyvCode confronta la versione installata con l'ultima release ufficiale	「更新を確認」を押すと、KlyvCode がインストール済みのバージョンを最新の公式リリースと比較します
 Apri le opzioni	オプションを開く
 Se scegli «Sì, aggiorna» si apre la procedura completa: download dalla repository ufficiale, verifica SHA-256, copia di sicurezza e ritorno alla versione precedente se qualcosa va storto. Impostazioni, progetti e file non vengono toccati	「はい、更新」を選ぶと完全な手順が始まります: 公式リポジトリからのダウンロード、SHA-256 確認、バックアップ、問題時の前のバージョンへの復帰。設定、プロジェクト、ファイルには触れません
 Esporta tutte le impostazioni	すべての設定をエクスポート
 Importa da un file	ファイルからインポート
-LoneCode salva le preferenze nella cartella di LoneCode e le ricarica all'avvio. Se un valore manca o è danneggiato, usa il valore predefinito senza fermarsi	LoneCode は設定を LoneCode のフォルダーに保存し、起動時に読み込みます。値がないか壊れている場合は止まらずに既定値を使います
+KlyvCode salva le preferenze nella cartella di KlyvCode e le ricarica all'avvio. Se un valore manca o è danneggiato, usa il valore predefinito senza fermarsi	KlyvCode は設定を KlyvCode のフォルダーに保存し、起動時に読み込みます。値がないか壊れている場合は止まらずに既定値を使います
 Nessuna impostazione contiene	次を含む設定はありません:
 Modello: Tab passa al punto successivo, Esc o un clic fuori termina	テンプレート: Tab で次の位置へ、Esc か外側のクリックで終了
 Non ci sono modelli per i file	次のファイル用のテンプレートはありません:
@@ -2191,8 +2191,8 @@ Pronto da installare	インストール準備完了
 Installazione in corso	インストール中
 Completato: riavvia per usarlo	完了: 使うには再起動してください
 Ripristino eseguito	復元しました
-LoneCode è installato con LoneCode-Setup (o in una cartella protetta come Programmi): l'aggiornamento scarica l'installatore nuovo, ne controlla l'SHA-256 e lo avvia solo quando premi «Installa». Così anche il disinstallatore resta aggiornato	LoneCode は LoneCode-Setup で（または Program Files などの保護されたフォルダーに）インストールされています。更新では新しいインストーラーをダウンロードして SHA-256 を確認し、「インストール」を押したときだけ起動します。これでアンインストーラーも最新に保たれます
-LoneCode è in una tua cartella: l'aggiornamento sostituisce i programmi accanto all'eseguibile, con copia di sicurezza e ritorno automatico alla versione precedente se qualcosa va storto	LoneCode は自分のフォルダーにあります。更新では実行ファイルの隣のプログラムを置き換え、バックアップを取り、問題があれば自動で前のバージョンに戻します
+KlyvCode è installato con KlyvCode-Setup (o in una cartella protetta come Programmi): l'aggiornamento scarica l'installatore nuovo, ne controlla l'SHA-256 e lo avvia solo quando premi «Installa». Così anche il disinstallatore resta aggiornato	KlyvCode は KlyvCode-Setup で（または Program Files などの保護されたフォルダーに）インストールされています。更新では新しいインストーラーをダウンロードして SHA-256 を確認し、「インストール」を押したときだけ起動します。これでアンインストーラーも最新に保たれます
+KlyvCode è in una tua cartella: l'aggiornamento sostituisce i programmi accanto all'eseguibile, con copia di sicurezza e ritorno automatico alla versione precedente se qualcosa va storto	KlyvCode は自分のフォルダーにあります。更新では実行ファイルの隣のプログラムを置き換え、バックアップを取り、問題があれば自動で前のバージョンに戻します
 proprietario/nome (la repository GitHub delle release)	所有者/名前（リリースの GitHub リポジトリ）
 Repository GitHub delle release	リリースの GitHub リポジトリ
 Controlla all'avvio (al massimo una volta al giorno; di default spento)	起動時に確認（1 日 1 回まで、既定はオフ）
@@ -2200,7 +2200,7 @@ Salva impostazioni	設定を保存
 Impostazioni di aggiornamento salvate	更新設定を保存しました
 Scaricati	ダウンロード済み
 Nuova versione: v	新しいバージョン: v
-Questa release non contiene LoneCode-Setup.exe e il suo file .sha256: scarica l'installatore dalla pagina della release	このリリースには LoneCode-Setup.exe とその .sha256 ファイルがありません。リリース ページからインストーラーをダウンロードしてください
+Questa release non contiene KlyvCode-Setup.exe e il suo file .sha256: scarica l'installatore dalla pagina della release	このリリースには KlyvCode-Setup.exe とその .sha256 ファイルがありません。リリース ページからインストーラーをダウンロードしてください
 Questa release non contiene il pacchetto e il file dell'hash richiesti: non si può installare da qui	このリリースには必要なパッケージとハッシュ ファイルがないため、ここからはインストールできません
 Hai scelto di saltare questa versione: il controllo all'avvio non la segnala	このバージョンはスキップに設定されています。起動時の確認では知らせません
 Non saltarla più	スキップをやめる
@@ -2211,15 +2211,15 @@ Contatta GitHub (solo questa richiesta)	GitHub に接続（この要求のみ）
 Imposta prima la repository	先にリポジトリを設定してください
 Scarica e verifica v	ダウンロードして検証 v
 Ci sono file con modifiche non salvate. Salvale prima di aggiornare e riavviare	未保存の変更があるファイルがあります。更新と再起動の前に保存してください
-scaricato da GitHub, SHA-256 verificato). LoneCode si chiude per lasciargli aggiornare i file; i tuoi progetti e le impostazioni restano	GitHub からダウンロードし SHA-256 を検証済み）。ファイルを更新できるよう LoneCode を閉じます。プロジェクトと設定はそのままです
-LoneCode si è chiuso per l'aggiornamento: segui le finestre dell'installatore	更新のため LoneCode を閉じました。インストーラーの画面に従ってください
+scaricato da GitHub, SHA-256 verificato). KlyvCode si chiude per lasciargli aggiornare i file; i tuoi progetti e le impostazioni restano	GitHub からダウンロードし SHA-256 を検証済み）。ファイルを更新できるよう KlyvCode を閉じます。プロジェクトと設定はそのままです
+KlyvCode si è chiuso per l'aggiornamento: segui le finestre dell'installatore	更新のため KlyvCode を閉じました。インストーラーの画面に従ってください
 Riavvia e aggiorna	再起動して更新
 Ci sono file con modifiche non salvate: salvale, poi riavvia	未保存の変更があるファイルがあります。保存してから再起動してください
 Riavvio… se la nuova versione non parte, ripristino la precedente	再起動中… 新しいバージョンが起動しなければ前のバージョンに戻します
 Nessun dato personale o di progetto viene inviato. Il pacchetto si installa solo se l'hash SHA-256 coincide con quello pubblicato nella release. La firma digitale non è supportata. I tuoi progetti e le impostazioni non vengono toccati. Guida: GUIDA-AGGIORNAMENTI.md	個人やプロジェクトのデータは送信しません。SHA-256 ハッシュがリリースに公開されたものと一致した場合だけインストールします。デジタル署名には対応していません。プロジェクトと設定には触れません。ガイド: GUIDA-AGGIORNAMENTI.md
 Aggiornamento disponibile: v	更新があります: v
 CodeFlow → Aggiornamenti)	CodeFlow → 更新）
-Novità di LoneCode v	LoneCode の新機能 v
+Novità di KlyvCode v	KlyvCode の新機能 v
 Aggiornamento completato. Ecco cosa c'è di nuovo	更新が完了しました。新機能は次のとおりです
 la release non ha note)	リリースにノートはありません）
 anteprima di	プレビュー:
@@ -2249,24 +2249,24 @@ Ricarica la pagina	ページを再読み込み
 Apre la pagina nel browser predefinito (indirizzo di questo PC)	既定のブラウザーでページを開きます（この PC のアドレス）
 La pagina usa CDN	ページは CDN を使っています
 ): sono bloccate finché non le consenti	）。許可するまでブロックされます
-La pagina gira in un riquadro isolato: non può leggere LoneCode	ページは隔離された枠で動き、LoneCode を読めません
-Gli script della pagina girano isolati: non possono leggere LoneCode né i tuoi file	ページのスクリプトは隔離されて動き、LoneCode やあなたのファイルを読めません
+La pagina gira in un riquadro isolato: non può leggere KlyvCode	ページは隔離された枠で動き、KlyvCode を読めません
+Gli script della pagina girano isolati: non possono leggere KlyvCode né i tuoi file	ページのスクリプトは隔離されて動き、KlyvCode やあなたのファイルを読めません
 manca il parametro	パラメーターがありません
 non è un file	はファイルではありません
 non è un file di testo UTF	は UTF のテキスト ファイルではありません
 linguaggio non presente nell'elenco	一覧にない言語
 il sito ufficiale del linguaggio	言語の公式サイト
 non si installa con winget: scaricalo da	は winget でインストールできません。次からダウンロードしてください:
-non si installa da LoneCode: scaricalo da	は LoneCode からインストールできません。次からダウンロードしてください:
-serve la tua conferma: LoneCode scaricherà	確認が必要です。LoneCode がダウンロードします:
+non si installa da KlyvCode: scaricalo da	は KlyvCode からインストールできません。次からダウンロードしてください:
+serve la tua conferma: KlyvCode scaricherà	確認が必要です。KlyvCode がダウンロードします:
 dal sito ufficiale (versione portatile, controllata con SHA-256) nella cartella	を公式サイトから（ポータブル版、SHA-256 で確認）次のフォルダーへ:
 serve la tua conferma: verrà eseguito «winget install -e --id	確認が必要です。「winget install -e --id
 che scarica e installa software	ソフトウェアをダウンロードしてインストールします
 winget esiste solo su Windows: su questo sistema scarica	winget は Windows 専用です。このシステムでは次をダウンロードしてください:
 winget non trovato: è incluso in Windows 10/11 aggiornato (App Installer). Puoi anche scaricare il linguaggio dal sito ufficiale	winget が見つかりません。最新の Windows 10/11 に含まれています（アプリ インストーラー）。言語は公式サイトからもダウンロードできます
 winget ha impiegato più di 30 minuti ed è stato fermato	winget が 30 分以上かかったため停止しました
-LoneCode lo trova già: puoi usarlo subito	LoneCode は既に見つけています。すぐに使えます
-Se LoneCode non lo vede ancora, chiudi e riapri LoneCode (alcuni installatori aggiornano il PATH solo dopo)	まだ見えない場合は LoneCode を閉じて開き直してください（後から PATH を更新するインストーラーもあります）
+KlyvCode lo trova già: puoi usarlo subito	KlyvCode は既に見つけています。すぐに使えます
+Se KlyvCode non lo vede ancora, chiudi e riapri KlyvCode (alcuni installatori aggiornano il PATH solo dopo)	まだ見えない場合は KlyvCode を閉じて開き直してください（後から PATH を更新するインストーラーもあります）
 winget non è riuscito (codice	winget が失敗しました（コード
 winget non trova il pacchetto (forse ha cambiato nome): usa il sito ufficiale	winget がパッケージを見つけられません（名前が変わったのかも）。公式サイトを使ってください
 nessuna cartella delle impostazioni disponibile	利用できる設定フォルダーがありません
@@ -2303,7 +2303,7 @@ ripristino non riuscito	復元に失敗しました
 ) e anche il ritorno allo stato precedente	）と、前の状態への復帰も
 ): i tuoi file di prima sono nello snapshot	）。以前のファイルはスナップショットにあります
 Prima del ripristino di	復元前:
-creato automaticamente da LoneCode	LoneCode が自動作成
+creato automaticamente da KlyvCode	KlyvCode が自動作成
 file da	ファイル（元:
 Lo stato di prima è salvato nello snapshot	以前の状態はスナップショットに保存されています
 puoi tornare indietro ripristinando quello	それを復元すれば戻れます
@@ -2464,7 +2464,7 @@ __init__» non chiama super().__init__(…): in Java il costruttore della classe
 __init__» usa self prima di super().__init__(…): in Java non è permesso	__init__」が super().__init__(…) の前に self を使っています。Java では許されません
 i valori predefiniti dei parametri diventano versioni del metodo con meno parametri (Java non li ha)	引数の既定値は引数の少ないメソッドのバージョンになります（Java には既定値がありません）
 la variabile globale	グローバル変数
-funzioni di supporto aggiunte da LoneCode: riproducono il comportamento di Python	LoneCode が追加した補助関数: Python の動作を再現します
+funzioni di supporto aggiunte da KlyvCode: riproducono il comportamento di Python	KlyvCode が追加した補助関数: Python の動作を再現します
 numero intero oltre 2^53: in JavaScript perde precisione	2^53 を超える整数: JavaScript では精度が落ちます
 dizionari con chiavi che sono liste o tuple: non convertibili in JavaScript (Map confronta le liste per riferimento)	キーがリストやタプルの辞書: JavaScript に変換できません（Map はリストを参照で比較します）
 operazioni sui bit: in JavaScript valgono su 32 bit, in Python su interi di qualsiasi grandezza	ビット演算: JavaScript では 32 ビット、Python では任意の大きさの整数で行われます
@@ -2519,8 +2519,8 @@ deriva da	の派生元:
 che non è nel programma	（プログラムにありません）
 libreria standard di Python	Python 標準ライブラリ
 non ancora convertibile (il convertitore sa tradurre math, random e sys.exit)	まだ変換できません（変換できるのは math、random、sys.exit）
-non c'è un equivalente che LoneCode sappia convertire in modo affidabile	LoneCode が確実に変換できる対応物がありません
-non è una libreria che LoneCode sa convertire; se è un tuo file .py, i progetti con più file non sono ancora convertibili	は LoneCode が変換できるライブラリではありません。自分の .py ファイルなら、複数ファイルのプロジェクトはまだ変換できません
+non c'è un equivalente che KlyvCode sappia convertire in modo affidabile	KlyvCode が確実に変換できる対応物がありません
+non è una libreria che KlyvCode sa convertire; se è un tuo file .py, i progetti con più file non sono ancora convertibili	は KlyvCode が変換できるライブラリではありません。自分の .py ファイルなら、複数ファイルのプロジェクトはまだ変換できません
 gestioni delle eccezioni	例外処理
 conversione da	変換元:
 non ancora disponibile	まだ利用できません
@@ -2540,7 +2540,7 @@ il documento è vuoto: scrivi o apri un programma da convertire	文書が空で�
 programma troppo grande per la conversione (oltre 2 MB)	変換するにはプログラムが大きすぎます（2 MB 超）
 manca il linguaggio di destinazione	変換先の言語がありません
 il programma usa numeri casuali: i due output non possono coincidere, confronto non eseguito	プログラムが乱数を使うため 2 つの出力は一致しません。比較は行いません
-Convertito da LoneCode da	LoneCode による変換元:
+Convertito da KlyvCode da	KlyvCode による変換元:
 da controllare (riga	要確認（行
 rientro non coerente con le righe precedenti	インデントが前の行と一致しません
 ): non convertibili	）: 変換できません
@@ -2595,7 +2595,7 @@ Serve Java 17 o più recente installato sul PC che riceve il programma (comando 
 non si può creare il programma per	次のシステム向けのプログラムは作れません:
 da qui	（ここから）
 la compilazione è finita ma non trovo	コンパイルは終わりましたが、次が見つかりません:
-il file deve poter essere eseguito: il .zip creato da LoneCode conserva questo permesso. Se copi la cartella in un altro modo, dal Terminale: chmod +x	ファイルは実行可能である必要があります。LoneCode が作る .zip はこの権限を保ちます。別の方法でコピーした場合はターミナルで: chmod +x
+il file deve poter essere eseguito: il .zip creato da KlyvCode conserva questo permesso. Se copi la cartella in un altro modo, dal Terminale: chmod +x	ファイルは実行可能である必要があります。KlyvCode が作る .zip はこの権限を保ちます。別の方法でコピーした場合はターミナルで: chmod +x
 ATTENZIONE: il file prodotto non sembra un programma per	注意: 生成されたファイルは次のシステム向けのプログラムではないようです:
 ATTENZIONE: il file prodotto non è per	注意: 生成されたファイルは次のシステム向けではありません:
 Librerie: nessuna libreria esterna (programma statico): parte su qualunque Linux con lo stesso processore	ライブラリ: 外部ライブラリなし（静的プログラム）。同じプロセッサーの Linux ならどれでも起動します
@@ -2627,7 +2627,7 @@ per i file	次のファイルについて:
 non conosco un formattatore: il testo resta com'è	フォーマッターを知りません。テキストはそのままです
 nessun formattatore installato per	次のフォーマッターがインストールされていません:
 Installa uno di questi	次のいずれかをインストールしてください
-LoneCode non installa nulla da solo)	LoneCode は自分では何もインストールしません）
+KlyvCode non installa nulla da solo)	KlyvCode は自分では何もインストールしません）
 il token si può usare solo con indirizzi https:// (con ssh usa la tua chiave)	トークンは https:// のアドレスでのみ使えます（ssh ではキーを使ってください）
 il token contiene caratteri non ammessi (sono ammessi lettere, numeri, «_», «-» e «.»)	トークンに使えない文字が含まれています（英字、数字、「_」「-」「.」のみ可）
 nome utente non valido per il token	トークン用のユーザー名が無効です
@@ -2702,7 +2702,7 @@ il programma non è fermo: le variabili si cambiano quando è fermo	プログラ
 valore non valido	無効な値
 manca il file	ファイルがありません
 manca la riga	行がありません
-Creato da LoneCode	LoneCode が作成
+Creato da KlyvCode	KlyvCode が作成
 serve Zig (ziglang.org)	Zig（ziglang.org）が必要です
 serve GHC (ghcup, www.haskell.org/ghcup)	GHC（ghcup、www.haskell.org/ghcup）が必要です
 serve l'SDK Dart (dart.dev)	Dart SDK（dart.dev）が必要です
@@ -2719,11 +2719,11 @@ serve OCaml (ocaml.org, con opam)	OCaml（ocaml.org、opam 使用）が必要で
 i file .bat e .cmd non vanno compilati: funzionano già su ogni Windows. Basta copiare il file	.bat と .cmd はコンパイル不要で、どの Windows でも動きます。ファイルをコピーするだけです
 gli script della shell Linux non diventano programmi per Windows: servirebbe bash (WSL o Git Bash) sul PC di arrivo	Linux のシェル スクリプトは Windows のプログラムになりません。受け取る PC に bash（WSL か Git Bash）が必要です
 R non ha uno strumento affidabile per creare un .exe: chi riceve il programma deve installare R	R には .exe を作る確実なツールがありません。受け取る人が R をインストールする必要があります
-Julia richiede PackageCompiler.jl (da usare dentro Julia, molto pesante): non è gestito da LoneCode	Julia には PackageCompiler.jl（Julia 内で使う、非常に重い）が必要で、LoneCode は扱いません
+Julia richiede PackageCompiler.jl (da usare dentro Julia, molto pesante): non è gestito da KlyvCode	Julia には PackageCompiler.jl（Julia 内で使う、非常に重い）が必要で、KlyvCode は扱いません
 Elixir ed Erlang si distribuiscono come «release» di un progetto mix/rebar3 (mix release): non da un singolo file	Elixir と Erlang は mix/rebar3 プロジェクトの「release」（mix release）として配布し、単一ファイルからは作れません
 Clojure: crea un .jar con il suo strumento (per esempio uberjar) e poi usa jpackage	Clojure: 専用ツール（例: uberjar）で .jar を作り、jpackage を使ってください
-Groovy: compila in un .jar con le librerie di Groovy e poi usa jpackage; non è gestito da LoneCode	Groovy: Groovy のライブラリ込みで .jar にコンパイルして jpackage を使います。LoneCode は扱いません
-per Scheme e Lisp ogni implementazione ha un suo modo (per esempio SBCL save-lisp-and-die): non è gestito da LoneCode	Scheme と Lisp は実装ごとに方法が違います（例: SBCL の save-lisp-and-die）。LoneCode は扱いません
+Groovy: compila in un .jar con le librerie di Groovy e poi usa jpackage; non è gestito da KlyvCode	Groovy: Groovy のライブラリ込みで .jar にコンパイルして jpackage を使います。KlyvCode は扱いません
+per Scheme e Lisp ogni implementazione ha un suo modo (per esempio SBCL save-lisp-and-die): non è gestito da KlyvCode	Scheme と Lisp は実装ごとに方法が違います（例: SBCL の save-lisp-and-die）。KlyvCode は扱いません
 per questo linguaggio non c'è uno strumento affidabile per creare un .exe: chi riceve il programma deve installare l'interprete	この言語には .exe を作る確実なツールがありません。受け取る人がインタープリターをインストールする必要があります
 CoffeeScript: compilalo in JavaScript (coffee -c) e usa «Crea programma» sul file .js	CoffeeScript: JavaScript にコンパイル（coffee -c）してから .js に「プログラムを作成」を使ってください
 Mojo non funziona su Windows	Mojo は Windows で動きません
@@ -2734,7 +2734,7 @@ questo file non è un programma	このファイルはプログラムではあり
 installalo da «Compilatori e interpreti» (Ctrl+Shift+P)	「コンパイラーとインタープリター」（Ctrl+Shift+P）からインストールしてください
 file non trovato. Salva il file e riprova	ファイルが見つかりません。保存してから再試行してください
 manca PyInstaller (lo strumento che mette Python dentro il programma). Installalo una volta da un terminale con	PyInstaller（Python をプログラムに入れるツール）がありません。ターミナルで一度次を実行してインストールしてください:
-m pip install pyinstaller  (serve internet; LoneCode non lo scarica da solo)	m pip install pyinstaller （インターネットが必要。LoneCode は自分ではダウンロードしません）
+m pip install pyinstaller  (serve internet; KlyvCode non lo scarica da solo)	m pip install pyinstaller （インターネットが必要。KlyvCode は自分ではダウンロードしません）
 serve prima Python	先に Python が必要です
 serve Python	Python が必要です
 Il programma sarà una cartella con Nome.exe e la sottocartella _internal (Python e librerie): vanno copiati insieme	プログラムは 名前.exe とサブフォルダー _internal（Python とライブラリ）を含むフォルダーになり、一緒にコピーする必要があります
@@ -2750,7 +2750,7 @@ serve Scala CLI (scala-cli.virtuslab.org); la prima volta scarica i suoi compone
 serve un JDK 17 o più recente (per esempio Temurin)	JDK 17 以降（例: Temurin）が必要です
 Viene creato un .jar con tutte le librerie e poi jpackage ci mette dentro anche Java	すべてのライブラリを含む .jar を作り、jpackage で Java も入れます
 Deno crea un unico .exe (circa 80-100 MB, contiene il motore JavaScript): è l'unico modo che ha	Deno は 1 つの .exe（約 80〜100 MB、JavaScript エンジン入り）を作ります。これが唯一の方法です
-Il programma parte senza permessi speciali, come quando lo esegui in LoneCode	プログラムは LoneCode で実行するときと同じく特別な権限なしで起動します
+Il programma parte senza permessi speciali, come quando lo esegui in KlyvCode	プログラムは KlyvCode で実行するときと同じく特別な権限なしで起動します
 serve OCRAN: installalo una volta da un terminale con «gem install ocran» (serve internet)	OCRAN が必要です。ターミナルで一度「gem install ocran」を実行してください（インターネットが必要）
 OCRAN crea un unico .exe con Ruby dentro. Le gem usate dal programma vanno indicate a mano (opzioni di ocran)	OCRAN は Ruby 入りの 1 つの .exe を作ります。プログラムが使う gem は手動で指定します（ocran のオプション）
 pp crea un unico .exe con Perl e i moduli usati	pp は Perl と使用モジュール入りの 1 つの .exe を作ります
@@ -2773,8 +2773,8 @@ troppi file (oltre 50.000): controlla la cartella del progetto	ファイルが�
 jpackage ha finito ma non trovo	jpackage は終了しましたが、見つかりません:
 Per creare il programma manca	プログラムの作成に必要なものがありません:
 la creazione del programma	プログラムの作成
-esiste già e non l'ha creata LoneCode: non la tocco. Scegli un altro nome o spostala	は既に存在し、LoneCode が作ったものではないので触りません。別の名前にするか移動してください
-esiste già e non l'ha creato LoneCode: non lo sovrascrivo. Scegli un altro nome o spostalo	は既に存在し、LoneCode が作ったものではないので上書きしません。別の名前にするか移動してください
+esiste già e non l'ha creata KlyvCode: non la tocco. Scegli un altro nome o spostala	は既に存在し、KlyvCode が作ったものではないので触りません。別の名前にするか移動してください
+esiste già e non l'ha creato KlyvCode: non lo sovrascrivo. Scegli un altro nome o spostalo	は既に存在し、KlyvCode が作ったものではないので上書きしません。別の名前にするか移動してください
 cargo ha finito ma non trovo	cargo は終了しましたが、見つかりません:
 PyInstaller ha finito ma non trovo	PyInstaller は終了しましたが、見つかりません:
 la cartella _internal deve restare accanto)	_internal フォルダーは隣に置いたままにしてください）
@@ -2852,7 +2852,7 @@ nessun output)	出力なし）
 terminato con codice	終了コード
 impossibile avviare il programma	プログラムを起動できません
 non è un programma da lanciare da riga di comando (si apre in un browser o richiede un bundler)	はコマンドラインから起動するプログラムではありません（ブラウザーで開くか、バンドラーが必要です）
-serve un passaggio di collegamento, un simulatore o una piattaforma specifica che LoneCode non gestisce ancora	リンク手順、シミュレーター、または LoneCode がまだ対応していない特定のプラットフォームが必要です
+serve un passaggio di collegamento, un simulatore o una piattaforma specifica che KlyvCode non gestisce ancora	リンク手順、シミュレーター、または KlyvCode がまだ対応していない特定のプラットフォームが必要です
 ha bisogno di un server o di un ambiente dedicato, non di un comando di avvio semplice	単純な起動コマンドではなく、サーバーや専用の環境が必要です
 è un formato di testo o di configurazione, non un programma	はテキストまたは設定の形式で、プログラムではありません
 non ha l'estensione, quindi non so che linguaggio sia. Rinominalo (pulsante «Rinomina»), per esempio	には拡張子がないため、言語がわかりません。名前を変更してください（「名前を変更」ボタン）。例:
@@ -2895,14 +2895,14 @@ I programmi vengono fermati dopo	プログラムは次の時間後に停止し�
 Nessun limite: imposta «Tempo massimo» nelle impostazioni per fermare i programmi bloccati	制限なし: 止まったプログラムを停止するには設定で「最大時間」を指定してください
 I programmi ricevono solo le variabili di sistema necessarie: token o password nelle variabili d'ambiente (es. GITHUB_TOKEN) non vengono passati	プログラムには必要なシステム変数だけを渡します。環境変数内のトークンやパスワード（例: GITHUB_TOKEN）は渡しません
 Limite dell'output in memoria	メモリ内の出力制限
-L'output molto lungo viene troncato in memoria per non bloccare LoneCode	非常に長い出力は LoneCode を止めないようメモリ内で切り詰めます
+L'output molto lungo viene troncato in memoria per non bloccare KlyvCode	非常に長い出力は KlyvCode を止めないようメモリ内で切り詰めます
 Conferma prima di eseguire	実行前の確認
 Ogni esecuzione parte solo da un tuo comando; il codice non viene mai eseguito all'apertura del file	実行は必ずあなたの操作からのみ始まります。ファイルを開いただけでコードが実行されることはありません
 I file compilati vanno in cartelle temporanee lonecode-run-* che vengono cancellate alla fine	コンパイルしたファイルは一時フォルダー lonecode-run-* に置かれ、最後に削除されます
 Isolamento della rete	ネットワークの分離
 solo da riga di comando	コマンドラインのみ
 Su Linux «lonecode sandbox» isola rete, processi e IPC con i namespace. «Esegui» nell'interfaccia NON isola la rete	Linux では「lonecode sandbox」が namespace でネットワーク、プロセス、IPC を分離します。画面の「実行」はネットワークを分離しません
-Su Windows 10/11 LoneCode non isola la rete: un programma eseguito può usare Internet come qualsiasi altro programma	Windows 10/11 では LoneCode はネットワークを分離しません。実行したプログラムは他のプログラムと同様にインターネットを使えます
+Su Windows 10/11 KlyvCode non isola la rete: un programma eseguito può usare Internet come qualsiasi altro programma	Windows 10/11 では KlyvCode はネットワークを分離しません。実行したプログラムは他のプログラムと同様にインターネットを使えます
 Namespace non disponibili su questo sistema	このシステムでは namespace を利用できません
 Isolamento del filesystem	ファイルシステムの分離
 Il programma eseguito può leggere e scrivere i file a cui hai accesso tu. Esegui solo codice di cui ti fidi	実行したプログラムはあなたがアクセスできるファイルを読み書きできます。信頼できるコードだけを実行してください
@@ -2927,19 +2927,19 @@ controllo vulnerabilità note	既知の脆弱性の確認
 controllo vulnerabilità non eseguito	脆弱性の確認は実行されていません
 non riesco a creare una cartella temporanea privata	非公開の一時フォルダーを作成できません
 ascolta solo su 127.0.0.1 (non è raggiungibile da altri computer), porta casuale, intestazione Host controllata contro il DNS rebinding. Verificato dai test automatici del programma	127.0.0.1 だけで待ち受け（他のコンピューターからは届きません）、ポートはランダム、Host ヘッダーを DNS リバインディング対策で確認。プログラムの自動テストで確認済み
-ogni richiesta vuole il token segreto di questa sessione (64 caratteri casuali, confronto a tempo costante) e un'origine uguale a quella di LoneCode: un sito web aperto nel browser non può comandare LoneCode	各リクエストにはこのセッションの秘密トークン（ランダム 64 文字、定数時間比較）と LoneCode と同じオリジンが必要です。ブラウザーで開いた Web サイトは LoneCode を操作できません
+ogni richiesta vuole il token segreto di questa sessione (64 caratteri casuali, confronto a tempo costante) e un'origine uguale a quella di KlyvCode: un sito web aperto nel browser non può comandare KlyvCode	各リクエストにはこのセッションの秘密トークン（ランダム 64 文字、定数時間比較）と KlyvCode と同じオリジンが必要です。ブラウザーで開いた Web サイトは KlyvCode を操作できません
 solo tu puoi leggerla	読めるのはあなただけです
-altri utenti del computer possono leggerla (LoneCode la protegge all'avvio)	このコンピューターの他のユーザーも読めます（LoneCode は起動時に保護します）
+altri utenti del computer possono leggerla (KlyvCode la protegge all'avvio)	このコンピューターの他のユーザーも読めます（KlyvCode は起動時に保護します）
 non ancora creata	まだ作成されていません
 nella cartella del tuo utente di Windows (gli altri utenti non hanno accesso)	あなたの Windows ユーザー フォルダー内（他のユーザーはアクセスできません）
 Cartella delle impostazioni	設定フォルダー
 non trovata	見つかりません
 Password e token nelle impostazioni	設定内のパスワードとトークン
 nessuno trovato in	見つかりませんでした。対象:
-file (LoneCode non salva password né token: quelli di Git si usano una volta e poi si dimenticano)	個のファイル（LoneCode はパスワードやトークンを保存しません。Git 用のものは一度使ったら破棄します）
+file (KlyvCode non salva password né token: quelli di Git si usano una volta e poi si dimenticano)	個のファイル（KlyvCode はパスワードやトークンを保存しません。Git 用のものは一度使ったら破棄します）
 possibili segreti in	秘密情報の可能性があるもの:
 controlla questi file (i valori non vengono mostrati)	これらのファイルを確認してください（値は表示しません）
-nessuna: per .env, chiavi e file di credenziali LoneCode non tiene versioni nella cronologia né bozze di recupero	なし: .env、鍵、認証情報ファイルについて LoneCode は履歴のバージョンも復旧用の下書きも残しません
+nessuna: per .env, chiavi e file di credenziali KlyvCode non tiene versioni nella cronologia né bozze di recupero	なし: .env、鍵、認証情報ファイルについて KlyvCode は履歴のバージョンも復旧用の下書きも残しません
 cronologie e	件の履歴と
 bozze di file riservati rimaste da versioni precedenti	件の、以前のバージョンから残った機密ファイルの下書き
 Puoi cancellarle con il pulsante qui sotto	下のボタンで削除できます
@@ -2967,9 +2967,9 @@ Versione GNU: funziona senza Visual Studio	GNU 版: Visual Studio なしで動�
 Contiene anche gfortran per il Fortran	Fortran 用の gfortran も含みます
 Serve anche Java	Java も必要です
 Su Windows Swift vuole anche Visual Studio (Build Tools) di Microsoft: winget può chiederlo a parte	Windows では Swift に Microsoft Visual Studio (Build Tools) も必要です。winget が別途求めることがあります
-Si installa con GHCup dal sito ufficiale (un comando di PowerShell): LoneCode non lo fa da solo	公式サイトの GHCup（PowerShell のコマンド）でインストールします。LoneCode は自分では行いません
+Si installa con GHCup dal sito ufficiale (un comando di PowerShell): KlyvCode non lo fa da solo	公式サイトの GHCup（PowerShell のコマンド）でインストールします。KlyvCode は自分では行いません
 Elixir ha bisogno anche di Erlang/OTP (è nell'elenco)	Elixir には Erlang/OTP も必要です（一覧にあります）
-LoneCode lo usa per eseguire i file TypeScript	LoneCode は TypeScript ファイルの実行にこれを使います
+KlyvCode lo usa per eseguire i file TypeScript	KlyvCode は TypeScript ファイルの実行にこれを使います
 Si installa con npm: serve prima Node.js	npm でインストールします。先に Node.js が必要です
 Windows PowerShell 5 è già in Windows: questo è PowerShell	Windows PowerShell 5 は Windows に既にあります。こちらは PowerShell です
 Scala CLI scarica da solo Java e Scala la prima volta che lo usi	Scala CLI は初回使用時に Java と Scala を自動でダウンロードします
@@ -2981,7 +2981,7 @@ GnuCOBOL per Windows si scarica a mano (non è su winget)	Windows 用 GnuCOBOL �
 Clang compila l'Objective-C; per le librerie di Apple (Foundation) su Windows serve anche GNUstep	Clang は Objective-C をコンパイルします。Windows で Apple のライブラリ（Foundation）を使うには GNUstep も必要です
 Su Windows Odin vuole Visual Studio (Build Tools) di Microsoft: si installa a mano	Windows では Odin に Microsoft Visual Studio (Build Tools) が必要で、手動でインストールします
 Bash e AWK (Git per Windows)	Bash と AWK（Git for Windows）
-Git per Windows contiene Bash, AWK e gli altri comandi Unix: LoneCode li trova da solo	Git for Windows には Bash、AWK などの Unix コマンドが入っており、LoneCode が自動で見つけます
+Git per Windows contiene Bash, AWK e gli altri comandi Unix: KlyvCode li trova da solo	Git for Windows には Bash、AWK などの Unix コマンドが入っており、KlyvCode が自動で見つけます
 Gratis per uso personale, ma va attivato con un account Wolfram dopo l'installazione	個人利用は無料ですが、インストール後に Wolfram アカウントで有効化が必要です
 Si installa con pip in una cartella sua: serve prima Python	pip で専用フォルダーにインストールします。先に Python が必要です
 Docker Desktop vuole WSL 2 e di solito un riavvio del PC	Docker Desktop には WSL 2 が必要で、通常は PC の再起動も必要です
@@ -3029,7 +3029,7 @@ pacchetto vuoto o troppo grande	パッケージが空か大きすぎます
 VERIFICA FALLITA: l'hash del pacchetto	検証失敗: パッケージのハッシュ
 ) non coincide con quello pubblicato	）が公開されたものと一致しません
 ). Non installo	）。インストールしません
-LoneCode è installato con l'installatore, ma la release non contiene	LoneCode はインストーラーで入れられていますが、リリースに次が含まれていません:
+KlyvCode è installato con l'installatore, ma la release non contiene	KlyvCode はインストーラーで入れられていますが、リリースに次が含まれていません:
 scarica l'installatore nuovo dalla pagina della release, oppure chiedi a chi pubblica di aggiungerlo (vedi GUIDA-AGGIORNAMENTI.md)	リリース ページから新しいインストーラーをダウンロードするか、公開者に追加を依頼してください（GUIDA-AGGIORNAMENTI.md を参照）
 installatore vuoto o troppo grande	インストーラーが空か大きすぎます
 ). Non lo avvio	）。起動しません
@@ -3043,9 +3043,9 @@ pacchetto senza file VERSION: non compatibile	VERSION ファイルのないパ�
 il pacchetto è la versione	パッケージのバージョン:
 piattaforma non compatibile: il pacchetto è per	プラットフォームが合いません。パッケージの対象:
 questa è	こちらは
-il pacchetto non contiene nessun programma di LoneCode	パッケージに LoneCode のプログラムが含まれていません
+il pacchetto non contiene nessun programma di KlyvCode	パッケージに KlyvCode のプログラムが含まれていません
 non posso scrivere in	書き込めません:
-). Se LoneCode è in una cartella protetta (es. Programmi) sposta la cartella in una tua (Documenti, Desktop) oppure avvia l'aggiornamento da un account con i permessi	）。LoneCode が保護されたフォルダー（例: Program Files）にある場合は、自分のフォルダー（ドキュメント、デスクトップ）に移すか、権限のあるアカウントで更新を開始してください
+). Se KlyvCode è in una cartella protetta (es. Programmi) sposta la cartella in una tua (Documenti, Desktop) oppure avvia l'aggiornamento da un account con i permessi	）。KlyvCode が保護されたフォルダー（例: Program Files）にある場合は、自分のフォルダー（ドキュメント、デスクトップ）に移すか、権限のあるアカウントで更新を開始してください
 copia di sicurezza di	次のバックアップ:
 è in uso o protetto	は使用中か保護されています
 scrittura di	書き込み:
@@ -3060,18 +3060,18 @@ aggiornamento alla versione	バージョンへの更新:
 Aggiornamento alla versione	バージョンへの更新:
 cartella di installazione sconosciuta	インストール フォルダーが不明です
 scrivi la repository come «proprietario/nome», per esempio mario/lonecode	リポジトリは「所有者/名前」の形で書いてください。例: mario/lonecode
-LoneCode è aggiornato	LoneCode は最新です
+KlyvCode è aggiornato	KlyvCode は最新です
 controllo non riuscito	確認に失敗しました
 un'operazione è già in corso	既に処理を実行中です
 prima controlla gli aggiornamenti	先に更新を確認してください
 Installatore di v	インストーラー v
-scaricato e verificato (SHA-256 coincidente). «Installa» lo avvia: LoneCode si chiude e l'installatore aggiorna i file (Windows chiederà il permesso di amministratore se LoneCode è in Programmi)	をダウンロードして検証しました（SHA-256 一致）。「インストール」で起動すると LoneCode が閉じ、インストーラーがファイルを更新します（LoneCode が Program Files にある場合は Windows が管理者権限を求めます）
+scaricato e verificato (SHA-256 coincidente). «Installa» lo avvia: KlyvCode si chiude e l'installatore aggiorna i file (Windows chiederà il permesso di amministratore se KlyvCode è in Programmi)	をダウンロードして検証しました（SHA-256 一致）。「インストール」で起動すると KlyvCode が閉じ、インストーラーがファイルを更新します（KlyvCode が Program Files にある場合は Windows が管理者権限を求めます）
 scaricata e verificata (SHA-256 coincidente). Pronta da installare	をダウンロードして検証しました（SHA-256 一致）。インストールできます
 nessun aggiornamento pronto	準備済みの更新はありません
 scarica e verifica prima l'aggiornamento	先に更新をダウンロードして検証してください
 non riesco ad avviare l'installatore	インストーラーを起動できません
 avviato l'installatore di v	インストーラーを起動しました: v
-avviato: segui le sue finestre. LoneCode si chiude per lasciargli aggiornare i file	を起動しました。画面の指示に従ってください。ファイルを更新できるよう LoneCode は閉じます
+avviato: segui le sue finestre. KlyvCode si chiude per lasciargli aggiornare i file	を起動しました。画面の指示に従ってください。ファイルを更新できるよう KlyvCode は閉じます
 il pacchetto non contiene	パッケージに次が含まれていません:
 il programma che stai usando: non installo (al riavvio partirebbe ancora la versione vecchia)	（使用中のプログラム）。インストールしません（再起動しても古いバージョンが起動するため）
 installata. Riavvia per usarla	をインストールしました。使うには再起動してください
@@ -3080,10 +3080,10 @@ versione non valida	無効なバージョンです
 Riavvio con la nuova versione	新しいバージョンで再起動します
 nuova versione avviata e confermata	新しいバージョンが起動し、確認されました
 la nuova versione non è partita; ripristino	新しいバージョンが起動しなかったので復元します
-La nuova versione non è partita: ho ripristinato la precedente. Riavvia LoneCode	新しいバージョンが起動しなかったので以前のものに戻しました。LoneCode を再起動してください
+La nuova versione non è partita: ho ripristinato la precedente. Riavvia KlyvCode	新しいバージョンが起動しなかったので以前のものに戻しました。KlyvCode を再起動してください
 la nuova versione non si è avviata: versione precedente ripristinata	新しいバージョンが起動しませんでした。以前のバージョンに戻しました
 nome non valido (1-30 caratteri, senza tabulazioni)	無効な名前です（1〜30 文字、タブなし）
-è già nell'elenco di LoneCode	は既に LoneCode の一覧にあります
+è già nell'elenco di KlyvCode	は既に KlyvCode の一覧にあります
 programma non valido: scrivi solo il nome del comando, per esempio «php» (lettere, numeri, . _ + -)	無効なプログラムです。コマンド名だけを書いてください。例:「php」（英字、数字、. _ + -）
 Il debugger visuale registra i programmi Python (.py). Per C, C++ e Rust usa il debugger normale (gdb) nel pannello Debug	ビジュアル デバッガーは Python プログラム（.py）を記録します。C、C++、Rust はデバッグ パネルの通常のデバッガー（gdb）を使ってください
 Python non trovato: installalo da «Compilatori e interpreti	Python が見つかりません。「コンパイラーとインタープリター
@@ -3385,9 +3385,9 @@ Inserisci modello	テンプレートを挿入
 Abbreviazione	略語
 Installare comunque	それでもインストール
 Avviare l'installatore	インストーラーを起動
-Viene avviato LoneCode-Setup.exe v	LoneCode-Setup.exe を起動します v
+Viene avviato KlyvCode-Setup.exe v	KlyvCode-Setup.exe を起動します v
 Avvia l'installatore	インストーラーを起動
-Installatore avviato: LoneCode si chiude	インストーラーを起動しました。LoneCode を閉じます
+Installatore avviato: KlyvCode si chiude	インストーラーを起動しました。KlyvCode を閉じます
 Riavvia comunque	それでも再起動
 dal pannello Anteprima	プレビュー パネルから
 risorse esterne	外部リソース
@@ -3619,7 +3619,7 @@ Accesso all'interfaccia	画面へのアクセス
 presenti adesso	現在あり
 Rete	ネットワーク
 host non consentito	許可されていないホストです
-token mancante o errato: apri LoneCode dal programma	トークンがないか誤りです。プログラムから LoneCode を開いてください
+token mancante o errato: apri KlyvCode dal programma	トークンがないか誤りです。プログラムから KlyvCode を開いてください
 non consentito da una pagina web	Web ページからは許可されていません
 troppi dati	データが多すぎます
 file in coda	個のファイルが待機中
@@ -3683,7 +3683,7 @@ Account creato	アカウントを作成しました
 Sei il primo docente di questo server: sei l'amministratore (autorizzi gli altri docenti)	このサーバー最初の教師です。あなたが管理者です（他の教師を承認します）
 Account creato: l'amministratore deve autorizzarlo prima che tu possa accedere	アカウントを作成しました。ログインには管理者の承認が必要です
 Codice di recupero (mostrato solo ora)	回復コード（今回だけ表示）
-Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. LoneCode non lo salva in chiaro e non può mostrarlo di nuovo	書き留めて安全な場所に保管してください。パスワードを忘れたときの再設定に使います。LoneCode は平文で保存せず、再表示もできません
+Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. KlyvCode non lo salva in chiaro e non può mostrarlo di nuovo	書き留めて安全な場所に保管してください。パスワードを忘れたときの再設定に使います。KlyvCode は平文で保存せず、再表示もできません
 L'ho scritto	書き留めました
 nuova password	新しいパスワード
 Recupero dell'accesso (docenti)	アクセスの回復（教師）
@@ -3702,7 +3702,7 @@ Password temporanea	仮パスワード
 Password attuale	現在のパスワード
 Password cambiata	パスワードを変更しました
 esercizio	演習
-in LoneCode	LoneCode で作業中
+in KlyvCode	KlyvCode で作業中
 dopo l'interruzione della rete	ネットワーク中断の後
 Caricamento	読み込み中
 In attesa di invio	送信待ち
@@ -3713,7 +3713,7 @@ Ho letto: togli l'avviso	読みました: 通知を消す
 Server	サーバー
 senza rete	オフライン
 Apri l'area docente	教師エリアを開く
-Il docente vede soltanto: che sei collegato a LoneCode	教師に見えるのは次だけです: LoneCode に接続していること
+Il docente vede soltanto: che sei collegato a KlyvCode	教師に見えるのは次だけです: KlyvCode に接続していること
 le tue consegne e i messaggi. Non vede lo schermo, altri programmi o i tuoi file	あなたの提出物とメッセージ。画面、他のプログラム、あなたのファイルは見えません
 Non sei ancora in una classe: chiedi al docente di aggiungerti	まだクラスに入っていません。教師に追加を頼んでください
 Compiti	課題
@@ -3790,7 +3790,7 @@ Attività della classe	クラスの活動
 Studenti	生徒
 media dei voti della classe	クラスの平均評価
 Studenti che hanno consegnato	提出した生徒
-Solo l'attività didattica dentro LoneCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	LoneCode 内の学習活動のみ（生徒も自分のパネルで確認できます）: 接続、開いている演習、提出。20 秒ごとに更新
+Solo l'attività didattica dentro KlyvCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	KlyvCode 内の学習活動のみ（生徒も自分のパネルで確認できます）: 接続、開いている演習、提出。20 秒ごとに更新
 Ultima consegna	最後の提出
 Tutta la classe	クラス全体
 Avviso o messaggio	お知らせまたはメッセージ
@@ -3803,7 +3803,7 @@ Disattiva	無効化
 Togli amministratore	管理者を外す
 Rendi amministratore	管理者にする
 Collegato a	接続先
-Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di LoneCode non li toccano	学校のサーバーは学校のコンピューターで「lonecode edu-server」で起動します（オプション --port と --dir）。データはそのフォルダーに保存され、毎日バックアップされます。LoneCode の更新では変更されません
+Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di KlyvCode non li toccano	学校のサーバーは学校のコンピューターで「lonecode edu-server」で起動します（オプション --port と --dir）。データはそのフォルダーに保存され、毎日バックアップされます。KlyvCode の更新では変更されません
 Nuovo codice di recupero	新しい回復コード
 Il codice precedente non vale più. Conservalo in un posto sicuro	以前のコードは無効です。安全な場所に保管してください
 voto (vuoto = senza voto)	評価（空欄 = 評価なし）
@@ -3885,13 +3885,13 @@ intestazioni troppo grandi	ヘッダーが大きすぎます
 connessione chiusa	接続が閉じられました
 richiesta troppo grande	リクエストが大きすぎます
 richiesta incompleta	リクエストが不完全です
-richiesta da una pagina web rifiutata: il server di Education risponde solo a LoneCode	Web ページからのリクエストを拒否しました。Education サーバーは LoneCode にのみ応答します
+richiesta da una pagina web rifiutata: il server di Education risponde solo a KlyvCode	Web ページからのリクエストを拒否しました。Education サーバーは KlyvCode にのみ応答します
 percorso sconosciuto	不明なパス
 dati non salvati	データを保存できませんでした
 ): forse il server è già avviato o un altro programma la usa	）: サーバーが起動済みか、別のプログラムが使っている可能性があります
 non raggiungibile	に接続できません
 risposta non valida	無効な応答
-risposta non valida dal server (è davvero un server LoneCode Education?)	サーバーの応答が無効です（本当に LoneCode Education のサーバーですか？）
+risposta non valida dal server (è davvero un server KlyvCode Education?)	サーバーの応答が無効です（本当に KlyvCode Education のサーバーですか？）
 protezione del token (DPAPI) non riuscita	トークンの保護 (DPAPI) に失敗しました
 token non leggibile (creato da un altro account di Windows?)	トークンを読み取れません（別の Windows アカウントで作成？）
 risposta senza token	トークンのない応答
@@ -3905,7 +3905,7 @@ compito non valido	無効な課題
 Repository ufficiale delle release	公式リリースのリポジトリ
 la repository degli aggiornamenti è fissa (	更新用リポジトリは固定です（
 ) e non si può cambiare	）。変更できません
-Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	確認には LoneCode の公式 GitHub リポジトリを使います。インターネット接続を確認して再試行してください
+Il controllo usa la repository GitHub ufficiale di KlyvCode: controlla la connessione a internet e riprova	確認には KlyvCode の公式 GitHub リポジトリを使います。インターネット接続を確認して再試行してください
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
 CodeFlow: Crea interfaccia grafica	CodeFlow: GUI を作成
 Crea interfaccia grafica	GUI を作成
@@ -4028,7 +4028,7 @@ Ora	時刻
 parametro	パラメーター
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
 Salva (Ctrl+S)	保存 (Ctrl+S)
-Esci da LoneCode	LoneCode を終了
+Esci da KlyvCode	KlyvCode を終了
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
 è una parola riservata di Go: rinominato	は Go の予約語です。名前を変更:
 in Go le chiavi di un dizionario devono essere numeri o testi	Go では辞書のキーは数値か文字列でなければなりません
@@ -4069,7 +4069,7 @@ nessuna: nella pagina sys.exit ferma il programma	なし: ページでは sys.ex
 Il programma gira nel browser: input() usa una finestra di richiesta (una per ogni valore) e non può leggere file del computer	プログラムはブラウザーで動きます。input() は入力窓（値ごとに 1 つ）を使い、コンピューターのファイルは読めません
 Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenze si fermano con OverflowError); in Python non c'è limite	整数: PHP は 64 ビット。2^63 を超えると計算は小数になります（累乗は OverflowError で停止）。Python に上限はありません
 Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	テキスト: 長さ・添字・スライスは Python と同じく文字単位です。英字以外の大文字小文字には mbstring 拡張が必要です（通常は有効）
-Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	ファイルの先頭に Python を再現する補助関数（名前空間 LoneCode\Py）があります。プログラムに必要なので消さないでください
+Il file contiene in testa le funzioni di supporto (spazio dei nomi KlyvCode\Py) che riproducono Python: servono al programma, non vanno tolte	ファイルの先頭に Python を再現する補助関数（名前空間 KlyvCode\Py）があります。プログラムに必要なので消さないでください
 la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	ページはブラウザーで試します。「実行」で開いてください（内蔵プレビュー）。自動比較はコマンドラインのプログラム用です
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
 è una parola riservata di Rust (o del supporto): rinominato	は Rust（またはサポートコード）の予約語です。名前を変更:
@@ -4135,13 +4135,13 @@ Serve GCC o Clang (il programma usa le «statement expression» di GNU C); con G
 Numeri interi: C usa 64 bit (int64_t); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. Maiuscole e minuscole valgono per l'alfabeto inglese e le lettere accentate dell'Europa occidentale	整数: C は 64 ビット (int64_t) を使います。掛け算が 2^63 を超えると OverflowError で止まります。Python には上限がありません。大文字・小文字は英語のアルファベットと西ヨーロッパのアクセント付き文字に対応します
 Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None come valore non è ancora convertibile	Python の例外は setjmp/longjmp を使います。try を含む関数の変数は volatile です。サポートの宣言はファイルの先頭に、関数は最後にあります。プログラムに必要なので削除しないでください。値としての None はまだ変換できません
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
-il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug, gli strumenti necessari e permette di spostarlo in un'altra categoria. «Scarica» apre nel browser la pagina di download ufficiale del linguaggio: LoneCode non installa nulla da solo. Le categorie che crei e gli spostamenti restano salvati	コマンドが PATH にあります。«詳細» は各言語の拡張子、色、整形、実行、診断、デバッグ、必要なツールを表示し、別のカテゴリへ移動できます。«ダウンロード» は言語の公式ダウンロードページをブラウザで開きます。LoneCode は自分では何もインストールしません。作成したカテゴリと移動は保存されます
+il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug, gli strumenti necessari e permette di spostarlo in un'altra categoria. «Scarica» apre nel browser la pagina di download ufficiale del linguaggio: KlyvCode non installa nulla da solo. Le categorie che crei e gli spostamenti restano salvati	コマンドが PATH にあります。«詳細» は各言語の拡張子、色、整形、実行、診断、デバッグ、必要なツールを表示し、別のカテゴリへ移動できます。«ダウンロード» は言語の公式ダウンロードページをブラウザで開きます。KlyvCode は自分では何もインストールしません。作成したカテゴリと移動は保存されます
 quali strumenti servono e in che categoria sta	必要なツールと所属カテゴリ
 ⤓ Scarica	⤓ ダウンロード
 Apre nel browser la pagina ufficiale di download	公式ダウンロードページをブラウザで開きます
-Non serve scaricare nulla: LoneCode apre questi file da solo	ダウンロード不要: LoneCode がこれらのファイルを自分で開きます
+Non serve scaricare nulla: KlyvCode apre questi file da solo	ダウンロード不要: KlyvCode がこれらのファイルを自分で開きます
 Sposta in	移動先
-non c'è niente da scaricare, LoneCode apre questi file da solo	ダウンロードするものはありません。LoneCode がこれらのファイルを自分で開きます
+non c'è niente da scaricare, KlyvCode apre questi file da solo	ダウンロードするものはありません。KlyvCode がこれらのファイルを自分で開きます
 Aperta nel browser la pagina ufficiale di	ブラウザで公式ページを開きました:
 ^  inizio riga   $  fine riga   \b  confine di parola	^  行頭   $  行末   \b  単語の境界
 In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile	ファイルの最後にサポート関数（リスト、辞書、Python と同じ表示）があります。プログラムに必要なので削除しないでください。Rust 1.77 以降が必要です。None はオブジェクトに使えます（空の参照、is None）。数値・文字列・リストではまだ変換できません
@@ -4193,7 +4193,7 @@ Windows Forms (incluso in .NET, solo Windows)	Windows Forms（.NET に含まれ�
 l'SDK .NET (dotnet) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori	.NET SDK (dotnet) がインストールされていません。インターフェースは作成されますがここでは試せません。CodeFlow → コンパイラのインストール からインストールしてください
 C# con Windows Forms	C# と Windows Forms
 Visual Basic con Windows Forms	Visual Basic と Windows Forms
-e premi Esegui: LoneCode crea il progetto Windows Forms e avvia la finestra	を開いて「実行」を押します。LoneCode が Windows Forms プロジェクトを作成してウィンドウを開きます
+e premi Esegui: KlyvCode crea il progetto Windows Forms e avvia la finestra	を開いて「実行」を押します。KlyvCode が Windows Forms プロジェクトを作成してウィンドウを開きます
 Windows con l'SDK .NET 8 o più recente	Windows と .NET 8 以降の SDK
 il programma non si converte in	プログラムを次に変換できません:
 System.Math (incluso in .NET)	System.Math（.NET に含まれる）
@@ -4248,7 +4248,7 @@ Togliere la chiave di	次のキーを削除:
 se c'è, resta: è del sistema	設定済みならそのまま残ります（システムのものです）
 Stato della chiave	キーの状態
 Oppure imposta la variabile d'ambiente	または環境変数を設定
-LoneCode la legge e basta)	LoneCode は読むだけです)
+KlyvCode la legge e basta)	KlyvCode は読むだけです)
 Prova	テスト
 Prova la connessione	接続をテスト
 Verrà inviata a	送信先:
@@ -4302,7 +4302,7 @@ Che cos'è un progetto	プロジェクトとは
 Campo della cartella, in alto a sinistra	左上のフォルダー欄
 Salvare i file sparsi sul Desktop	ファイルをデスクトップに散らかして保存する
 contenitore di file	ファイルの入れ物
-Come è fatto LoneCode	LoneCode の画面構成
+Come è fatto KlyvCode	KlyvCode の画面構成
 Tutta la finestra	ウィンドウ全体
 A sinistra: la cartella di lavoro e i file	左: 作業フォルダーとファイル
 Al centro: l'editor, dove scrivi	中央: 書くためのエディター
@@ -4430,7 +4430,7 @@ Hai i file che ti servono aperti in schede	必要なファイルがタブで開�
 Aprire un file binario come testo	バイナリファイルをテキストとして開く
 Usa il Visualizzatore esadecimale	16 進ビューアーを使う
 Riconoscimento dei linguaggi e Catalogo	言語の認識とカタログ
-Sapere come LoneCode riconosce i formati	LoneCode が形式を見分ける仕組みを知る
+Sapere come KlyvCode riconosce i formati	KlyvCode が形式を見分ける仕組みを知る
 Piede della finestra (linguaggio) e Catalogo	ウィンドウ下部（言語）とカタログ
 Linguaggio sbagliato	言語が違う
 Editor, modifica e salvataggio	エディター・編集・保存
@@ -4473,7 +4473,7 @@ Installare senza internet	インターネットなしでインストール
 Apri le dipendenze	依存関係を開く
 Eseguire comandi nella cartella del progetto	プロジェクトフォルダーでコマンドを実行
 Palette → «Terminale: nuovo» (Ctrl+Alt+T)	パレット → 「ターミナル: 新規」（Ctrl+Alt+T）
-Esegui comandi senza uscire da LoneCode	LoneCode を離れずにコマンドを実行できます
+Esegui comandi senza uscire da KlyvCode	KlyvCode を離れずにコマンドを実行できます
 Programmi a schermo intero (vim, top)	全画面プログラム（vim、top）
 Compilazione e distribuzione	ビルドと配布
 Hai il programma compilato	コンパイル済みのプログラムができました
@@ -4503,7 +4503,7 @@ Sapere cosa fanno oggi le estensioni	拡張機能が今できることを知る
 Pannello laterale → «Estensioni	サイドパネル → 「拡張機能
 Aspettarsi che un'estensione funzioni	拡張機能が動くと思う
 Capire subito com'è fatto un progetto	プロジェクトの構成をすぐ理解する
-Apri il Hub e scegli «LoneCode Auto-Detect	Hub を開いて「LoneCode Auto-Detect
+Apri il Hub e scegli «KlyvCode Auto-Detect	Hub を開いて「KlyvCode Auto-Detect
 Conosci la struttura del progetto	プロジェクトの構造がわかります
 Progetto enorme	巨大なプロジェクト
 L'analisi si ferma a 20 000 file e lo dice	解析は 20,000 ファイルで止まり、そう表示します
@@ -4521,7 +4521,7 @@ Hai la risposta dell'AI accanto al tuo codice	コードの横に AI の回答が
 Risposta sbagliata	間違った回答
 Usare un agente completo sul progetto	プロジェクトで完全なエージェントを使う
 Agente non trovato	エージェントが見つかりません
-Installalo e riavvia LoneCode	インストールして LoneCode を再起動
+Installalo e riavvia KlyvCode	インストールして KlyvCode を再起動
 Fai una domanda: «Come creo un file Python	質問をどうぞ: 「Python ファイルの作り方
 Cerca nella guida	ガイドを検索
 Tutorial preferiti	お気に入りのチュートリアル
@@ -4573,8 +4573,8 @@ Apri il tutorial	チュートリアルを開く
 Suggerimento: c'è un tutorial sulla Sicurezza	ヒント: セキュリティのチュートリアルがあります
 Suggerimento: c'è un tutorial sui test	ヒント: テストのチュートリアルがあります
 Suggerimento: c'è un tutorial sul debugger	ヒント: デバッガーのチュートリアルがあります
-LoneCode Guide: centro assistenza e tutorial	LoneCode Guide: ヘルプセンターとチュートリアル
-LoneCode Guide: guida della modalità attuale	LoneCode Guide: 現在のモードのガイド
+KlyvCode Guide: centro assistenza e tutorial	KlyvCode Guide: ヘルプセンターとチュートリアル
+KlyvCode Guide: guida della modalità attuale	KlyvCode Guide: 現在のモードのガイド
 Formattare e validare	整形と検証
 Dati e conversioni	データと変換
 Testo e confronto	テキストと比較
@@ -4783,7 +4783,7 @@ fermato a 20 000)	20,000 で停止)
 nessun file modificato, niente installato	ファイルの変更なし、インストールなし
 Framework e librerie principali	主なフレームワークとライブラリ
 Build e distribuzione	ビルドと配布
-Debugger disponibili in LoneCode	LoneCode で使えるデバッガー
+Debugger disponibili in KlyvCode	KlyvCode で使えるデバッガー
 Dipendenze dichiarate	宣言された依存関係
 Comandi del progetto	プロジェクトのコマンド
 Analizza la cartella di lavoro	作業フォルダーを解析
@@ -4899,7 +4899,7 @@ lascia vuoto per non cambiarla	変更しない場合は空欄
 Solo per questa sessione (in memoria)	このセッションのみ（メモリ内）
 Salvata cifrata (DPAPI, account di Windows)	暗号化して保存（DPAPI、Windows アカウント）
 File del database	データベースファイル
-Il file deve esistere: LoneCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura	ファイルが存在している必要があります。LoneCode が誤ってデータベースを作ることはありません。読み取りクエリは読み取り専用で開きます
+Il file deve esistere: KlyvCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura	ファイルが存在している必要があります。KlyvCode が誤ってデータベースを作ることはありません。読み取りクエリは読み取り専用で開きます
 Dove tenerla	保存場所
 La password non finisce mai nella riga di comando né nel file delle connessioni: passa al programma ufficiale come variabile d'ambiente	パスワードはコマンドラインや接続ファイルに書かれません。環境変数として公式プログラムに渡されます
 Programma usato	使用するプログラム
@@ -4916,7 +4916,7 @@ Password tolta	パスワードを削除しました
 Togli la connessione	接続を削除
 Togliere la connessione	接続を削除しますか
 Si toglie solo la voce	削除されるのは項目
-da LoneCode (e la sua password). Il database non viene toccato	（とそのパスワード）が LoneCode から削除されます。データベースには触れません
+da KlyvCode (e la sua password). Il database non viene toccato	（とそのパスワード）が KlyvCode から削除されます。データベースには触れません
 Manca il programma per questo tipo di database (vedi «Modifica»)	この種類のデータベース用プログラムがありません（「編集」を参照）
 Tabelle e viste	テーブルとビュー
 Nessuna tabella	テーブルなし
@@ -4930,7 +4930,7 @@ Prime righe	最初の行
 Scegli o crea una connessione	接続を選ぶか作成してください
 Modificare il database	データベースを変更しますか
 Questa query può modificare dati o struttura di	このクエリは次のデータや構造を変更する可能性があります:
-Non si può annullare da LoneCode	LoneCode からは取り消せません
+Non si può annullare da KlyvCode	KlyvCode からは取り消せません
 righe (mostrate le prime 1000)	行（最初の 1000 行を表示）
 sola lettura	読み取り専用
 righe modificate	変更された行
@@ -4960,7 +4960,7 @@ nessun messaggio)	メッセージなし)
 collegamento	接続中
 Collegati prima	先に接続してください
 Invia (Ctrl+Invio)	送信（Ctrl+Enter）
-La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di LoneCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto	接続は WebSocket 接続しか開けない隔離フレームから行われ、LoneCode のページ自体はネットワークに接続できません。サーバーごとに許可を求めます。→ 送信、← 受信
+La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di KlyvCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto	接続は WebSocket 接続しか開けない隔離フレームから行われ、KlyvCode のページ自体はネットワークに接続できません。サーバーごとに許可を求めます。→ 送信、← 受信
 Client WebSocket	WebSocket クライアント
 Collegati a un server WebSocket (ws:// o wss://), invia messaggi e guarda le risposte in tempo reale	WebSocket サーバー（ws:// または wss://）に接続し、メッセージを送ってリアルタイムで応答を確認
 rete: solo verso il server che autorizzi	ネットワーク: 許可したサーバーのみ
@@ -5017,13 +5017,13 @@ Chiede anche	次も要求しています:
 il motore isolato NON li concede (niente rete, file o processi)	隔離エンジンはこれらを許可しません（ネットワーク、ファイル、プロセスなし）
 L'approvazione vale per il codice di questa versione	承認はこのバージョンのコードに対して有効です
 Attiva	有効にする
-Si cancella la copia installata in LoneCode (cartella	LoneCode にインストールされたコピーを削除します（フォルダー
+Si cancella la copia installata in KlyvCode (cartella	KlyvCode にインストールされたコピーを削除します（フォルダー
 ). La cartella da cui l'hai installata non viene toccata	）。インストール元のフォルダーには触れません
 Disinstalla	アンインストール
 Aggiorna un'estensione	拡張機能を更新
 Installa un'estensione	拡張機能をインストール
 Cartella dell'estensione (con manifest.toml)	拡張機能のフォルダー（manifest.toml 入り）
-Viene copiata nella cartella delle estensioni di LoneCode e resta spenta finché non la attivi	LoneCode の拡張機能フォルダーにコピーされ、有効にするまで停止したままです
+Viene copiata nella cartella delle estensioni di KlyvCode e resta spenta finché non la attivi	KlyvCode の拡張機能フォルダーにコピーされ、有効にするまで停止したままです
 Installa da una cartella	フォルダーからインストール
 Aggiorna da una cartella	フォルダーから更新
 Crea un'estensione di esempio	サンプル拡張機能を作成
@@ -5045,7 +5045,7 @@ indirizzo del server non valido	無効なサーバーアドレス
 porta non valida	無効なポート
 utente o nome del database non validi	無効なユーザーまたはデータベース名
 password non valida	無効なパスワード
-Password tenuta solo in memoria fino alla chiusura di LoneCode	パスワードは LoneCode を閉じるまでメモリにのみ保持されます
+Password tenuta solo in memoria fino alla chiusura di KlyvCode	パスワードは KlyvCode を閉じるまでメモリにのみ保持されます
 salvare la password cifrata è possibile solo su Windows (DPAPI): qui usala solo per la sessione	パスワードの暗号化保存は Windows（DPAPI）でのみ可能です。ここではセッション中だけ使ってください
 Password salvata cifrata con l'account di Windows	パスワードを Windows アカウントで暗号化して保存しました
 per SQLite serve Python (che contiene il modulo sqlite3) oppure il programma sqlite	SQLite には Python（sqlite3 モジュール入り）か sqlite
@@ -5109,12 +5109,12 @@ Programmare vuol dire scrivere istruzioni precise che il computer esegue una dop
 Le istruzioni si scrivono qui, nell'editor: è il grande riquadro al centro	命令はここ、中央の大きな枠のエディターに書きます
 Un'istruzione per riga è la regola più semplice; le righe rientrate (spostate a destra) appartengono al blocco sopra	1 行に 1 命令が一番かんたんなルールです。字下げした行（右にずらした行）は上のブロックに属します
 Quando il programma è pronto, il pulsante «▶ Esegui» lo fa partire e il risultato compare in basso	プログラムができたら「▶ 実行」ボタンで動かし、結果は下に表示されます
-Sai che un programma è una lista di istruzioni e dove scriverla in LoneCode	プログラムは命令のリストであること、LoneCode のどこに書くかがわかります
+Sai che un programma è una lista di istruzioni e dove scriverla in KlyvCode	プログラムは命令のリストであること、KlyvCode のどこに書くかがわかります
 Pensare che il computer «capisca» cosa intendi	コンピューターが意図を「わかってくれる」と思うこと
 Il computer fa esattamente ciò che scrivi: ogni virgola e parentesi conta	コンピューターは書いた通りに動きます。カンマや括弧ひとつも大切です
-Sapere perché esistono tanti linguaggi e dove vederli in LoneCode	なぜ言語がたくさんあるのか、LoneCode のどこで見られるかを知る
+Sapere perché esistono tanti linguaggi e dove vederli in KlyvCode	なぜ言語がたくさんあるのか、KlyvCode のどこで見られるかを知る
 Un linguaggio di programmazione è un insieme di parole e regole per scrivere istruzioni: Python, JavaScript, C, Java	プログラミング言語は、命令を書くための言葉とルールの集まりです: Python、JavaScript、C、Java
-LoneCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso	LoneCode は 90 以上を認識します。下のパネルの「カタログ」にあります
+KlyvCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso	KlyvCode は 90 以上を認識します。下のパネルの「カタログ」にあります
 Ogni riga del Catalogo dice se il linguaggio si può eseguire sul tuo computer e, con «⤓ Scarica», porta alla pagina ufficiale per installarlo	カタログの各行は、その言語がこのコンピューターで実行できるかを示し、「⤓ ダウンロード」で公式のインストールページを開きます
 Per iniziare va benissimo Python: è leggibile e si usa ovunque, dalla scuola all'intelligenza artificiale	始めるなら Python がおすすめです。読みやすく、学校から AI までどこでも使われています
 Sai che i linguaggi sono diversi modi di scrivere istruzioni e dove vederli tutti	言語は命令の書き方の違いであること、すべてを見る場所がわかります
@@ -5123,22 +5123,22 @@ Capire che il codice si salva in file, come i documenti	コードは文書と同
 Le schede sopra l'editor mostrano i file aperti	エディターの上のタブは開いているファイルを表します
 Il codice si scrive in un file di testo con un nome, per esempio «ciao.py». Ogni file aperto ha una scheda	コードは名前の付いたテキストファイル（例「ciao.py」）に書きます。開いたファイルごとにタブがあります
 Il contenuto del file è quello che vedi nell'editor	ファイルの中身はエディターに見えているものです
-In basso a destra LoneCode mostra il linguaggio riconosciuto dal nome del file	右下に LoneCode がファイル名から認識した言語を表示します
+In basso a destra KlyvCode mostra il linguaggio riconosciuto dal nome del file	右下に KlyvCode がファイル名から認識した言語を表示します
 ciao.py  →  un file Python	ciao.py  →  Python のファイル
 index.html  →  una pagina web	index.html  →  Web ページ
 main.c  →  un programma in C	main.c  →  C のプログラム
 Sai che ogni programma vive in uno o più file e dove vederli	プログラムは 1 つ以上のファイルにあること、どこで見られるかがわかります
 Scrivere codice in Word o in un programma di videoscrittura	Word などのワープロでコードを書くこと
-Usa un editor di codice come LoneCode: Word aggiunge formattazione che rompe il codice	LoneCode のようなコードエディターを使いましょう。Word はコードを壊す書式を加えます
+Usa un editor di codice come KlyvCode: Word aggiunge formattazione che rompe il codice	KlyvCode のようなコードエディターを使いましょう。Word はコードを壊す書式を加えます
 un contenitore di testo con un nome, salvato sul disco	名前の付いた、ディスクに保存されるテキストの入れ物
 Capire la parte del nome dopo il punto e perché è importante	名前のドットの後ろの部分と、それが大切な理由を知る
 Si sceglie quando crei un file con «+ Nuovo file	「+ 新規ファイル」でファイルを作るときに選びます
 L'estensione è la parte finale del nome dopo il punto: .py per Python, .js per JavaScript, .html per le pagine web	拡張子は名前のドットの後ろの最後の部分です: Python は .py、JavaScript は .js、Web ページは .html
-Con «+ Nuovo file» scegli il linguaggio e LoneCode aggiunge da solo l'estensione giusta	「+ 新規ファイル」で言語を選ぶと、LoneCode が正しい拡張子を自動で付けます
-Dall'estensione LoneCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui	LoneCode は拡張子からコードの色分けと実行方法を判断します。認識した言語はここに書かれます
-Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: LoneCode li riconosce lo stesso	Dockerfile や Makefile のように拡張子のない決まった名前のファイルもあります。LoneCode はそれらも認識します
+Con «+ Nuovo file» scegli il linguaggio e KlyvCode aggiunge da solo l'estensione giusta	「+ 新規ファイル」で言語を選ぶと、KlyvCode が正しい拡張子を自動で付けます
+Dall'estensione KlyvCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui	KlyvCode は拡張子からコードの色分けと実行方法を判断します。認識した言語はここに書かれます
+Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: KlyvCode li riconosce lo stesso	Dockerfile や Makefile のように拡張子のない決まった名前のファイルもあります。KlyvCode はそれらも認識します
 saluti.py (Python) · pagina.html (web) · dati.json (dati)	saluti.py（Python）· pagina.html（Web）· dati.json（データ）
-Sai leggere un'estensione e lasciare che LoneCode la metta giusta	拡張子を読み取り、LoneCode に正しく付けてもらえるようになります
+Sai leggere un'estensione e lasciare che KlyvCode la metta giusta	拡張子を読み取り、KlyvCode に正しく付けてもらえるようになります
 Salvare «programma.py.txt	「programma.py.txt」として保存すること
 Togli il .txt finale: il file deve finire con .py	最後の .txt を消してください。ファイルは .py で終わる必要があります
 Cambiare estensione e aspettarsi che cambi linguaggio	拡張子を変えれば言語も変わると思うこと
@@ -5154,14 +5154,14 @@ Crea una cartella per ogni progetto: tutto resta in ordine	プロジェクトご
 la cartella con tutto il necessario per un programma	プログラムに必要なものがすべて入ったフォルダー
 Orientarsi nella finestra: dove sono le cose principali	画面の見方: 主なものの場所
 In alto: «▶ Esegui» fa partire il programma, «Salva» salva il file	上部: 「▶ 実行」でプログラムを動かし、「保存」でファイルを保存
-Comandi» apre l'elenco di tutto quello che LoneCode sa fare, con una ricerca	コマンド」で LoneCode のできることの一覧を検索付きで開きます
+Comandi» apre l'elenco di tutto quello che KlyvCode sa fare, con una ricerca	コマンド」で KlyvCode のできることの一覧を検索付きで開きます
 In basso: il pannello con Catalogo, CodeFlow e gli altri strumenti	下部: カタログ、CodeFlow などのツールのパネル
 Sai dove sono editor, file, Esegui, Salva, comandi e guida	エディター、ファイル、実行、保存、コマンド、ガイドの場所がわかります
 Usa «Comandi» e scrivi cosa vuoi fare (es. «nuovo file»)	「コマンド」でやりたいこと（例「新規ファイル」）を入力します
 In alto a sinistra: campo cartella e «+ Nuovo file	左上: フォルダー欄と「+ 新規ファイル
 Scrivi la cartella di lavoro (es. Documenti\Prove) e premi «Vai	作業フォルダー（例 Documents\Tests）を入力して「移動
 Scegli il linguaggio (es. Python) e scrivi il nome, per esempio «ciao». L'estensione si aggiunge da sola	言語（例 Python）を選び、名前（例「ciao」）を入力します。拡張子は自動で付きます
-Se un file con quel nome esiste già, LoneCode non lo sovrascrive: te lo dice	同じ名前のファイルがあれば、LoneCode は上書きせずに知らせます
+Se un file con quel nome esiste già, KlyvCode non lo sovrascrive: te lo dice	同じ名前のファイルがあれば、KlyvCode は上書きせずに知らせます
 Il file si apre in una nuova scheda: puoi scrivere	ファイルが新しいタブで開き、書き始められます
 Nome: ciao  →  diventa ciao.py	名前: ciao  →  ciao.py になります
 Hai un file vuoto aperto, pronto per il codice	コードを書く準備ができた空のファイルが開いています
@@ -5169,7 +5169,7 @@ Scegliere il linguaggio giusto per quello che vuoi fare	やりたいことに合
 Catalogo (pannello in basso) e finestra «+ Nuovo file	カタログ（下のパネル）と「+ 新規ファイル」ウィンドウ
 Per imparare: Python. Per pagine web: HTML, CSS e JavaScript. Per videogiochi e programmi veloci: C#, C++ o Rust	学ぶなら Python。Web ページなら HTML・CSS・JavaScript。ゲームや高速なプログラムなら C#・C++・Rust
 Nel Catalogo vedi se il linguaggio si può già eseguire sul tuo computer	カタログで、その言語がこのコンピューターで実行できるかがわかります
-Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; LoneCode non installa niente senza chiedere	コンパイラーがなければ「⤓ ダウンロード」で公式ページを開きます。LoneCode は聞かずに何もインストールしません
+Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; KlyvCode non installa niente senza chiedere	コンパイラーがなければ「⤓ ダウンロード」で公式ページを開きます。KlyvCode は聞かずに何もインストールしません
 Quando crei il file con «+ Nuovo file» scegli quel linguaggio	「+ 新規ファイル」でファイルを作るときにその言語を選びます
 Hai scelto un linguaggio e sai se è pronto da usare	言語を選び、すぐ使えるかどうかがわかります
 Guarda il Catalogo: dice cosa manca e dove scaricarlo	カタログを見てください。何が足りないか、どこで入手できるかがわかります
@@ -5180,15 +5180,15 @@ Premi «▶ Esegui»: in basso compare Ciao, mondo	「▶ 実行」を押すと�
 Python distingue maiuscole e minuscole: si scrive print	Python は大文字と小文字を区別します。print と書きます
 Il pallino ● sulla scheda vuol dire «modifiche non salvate	タブの ● は「未保存の変更あり
 Ogni salvataggio conserva anche la versione precedente: si ritrova in Pannello → Cronologia	保存するたびに前のバージョンも残ります。パネル → 履歴 にあります
-Se LoneCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate	LoneCode が突然閉じても、再起動時に未保存の変更の下書きを提案します
+Se KlyvCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate	KlyvCode が突然閉じても、再起動時に未保存の変更の下書きを提案します
 Il pallino sparisce: il file è salvato sul disco	● が消えれば、ファイルはディスクに保存されています
-LoneCode chiede conferma prima di chiudere un file non salvato	LoneCode は未保存のファイルを閉じる前に確認します
+KlyvCode chiede conferma prima di chiudere un file non salvato	KlyvCode は未保存のファイルを閉じる前に確認します
 Campo cartella in alto a sinistra e «Apri file	左上のフォルダー欄と「ファイルを開く
 Oppure usa «Apri file…» per scegliere un file preciso	または「ファイルを開く…」で特定のファイルを選びます
-LoneCode ricorda l'ultima cartella e i file aperti per la volta successiva	LoneCode は最後のフォルダーと開いていたファイルを次回のために覚えます
+KlyvCode ricorda l'ultima cartella e i file aperti per la volta successiva	KlyvCode は最後のフォルダーと開いていたファイルを次回のために覚えます
 I file del progetto sono di nuovo davanti a te	プロジェクトのファイルが再び目の前に出ます
 Far partire il programma e vedere il risultato	プログラムを動かして結果を見る
-Premi «▶ Esegui» (o F5): LoneCode salva e avvia il programma	「▶ 実行」（または F5）を押すと、LoneCode が保存してプログラムを起動します
+Premi «▶ Esegui» (o F5): KlyvCode salva e avvia il programma	「▶ 実行」（または F5）を押すと、KlyvCode が保存してプログラムを起動します
 Funziona per i linguaggi installati sul computer (il Catalogo dice quali). Le pagine HTML si aprono nell'anteprima integrata	コンピューターにインストールされた言語で動きます（どれかはカタログでわかります）。HTML ページは内蔵プレビューで開きます
 Il risultato compare nel terminale in basso; se il programma chiede qualcosa, scrivi la risposta e premi Invio	結果は下のターミナルに表示されます。プログラムが質問したら答えを入力して Enter を押します
 Manca l'interprete o il compilatore: guarda il Catalogo	インタープリターかコンパイラーがありません。カタログを見てください
@@ -5237,7 +5237,7 @@ Deve essere un file .lclab.json valido: chiedi al docente	有効な .lclab.json 
 Scegli l'esercizio nell'elenco e leggi il testo	一覧から演習を選び、問題文を読みます
 Premi «Apri / inizia»: si apre il file con il codice di partenza	「開く / 開始」を押すと、初期コード入りのファイルが開きます
 Ctrl+Z annulla; la cronologia del file conserva le versioni salvate	Ctrl+Z で元に戻せます。ファイルの履歴に保存したバージョンが残ります
-Premi «Verifica»: LoneCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso	「チェック」を押すと、LoneCode が先生の入力でプログラムを実行し、出力を期待値と比べます
+Premi «Verifica»: KlyvCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso	「チェック」を押すと、KlyvCode が先生の入力でプログラムを実行し、出力を期待値と比べます
 La verifica è vera: il programma viene davvero compilato ed eseguito per ogni caso di prova	チェックは本物です。テストケースごとに実際にコンパイルして実行します
 Per ogni caso vedi se è superato e, se no, la differenza tra il tuo output e quello atteso	ケースごとに合格かどうか、不合格なら自分の出力と期待値の違いが見えます
 Correggi e verifica di nuovo: conta il punteggio migliore	直してもう一度チェック。最高点が記録されます
@@ -5275,16 +5275,16 @@ I file molto grandi o binari si aprono in modo protetto; per vederne i byte c'è
 Il linguaggio del file aperto è scritto qui; clic per cambiarlo solo per questa scheda	開いているファイルの言語がここに書かれています。クリックでこのタブだけ変更できます
 Il Catalogo elenca linguaggi, formati e file di progetto (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), con strumenti e stato	カタログには言語、形式、プロジェクトファイル（Dockerfile、Makefile、CMakeLists.txt、.gitignore、.env…）とツール・状態が並びます
 Il catalogo è espandibile: puoi aggiungere linguaggi tuoi e spostarli tra categorie	カタログは拡張できます。自分の言語を追加し、カテゴリー間で移動できます
-Sai cosa riconosce LoneCode e cosa serve per eseguire ogni linguaggio	LoneCode が何を認識し、各言語の実行に何が必要かがわかります
+Sai cosa riconosce KlyvCode e cosa serve per eseguire ogni linguaggio	KlyvCode が何を認識し、各言語の実行に何が必要かがわかります
 Clic sul nome del linguaggio in basso e scegli quello giusto	下の言語名をクリックして正しいものを選びます
 Suggerimenti mentre scrivi (Ctrl+Spazio), selezione multipla (Ctrl+D), modalità colonna, segnalibri, ripiegamento dei blocchi	入力中の候補（Ctrl+Space）、複数選択（Ctrl+D）、列モード、ブックマーク、ブロックの折りたたみ
 Ctrl+F cerca nel file; Ctrl+Maiusc+F cerca in tutti i file	Ctrl+F でファイル内を、Ctrl+Shift+F ですべてのファイルを検索
 Salva con Ctrl+S: ogni salvataggio conserva la versione precedente (Pannello → Cronologia)	Ctrl+S で保存。保存のたびに前のバージョンが残ります（パネル → 履歴）
-LoneCode si accorge se un altro programma cambia il file e chiede cosa fare	ほかのプログラムがファイルを変えると、LoneCode が気づいてどうするか尋ねます
+KlyvCode si accorge se un altro programma cambia il file e chiede cosa fare	ほかのプログラムがファイルを変えると、KlyvCode が気づいてどうするか尋ねます
 Palette → «Modifica: formatta documento» e Universal Developer Hub	パレット →「編集: ドキュメントを整形」と Universal Developer Hub
 Alt+Maiusc+F formatta il file con il formatter reale del linguaggio (se installato)	Alt+Shift+F で言語の本物のフォーマッター（インストール済みなら）で整形します
 Nel Hub trovi formattatori e validatori per JSON, XML, YAML, SQL, CSS, HTML e JavaScript	Hub には JSON、XML、YAML、SQL、CSS、HTML、JavaScript の整形・検証ツールがあります
-LoneCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni	LoneCode がそれを知らせ、インストール方法を示します。Hub にはインストール不要のツールがあります
+KlyvCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni	KlyvCode がそれを知らせ、インストール方法を示します。Hub にはインストール不要のツールがあります
 Trasformare un programma Python in un altro linguaggio	Python のプログラムを別の言語に変換する
 CodeFlow → «Converti codice…» (anche dalla palette)	CodeFlow →「コードを変換…」（パレットからも）
 Destinazioni: JavaScript, TypeScript, pagina web, PHP, Java, Go, Rust, C, C# e Visual Basic. Il controllo usa il compilatore vero; «Verifica il comportamento» esegue i due programmi e li confronta	変換先: JavaScript、TypeScript、Web ページ、PHP、Java、Go、Rust、C、C#、Visual Basic。チェックは本物のコンパイラーで行い、「動作を確認」で両方のプログラムを実行して比べます
@@ -5316,7 +5316,7 @@ Prima fai pull per prendere le novità del remoto	まず pull してリモート
 Legge Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod e .csproj; i comandi ufficiali partono nel terminale solo dopo conferma	Cargo.toml、package.json、requirements.txt、pyproject.toml、go.mod、.csproj を読み、公式のコマンドは確認後にだけターミナルで実行します
 I file delle dipendenze non vengono mai modificati da soli	依存関係のファイルが勝手に変更されることはありません
 Sai quali librerie usa il progetto e come aggiornarle	プロジェクトが使うライブラリと更新方法がわかります
-Le installazioni richiedono la rete: LoneCode lo dice prima	インストールにはネットワークが必要です。LoneCode が先に知らせます
+Le installazioni richiedono la rete: KlyvCode lo dice prima	インストールにはネットワークが必要です。KlyvCode が先に知らせます
 Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro	Ctrl+Alt+T でターミナルを開きます。確認後、作業フォルダーで起動します
 Scrivi i comandi nel campo in basso del terminale	ターミナル下部の欄にコマンドを入力します
 Non funzionano in questo terminale: usa un terminale del sistema	このターミナルでは動きません。システムのターミナルを使ってください
@@ -5328,7 +5328,7 @@ Argomenti, cartella e variabili d'ambiente si salvano per ogni file nel progetto
 Il programma parte con la configurazione giusta	プログラムが正しい設定で起動します
 Imposta un tempo massimo in Impostazioni → Esecuzione	設定 → 実行 で制限時間を設定します
 F6 avvia il debug (Python, JavaScript, Java, C, C++, Rust, Go): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate	F6 でデバッグ開始（Python、JavaScript、Java、C、C++、Rust、Go）: ステップイン、ステップオーバー、ステップアウト、続行、変数、スタック、ウォッチ式
-Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, LoneCode non lo simula	Python には時間を前後に移動できるビジュアルデバッガーもあります。デバッガーがない言語で、LoneCode が偽物を作ることはありません
+Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, KlyvCode non lo simula	Python には時間を前後に移動できるビジュアルデバッガーもあります。デバッガーがない言語で、KlyvCode が偽物を作ることはありません
 Il programma si ferma sul breakpoint e vedi le variabili	プログラムがブレークポイントで止まり、変数が見えます
 Il file va salvato e la riga deve contenere codice eseguibile	ファイルを保存し、その行に実行可能なコードがある必要があります
 Apri il Test Explorer: cerca ed esegue i test (pytest, cargo test, go test, npm test…)	テストエクスプローラーを開くと、テスト（pytest、cargo test、go test、npm test…）を探して実行します
@@ -5343,7 +5343,7 @@ Leggi la spiegazione: puoi segnarlo come risolto	説明を読んでください�
 Installare, attivare e usare le estensioni in modo sicuro	拡張機能を安全にインストール・有効化・使用する
 Pannello laterale → «Estensioni» (anche Impostazioni → Estensioni)	サイドパネル →「拡張機能」（設定 → 拡張機能 からも）
 Apri il pannello laterale sulla scheda «Estensioni	サイドパネルの「拡張機能」タブを開きます
-Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in LoneCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro	フォルダーからインストール…」で拡張機能（manifest.toml と main.js のフォルダー）を LoneCode にコピーします。停止したままです。「サンプル拡張機能を作成」で試用のものを作業フォルダーに作ります
+Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in KlyvCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro	フォルダーからインストール…」で拡張機能（manifest.toml と main.js のフォルダー）を KlyvCode にコピーします。停止したままです。「サンプル拡張機能を作成」で試用のものを作業フォルダーに作ります
 Attiva…» mostra cosa potrà fare (leggere o sostituire la selezione, aggiungere comandi alla palette, mostrare messaggi): approvi solo quello	有効にする…」で、できること（選択範囲の読み取り・置き換え、パレットへのコマンド追加、メッセージ表示）が示され、それだけを承認します
 Le estensioni girano in un riquadro isolato del browser: niente rete, niente file, niente impostazioni. Se il loro codice cambia, tornano spente finché non le riapprovi	拡張機能はブラウザーの隔離フレームで動きます。ネットワーク・ファイル・設定にはアクセスできません。コードが変わると、再承認まで停止します
 I comandi delle estensioni attive compaiono nella palette (Ctrl+Maiusc+P) come «Estensione	有効な拡張機能のコマンドはパレット（Ctrl+Shift+P）に「拡張機能
@@ -5377,7 +5377,7 @@ Chiudi altri programmi e aumenta il numero di esecuzioni	ほかのプログラ�
 Apri Performance Analyzer	Performance Analyzer を開く
 Vedi linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger. Non installa e non modifica niente	言語、フレームワーク、ライブラリ、パッケージマネージャー、主なファイル、コマンド、テスト、ビルド、デバッガーが見えます。何もインストール・変更しません
 Nella categoria «Intelligenza artificiale» accendi l'interruttore (è spento all'inizio)	「人工知能」カテゴリーでスイッチをオンにします（最初はオフです）
-Finché è spento, LoneCode non invia niente a nessun servizio AI	オフの間、LoneCode はどの AI サービスにも何も送りません
+Finché è spento, KlyvCode non invia niente a nessun servizio AI	オフの間、KlyvCode はどの AI サービスにも何も送りません
 Attiva un provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, compatibile OpenAI o Ollama locale), inserisci la chiave e scegli il modello	プロバイダー（Claude、ChatGPT/Codex、Gemini、Mistral、DeepSeek、OpenAI 互換、ローカルの Ollama）を有効にし、キーを入力してモデルを選びます
 La chiave si salva cifrata (Windows) o solo per la sessione, oppure si usa la variabile d'ambiente; «Scollega» la toglie	キーは暗号化して保存（Windows）、セッション中のみ、または環境変数を使います。「切断」で削除します
 L'assistente AI è pronto; puoi spegnerlo quando vuoi	AI アシスタントの準備ができました。いつでもオフにできます
@@ -5390,14 +5390,14 @@ L'AI può sbagliare: verifica sempre con Esegui e i test	AI は間違えるこ�
 Agenti: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI	エージェント: Claude Code、OpenAI Codex、Gemini CLI、Copilot CLI
 Impostazioni → Intelligenza artificiale → Agenti	設定 → 人工知能 → エージェント
 Un agente è un programma a sé che lavora nella cartella del progetto (legge, modifica, esegue comandi). Si installa dal sito ufficiale	エージェントはプロジェクトフォルダーで動く別のプログラムです（読み取り、編集、コマンド実行）。公式サイトからインストールします
-Se è installato, LoneCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma	インストール済みなら、確認後に LoneCode が作業フォルダーのターミナルで開きます
+Se è installato, KlyvCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma	インストール済みなら、確認後に KlyvCode が作業フォルダーのターミナルで開きます
 Prima di usarlo fai un commit o uno snapshot: così puoi tornare indietro	使う前にコミットかスナップショットを作っておけば、元に戻せます
 L'agente lavora sul progetto in una finestra separata	エージェントは別のウィンドウでプロジェクトを作業します
 ★ Preferiti	★ お気に入り
 Hai completato gran parte del percorso Beginner. Quando vuoi puoi passare a Education (strumenti completi con spiegazioni) o a Developer	Beginner のコースの大部分を終えました。いつでも Education（説明付きのすべてのツール）か Developer に移れます
 dettagliato	詳しい
 Prova con parole diverse (es. «file», «eseguire», «errore», «esercizio», «progressi», «git»)	別の言葉で試してください（例「ファイル」「実行」「エラー」「演習」「進み具合」「git」）
-LoneCode Guide – Il tuo assistente per imparare a utilizzare LoneCode	LoneCode Guide – LoneCode の使い方を学ぶためのアシスタント
+KlyvCode Guide – Il tuo assistente per imparare a utilizzare KlyvCode	KlyvCode Guide – KlyvCode の使い方を学ぶためのアシスタント
 Tutorial interrotto: lo riprendi dalla guida («Riprendi»)	チュートリアルを中断しました。ガイドから再開できます（「再開」）
 L'elemento indicato non è visibile adesso (forse è nascosto nella modalità attuale o il pannello è chiuso)	指定された要素は今見えません（現在のモードで隠れているか、パネルが閉じています）
 Tutorial passo passo per Beginner, Education, Developer e AI; funziona senza internet e senza AI	Beginner・Education・Developer・AI のステップごとのチュートリアル。インターネットも AI も不要です
@@ -5409,3 +5409,158 @@ Suggerimento: c'è un tutorial su CodeFlow e Git	ヒント: CodeFlow と Git の
 Suggerimento: c'è un tutorial sul Catalogo dei linguaggi	ヒント: 言語カタログのチュートリアルがあります
 Suggerimento: c'è un tutorial su come svolgere e verificare gli esercizi	ヒント: 演習の解き方とチェックのチュートリアルがあります
 Suggerimento: c'è un tutorial per accedere a Education	ヒント: Education へのログインのチュートリアルがあります
+File	ファイル
+Nuovo file…	新規ファイル…
+Nuova cartella…	新規フォルダー…
+Salva con nome…	名前を付けて保存…
+Salva tutto	すべて保存
+Pulisci codice (svuota l'editor)	コードを消去（エディターを空にする）
+Fine riga (LF / CRLF / CR)…	改行コード（LF / CRLF / CR）…
+Codifica (UTF-8, UTF-16, Latin-1…)…	文字コード（UTF-8、UTF-16、Latin-1…）…
+Chiudi scheda	タブを閉じる
+Riapri l'ultima chiusa	最後に閉じたタブを開く
+Incolla dalla cronologia degli appunti…	クリップボード履歴から貼り付け…
+Commenta/decommenta righe	行をコメント/コメント解除
+Duplica riga	行を複製
+Elimina riga	行を削除
+Sposta riga su	行を上へ移動
+Sposta riga giù	行を下へ移動
+Aumenta rientro	インデントを増やす
+Riduci rientro	インデントを減らす
+Righe e testo	行とテキスト
+Ordina A→Z (selezione o tutto il file)	A→Z で並べ替え（選択範囲またはファイル全体）
+Ordina Z→A	Z→A で並べ替え
+Rimuovi le righe doppie	重複行を削除
+Rimuovi le righe vuote	空行を削除
+Unisci le righe selezionate	選択した行を結合
+Minuscole	小文字
+Iniziali Maiuscole	単語の先頭を大文字
+Macro	マクロ
+Registra	記録
+Ferma la registrazione	記録を停止
+Riproduci l'ultima	最後のマクロを再生
+Gestisci/salvate…	管理/保存済み…
+Selezione	選択
+Selezione multipla — aggiungi la prossima occorrenza	複数選択 — 次の一致を追加
+Selezione multipla — tutte le occorrenze	複数選択 — すべての一致
+Modalità colonna (Alt+Maiusc+frecce, Alt+trascina)	列モード（Alt+Shift+矢印、Alt+ドラッグ）
+Inserisci in colonna…	列に挿入…
+Suggerimenti	候補
+Mostra i parametri della funzione (cursore dentro le parentesi)	関数のパラメーターを表示（カーソルを括弧内に）
+Visualizza	表示
+Mostra/nascondi la barra laterale	サイドバーの表示/非表示
+Pannello laterale	サイドパネル
+Mostra/nascondi	表示/非表示
+Anteprima HTML (si aggiorna mentre scrivi)	HTML プレビュー（入力中に更新）
+Dividi/chiudi la vista divisa	分割表示を開く/閉じる
+Apri nell'editor principale il file della vista divisa	分割表示のファイルをメインエディターで開く
+Mostra/nascondi la minimappa	ミニマップの表示/非表示
+Mostra/nascondi il percorso nel codice (breadcrumbs)	コードのパスの表示/非表示（パンくず）
+Mostra/nascondi spazi, tabulazioni e a capo	空白・タブ・改行の表示/非表示
+Ingrandisci testo (Ctrl++ o Ctrl+rotellina)	文字を拡大（Ctrl++ または Ctrl+ホイール）
+Riduci testo (Ctrl+-)	文字を縮小（Ctrl+-）
+Dimensione testo predefinita (Ctrl+0)	既定の文字サイズ（Ctrl+0）
+Elenco funzioni	関数一覧
+Cronologia del file	ファイルの履歴
+Pannello Debug	デバッグパネル
+Cambia tema…	テーマを変更…
+Navigazione	移動
+Posizione precedente	前の位置
+Posizione successiva	次の位置
+Metti/togli sulla riga	行に設定/解除
+Successivo	次へ
+Precedente	前へ
+Elenco…	一覧…
+Togli tutti	すべて解除
+Ripiegamento	折りたたみ
+Ripiega tutto	すべて折りたたむ
+Espandi tutto	すべて展開
+Trova successivo	次を検索
+Trova precedente	前を検索
+Sostituisci nei file trovati…	見つかったファイルで置換…
+Configurazione (argomenti, cartella, variabili)…	構成（引数、フォルダー、変数）…
+Compila (Debug) — C, C++, Rust, Go	ビルド（Debug）— C、C++、Rust、Go
+Compila (Release) — C, C++, Rust, Go	ビルド（Release）— C、C++、Rust、Go
+Crea programma da distribuire (Release)…	配布用プログラムを作成（Release）…
+Avvia (Python, JavaScript, C, C++, Rust)	開始（Python、JavaScript、C、C++、Rust）
+Breakpoint sulla riga corrente	現在の行にブレークポイント
+Condizione del breakpoint sulla riga corrente…	現在の行のブレークポイント条件…
+Aggiungi espressione da osservare (Watch)…	ウォッチ式を追加…
+Cambia il valore di una variabile…	変数の値を変更…
+Passo passo avanti e indietro (Python)…	前後へステップ実行（Python）…
+Cerca ed esegui	検索して実行
+Test Explorer	テスト エクスプローラー
+CodeFlow	CodeFlow
+CodeFlow (codice, versioni, Git e repository)	CodeFlow（コード、バージョン、Git、リポジトリ）
+Versioni del file aperto (confronta, ripristina)	開いているファイルのバージョン（比較、復元）
+Clona repository…	リポジトリを複製…
+Repository recenti…	最近のリポジトリ…
+Apri repository locale…	ローカルリポジトリを開く…
+Converti codice…	コードを変換…
+Crea interfaccia grafica…	GUI を作成…
+Scheda del linguaggio del file aperto	開いているファイルの言語カード
+Generale	全般
+Salva lo stato ora	今すぐ状態を保存
+Nuovo da modello…	テンプレートから新規作成…
+Correggi tutto (correzioni sicure)…	すべて修正（安全な修正）…
+Education	Education
+Classe, compiti e consegne	クラス、課題、提出
+Esercizi con verifica automatica	自動チェック付き演習
+Apri raccolta di esercizi…	演習集を開く…
+Nuova raccolta (docente)…	新しい演習集（教員）…
+Primi passi (guida per chi inizia)	はじめの一歩（初心者向けガイド）
+Esempi commentati…	コメント付きの例…
+Riferimenti rapidi (Python, JS, C, Rust, Git, SQL, regex)	クイックリファレンス（Python、JS、C、Rust、Git、SQL、正規表現）
+Utili	ユーティリティ
+JSON (controlla, formatta, CSV)	JSON（チェック、整形、CSV）
+XML (controlla, formatta)	XML（チェック、整形）
+SQL (formatta)	SQL（整形）
+Base64, URL, HTML, hash, UUID, maiuscole/minuscole	Base64、URL、HTML、ハッシュ、UUID、大文字/小文字
+Generatore di classi/strutture	クラス/構造体ジェネレーター
+Finestra	ウィンドウ
+Salva il layout…	レイアウトを保存…
+Richiama un layout…	レイアウトを読み込む…
+Personalizza i menu…	メニューをカスタマイズ…
+Aiuto	ヘルプ
+Centro assistenza e tutorial…	ヘルプセンターとチュートリアル…
+Scorciatoie e limiti noti	ショートカットと既知の制限
+Diagnostica interna di KlyvCode	KlyvCode の内部診断
+Developer	Developer
+Universal Developer Hub (tutti gli strumenti)…	Universal Developer Hub（すべてのツール）…
+Strumenti dell'Hub	Hub のツール
+CSV / JSON → SQL	CSV / JSON → SQL
+CURL ↔ codice	cURL ↔ コード
+Generatore di .gitignore	.gitignore ジェネレーター
+KlyvCode Auto-Detect	KlyvCode Auto-Detect
+Database Explorer	データベース エクスプローラー
+Performance Analyzer	パフォーマンス アナライザー
+Documenta la funzione sotto il cursore	カーソル位置の関数をドキュメント化
+Genera la documentazione del progetto…	プロジェクトのドキュメントを生成…
+Crea README.md del progetto	プロジェクトの README.md を作成
+Ferma tutti	すべて停止
+Jellykit per sviluppatori (sito)	開発者向け Jellykit（サイト）
+Assistente…	アシスタント…
+Progetti	プロジェクト
+Nuovo…	新規…
+Impostazioni…	設定…
+Dipendenze (elenco, installa, aggiorna, aggiungi)…	依存関係（一覧、インストール、更新、追加）…
+Aggiungi cartella…	フォルダーを追加…
+Togli cartella…	フォルダーを削除…
+Personalizza i menu	メニューのカスタマイズ
+Togli la spunta alle voci che non usi. Le voci nascoste restano nella palette dei comandi (Ctrl+Maiusc+P). Le scelte sono salvate nel profilo attivo.	使わない項目のチェックを外します。非表示の項目はコマンドパレット（Ctrl+Shift+P）に残ります。選択は現在のプロファイルに保存されます。
+Comandi personalizzati	カスタムコマンド
+Aggiungi al menu	メニューに追加
+Ripristina menu iniziali	元のメニューに戻す
+Menu salvati.	メニューを保存しました。
+Menu ripristinati.	メニューを元に戻しました。
+Salva layout	レイアウトを保存
+Nome del layout	レイアウト名
+Il mio layout	マイレイアウト
+Richiama layout	レイアウトを読み込む
+Solo editor	エディターのみ
+Finestra: personalizza i menu…	ウィンドウ: メニューをカスタマイズ…
+Finestra: salva il layout…	ウィンドウ: レイアウトを保存…
+Finestra: richiama un layout…	ウィンドウ: レイアウトを読み込む…
+Vista: mostra/nascondi la barra laterale	表示: サイドバーの表示/非表示
+Trascina per cambiare la larghezza della barra laterale	ドラッグしてサイドバーの幅を変更
+Menu	メニュー

@@ -1,4 +1,4 @@
-//! Registro attività di LoneCode con catena di hash.
+//! Registro attività di KlyvCode con catena di hash.
 //!
 //! Ogni voce include l'hash della precedente: modificare, rimuovere o
 //! riordinare una voce rende la catena non valida ([`AuditLog::verify`]).

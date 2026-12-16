@@ -1,4 +1,4 @@
-/* ===================== LoneCode Guide – Il tuo assistente per imparare a utilizzare LoneCode =====================
+/* ===================== KlyvCode Guide – Il tuo assistente per imparare a utilizzare KlyvCode =====================
    Centro di assistenza interattivo: tutorial passo passo per Beginner, Education e Developer (più l'AI facoltativa),
    ricerca con domande in italiano, progressi separati per sezione, preferiti, ripresa delle guide interrotte e
    livello delle spiegazioni. I tutorial usano l'interfaccia VERA: ogni passo indica l'elemento da usare
@@ -18,44 +18,44 @@ G("b-prog", "beginner", "Che cos'è la programmazione", "Capire cosa vuol dire p
   ["Programmare vuol dire scrivere istruzioni precise che il computer esegue una dopo l'altra, dall'alto in basso.", null],
   ["Le istruzioni si scrivono qui, nell'editor: è il grande riquadro al centro.", "#code", null, "Un'istruzione per riga è la regola più semplice; le righe rientrate (spostate a destra) appartengono al blocco sopra."],
   ["Quando il programma è pronto, il pulsante «▶ Esegui» lo fa partire e il risultato compare in basso.", "#run"]
-], "print(\"Ciao!\")   ← un programma Python di una riga: scrive Ciao! sullo schermo", "Sai che un programma è una lista di istruzioni e dove scriverla in LoneCode.", [["Pensare che il computer «capisca» cosa intendi", "Il computer fa esattamente ciò che scrivi: ogni virgola e parentesi conta."]], {terms: [["Programma", "elenco di istruzioni per il computer"], ["Istruzione", "un ordine singolo, di solito una riga"], ["Eseguire", "far fare al computer le istruzioni"]], tags: "programmazione programmare cosa significa iniziare"});
-G("b-langs", "beginner", "Che cosa sono i linguaggi di programmazione", "Sapere perché esistono tanti linguaggi e dove vederli in LoneCode.", "Pannello in basso → scheda «Catalogo».", [
+], "print(\"Ciao!\")   ← un programma Python di una riga: scrive Ciao! sullo schermo", "Sai che un programma è una lista di istruzioni e dove scriverla in KlyvCode.", [["Pensare che il computer «capisca» cosa intendi", "Il computer fa esattamente ciò che scrivi: ogni virgola e parentesi conta."]], {terms: [["Programma", "elenco di istruzioni per il computer"], ["Istruzione", "un ordine singolo, di solito una riga"], ["Eseguire", "far fare al computer le istruzioni"]], tags: "programmazione programmare cosa significa iniziare"});
+G("b-langs", "beginner", "Che cosa sono i linguaggi di programmazione", "Sapere perché esistono tanti linguaggi e dove vederli in KlyvCode.", "Pannello in basso → scheda «Catalogo».", [
   ["Un linguaggio di programmazione è un insieme di parole e regole per scrivere istruzioni: Python, JavaScript, C, Java…", null],
-  ["LoneCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso.", "#tform", prepTool("cat"), "Ogni riga del Catalogo dice se il linguaggio si può eseguire sul tuo computer e, con «⤓ Scarica», porta alla pagina ufficiale per installarlo."],
+  ["KlyvCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso.", "#tform", prepTool("cat"), "Ogni riga del Catalogo dice se il linguaggio si può eseguire sul tuo computer e, con «⤓ Scarica», porta alla pagina ufficiale per installarlo."],
   ["Per iniziare va benissimo Python: è leggibile e si usa ovunque, dalla scuola all'intelligenza artificiale.", null]
 ], "Python:  print(\"Ciao\")\nJavaScript:  console.log(\"Ciao\")\nC:  printf(\"Ciao\\n\");", "Sai che i linguaggi sono diversi modi di scrivere istruzioni e dove vederli tutti.", [["Voler imparare tanti linguaggi insieme", "Impara bene il primo: i concetti (variabili, cicli, funzioni) valgono per tutti."]], {terms: [["Linguaggio", "le regole con cui si scrive il codice"], ["Sintassi", "come si scrive (parole, simboli, ordine)"]], tags: "linguaggi linguaggio quale python javascript catalogo"});
 G("b-file", "beginner", "Che cos'è un file di codice", "Capire che il codice si salva in file, come i documenti.", "Le schede sopra l'editor mostrano i file aperti.", [
   ["Il codice si scrive in un file di testo con un nome, per esempio «ciao.py». Ogni file aperto ha una scheda.", "#tabs"],
   ["Il contenuto del file è quello che vedi nell'editor.", "#code"],
-  ["In basso a destra LoneCode mostra il linguaggio riconosciuto dal nome del file.", "#slang"]
-], "ciao.py  →  un file Python\nindex.html  →  una pagina web\nmain.c  →  un programma in C", "Sai che ogni programma vive in uno o più file e dove vederli.", [["Scrivere codice in Word o in un programma di videoscrittura", "Usa un editor di codice come LoneCode: Word aggiunge formattazione che rompe il codice."]], {terms: [["File", "un contenitore di testo con un nome, salvato sul disco"], ["Scheda", "la linguetta con il nome del file aperto"]], tags: "file codice cos'è"});
+  ["In basso a destra KlyvCode mostra il linguaggio riconosciuto dal nome del file.", "#slang"]
+], "ciao.py  →  un file Python\nindex.html  →  una pagina web\nmain.c  →  un programma in C", "Sai che ogni programma vive in uno o più file e dove vederli.", [["Scrivere codice in Word o in un programma di videoscrittura", "Usa un editor di codice come KlyvCode: Word aggiunge formattazione che rompe il codice."]], {terms: [["File", "un contenitore di testo con un nome, salvato sul disco"], ["Scheda", "la linguetta con il nome del file aperto"]], tags: "file codice cos'è"});
 G("b-ext", "beginner", "Che cosa sono le estensioni dei file", "Capire la parte del nome dopo il punto e perché è importante.", "Si sceglie quando crei un file con «+ Nuovo file».", [
   ["L'estensione è la parte finale del nome dopo il punto: .py per Python, .js per JavaScript, .html per le pagine web.", null],
-  ["Con «+ Nuovo file» scegli il linguaggio e LoneCode aggiunge da solo l'estensione giusta.", "#nf"],
-  ["Dall'estensione LoneCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui.", "#slang", null, "Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: LoneCode li riconosce lo stesso."]
-], "saluti.py (Python) · pagina.html (web) · dati.json (dati)", "Sai leggere un'estensione e lasciare che LoneCode la metta giusta.", [["Salvare «programma.py.txt»", "Togli il .txt finale: il file deve finire con .py."], ["Cambiare estensione e aspettarsi che cambi linguaggio", "Il contenuto deve essere scritto in quel linguaggio."]], {terms: [["Estensione", "le lettere dopo l'ultimo punto del nome"]], tags: "estensioni estensione .py punto nome file"});
+  ["Con «+ Nuovo file» scegli il linguaggio e KlyvCode aggiunge da solo l'estensione giusta.", "#nf"],
+  ["Dall'estensione KlyvCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui.", "#slang", null, "Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: KlyvCode li riconosce lo stesso."]
+], "saluti.py (Python) · pagina.html (web) · dati.json (dati)", "Sai leggere un'estensione e lasciare che KlyvCode la metta giusta.", [["Salvare «programma.py.txt»", "Togli il .txt finale: il file deve finire con .py."], ["Cambiare estensione e aspettarsi che cambi linguaggio", "Il contenuto deve essere scritto in quel linguaggio."]], {terms: [["Estensione", "le lettere dopo l'ultimo punto del nome"]], tags: "estensioni estensione .py punto nome file"});
 G("b-proj", "beginner", "Che cos'è un progetto", "Capire che un progetto è una cartella con i suoi file.", "Campo della cartella, in alto a sinistra.", [
   ["Un progetto è una cartella che contiene i file di un programma (codice, immagini, dati).", null],
   ["La cartella di lavoro si scrive qui, poi si preme «Vai».", "#cwd", null, "Puoi anche creare un progetto nuovo da un modello: palette dei comandi → «Progetto: nuovo…»."],
   ["I file del progetto compaiono nella colonna di sinistra.", "#side"]
 ], "C:\\Users\\Nome\\Progetti\\gioco  →  contiene main.py, immagini/, README.md", "Sai che lavori sempre dentro una cartella di progetto.", [["Salvare i file sparsi sul Desktop", "Crea una cartella per ogni progetto: tutto resta in ordine."]], {terms: [["Cartella", "contenitore di file"], ["Progetto", "la cartella con tutto il necessario per un programma"]], tags: "progetto cartella cos'è"});
-G("b-use", "beginner", "Come è fatto LoneCode", "Orientarsi nella finestra: dove sono le cose principali.", "Tutta la finestra.", [
+G("b-use", "beginner", "Come è fatto KlyvCode", "Orientarsi nella finestra: dove sono le cose principali.", "Tutta la finestra.", [
   ["A sinistra: la cartella di lavoro e i file.", "#side"],
   ["Al centro: l'editor, dove scrivi.", "#code"],
   ["In alto: «▶ Esegui» fa partire il programma, «Salva» salva il file.", "#run"],
-  ["«Comandi» apre l'elenco di tutto quello che LoneCode sa fare, con una ricerca.", "#pal", null, "Scorciatoia: Ctrl+Maiusc+P."],
+  ["«Comandi» apre l'elenco di tutto quello che KlyvCode sa fare, con una ricerca.", "#pal", null, "Scorciatoia: Ctrl+Maiusc+P."],
   ["«?» apre questa guida in qualunque momento.", "#helpbtn"],
   ["In basso: il pannello con Catalogo, CodeFlow e gli altri strumenti.", "#tools"]
 ], "", "Sai dove sono editor, file, Esegui, Salva, comandi e guida.", [["Perdersi tra i pulsanti", "Usa «Comandi» e scrivi cosa vuoi fare (es. «nuovo file»)."]], {tags: "orientarsi interfaccia come usare lonecode finestra"});
 G("b-first", "beginner", "Come creare il primo file", "Creare un file di codice nella tua cartella.", "In alto a sinistra: campo cartella e «+ Nuovo file».", [
   ["Scrivi la cartella di lavoro (es. Documenti\\Prove) e premi «Vai».", "#cwd"],
   ["Premi «+ Nuovo file».", "#nf"],
-  ["Scegli il linguaggio (es. Python) e scrivi il nome, per esempio «ciao». L'estensione si aggiunge da sola.", "#nf", null, "Se un file con quel nome esiste già, LoneCode non lo sovrascrive: te lo dice."],
+  ["Scegli il linguaggio (es. Python) e scrivi il nome, per esempio «ciao». L'estensione si aggiunge da sola.", "#nf", null, "Se un file con quel nome esiste già, KlyvCode non lo sovrascrive: te lo dice."],
   ["Il file si apre in una nuova scheda: puoi scrivere.", "#tabs"]
 ], "Nome: ciao  →  diventa ciao.py", "Hai un file vuoto aperto, pronto per il codice.", [["Nessuna cartella scelta", "Prima scrivi la cartella e premi «Vai»."], ["Nome con caratteri strani (/ : * ?)", "Usa solo lettere, numeri, - e _."]], {tags: "creare creo nuovo file python primo come creo un file"});
 G("b-choose", "beginner", "Come scegliere un linguaggio", "Scegliere il linguaggio giusto per quello che vuoi fare.", "Catalogo (pannello in basso) e finestra «+ Nuovo file».", [
   ["Per imparare: Python. Per pagine web: HTML, CSS e JavaScript. Per videogiochi e programmi veloci: C#, C++ o Rust.", null],
-  ["Nel Catalogo vedi se il linguaggio si può già eseguire sul tuo computer.", "#tform", prepTool("cat"), "Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; LoneCode non installa niente senza chiedere."],
+  ["Nel Catalogo vedi se il linguaggio si può già eseguire sul tuo computer.", "#tform", prepTool("cat"), "Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; KlyvCode non installa niente senza chiedere."],
   ["Quando crei il file con «+ Nuovo file» scegli quel linguaggio.", "#nf"]
 ], "Voglio fare calcoli e piccoli giochi → Python\nVoglio un sito → HTML + CSS + JavaScript", "Hai scelto un linguaggio e sai se è pronto da usare.", [["Scegliere un linguaggio non installato", "Guarda il Catalogo: dice cosa manca e dove scaricarlo."]], {tags: "scegliere linguaggio quale inizio"});
 G("b-write", "beginner", "Come scrivere il primo programma", "Scrivere ed eseguire un programma che saluta.", "Editor al centro.", [
@@ -67,16 +67,16 @@ G("b-write", "beginner", "Come scrivere il primo programma", "Scrivere ed esegui
 G("b-save", "beginner", "Come salvare il lavoro", "Non perdere le modifiche.", "Pulsante «Salva» in alto.", [
   ["Il pallino ● sulla scheda vuol dire «modifiche non salvate».", "#tabs"],
   ["Premi «Salva» oppure Ctrl+S.", "#save", null, "Ogni salvataggio conserva anche la versione precedente: si ritrova in Pannello → Cronologia."],
-  ["Se LoneCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate.", null]
-], "", "Il pallino sparisce: il file è salvato sul disco.", [["Chiudere senza salvare", "LoneCode chiede conferma prima di chiudere un file non salvato."]], {tags: "salvare salvo lavoro ctrl+s"});
+  ["Se KlyvCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate.", null]
+], "", "Il pallino sparisce: il file è salvato sul disco.", [["Chiudere senza salvare", "KlyvCode chiede conferma prima di chiudere un file non salvato."]], {tags: "salvare salvo lavoro ctrl+s"});
 G("b-open", "beginner", "Come aprire un progetto", "Riprendere un lavoro già iniziato.", "Campo cartella in alto a sinistra e «Apri file…».", [
   ["Scrivi la cartella del progetto e premi «Vai».", "#go"],
   ["Oppure usa «Apri file…» per scegliere un file preciso.", "#opn"],
-  ["LoneCode ricorda l'ultima cartella e i file aperti per la volta successiva.", null]
+  ["KlyvCode ricorda l'ultima cartella e i file aperti per la volta successiva.", null]
 ], "", "I file del progetto sono di nuovo davanti a te.", [["Cartella sbagliata", "Controlla il percorso nel campo in alto."]], {tags: "aprire apro progetto cartella riprendere"});
 G("b-run", "beginner", "Come eseguire un programma", "Far partire il programma e vedere il risultato.", "Pulsante «▶ Esegui» in alto.", [
   ["Apri il file da eseguire.", "#tabs"],
-  ["Premi «▶ Esegui» (o F5): LoneCode salva e avvia il programma.", "#run", null, "Funziona per i linguaggi installati sul computer (il Catalogo dice quali). Le pagine HTML si aprono nell'anteprima integrata."],
+  ["Premi «▶ Esegui» (o F5): KlyvCode salva e avvia il programma.", "#run", null, "Funziona per i linguaggi installati sul computer (il Catalogo dice quali). Le pagine HTML si aprono nell'anteprima integrata."],
   ["Il risultato compare nel terminale in basso; se il programma chiede qualcosa, scrivi la risposta e premi Invio.", "#term", () => { if ($("term").hidden && typeof showTerm === "function") showTerm(true); }]
 ], "", "Vedi l'output del programma nel terminale.", [["«Comando non trovato»", "Manca l'interprete o il compilatore: guarda il Catalogo."], ["Il programma non finisce mai", "Premi Maiusc+F5 per fermarlo: forse c'è un ciclo infinito."]], {tags: "eseguire eseguo avviare run f5 programma"});
 G("b-errors", "beginner", "Come interpretare gli errori", "Capire cosa dice un messaggio di errore.", "Pannello laterale → «Problemi».", [
@@ -128,7 +128,7 @@ G("e-exercise", "education", "Svolgere un esercizio", "Risolvere un esercizio de
   ["Scrivi la soluzione nell'editor e salva.", "#code"]
 ], "", "Il tuo programma è pronto da verificare.", [["Cancellare il codice di partenza per errore", "Ctrl+Z annulla; la cronologia del file conserva le versioni salvate."]], {role: "studenti", tags: "svolgere esercizio fare come svolgo un esercizio"});
 G("e-check", "education", "Verificare le risposte", "Controllare se la soluzione è giusta.", "Laboratorio → «Verifica».", [
-  ["Premi «Verifica»: LoneCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso.", "#rbody", prepRight("lab"), "La verifica è vera: il programma viene davvero compilato ed eseguito per ogni caso di prova."],
+  ["Premi «Verifica»: KlyvCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso.", "#rbody", prepRight("lab"), "La verifica è vera: il programma viene davvero compilato ed eseguito per ogni caso di prova."],
   ["Per ogni caso vedi se è superato e, se no, la differenza tra il tuo output e quello atteso.", "#rbody", prepRight("lab")],
   ["Correggi e verifica di nuovo: conta il punteggio migliore.", "#run"]
 ], "", "Vedi quali casi sono superati e il punteggio.", [["Output quasi giusto ma non accettato", "Controlla spazi, maiuscole e a capo: alcuni esercizi li confrontano in modo esatto."]], {role: "studenti", tags: "verificare verifica risposte controllare soluzione giusta"});
@@ -164,19 +164,19 @@ G("d-files", "developer", "Creare e aprire file", "Lavorare su file singoli o mu
   ["«Apri file…» (Ctrl+O) apre file singoli; Ctrl+P cerca un file del progetto per nome.", "#opn"],
   ["Ogni file ha la sua scheda; i file binari o non testuali vengono riconosciuti e non rovinati.", "#tabs", null, "I file molto grandi o binari si aprono in modo protetto; per vederne i byte c'è il Visualizzatore esadecimale nel Hub."]
 ], "", "Hai i file che ti servono aperti in schede.", [["Aprire un file binario come testo", "Usa il Visualizzatore esadecimale."]], {tags: "creare aprire file multipli developer"});
-G("d-langs", "developer", "Riconoscimento dei linguaggi e Catalogo", "Sapere come LoneCode riconosce i formati.", "Piede della finestra (linguaggio) e Catalogo.", [
+G("d-langs", "developer", "Riconoscimento dei linguaggi e Catalogo", "Sapere come KlyvCode riconosce i formati.", "Piede della finestra (linguaggio) e Catalogo.", [
   ["Il linguaggio del file aperto è scritto qui; clic per cambiarlo solo per questa scheda.", "#slang"],
   ["Il Catalogo elenca linguaggi, formati e file di progetto (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), con strumenti e stato.", "#tform", prepTool("cat"), "Il catalogo è espandibile: puoi aggiungere linguaggi tuoi e spostarli tra categorie."]
-], "", "Sai cosa riconosce LoneCode e cosa serve per eseguire ogni linguaggio.", [["Linguaggio sbagliato", "Clic sul nome del linguaggio in basso e scegli quello giusto."]], {tags: "riconoscimento linguaggi catalogo formati estensioni"});
+], "", "Sai cosa riconosce KlyvCode e cosa serve per eseguire ogni linguaggio.", [["Linguaggio sbagliato", "Clic sul nome del linguaggio in basso e scegli quello giusto."]], {tags: "riconoscimento linguaggi catalogo formati estensioni"});
 G("d-editor", "developer", "Editor, modifica e salvataggio", "Usare le funzioni principali dell'editor.", "Editor al centro.", [
   ["Suggerimenti mentre scrivi (Ctrl+Spazio), selezione multipla (Ctrl+D), modalità colonna, segnalibri, ripiegamento dei blocchi.", "#code"],
   ["Ctrl+F cerca nel file; Ctrl+Maiusc+F cerca in tutti i file.", "#code"],
   ["Salva con Ctrl+S: ogni salvataggio conserva la versione precedente (Pannello → Cronologia).", "#save"]
-], "", "Modifichi e salvi in modo veloce e sicuro.", [["Modifiche esterne al file", "LoneCode si accorge se un altro programma cambia il file e chiede cosa fare."]], {tags: "editor modifica salvataggio scorciatoie"});
+], "", "Modifichi e salvi in modo veloce e sicuro.", [["Modifiche esterne al file", "KlyvCode si accorge se un altro programma cambia il file e chiede cosa fare."]], {tags: "editor modifica salvataggio scorciatoie"});
 G("d-format", "developer", "Formattazione e validazione", "Rendere il codice ordinato e controllarlo.", "Palette → «Modifica: formatta documento» e Universal Developer Hub.", [
   ["Alt+Maiusc+F formatta il file con il formatter reale del linguaggio (se installato).", "#pal"],
   ["Nel Hub trovi formattatori e validatori per JSON, XML, YAML, SQL, CSS, HTML e JavaScript.", "#hubbtn"]
-], "", "Il codice è ordinato e sai se è valido.", [["Formatter non installato", "LoneCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni."]], {tags: "formattazione formattare validare validazione"});
+], "", "Il codice è ordinato e sai se è valido.", [["Formatter non installato", "KlyvCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni."]], {tags: "formattazione formattare validare validazione"});
 G("d-convert", "developer", "Convertire codice tra linguaggi", "Trasformare un programma Python in un altro linguaggio.", "CodeFlow → «Converti codice…» (anche dalla palette).", [
   ["Apri il file Python da convertire.", "#tabs"],
   ["Apri la palette e cerca «Converti codice».", "#pal", null, "Destinazioni: JavaScript, TypeScript, pagina web, PHP, Java, Go, Rust, C, C# e Visual Basic. Il controllo usa il compilatore vero; «Verifica il comportamento» esegue i due programmi e li confronta."],
@@ -206,11 +206,11 @@ G("d-git", "developer", "Git e repository (CodeFlow)", "Gestire versioni e repos
 G("d-deps", "developer", "Dipendenze del progetto", "Vedere, installare e aggiornare le librerie.", "Palette → «Progetto: dipendenze…».", [
   ["Apri la palette e cerca «dipendenze».", "#pal", null, "Legge Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod e .csproj; i comandi ufficiali partono nel terminale solo dopo conferma."],
   ["I file delle dipendenze non vengono mai modificati da soli.", null]
-], "", "Sai quali librerie usa il progetto e come aggiornarle.", [["Installare senza internet", "Le installazioni richiedono la rete: LoneCode lo dice prima."]], {action: ["Apri le dipendenze", () => depsDialog()], tags: "dipendenze librerie pacchetti npm pip cargo"});
+], "", "Sai quali librerie usa il progetto e come aggiornarle.", [["Installare senza internet", "Le installazioni richiedono la rete: KlyvCode lo dice prima."]], {action: ["Apri le dipendenze", () => depsDialog()], tags: "dipendenze librerie pacchetti npm pip cargo"});
 G("d-term", "developer", "Terminale", "Eseguire comandi nella cartella del progetto.", "Palette → «Terminale: nuovo» (Ctrl+Alt+T).", [
   ["Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro.", "#pal"],
   ["Scrivi i comandi nel campo in basso del terminale.", "#term", () => { if ($("term").hidden) showTerm(true); }]
-], "", "Esegui comandi senza uscire da LoneCode.", [["Programmi a schermo intero (vim, top)", "Non funzionano in questo terminale: usa un terminale del sistema."]], {tags: "terminale console comandi shell"});
+], "", "Esegui comandi senza uscire da KlyvCode.", [["Programmi a schermo intero (vim, top)", "Non funzionano in questo terminale: usa un terminale del sistema."]], {tags: "terminale console comandi shell"});
 G("d-build", "developer", "Compilazione e distribuzione", "Compilare e preparare un programma da distribuire.", "Palette → «Esegui: compila» e «crea programma da distribuire».", [
   ["Ctrl+Maiusc+B compila in modalità Debug (C, C++, Rust, Go); «compila (Release)» per la versione ottimizzata.", "#pal"],
   ["«Esegui: crea programma da distribuire (Release)…» prepara il pacchetto; niente viene pubblicato senza autorizzazione.", "#pal"]
@@ -221,7 +221,7 @@ G("d-run", "developer", "Esecuzione e configurazioni", "Eseguire con argomenti, 
 ], "", "Il programma parte con la configurazione giusta.", [["Esecuzione che non termina", "Imposta un tempo massimo in Impostazioni → Esecuzione."]], {tags: "esecuzione eseguire configurazione argomenti"});
 G("d-debug", "developer", "Debugger", "Fermare il programma e guardare le variabili.", "F9 (breakpoint), F6 (avvia), pannello «Debug».", [
   ["F9 mette un breakpoint sulla riga del cursore.", "#code"],
-  ["F6 avvia il debug (Python, JavaScript, Java, C, C++, Rust, Go): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate.", "#rbody", prepRight("dbg"), "Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, LoneCode non lo simula."]
+  ["F6 avvia il debug (Python, JavaScript, Java, C, C++, Rust, Go): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate.", "#rbody", prepRight("dbg"), "Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, KlyvCode non lo simula."]
 ], "", "Il programma si ferma sul breakpoint e vedi le variabili.", [["Breakpoint ignorato", "Il file va salvato e la riga deve contenere codice eseguibile."]], {tags: "debugger debug breakpoint variabili"});
 G("d-tests", "developer", "Test", "Eseguire i test del progetto.", "Pannello laterale → «Test».", [
   ["Apri il Test Explorer: cerca ed esegue i test (pytest, cargo test, go test, npm test…).", "#rbody", prepRight("test")],
@@ -237,7 +237,7 @@ G("d-sec", "developer", "Sicurezza", "Trovare credenziali esposte e codice risch
 ], "", "Vedi i problemi di sicurezza del progetto.", [["Falso allarme", "Leggi la spiegazione: puoi segnarlo come risolto."]], {tags: "sicurezza security scanner segreti vulnerabilità"});
 G("d-ext", "developer", "Estensioni", "Installare, attivare e usare le estensioni in modo sicuro.", "Pannello laterale → «Estensioni» (anche Impostazioni → Estensioni).", [
   ["Apri il pannello laterale sulla scheda «Estensioni».", "#rtabs", prepRight("ext")],
-  ["«Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in LoneCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro.", "#rbody", prepRight("ext")],
+  ["«Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in KlyvCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro.", "#rbody", prepRight("ext")],
   ["«Attiva…» mostra cosa potrà fare (leggere o sostituire la selezione, aggiungere comandi alla palette, mostrare messaggi): approvi solo quello.", "#rbody", prepRight("ext"), "Le estensioni girano in un riquadro isolato del browser: niente rete, niente file, niente impostazioni. Se il loro codice cambia, tornano spente finché non le riapprovi."],
   ["I comandi delle estensioni attive compaiono nella palette (Ctrl+Maiusc+P) come «Estensione …».", "#pal"]
 ], "Installa l'esempio, attivalo, seleziona del testo e lancia «Estensione Maiuscole (esempio): Selezione in MAIUSCOLO» dalla palette.", "Il testo selezionato diventa maiuscolo; il file resta da salvare.", [["Il comando non compare", "L'estensione deve essere attiva e avere il permesso «commands»."], ["Estensione spenta da sola", "Il suo codice è cambiato: controlla e riattivala."]], {tags: "estensioni plugin marketplace installa attiva"});
@@ -252,15 +252,15 @@ G("d-perf", "developer", "Prestazioni e copertura", "Misurare tempi, memoria e r
   ["«⏱ Misura i tempi» esegue il programma più volte: tempo reale, CPU e memoria massima letti dal sistema. Il profiler per funzione (Python, JavaScript) mostra dove va il tempo.", null],
   ["«Copertura del codice» conta le righe eseguite (Python, JavaScript, Go) e ti porta a quelle mai eseguite.", null]
 ], "", "Sai quanto è veloce il programma e quali parti non vengono mai provate.", [["Tempi molto diversi tra un'esecuzione e l'altra", "Chiudi altri programmi e aumenta il numero di esecuzioni."]], {action: ["Apri Performance Analyzer", () => hubOpen("perf")], tags: "prestazioni performance profiler tempo memoria cpu copertura coverage"});
-G("d-detect", "developer", "LoneCode Auto-Detect", "Capire subito com'è fatto un progetto.", "Hub → «LoneCode Auto-Detect».", [
-  ["Apri il Hub e scegli «LoneCode Auto-Detect».", "#hubbtn"],
+G("d-detect", "developer", "KlyvCode Auto-Detect", "Capire subito com'è fatto un progetto.", "Hub → «KlyvCode Auto-Detect».", [
+  ["Apri il Hub e scegli «KlyvCode Auto-Detect».", "#hubbtn"],
   ["Vedi linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger. Non installa e non modifica niente.", null]
 ], "", "Conosci la struttura del progetto.", [["Progetto enorme", "L'analisi si ferma a 20 000 file e lo dice."]], {action: ["Apri Auto-Detect", () => hubOpen("detect")], tags: "auto-detect rileva progetto analisi framework"});
 
 /* ---------------- AI (facoltativa) ---------------- */
 G("a-setup", "ai", "Accendere l'AI e collegare un provider", "Usare un assistente AI, se lo desideri.", "Impostazioni → Intelligenza artificiale.", [
   ["Apri le Impostazioni.", "#setbtn"],
-  ["Nella categoria «Intelligenza artificiale» accendi l'interruttore (è spento all'inizio).", "#setbtn", null, "Finché è spento, LoneCode non invia niente a nessun servizio AI."],
+  ["Nella categoria «Intelligenza artificiale» accendi l'interruttore (è spento all'inizio).", "#setbtn", null, "Finché è spento, KlyvCode non invia niente a nessun servizio AI."],
   ["Attiva un provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, compatibile OpenAI o Ollama locale), inserisci la chiave e scegli il modello.", null, null, "La chiave si salva cifrata (Windows) o solo per la sessione, oppure si usa la variabile d'ambiente; «Scollega» la toglie."]
 ], "", "L'assistente AI è pronto; puoi spegnerlo quando vuoi.", [["Chiave non valida", "«Prova la connessione» mostra l'errore del servizio."], ["Ollama non risponde", "Avvia Ollama e scarica un modello (ollama pull …)."]], {action: ["Apri le impostazioni AI", () => settingsDialog("ai")], tags: "ai intelligenza artificiale provider chiave api accendere"});
 G("a-assist", "ai", "Usare l'assistente AI", "Farsi spiegare, analizzare o generare codice.", "Palette → «AI (facoltativa): assistente…».", [
@@ -270,8 +270,8 @@ G("a-assist", "ai", "Usare l'assistente AI", "Farsi spiegare, analizzare o gener
 ], "", "Hai la risposta dell'AI accanto al tuo codice.", [["Risposta sbagliata", "L'AI può sbagliare: verifica sempre con Esegui e i test."]], {tags: "assistente ai spiegare codice generare test"});
 G("a-agents", "ai", "Agenti: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI", "Usare un agente completo sul progetto.", "Impostazioni → Intelligenza artificiale → Agenti.", [
   ["Un agente è un programma a sé che lavora nella cartella del progetto (legge, modifica, esegue comandi). Si installa dal sito ufficiale.", null],
-  ["Se è installato, LoneCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma.", "#setbtn", null, "Prima di usarlo fai un commit o uno snapshot: così puoi tornare indietro."]
-], "", "L'agente lavora sul progetto in una finestra separata.", [["Agente non trovato", "Installalo e riavvia LoneCode."]], {tags: "agenti claude code codex copilot gemini cli"});
+  ["Se è installato, KlyvCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma.", "#setbtn", null, "Prima di usarlo fai un commit o uno snapshot: così puoi tornare indietro."]
+], "", "L'agente lavora sul progetto in una finestra separata.", [["Agente non trovato", "Installalo e riavvia KlyvCode."]], {tags: "agenti claude code codex copilot gemini cli"});
 
 /* ===================== stato: progressi, preferiti, ripresa, livello ===================== */
 const gState = () => { const s = SET(); return {done: s.guideDone || {}, fav: s.guideFav || [], resume: s.guideResume || {}, level: s.guideLevel || "normale", tips: s.guideTips !== false, seen: s.guideSeen || {}}; };
@@ -354,7 +354,7 @@ function guideOpen(topic) {
   q.oninput = () => { query = q.value.trim(); main.textContent = ""; if (query) results(); else draw(); };
   q.onkeydown = (e) => { if (e.key === "Enter" && q.value.trim()) { const r = guideSearch(q.value); if (r.length) { sel = r[0].id; sec = r[0].sec; query = ""; q.value = ""; draw(); } } };
   draw();
-  dialog("LoneCode Guide – Il tuo assistente per imparare a utilizzare LoneCode", [el("div", {className: "hub", id: "guideroot"}, [nav, main])], [{label: "Impostazioni della guida", value: "set"}, {label: "Chiudi", value: null}], {huge: true, noEnter: true}).then((v) => { if (v === "set") settingsDialog("guida"); });
+  dialog("KlyvCode Guide – Il tuo assistente per imparare a utilizzare KlyvCode", [el("div", {className: "hub", id: "guideroot"}, [nav, main])], [{label: "Impostazioni della guida", value: "set"}, {label: "Chiudi", value: null}], {huge: true, noEnter: true}).then((v) => { if (v === "set") settingsDialog("guida"); });
   setTimeout(() => q.focus(), 0);
 }
 
@@ -411,7 +411,7 @@ function guideSettingsPage(p) {
   const st = gState();
   const lvl = el("select", {}, [["semplice", "Semplice (solo i passaggi)"], ["normale", "Normale"], ["dettagliato", "Dettagliato (con approfondimenti)"]].map(([v, l]) => el("option", {value: v, textContent: l}))); lvl.value = st.level; lvl.onchange = () => setSetting("guideLevel", lvl.value);
   const tips = el("input", {type: "checkbox", checked: st.tips, onchange: () => setSetting("guideTips", tips.checked)});
-  p.appendChild(scSec("LoneCode Guide", [
+  p.appendChild(scSec("KlyvCode Guide", [
     scRow("Centro assistenza", [scBtn("Apri la guida", scNear(() => guideOpen()), "primary"), scBtn("Guida della modalità attuale", scNear(() => guideOpen(gSecOf(modeNow()))), "sm")], "Tutorial passo passo per Beginner, Education, Developer e AI; funziona senza internet e senza AI"),
     scRow("Livello delle spiegazioni", lvl, "Semplice, normale o dettagliato"),
     scRow("Suggerimenti discreti", el("label", {className: "chk"}, [tips, " mostra ogni tanto un suggerimento sul tutorial adatto"]), "Una sola volta per argomento; si possono spegnere qui")]));
@@ -434,8 +434,8 @@ function guideTip(key, tutId, text) {
 
 /* ===================== pulsanti di aiuto e palette ===================== */
 function guidePaletteCmds() {
-  return [["guidecenter", "LoneCode Guide: centro assistenza e tutorial…", "", () => guideOpen()], ["guidemode", "LoneCode Guide: guida della modalità attuale", "", () => guideOpen(gSecOf(modeNow()))],
-    ["guidebeg", "LoneCode Guide: Beginner Guide", "", () => guideOpen("beginner")], ["guideedu", "LoneCode Guide: Education Guide", "", () => guideOpen("education")], ["guidedev", "LoneCode Guide: Developer Guide", "", () => guideOpen("developer")]];
+  return [["guidecenter", "KlyvCode Guide: centro assistenza e tutorial…", "", () => guideOpen()], ["guidemode", "KlyvCode Guide: guida della modalità attuale", "", () => guideOpen(gSecOf(modeNow()))],
+    ["guidebeg", "KlyvCode Guide: Beginner Guide", "", () => guideOpen("beginner")], ["guideedu", "KlyvCode Guide: Education Guide", "", () => guideOpen("education")], ["guidedev", "KlyvCode Guide: Developer Guide", "", () => guideOpen("developer")]];
 }
 /* «?» accanto a un titolo di pannello: apre la guida sulla sezione giusta */
 const helpQ = (topic, title) => el("span", {className: "helpq", role: "button", tabindex: 0, title: title || "Guida", textContent: "?", onclick: () => guideOpen(topic), onkeydown: (e) => { if (e.key === "Enter") guideOpen(topic); }});

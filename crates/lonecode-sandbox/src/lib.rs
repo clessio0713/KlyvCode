@@ -1,4 +1,4 @@
-//! Sandbox di LoneCode per Linux, basata su `unshare` (namespace del kernel).
+//! Sandbox di KlyvCode per Linux, basata su `unshare` (namespace del kernel).
 //!
 //! COSA ISOLA (verificato dai test): rete (il processo vede solo `lo`), albero
 //! dei processi (PID), IPC e hostname. Il processo gira come "root" solo

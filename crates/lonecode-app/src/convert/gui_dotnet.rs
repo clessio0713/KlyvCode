@@ -51,7 +51,7 @@ fn converted(m: &Module, info: &Info, to: &str, class: &str) -> Result<String, S
         let lang = if to == "cs" { "C#" } else { "Visual Basic" };
         return Err(format!("il programma non si converte in {lang} (riga {}): {}", d.line, d.msg));
     }
-    let cut = if to == "cs" { "// ---- supporto aggiunto da LoneCode" } else { "' ---- supporto aggiunto da LoneCode" };
+    let cut = if to == "cs" { "// ---- supporto aggiunto da KlyvCode" } else { "' ---- supporto aggiunto da KlyvCode" };
     let body = code.split(cut).next().unwrap_or("");
     let mut out = Vec::new();
     for l in body.lines() {
@@ -89,7 +89,7 @@ pub fn file(sp: &Spec, m: &Module, info: &Info, name: &str, to: &str) -> Result<
     let run_label = if sp.has_program && sp.run_show { Some(sp.run_label.clone()) } else { None };
     let mut o = String::new();
     if to == "cs" {
-        o.push_str(&format!("// Interfaccia grafica (Windows Forms) di {name}, creata da LoneCode.\n// Esegui crea il progetto Windows; oppure: dotnet new winforms, poi copia questo file.\n"));
+        o.push_str(&format!("// Interfaccia grafica (Windows Forms) di {name}, creata da KlyvCode.\n// Esegui crea il progetto Windows; oppure: dotnet new winforms, poi copia questo file.\n"));
         for u in ["System", "System.Collections.Generic", "System.Drawing", "System.IO", "System.Linq", "System.Windows.Forms"] {
             o.push_str(&format!("using {u};\n"));
         }
@@ -163,7 +163,7 @@ pub fn file(sp: &Spec, m: &Module, info: &Info, name: &str, to: &str) -> Result<
         o.push_str(runtime("cs"));
     } else {
         o.push_str("Option Strict Off\nOption Explicit On\nOption Infer On\n");
-        o.push_str(&format!("' Interfaccia grafica (Windows Forms) di {name}, creata da LoneCode.\n' Esegui crea il progetto Windows; oppure: dotnet new winforms -lang VB, poi copia questo file.\n"));
+        o.push_str(&format!("' Interfaccia grafica (Windows Forms) di {name}, creata da KlyvCode.\n' Esegui crea il progetto Windows; oppure: dotnet new winforms -lang VB, poi copia questo file.\n"));
         for u in ["System", "System.Collections.Generic", "System.Drawing", "System.IO", "System.Linq", "System.Windows.Forms"] {
             o.push_str(&format!("Imports {u}\n"));
         }

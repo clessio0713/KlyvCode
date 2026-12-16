@@ -1,6 +1,6 @@
 /* ---------- Sicurezza: 5 aree nella stessa scheda (nessuna seconda sezione) ---------- */
 const SEC = {area: "scan", last: null, hideReviewed: false, dir: ""};
-const SEC_AREAS = [["scan", "Scansione progetto"], ["deps", "Dipendenze"], ["sandbox", "Sandbox"], ["files", "Controllo file"], ["log", "Registro sicurezza"], ["self", "LoneCode"]];
+const SEC_AREAS = [["scan", "Scansione progetto"], ["deps", "Dipendenze"], ["sandbox", "Sandbox"], ["files", "Controllo file"], ["log", "Registro sicurezza"], ["self", "KlyvCode"]];
 const SEV_IT = {Critical: "Critica", High: "Alta", Medium: "Media", Low: "Bassa", Info: "Info"};
 function secOut() { const o = $("out"); o.textContent = ""; o.classList.add("secout"); return o; }
 function formScan(f) {
@@ -29,8 +29,8 @@ function formScan(f) {
     f.appendChild(el("div", {className: "note", textContent: "Mostra quali protezioni sono davvero attive quando esegui un programma e quali non esistono su questo sistema."}));
     secSandbox();
   } else if (SEC.area === "self") {
-    f.appendChild(el("button", {className: "btn primary", textContent: "Verifica la sicurezza di LoneCode", onclick: secSelf}));
-    f.appendChild(el("div", {className: "note", textContent: "Controlla LoneCode stesso su questo computer: server locale, accesso, cartella delle impostazioni, password o token salvati per sbaglio, copie di file riservati, cartelle temporanee, rete. Non cambia nulla senza la tua conferma."}));
+    f.appendChild(el("button", {className: "btn primary", textContent: "Verifica la sicurezza di KlyvCode", onclick: secSelf}));
+    f.appendChild(el("div", {className: "note", textContent: "Controlla KlyvCode stesso su questo computer: server locale, accesso, cartella delle impostazioni, password o token salvati per sbaglio, copie di file riservati, cartelle temporanee, rete. Non cambia nulla senza la tua conferma."}));
     secSelf();
   } else {
     f.appendChild(el("button", {className: "btn primary", textContent: "Aggiorna registro", onclick: secLog}));
@@ -106,11 +106,11 @@ async function secSelf() {
   let r; try { r = await callJ("self_report"); } catch (e) { showOut(e.message, true); return; }
   o.textContent = "";
   const bad = r.filter((c) => c.ok === false).length;
-  o.appendChild(el("div", {className: "grp", textContent: bad ? "Sicurezza di LoneCode: " + bad + (bad === 1 ? " punto da sistemare" : " punti da sistemare") : "Sicurezza di LoneCode: tutto a posto (" + r.length + " controlli)"}));
+  o.appendChild(el("div", {className: "grp", textContent: bad ? "Sicurezza di KlyvCode: " + bad + (bad === 1 ? " punto da sistemare" : " punti da sistemare") : "Sicurezza di KlyvCode: tutto a posto (" + r.length + " controlli)"}));
   r.forEach((c) => o.appendChild(el("div", {className: "item", style: "display:block;padding:4px 0"}, [el("b", {textContent: (c.ok === true ? "✓ " : c.ok === false ? "✗ " : "? ") + c.name, style: "color:" + (c.ok === true ? "var(--ok)" : c.ok === false ? "var(--err2)" : "var(--muted)")}), el("div", {className: "pv", textContent: c.note})])));
   const copies = r.find((c) => c.name === "Copie di file riservati");
   if (copies && copies.ok === false) o.appendChild(el("button", {className: "btn danger", textContent: "Cancella le copie dei file riservati…", onclick: async () => {
-    if (!(await confirmBox("Cancellare le copie?", "Vengono cancellate dalla cronologia locale e dalle bozze di LoneCode le copie di .env, chiavi e file di credenziali. I tuoi file nel progetto NON vengono toccati.\n\nL'operazione non si può annullare.", "Cancella", true))) return;
+    if (!(await confirmBox("Cancellare le copie?", "Vengono cancellate dalla cronologia locale e dalle bozze di KlyvCode le copie di .env, chiavi e file di credenziali. I tuoi file nel progetto NON vengono toccati.\n\nL'operazione non si può annullare.", "Cancella", true))) return;
     try { const n = await call("self_clean", {confirm: "1"}); toast("Cancellate " + n + " copie."); secSelf(); } catch (e) { showMsg(e.message); }
   }}));
 }
@@ -122,7 +122,7 @@ async function secSandbox() {
     s.items.forEach((x) => o.appendChild(el("div", {className: "secissue"}, [
       el("div", {className: "row2"}, [el("span", {className: "ck ck-" + (x.state === "attiva" ? "passed" : x.state === "non disponibile" || x.state === "spenta" ? "failed" : "notverified"), textContent: x.state === "attiva" ? "✓" : x.state === "non disponibile" || x.state === "spenta" ? "✗" : "~"}), el("b", {textContent: x.name}), el("span", {className: "pv", textContent: x.state})]),
       el("div", {textContent: x.detail})])));
-    o.appendChild(el("div", {className: "note", textContent: "LoneCode NON offre un isolamento completo: esegui solo codice di cui ti fidi."}));
+    o.appendChild(el("div", {className: "note", textContent: "KlyvCode NON offre un isolamento completo: esegui solo codice di cui ti fidi."}));
   } catch (e) { showOut(e.message, true); }
 }
 async function secLog() {

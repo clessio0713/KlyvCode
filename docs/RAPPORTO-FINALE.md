@@ -1,4 +1,4 @@
-# LoneCode v.0.1.38 — Rapporto finale (FASE E del Prompt Master)
+# KlyvCode v.0.1.38 — Rapporto finale (FASE E del Prompt Master)
 
 Autore del progetto: Clessio Barone. Data: 6 dicembre 2026.
 
@@ -10,21 +10,21 @@ Questo rapporto dice, per ogni punto del Prompt Master, **cosa c'è**, **come è
 |---|---|---|
 | Compilazione Debug e Release di tutto il progetto | Linux (ambiente di sviluppo) e Windows 11 (PC dell'autore, `build-windows.bat`) | senza errori; nessun warning sui file cambiati |
 | 351 test automatici (`cargo test --workspace`) | Linux | 351 superati, 0 falliti, 4 ignorati (richiedono Windows) |
-| Prova dell'interfaccia vera: LoneCode avviato e comandato da un browser (Playwright) | Linux | tutte superate (dettagli sotto) |
+| Prova dell'interfaccia vera: KlyvCode avviato e comandato da un browser (Playwright) | Linux | tutte superate (dettagli sotto) |
 | `verifica-installazione.bat`: installazione, disinstallazione e modalità portatile | Windows 11 (build 26200), PowerShell 5.1 | 33 prove su 33 superate |
 | Installa compilatori: un linguaggio con winget e Kotlin in versione portatile | Windows 11, dall'autore | funziona |
 | Release su GitHub (v.0.1.36 e v.0.1.37): impronte SHA-256, versione nei programmi, contenuto dello zip | controllo dei file scaricati | corrette |
 
 **Prova dell'interfaccia** (ripetuta sulla v.0.1.38): Esegui di Python con input da tastiera, C (gcc), Java, JavaScript e Rust; Stop su un programma che non finisce; errore di compilazione mostrato nel terminale e nel pannello Problemi; tutti i 149 comandi della palette avviati uno per uno senza errori JavaScript; Correttore, diagramma di flusso, debugger visuale, manuale, prestazioni, controllo di sicurezza, aggiornamenti, Installa compilatori, Git, ricerca nei file, catalogo da 90 linguaggi; scrivere e salvare con Ctrl+S.
 
-**`verifica-installazione.bat`** (rapporto del 6/12/2026 alle 10:39): installazione senza errori; tutti i file al loro posto; `file_installati.txt` con file e versione; voce nel Pannello di controllo (versione 0.1.38, autore Clessio Barone); collegamento nel menu Start; «Apri con LoneCode» con il percorso tra virgolette e `"%1"`, anche per `.py`, e mai per `.bat`; riga di comando installata. Disinstallazione: tutto tolto, un file dell'utente nella cartella resta, voce, collegamento e «Apri con» tolti, nessuna copia temporanea rimasta. Modalità portatile: dati in `dati` accanto al programma, cartella `compilatori` sua, niente registro né menu Start. Impostazioni personali e compilatori non toccati; cartella di prova cancellata.
+**`verifica-installazione.bat`** (rapporto del 6/12/2026 alle 10:39): installazione senza errori; tutti i file al loro posto; `file_installati.txt` con file e versione; voce nel Pannello di controllo (versione 0.1.38, autore Clessio Barone); collegamento nel menu Start; «Apri con KlyvCode» con il percorso tra virgolette e `"%1"`, anche per `.py`, e mai per `.bat`; riga di comando installata. Disinstallazione: tutto tolto, un file dell'utente nella cartella resta, voce, collegamento e «Apri con» tolti, nessuna copia temporanea rimasta. Modalità portatile: dati in `dati` accanto al programma, cartella `compilatori` sua, niente registro né menu Start. Impostazioni personali e compilatori non toccati; cartella di prova cancellata.
 
 ## Punto per punto
 
 | Punto | Stato | Verificato | Limiti e cosa manca |
 |---|---|---|---|
 | 1. Regole fondamentali | rispettate in ogni versione | — | — |
-| 2. Analisi del progetto | fatta all'inizio (v.0.1.16) | — | LoneCode è scritto in **Rust** con interfaccia HTML/JS in WebView2, non in C#/.NET come dice l'intestazione del Prompt Master: l'architettura esistente è stata mantenuta (regola 2) |
+| 2. Analisi del progetto | fatta all'inizio (v.0.1.16) | — | KlyvCode è scritto in **Rust** con interfaccia HTML/JS in WebView2, non in C#/.NET come dice l'intestazione del Prompt Master: l'architettura esistente è stata mantenuta (regola 2) |
 | 3. Esegui e compilazione | Esegui, Stop, compila Debug/Release, errori nel pannello Problemi, strumenti mancanti segnalati | prova dell'interfaccia (Python, C, Java, JS, Rust, Stop, errore di compilazione); test | C# non provato con un programma vero: sul PC di sviluppo non c'è .NET (i test che ne hanno bisogno vengono saltati) |
 | 4. Editor | sintassi, numeri di riga, parentesi, rientro, cerca/sostituisci, multi-cursore, schede, zoom, temi, salvataggio automatico, ripristino schede | prova dell'interfaccia (palette completa, scrivi e salva) | niente albero dei file, come chiesto |
 | 5. Catalogo linguaggi | 90 linguaggi con estensione, tipo, colori, formattazione, esecuzione, strumenti necessari | test; prova dell'interfaccia | — |
@@ -48,9 +48,9 @@ Questo rapporto dice, per ogni punto del Prompt Master, **cosa c'è**, **come è
 
 ## Problemi trovati e corretti in questa verifica
 
-- `build-windows.bat` andava avanti anche se non poteva sostituire `LoneCode-App.exe` (LoneCode aperto) e l'installatore conteneva la versione vecchia. Ora si ferma e lo dice.
+- `build-windows.bat` andava avanti anche se non poteva sostituire `KlyvCode-App.exe` (KlyvCode aperto) e l'installatore conteneva la versione vecchia. Ora si ferma e lo dice.
 - `copy` conserva la data dei file: Cargo poteva credere che i programmi non fossero cambiati e mettere nell'installatore quelli vecchi. Ora l'installatore viene sempre ricompilato.
-- `Uninstall.exe` lasciava la cache della finestra (`%LOCALAPPDATA%\LoneCode\WebView2`) e file temporanei delle versioni vecchie: ora li toglie (mai i dati personali).
+- `Uninstall.exe` lasciava la cache della finestra (`%LOCALAPPDATA%\KlyvCode\WebView2`) e file temporanei delle versioni vecchie: ora li toglie (mai i dati personali).
 - Un avviso del compilatore su Windows (`selfcheck.rs`) e la cartella temporanea dei compilatori non contata nel controllo di sicurezza.
 
 ## Ancora da fare o da provare

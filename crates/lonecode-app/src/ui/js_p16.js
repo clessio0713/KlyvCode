@@ -156,7 +156,7 @@ async function visualDebug() {
   const inp = el("textarea", {spellcheck: false, value: VIS.inputs[t.path] || "", style: "width:100%;min-height:70px;font-family:Consolas,monospace"});
   const steps = el("input", {type: "number", min: 10, max: 5000, value: VIS.steps, style: "width:90px"});
   const ok = await dialog("Debugger visuale — " + baseName(t.path), [
-    el("p", {textContent: "LoneCode esegue il programma una volta, per davvero, e registra ogni passo: la riga, le variabili, le funzioni in corso e l'output. Poi puoi andare avanti e indietro con calma (anche tornare indietro, cosa che un debugger normale non fa)."}),
+    el("p", {textContent: "KlyvCode esegue il programma una volta, per davvero, e registra ogni passo: la riga, le variabili, le funzioni in corso e l'output. Poi puoi andare avanti e indietro con calma (anche tornare indietro, cosa che un debugger normale non fa)."}),
     labelOf("Input del programma (una riga per ogni input(); facoltativo) ", inp),
     labelOf("Passi massimi registrati ", steps),
     el("div", {className: "note", textContent: "Il programma gira con i tuoi permessi, per al massimo 20 secondi. Funziona con un file Python alla volta."})],

@@ -2265,7 +2265,7 @@ impl Gen<'_> {
         out.append(&mut self.out);
         if !need.is_empty() {
             out.push(String::new());
-            out.push("// ---- funzioni di supporto aggiunte da LoneCode: riproducono il comportamento di Python ----".into());
+            out.push("// ---- funzioni di supporto aggiunte da KlyvCode: riproducono il comportamento di Python ----".into());
             for n in &need {
                 if self.ts {
                     out.push(ts_helper(helper_code(n).0));

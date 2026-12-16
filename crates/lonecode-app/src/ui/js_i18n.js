@@ -1,4 +1,4 @@
-/* ===================== LoneCode: lingua dell'interfaccia (Language Pack) =====================
+/* ===================== KlyvCode: lingua dell'interfaccia (Language Pack) =====================
    La lingua si sceglie nel Centro Impostazioni (categoria Lingua). Il pacchetto traduce il testo visibile
    dell'interfaccia: barra in alto, pannelli, schede, terminale, piede, finestre di dialogo,
    palette dei comandi e Centro Impostazioni. Il codice nell'editor, l'output dei programmi,

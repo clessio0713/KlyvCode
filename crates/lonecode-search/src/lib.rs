@@ -1,4 +1,4 @@
-//! Ricerca e sostituzione di LoneCode.
+//! Ricerca e sostituzione di KlyvCode.
 //!
 //! Testo semplice (`find_all`) ed espressioni regolari essenziali (`regex`),
 //! ricerca nelle cartelle con filtri includi/escludi, interruzione e conteggio

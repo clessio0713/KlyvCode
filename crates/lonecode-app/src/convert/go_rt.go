@@ -1,4 +1,4 @@
-// ---- supporto aggiunto da LoneCode: riproduce il comportamento di Python in Go ----
+// ---- supporto aggiunto da KlyvCode: riproduce il comportamento di Python in Go ----
 // (liste e dizionari condivisi come in Python, stampa dei valori, errori come eccezioni)
 
 // PyExc è un'eccezione di Python (ValueError, IndexError, …): in Go viaggia con panic.

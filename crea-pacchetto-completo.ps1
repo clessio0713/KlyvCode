@@ -1,17 +1,17 @@
 <#
-  LoneCode - crea-pacchetto-completo.ps1  (autore: Clessio Barone)
+  KlyvCode - crea-pacchetto-completo.ps1  (autore: Clessio Barone)
 
-  Crea "LoneCode completo": LoneCode portatile + compilatori portatili, per chi
+  Crea "KlyvCode completo": KlyvCode portatile + compilatori portatili, per chi
   non ha internet o non vuole installare niente. Lo avvia crea-pacchetto-completo.bat
   (prima va eseguito build-windows.bat).
 
-  1. copia i programmi di LoneCode in pacchetto-completo\LoneCode
-  2. scarica i compilatori con scarica-compilatori.ps1 in pacchetto-completo\LoneCode\compilatori
+  1. copia i programmi di KlyvCode in pacchetto-completo\KlyvCode
+  2. scarica i compilatori con scarica-compilatori.ps1 in pacchetto-completo\KlyvCode\compilatori
      (ogni file controllato con l'impronta ufficiale)
-  3. crea gli zip LoneCode-completo-parteN.zip, ognuno sotto i 2 GB (limite di GitHub),
+  3. crea gli zip KlyvCode-completo-parteN.zip, ognuno sotto i 2 GB (limite di GitHub),
      piu' un file .sha256 per ognuno
 
-  Chi lo scarica estrae TUTTE le parti nella stessa cartella e avvia LoneCode-App.exe.
+  Chi lo scarica estrae TUTTE le parti nella stessa cartella e avvia KlyvCode-App.exe.
 #>
 param([string]$Lingue = 'tutti')
 
@@ -22,36 +22,36 @@ Set-Location -Path $PSScriptRoot
 $Massimo = 1900MB          # per parte, sui file NON compressi: lo zip e' sempre piu' piccolo
 $LimiteGitHub = 2GB
 
-foreach ($f in @('LoneCode-App.exe', 'lonecode.exe', 'scarica-compilatori.ps1')) {
+foreach ($f in @('KlyvCode-App.exe', 'klyvcode.exe', 'scarica-compilatori.ps1')) {
     if (-not (Test-Path $f)) { Write-Host "Manca $f : esegui prima build-windows.bat."; exit 1 }
 }
-if ((Get-Item 'lonecode.exe').Length -gt 3000000) {
-    Write-Host "lonecode.exe qui e' la finestra di LoneCode, non il programma a riga di comando: rilancia build-windows.bat."
+if ((Get-Item 'klyvcode.exe').Length -gt 3000000) {
+    Write-Host "klyvcode.exe qui e' la finestra di KlyvCode, non il programma a riga di comando: rilancia build-windows.bat."
     exit 1
 }
 $ver = (Select-String -Path 'Cargo.toml' -Pattern '^version = "([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
-Write-Host "LoneCode completo v.$ver"
+Write-Host "KlyvCode completo v.$ver"
 
 $out = Join-Path $PSScriptRoot 'pacchetto-completo'
-$stage = Join-Path $out 'LoneCode'
+$stage = Join-Path $out 'KlyvCode'
 $comp = Join-Path $stage 'compilatori'
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 # i compilatori gia' scaricati restano (si riscaricano solo con -Lingue)
-Get-ChildItem -Force $out -Filter 'LoneCode-completo-parte*' -ErrorAction SilentlyContinue | Remove-Item -Force
+Get-ChildItem -Force $out -Filter 'KlyvCode-completo-parte*' -ErrorAction SilentlyContinue | Remove-Item -Force
 
-$programmi = @('LoneCode-App.exe', 'LoneCode-IDE.exe', 'lonecode.exe', 'apri-con-lonecode.bat', 'uninstalla-lonecode.bat',
-    'lonecode-terminale.bat', 'scarica-compilatori.ps1', 'README.md', 'GUIDA-AGGIORNAMENTI.md')
+$programmi = @('KlyvCode-App.exe', 'KlyvCode-IDE.exe', 'klyvcode.exe', 'apri-con-klyvcode.bat', 'uninstalla-klyvcode.bat',
+    'klyvcode-terminale.bat', 'scarica-compilatori.ps1', 'README.md', 'GUIDA-AGGIORNAMENTI.md')
 foreach ($p in $programmi) { if (Test-Path $p) { Copy-Item -Force $p $stage } }
 Set-Content -Path (Join-Path $stage 'VERSION') -Value @("version=$ver", 'platform=windows-x64', 'edition=completo') -Encoding Ascii
 Set-Content -Path (Join-Path $stage 'LEGGIMI-COMPLETO.txt') -Encoding Ascii -Value @(
-    "LoneCode v.$ver - versione completa (programma + compilatori portatili)",
+    "KlyvCode v.$ver - versione completa (programma + compilatori portatili)",
     '',
-    '1. Estrai TUTTE le parti (LoneCode-completo-parte1.zip, parte2.zip, ...) nella STESSA cartella.',
-    '2. Avvia LoneCode-App.exe.',
+    '1. Estrai TUTTE le parti (KlyvCode-completo-parte1.zip, parte2.zip, ...) nella STESSA cartella.',
+    '2. Avvia KlyvCode-App.exe.',
     '',
-    'I compilatori sono nella cartella "compilatori": LoneCode li usa da li'' senza installarli in Windows.',
-    'Per toglierli basta cancellare la cartella "compilatori" (o usare uninstalla-lonecode.bat).',
-    'Non compresi (vanno installati a parte da LoneCode: Utili > Installa compilatori):',
+    'I compilatori sono nella cartella "compilatori": KlyvCode li usa da li'' senza installarli in Windows.',
+    'Per toglierli basta cancellare la cartella "compilatori" (o usare uninstalla-klyvcode.bat).',
+    'Non compresi (vanno installati a parte da KlyvCode: Utili > Installa compilatori):',
     'Swift, Ruby, Lua, R, Elixir, Erlang, Scala, Nim, D, Pascal, LaTeX e gli altri che si installano con winget.'
 )
 
@@ -106,7 +106,7 @@ $tar = Join-Path $env:SystemRoot 'System32\tar.exe'
 $n = 0
 foreach ($p in $parti) {
     $n++
-    $zip = Join-Path $out "LoneCode-completo-parte$n.zip"
+    $zip = Join-Path $out "KlyvCode-completo-parte$n.zip"
     Write-Host ("  parte {0}: {1} ({2:N0} MB da comprimere)" -f $n, ($p.voci -join ', '), ($p.peso / 1MB))
     $argomenti = @('-a', '-c', '-f', $zip, '-C', $stage) + $p.voci
     $ErrorActionPreference = 'Continue'   # gli avvisi di tar su stderr non sono errori: conta il codice di uscita
@@ -122,5 +122,5 @@ foreach ($p in $parti) {
 }
 Write-Host ''
 Write-Host "FATTO: $n parti in $out"
-Write-Host 'Nella release GitHub carica tutti i file LoneCode-completo-parte* (zip e .sha256).'
+Write-Host 'Nella release GitHub carica tutti i file KlyvCode-completo-parte* (zip e .sha256).'
 exit 0

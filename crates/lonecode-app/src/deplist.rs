@@ -1,7 +1,7 @@
 //! Dipendenze del progetto (punto 9 del Prompt Master): elenco letto dai
 //! manifesti (Cargo.toml, package.json, requirements.txt, pyproject.toml,
 //! go.mod, .csproj) con i comandi ufficiali per installarle, aggiornarle o
-//! aggiungerne. LoneCode non esegue nulla da solo: i comandi partono nel
+//! aggiungerne. KlyvCode non esegue nulla da solo: i comandi partono nel
 //! terminale solo dopo la conferma, e usano internet (lo dice l'interfaccia).
 
 use crate::server::json_str;

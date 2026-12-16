@@ -1,4 +1,4 @@
-/* ===================== LoneCode Education: classi, compiti, consegne, registro =====================
+/* ===================== KlyvCode Education: classi, compiti, consegne, registro =====================
    Il server (PC del docente o server della scuola) controlla account e permessi (edu/db.rs);
    qui c'è solo l'interfaccia. Le password non restano mai nell'interfaccia. */
 const EDU = {info: null, cls: null, data: {}, dash: null, last: 0, timer: 0, tab: "classi"};
@@ -76,7 +76,7 @@ async function eduRegister() {
   await dialog("Account creato", [
     el("p", {textContent: r.role === "admin" ? "Sei il primo docente di questo server: sei l'amministratore (autorizzi gli altri docenti)." : "Account creato: l'amministratore deve autorizzarlo prima che tu possa accedere."}),
     el("p", {}, [el("b", {textContent: "Codice di recupero (mostrato solo ora): "}), el("code", {textContent: r.recovery})]),
-    el("div", {className: "note", textContent: "Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. LoneCode non lo salva in chiaro e non può mostrarlo di nuovo."})],
+    el("div", {className: "note", textContent: "Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. KlyvCode non lo salva in chiaro e non può mostrarlo di nuovo."})],
     [{label: "L'ho scritto", cls: "primary", value: true}]);
 }
 async function eduRecover() {
@@ -104,7 +104,7 @@ async function eduLogout() { try { await callJ("edu_logout", {}); } catch (e) { 
 /* ---------- sincronizzazione (coda delle consegne, stato visibile allo studente) ---------- */
 function eduActivity() {
   if (LAB.c && LAB.edu) return ["esercizio", (LAB.edu.title || "") + " · " + ((LAB.c.exercises[LAB.sel] || {}).title || "")];
-  const t = curTab(); return [t ? "editor" : "in LoneCode", t ? "file ." + (t.ext || "testo") : ""];
+  const t = curTab(); return [t ? "editor" : "in KlyvCode", t ? "file ." + (t.ext || "testo") : ""];
 }
 async function eduSync() {
   if (!eduUser()) return;
@@ -131,7 +131,7 @@ function rEdu(b) {
   } else {
     // trasparenza: lo studente vede esattamente che cosa arriva al docente
     const [st, de] = eduActivity();
-    b.appendChild(el("div", {className: "note", textContent: "Il docente vede soltanto: che sei collegato a LoneCode, «" + st + (de ? " — " + de : "") + "», le tue consegne e i messaggi. Non vede lo schermo, altri programmi o i tuoi file."}));
+    b.appendChild(el("div", {className: "note", textContent: "Il docente vede soltanto: che sei collegato a KlyvCode, «" + st + (de ? " — " + de : "") + "», le tue consegne e i messaggi. Non vede lo schermo, altri programmi o i tuoi file."}));
     eduStudentPanel(b);
   }
   b.appendChild(el("div", {className: "btns"}, [
@@ -307,7 +307,7 @@ const EDU_VIEWS = {
   async monitor(box, render) {
     const c = await eduPickClass(box, render); if (!c) return;
     const m = await eduCall("monitor", {class: String(c.id)});
-    box.appendChild(el("div", {className: "note", textContent: "Solo l'attività didattica dentro LoneCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi."}));
+    box.appendChild(el("div", {className: "note", textContent: "Solo l'attività didattica dentro KlyvCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi."}));
     box.appendChild(eduTable(["Studente", "Stato", "Attività", "Ultimo segnale", "Ultima consegna"], m.students.map((x) => [x.student.name, x.student.online ? "● online" : "○ offline", x.student.state ? x.student.state + (x.student.detail ? " — " + x.student.detail : "") : "—", eduWhen(x.student.last_seen), x.last_submission ? eduWhen(x.last_submission.time) + " (" + x.last_submission.passed + "/" + x.last_submission.total + ")" : "—"])));
     box.appendChild(el("button", {className: "btn sm", textContent: "Aggiorna", onclick: render}));
   },
@@ -332,7 +332,7 @@ const EDU_VIEWS = {
   async server(box) {
     const i = await eduRefresh();
     box.appendChild(el("div", {className: "note", textContent: "Collegato a: " + i.server}));
-    box.appendChild(el("div", {className: "note", textContent: "Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di LoneCode non li toccano."}));
+    box.appendChild(el("div", {className: "note", textContent: "Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di KlyvCode non li toccano."}));
     box.appendChild(el("div", {className: "btns"}, [
       el("button", {className: "btn sm", textContent: "Nuovo codice di recupero…", onclick: async () => { try { const r = await eduCall("new_recovery"); await dialog("Nuovo codice di recupero", [el("p", {}, [el("code", {textContent: r.recovery})]), el("div", {className: "note", textContent: "Il codice precedente non vale più. Conservalo in un posto sicuro."})], [{label: "L'ho scritto", cls: "primary", value: true}]); } catch (e) { showMsg(e.message); } eduDashboard("server"); }}),
       el("button", {className: "btn sm", textContent: "Cambia password", onclick: async () => { await eduChangePassword(false); eduDashboard("server"); }})]));

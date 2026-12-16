@@ -30,7 +30,7 @@ struct Spec {
     args: &'static [&'static str],
     /// Come si installa (comando o sito ufficiale), mostrato all'utente.
     install: &'static str,
-    /// Provato davvero da LoneCode con test automatici.
+    /// Provato davvero da KlyvCode con test automatici.
     tested: bool,
 }
 
@@ -90,7 +90,7 @@ struct Shared {
     cv: Condvar,
     /// uri → (numero di pubblicazioni, ultime diagnostiche come testo JSON già pronto)
     diags: Mutex<HashMap<String, (u64, Vec<Json>)>>,
-    /// modifiche che il server chiede di applicare (workspace/applyEdit): LoneCode non le
+    /// modifiche che il server chiede di applicare (workspace/applyEdit): KlyvCode non le
     /// applica da sole, le mostra in anteprima
     apply_edits: Mutex<Vec<Json>>,
     /// ultime righe scritte dal server su stderr (per capire perché si è fermato)
@@ -230,7 +230,7 @@ fn reader(
                         if let Some(e) = msg.get("params").and_then(|p| p.get("edit")) {
                             shared.apply_edits.lock().unwrap().push(e.clone());
                         }
-                        r#"{"applied":false,"failureReason":"LoneCode mostra prima un'anteprima: le modifiche si applicano solo dopo la conferma"}"#.to_string()
+                        r#"{"applied":false,"failureReason":"KlyvCode mostra prima un'anteprima: le modifiche si applicano solo dopo la conferma"}"#.to_string()
                     } else if m == "workspace/configuration" {
                         let n = msg
                             .get("params")
@@ -448,7 +448,7 @@ fn get_server(spec: &'static Spec, root: &str, confirm: bool) -> Result<Arc<Serv
     });
     let caps = r#"{"textDocument":{"synchronization":{"didSave":false},"hover":{"contentFormat":["plaintext","markdown"]},"definition":{"linkSupport":false},"references":{},"completion":{"completionItem":{"snippetSupport":false}},"signatureHelp":{"signatureInformation":{"documentationFormat":["plaintext","markdown"],"parameterInformation":{"labelOffsetSupport":true}}},"rename":{"prepareSupport":false},"implementation":{"linkSupport":false},"callHierarchy":{},"publishDiagnostics":{},"rangeFormatting":{},"codeAction":{"codeActionLiteralSupport":{"codeActionKind":{"valueSet":["","quickfix","refactor","refactor.extract","refactor.inline","refactor.rewrite","source","source.organizeImports","source.fixAll"]}},"resolveSupport":{"properties":["edit"]},"dataSupport":true}},"workspace":{"symbol":{},"configuration":true,"applyEdit":true,"workspaceEdit":{"documentChanges":true}}}"#;
     let init = format!(
-        r#"{{"processId":{},"rootUri":{},"capabilities":{caps},"workspaceFolders":[{{"uri":{},"name":"progetto"}}],"clientInfo":{{"name":"LoneCode"}}}}"#,
+        r#"{{"processId":{},"rootUri":{},"capabilities":{caps},"workspaceFolders":[{{"uri":{},"name":"progetto"}}],"clientInfo":{{"name":"KlyvCode"}}}}"#,
         std::process::id(),
         json_str(&path_to_uri(root)),
         json_str(&path_to_uri(root))
@@ -786,7 +786,7 @@ pub fn signature_json(r: &Json) -> String {
 }
 
 /// WorkspaceEdit → elenco di file con le modifiche ({path, edits:[{sl,sc,el,ec,text}]}) e
-/// numero di operazioni sui file (crea/rinomina/cancella) che LoneCode NON esegue.
+/// numero di operazioni sui file (crea/rinomina/cancella) che KlyvCode NON esegue.
 fn edit_files(r: &Json) -> (Vec<String>, usize) {
     let mut files: Vec<String> = Vec::new();
     let mut skipped = 0;

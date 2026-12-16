@@ -2137,7 +2137,7 @@ impl<'a> Gen<'a> {
         }
         self.line("public static void main(String[] args) {");
         self.ind += 1;
-        // testo non ASCII (à, è, €…): si scrive in UTF-8 come fa Python avviato da LoneCode
+        // testo non ASCII (à, è, €…): si scrive in UTF-8 come fa Python avviato da KlyvCode
         if format!("{:?}", m.body).chars().any(|c| !c.is_ascii()) {
             self.line("System.setOut(new java.io.PrintStream(new java.io.FileOutputStream(java.io.FileDescriptor.out), true, java.nio.charset.StandardCharsets.UTF_8));");
         }
@@ -2190,7 +2190,7 @@ impl<'a> Gen<'a> {
         if !need.is_empty() {
             let close = lines.pop().unwrap_or_default();
             lines.push(String::new());
-            lines.push("    // ---- funzioni di supporto aggiunte da LoneCode: riproducono il comportamento di Python ----".into());
+            lines.push("    // ---- funzioni di supporto aggiunte da KlyvCode: riproducono il comportamento di Python ----".into());
             lines.push("    static final class Py {".into());
             for n in &need {
                 for l in super::java_rt::code(n).lines() {

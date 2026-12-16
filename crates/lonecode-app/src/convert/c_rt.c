@@ -1,4 +1,4 @@
-// ---- supporto aggiunto da LoneCode: riproduce il comportamento di Python in C ----
+// ---- supporto aggiunto da KlyvCode: riproduce il comportamento di Python in C ----
 // (liste e dizionari condivisi come in Python, testo UTF-8, stampa dei valori, eccezioni
 // con setjmp/longjmp). Serve GCC o Clang (usa le «statement expression» di GNU C).
 // La memoria non viene liberata: il sistema la recupera alla fine del programma.
@@ -160,7 +160,7 @@ int64_t py_randint(int64_t a, int64_t b);
 void py_init(void);
 void py_flush(void);
 // ==== IMPLEMENTAZIONE ====
-// ---- supporto aggiunto da LoneCode (continua): le funzioni che riproducono Python ----
+// ---- supporto aggiunto da KlyvCode (continua): le funzioni che riproducono Python ----
 
 const PyT T_i = {'i', 0, 0, 0}, T_f = {'f', 0, 0, 0}, T_b = {'b', 0, 0, 0}, T_s = {'s', 0, 0, 0}, T_e = {'e', 0, 0, 0};
 PyTry *py_tries = NULL;

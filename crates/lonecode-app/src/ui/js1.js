@@ -1,6 +1,6 @@
 "use strict";
-const APP_TITLE = document.title || "LoneCode";   // «LoneCode v.X.Y.Z», fissato dal server
-/* ===================== LoneCode: nucleo, finestre, impostazioni, editor ===================== */
+const APP_TITLE = document.title || "KlyvCode";   // «KlyvCode v.X.Y.Z», fissato dal server
+/* ===================== KlyvCode: nucleo, finestre, impostazioni, editor ===================== */
 const T = new URLSearchParams(location.search).get("t") || "";
 const $ = (id) => document.getElementById(id);
 let cwd = "", tabs = [], cur = -1, alive = true;
@@ -161,7 +161,10 @@ let PROF = {active: "Predefinito", list: {"Predefinito": {settings: {}, keys: {}
 const SET = () => Object.assign({}, DEF, PROF.list[PROF.active].settings);
 const USERKEYS = () => PROF.list[PROF.active].keys || {};
 let profTimer = 0;
-function saveProfiles() { clearTimeout(profTimer); profTimer = setTimeout(() => { api("cfg_set", {name: "profiles", data: JSON.stringify(PROF)}).catch(() => {}); }, 250); }
+function saveProfiles() { clearTimeout(profTimer); profTimer = setTimeout(() => { profTimer = 0; api("cfg_set", {name: "profiles", data: JSON.stringify(PROF)}).catch(() => {}); }, 250); }
+/* scrive subito le impostazioni in attesa: prima di uscire, così un colore cambiato un attimo prima non si perde */
+function flushProfiles() { if (!profTimer) return Promise.resolve(); clearTimeout(profTimer); profTimer = 0; return api("cfg_set", {name: "profiles", data: JSON.stringify(PROF)}).catch(() => {}); }
+addEventListener("pagehide", () => { if (!profTimer) return; clearTimeout(profTimer); profTimer = 0; fetch("/api/cfg_set", {method: "POST", keepalive: true, headers: {"X-LC-Token": T, "Content-Type": "application/x-www-form-urlencoded"}, body: new URLSearchParams({name: "profiles", data: JSON.stringify(PROF)})}).catch(() => {}); });
 function setSetting(k, v) { PROF.list[PROF.active].settings[k] = v; saveProfiles(); applySettings(); }
 async function loadProfiles() {
   try {

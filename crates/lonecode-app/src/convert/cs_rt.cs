@@ -1,4 +1,4 @@
-// ---- supporto aggiunto da LoneCode: riproduce il comportamento di Python in C# ----
+// ---- supporto aggiunto da KlyvCode: riproduce il comportamento di Python in C# ----
 // (stampa dei valori come Python, liste con indici negativi, dizionari con l'ordine di
 // inserimento, errori con i nomi di Python). Serve .NET 8 o più recente (con .NET 10: «dotnet run nome.cs»).
 

@@ -360,7 +360,7 @@ def avvia(prova=None):
 
 
 def prova_logica(casi):
-    """Prova i collegamenti senza finestra (usata da LoneCode per la verifica)."""
+    """Prova i collegamenti senza finestra (usata da KlyvCode per la verifica)."""
     logica = Logica()
     esito = {}
     if "programma" in casi:
@@ -453,7 +453,7 @@ pub fn file(sp: &Spec, src_name: &str) -> String {
         })
         .collect();
     format!(
-        "#!/usr/bin/env python3\n\"\"\"Interfaccia grafica di «{src}», generata da LoneCode.\n\nIl programma originale non viene modificato: questo file lo carica da\n../originale/{src}. «{run}» lo esegue tutto, prendendo i valori di\ninput() dai campi; i pulsanti delle funzioni chiamano le funzioni vere.\n\nAvvio: python {self_name} (serve Python 3 con tkinter, di solito incluso)\nProva dei collegamenti senza finestra: python {self_name} --prova casi.json\n\"\"\"\nimport ast\nimport builtins\nimport contextlib\nimport io\nimport json\nimport os\nimport re\nimport sys\n\nCARTELLA = os.path.dirname(os.path.abspath(__file__))\nORIGINALE = os.path.join(CARTELLA, \"..\", \"originale\", {src_s})\n\n# ---- aspetto (scelto nel progettista di LoneCode) ----\nTITOLO = {title}\nLARGHEZZA, ALTEZZA = {w}, {h}\nCOLORI = {{\"sfondo\": {bg}, \"testo\": {fg}, \"accento\": {ac}}}\nDUE_COLONNE = {due}\nMOSTRA_PROGRAMMA = {mostra}\nTESTO_ESEGUI = {run_s}\nTESTO_USCITA = {out_s}\n\n# ---- collegamenti: un campo per ogni input() (si riconosce dalla domanda) ----\nCAMPI = [\n{campi}\n]\n\n# ---- funzioni del programma collegate ai pulsanti ----\nFUNZIONI = [\n{funzioni}\n]\n{TEMPLATE}",
+        "#!/usr/bin/env python3\n\"\"\"Interfaccia grafica di «{src}», generata da KlyvCode.\n\nIl programma originale non viene modificato: questo file lo carica da\n../originale/{src}. «{run}» lo esegue tutto, prendendo i valori di\ninput() dai campi; i pulsanti delle funzioni chiamano le funzioni vere.\n\nAvvio: python {self_name} (serve Python 3 con tkinter, di solito incluso)\nProva dei collegamenti senza finestra: python {self_name} --prova casi.json\n\"\"\"\nimport ast\nimport builtins\nimport contextlib\nimport io\nimport json\nimport os\nimport re\nimport sys\n\nCARTELLA = os.path.dirname(os.path.abspath(__file__))\nORIGINALE = os.path.join(CARTELLA, \"..\", \"originale\", {src_s})\n\n# ---- aspetto (scelto nel progettista di KlyvCode) ----\nTITOLO = {title}\nLARGHEZZA, ALTEZZA = {w}, {h}\nCOLORI = {{\"sfondo\": {bg}, \"testo\": {fg}, \"accento\": {ac}}}\nDUE_COLONNE = {due}\nMOSTRA_PROGRAMMA = {mostra}\nTESTO_ESEGUI = {run_s}\nTESTO_USCITA = {out_s}\n\n# ---- collegamenti: un campo per ogni input() (si riconosce dalla domanda) ----\nCAMPI = [\n{campi}\n]\n\n# ---- funzioni del programma collegate ai pulsanti ----\nFUNZIONI = [\n{funzioni}\n]\n{TEMPLATE}",
         src = src_name.replace("\"\"\"", "'''"),
         self_name = gui_name(src_name),
         run = sp.run_label.replace("\"\"\"", "'''"),

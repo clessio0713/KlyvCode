@@ -1,5 +1,5 @@
 
-/* ===================== LoneCode: terminale, Esegui, debugger, schede in basso ===================== */
+/* ===================== KlyvCode: terminale, Esegui, debugger, schede in basso ===================== */
 const PR = {list: [], sel: 0, timer: 0, okRun: new Set()};
 const MAXOUT = 400000;
 
@@ -41,7 +41,7 @@ function renderPTabs() {
   $("tin").style.display = sel && sel.running ? "flex" : "none";
 }
 /* output nel terminale: a blocchi (un solo ricalcolo della pagina per volta) e con un tetto ai nodi,
-   così anche un programma che stampa centinaia di migliaia di righe non blocca LoneCode */
+   così anche un programma che stampa centinaia di migliaia di righe non blocca KlyvCode */
 const TERM_MAX_NODES = 40000;
 const LOC_RE = /((?:[A-Za-z]:)?[\w.\\/~-]*[\w-]\.[A-Za-z]{1,6}):(\d+)(?::(\d+))?/g;
 function chunkNodes(c, o) {
@@ -212,8 +212,8 @@ async function runPath(path) {
     if (risky.length) cfgBox.push(el("div", {style: "color:var(--err2)", textContent: "⚠ " + risky.join(", ") + ": queste variabili fanno caricare altro codice prima del programma. Se il progetto non l'hai preparato tu, annulla e controlla «Esegui: configurazione…»."}));
   }
   if (!PR.okRun.has(cfgKey)) {
-    const [rem, remL] = chk("Non chiedermelo più per questo file (finché non chiudi LoneCode)");
-    const v = await dialog("Eseguire il file?", [el("p", {textContent: "«" + baseName(path) + "» sta per essere eseguito con i tuoi permessi, come se lo lanciassi tu da un terminale. Non è isolato."}), ...cfgBox, el("p", {className: "note", textContent: "Se serve un compilatore o un interprete che non hai, LoneCode non lo installa da solo: te lo segnala (vedi Catalogo)."}), remL], [{label: "Annulla", value: null}, {label: "Esegui", cls: "primary", value: true}]);
+    const [rem, remL] = chk("Non chiedermelo più per questo file (finché non chiudi KlyvCode)");
+    const v = await dialog("Eseguire il file?", [el("p", {textContent: "«" + baseName(path) + "» sta per essere eseguito con i tuoi permessi, come se lo lanciassi tu da un terminale. Non è isolato."}), ...cfgBox, el("p", {className: "note", textContent: "Se serve un compilatore o un interprete che non hai, KlyvCode non lo installa da solo: te lo segnala (vedi Catalogo)."}), remL], [{label: "Annulla", value: null}, {label: "Esegui", cls: "primary", value: true}]);
     if (!v) return;
     if (rem.checked) PR.okRun.add(cfgKey);
   }
@@ -619,7 +619,7 @@ async function formSnap(f) {
   const q = txt("Cerca per nome o descrizione", SNAPUI.q);
   const sort = el("select", {}, [["new", "Più recenti prima"], ["old", "Più vecchi prima"], ["name", "Per nome"], ["size", "Per dimensione"]].map(([v, l]) => el("option", {value: v, textContent: l, selected: SNAPUI.sort === v})));
   f.appendChild(labelOf("Elenco", q)); f.appendChild(sort);
-  f.appendChild(el("div", {className: "note", textContent: "Gli snapshot stanno in .lonecode-snapshots dentro il progetto. Ripristinare chiede conferma e salva prima lo stato attuale in uno snapshot di sicurezza; se qualcosa va storto a metà, LoneCode rimette i file com'erano. Nessuno snapshot viene eliminato automaticamente."}));
+  f.appendChild(el("div", {className: "note", textContent: "Gli snapshot stanno in .lonecode-snapshots dentro il progetto. Ripristinare chiede conferma e salva prima lo stato attuale in uno snapshot di sicurezza; se qualcosa va storto a metà, KlyvCode rimette i file com'erano. Nessuno snapshot viene eliminato automaticamente."}));
   let list = [];
   try { list = await callJ("snap_list", {dir: cwd}); } catch (e) { showOut(e.message, true); return; }
   if (tool.id !== "snap") return;
@@ -727,7 +727,7 @@ async function formCat(f) {
     el("button", {className: "btn", textContent: "+ Nuova categoria", onclick: async () => { const n = await askText("Nuova categoria", "Nome della categoria", ""); if (!n) return; try { await call("cat_add", {label: n}); formCat(f); } catch (e) { showMsg(e.message); } }}),
     el("button", {className: "btn", textContent: "Nuovo file…", onclick: () => newFileDialog()})
   ]));
-  f.appendChild(el("div", {className: "note", textContent: "«✓» = il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug, gli strumenti necessari e permette di spostarlo in un'altra categoria. «Scarica» apre nel browser la pagina di download ufficiale del linguaggio: LoneCode non installa nulla da solo. Le categorie che crei e gli spostamenti restano salvati."}));
+  f.appendChild(el("div", {className: "note", textContent: "«✓» = il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug, gli strumenti necessari e permette di spostarlo in un'altra categoria. «Scarica» apre nel browser la pagina di download ufficiale del linguaggio: KlyvCode non installa nulla da solo. Le categorie che crei e gli spostamenti restano salvati."}));
   const draw = () => {
     const o = $("out"); o.textContent = ""; const needle = q.value.trim().toLowerCase();
     CAT.cats.forEach((c) => {
@@ -743,9 +743,9 @@ async function formCat(f) {
         const row = el("div", {className: "row2"});
         row.appendChild(el("span", {className: "pv", textContent: l.found ? "✓" : l.tool ? "—" : " ", style: "width:14px;color:" + (l.found ? "var(--ok)" : "var(--muted)"), title: l.found ? "Strumento trovato: " + l.tool : l.tool ? "«" + l.tool + "» non trovato nel PATH" : "Nessuno strumento da cercare"}));
         row.appendChild(el("span", {className: "path", textContent: l.name + "   ." + l.ext + (l.more.length ? " (" + l.more.map((m) => "." + m).join(" ") + ")" : ""), onclick: () => newFileDialog(l.name), title: "Crea un nuovo file " + l.name}));
-        row.appendChild(el("button", {className: "btn sm", textContent: "Scheda", title: "Cosa sa fare LoneCode con " + l.name + ", quali strumenti servono e in che categoria sta", onclick: () => catInfoDialog(l.name)}));
+        row.appendChild(el("button", {className: "btn sm", textContent: "Scheda", title: "Cosa sa fare KlyvCode con " + l.name + ", quali strumenti servono e in che categoria sta", onclick: () => catInfoDialog(l.name)}));
         // a destra: scarica il linguaggio dalla sua fonte ufficiale (si apre nel browser)
-        const dl = el("button", {className: "btn sm", textContent: "⤓ Scarica", style: "min-width:92px", disabled: !l.dl, title: l.dl ? "Apre nel browser la pagina ufficiale di download: " + l.dl : "Non serve scaricare nulla: LoneCode apre questi file da solo"});
+        const dl = el("button", {className: "btn sm", textContent: "⤓ Scarica", style: "min-width:92px", disabled: !l.dl, title: l.dl ? "Apre nel browser la pagina ufficiale di download: " + l.dl : "Non serve scaricare nulla: KlyvCode apre questi file da solo"});
         if (l.dl) dl.onclick = async () => { const r = await api("cat_download", {lang: l.name}); doneMsg(r); if (!r.ok) showMsg(r.error); };
         row.appendChild(dl); o.appendChild(row);
       });

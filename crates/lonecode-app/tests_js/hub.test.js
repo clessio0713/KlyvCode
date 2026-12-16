@@ -17,7 +17,7 @@ eq(R.jsonPath(store,'$.store.book[?(@.p < 10)].t'),['A','C'],'jp3');
 eq(R.jsonPath(store,'$.store.book[-1:].t'),['C'],'jp4');
 eq(R.jsonPath(store,"$['store']['bike']"),[{p:19}],'jp5');
 const y=`# config
-nome: LoneCode
+nome: KlyvCode
 versione: 0.2
 attivo: true
 vuoto:
@@ -38,7 +38,7 @@ piegato: >
   b
 `;
 const yv=R.yamlParse(y);
-eq(yv,{nome:'LoneCode',versione:0.2,attivo:true,vuoto:null,lista:['uno',2,{chiave:'val',altra:'x: y'}],mappa:{a:1,b:[1,2,'tre'],c:{x:1,y:'no'}},testo:'riga1\nriga2\n',piegato:'a b\n'},'yaml');
+eq(yv,{nome:'KlyvCode',versione:0.2,attivo:true,vuoto:null,lista:['uno',2,{chiave:'val',altra:'x: y'}],mappa:{a:1,b:[1,2,'tre'],c:{x:1,y:'no'}},testo:'riga1\nriga2\n',piegato:'a b\n'},'yaml');
 eq(R.yamlParse(R.yamlDump(yv)),yv,'yaml roundtrip');
 try{R.yamlParse('a: 1\n  b: 2');fail++;process.exitCode=1;console.log('FALLITO yaml err');}catch(e){ if(!/riga 2/.test(e.message)){fail++;process.exitCode=1;console.log('FALLITO yaml msg',e.message);} }
 try{R.yamlParse('a:\n\t- 1');fail++;process.exitCode=1;}catch(e){}

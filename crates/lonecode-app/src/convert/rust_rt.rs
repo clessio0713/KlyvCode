@@ -1,4 +1,4 @@
-// ---- supporto aggiunto da LoneCode: riproduce il comportamento di Python in Rust ----
+// ---- supporto aggiunto da KlyvCode: riproduce il comportamento di Python in Rust ----
 // (liste, dizionari e oggetti condivisi come in Python, stampa dei valori, eccezioni)
 // Questo file non è un modulo del progetto: il convertitore lo aggiunge in fondo al programma.
 

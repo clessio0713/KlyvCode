@@ -26,7 +26,7 @@ async function dbConnDialog(c, info) {
   const pw = el("input", {type: "password", placeholder: "lascia vuoto per non cambiarla", autocomplete: "new-password"});
   const where = el("select", {}, [el("option", {value: "session", textContent: "Solo per questa sessione (in memoria)"})].concat(info.can_save ? [el("option", {value: "saved", textContent: "Salvata cifrata (DPAPI, account di Windows)"})] : []));
   const note = el("div", {className: "note"});
-  const sqlite = el("div", {}, [labelOf("File del database", file), el("div", {className: "note", textContent: "Il file deve esistere: LoneCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura."})]);
+  const sqlite = el("div", {}, [labelOf("File del database", file), el("div", {className: "note", textContent: "Il file deve esistere: KlyvCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura."})]);
   const srv = el("div", {}, [labelOf("Server", host), labelOf("Porta", port), labelOf("Utente", user), labelOf("Database", db), labelOf("Password", pw), labelOf("Dove tenerla", where),
     el("div", {className: "note", textContent: "La password non finisce mai nella riga di comando né nel file delle connessioni: passa al programma ufficiale come variabile d'ambiente."})]);
   const upd = () => { const e = info.engines.find((x) => x.id === eng.value); sqlite.hidden = eng.value !== "sqlite"; srv.hidden = eng.value === "sqlite"; note.textContent = e && e.tool ? "Programma usato: " + e.tool : "Attenzione: " + (e ? e.missing : ""); };
@@ -60,7 +60,7 @@ async function dbUI(b) {
       c.conn.engine !== "sqlite" ? el("button", {className: "btn sm", textContent: c.password === "none" ? "Imposta la password" : "Togli la password (" + (c.password === "saved" ? "salvata" : "sessione") + ")", onclick: async () => {
         try { if (c.password === "none") { if (await dbConnDialog(c.conn, DBX.info)) await load(); } else { await callJ("db_pw_clear", {conn: c.conn.id}); toast("Password tolta."); await load(); } } catch (e) { n.set(e.message, true); } }}) : el("span"),
       el("button", {className: "btn sm danger", textContent: "Togli la connessione", onclick: async () => {
-        if (!(await confirmBox("Togliere la connessione?", "Si toglie solo la voce «" + c.conn.name + "» da LoneCode (e la sua password). Il database non viene toccato.", "Togli", true))) return;
+        if (!(await confirmBox("Togliere la connessione?", "Si toglie solo la voce «" + c.conn.name + "» da KlyvCode (e la sua password). Il database non viene toccato.", "Togli", true))) return;
         try { await callJ("db_delete", {conn: c.conn.id, confirm: "1"}); DBX.sel = ""; await load(); } catch (e) { n.set(e.message, true); } }}));
     n.set(c ? (c.tool ? "Programma: " + c.tool : "Manca il programma per questo tipo di database (vedi «Modifica»).") : "");
   }
@@ -90,7 +90,7 @@ async function dbUI(b) {
     let r = await api("db_query", {conn: c.conn.id, sql: sql.value, limit: "1000"});
     if (!r.ok && /^CONFERMA/.test(r.error)) {
       res.textContent = "";
-      if (!(await confirmBox("Modificare il database?", "Questa query può modificare dati o struttura di «" + c.conn.name + "»:\n\n" + sql.value.slice(0, 600) + "\n\nNon si può annullare da LoneCode.", "Esegui", true))) return;
+      if (!(await confirmBox("Modificare il database?", "Questa query può modificare dati o struttura di «" + c.conn.name + "»:\n\n" + sql.value.slice(0, 600) + "\n\nNon si può annullare da KlyvCode.", "Esegui", true))) return;
       r = await api("db_query", {conn: c.conn.id, sql: sql.value, limit: "1000", confirm: "1"});
     }
     res.textContent = "";
@@ -154,7 +154,7 @@ function wsUI(b) {
   b.append(labelOf("Indirizzo ", url), labelOf("Protocolli ", proto), el("div", {className: "row", style: "gap:4px"}, [el("button", {className: "btn sm primary", textContent: "Collega", onclick: open}),
     el("button", {className: "btn sm", textContent: "Chiudi", onclick: () => { if (WSX.frame) WSX.frame.contentWindow.postMessage({cmd: "close"}, "*"); }}), el("button", {className: "btn sm", textContent: "Svuota", onclick: () => { WSX.log = []; WSX.draw(); }}), st]),
     msg, el("div", {className: "row", style: "gap:4px"}, [el("button", {className: "btn sm primary", textContent: "Invia (Ctrl+Invio)", onclick: send}), fromEditorBtn(msg)]), log,
-    el("div", {className: "note", textContent: "La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di LoneCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto."}));
+    el("div", {className: "note", textContent: "La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di KlyvCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto."}));
   WSX.draw();
 }
 hubModule({id: "ws", name: "Client WebSocket", cat: "Web e API", version: "1.0", desc: "Collegati a un server WebSocket (ws:// o wss://), invia messaggi e guarda le risposte in tempo reale",
@@ -288,12 +288,12 @@ async function extManager(b) {
         if (!ok) return;
         await callJ("ext_enable", {id: x.id, on: "1", confirm: "1"});
       } else if (what === "off") await callJ("ext_enable", {id: x.id, on: "0"});
-      else if (what === "del") { if (!(await confirmBox("Disinstallare «" + x.name + "»?", "Si cancella la copia installata in LoneCode (cartella " + x.folder + "). La cartella da cui l'hai installata non viene toccata.", "Disinstalla", true))) return; await callJ("ext_uninstall", {id: x.id, confirm: "1"}); }
+      else if (what === "del") { if (!(await confirmBox("Disinstallare «" + x.name + "»?", "Si cancella la copia installata in KlyvCode (cartella " + x.folder + "). La cartella da cui l'hai installata non viene toccata.", "Disinstalla", true))) return; await callJ("ext_uninstall", {id: x.id, confirm: "1"}); }
       await extStartAll(); extManager(b);
     } catch (e) { n.set(e.message, true); }
   };
   const install = async (update) => {
-    const src = await askText(update ? "Aggiorna un'estensione" : "Installa un'estensione", "Cartella dell'estensione (con manifest.toml)", cwd || "", "Viene copiata nella cartella delle estensioni di LoneCode e resta spenta finché non la attivi.");
+    const src = await askText(update ? "Aggiorna un'estensione" : "Installa un'estensione", "Cartella dell'estensione (con manifest.toml)", cwd || "", "Viene copiata nella cartella delle estensioni di KlyvCode e resta spenta finché non la attivi.");
     if (!src) return;
     try { toast(await callJ("ext_install", {src: src.trim(), update: update ? "1" : "", confirm: "1"})); await extStartAll(); extManager(b); } catch (e) { n.set(e.message, true); }
   };

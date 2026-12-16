@@ -1,5 +1,5 @@
 
-/* ===================== LoneCode: test, diagnostica, debug esteso, workspace, profili, schede, tema ===================== */
+/* ===================== KlyvCode: test, diagnostica, debug esteso, workspace, profili, schede, tema ===================== */
 const IS_WIN = /Win/i.test(navigator.platform || "");
 const PY = IS_WIN ? "python" : "python3";
 const q = (p) => (/[\s"]/.test(p) ? '"' + p.replace(/"/g, "") + '"' : p);
@@ -77,7 +77,7 @@ async function diagRun(silent) {
   smartCheck(t, false);
   const cmd = diagCommand(t), lspI = await lspInfo(t);
   const hasLsp = !!(lspI && lspI.installed);
-  if (!cmd && !hasLsp) { PROB.note = "Per i file «" + (langName(t.ext) || t.ext || "testo") + "» non c'è un controllo del compilatore configurato (disponibili: Python, JS, Rust, Go, C, C++, shell, PHP, Ruby, Lua)" + (SMART_EXT.test(t.path || "") ? ": vedi le segnalazioni del Correttore di LoneCode." : "."); PROB.list = []; showRight(true, "prob"); return; }
+  if (!cmd && !hasLsp) { PROB.note = "Per i file «" + (langName(t.ext) || t.ext || "testo") + "» non c'è un controllo del compilatore configurato (disponibili: Python, JS, Rust, Go, C, C++, shell, PHP, Ruby, Lua)" + (SMART_EXT.test(t.path || "") ? ": vedi le segnalazioni del Correttore di KlyvCode." : "."); PROB.list = []; showRight(true, "prob"); return; }
   if (isDirty(t) && !(await saveTab(t))) return;
   PROB.running = true; PROB.note = "Controllo in corso…"; PROB.tool = cmd ? cmd.split(" ")[0] : (lspI ? lspI.name : ""); if (!silent) showRight(true, "prob");
   const before = PROB.list.filter((p) => p.path === t.path);
@@ -104,7 +104,7 @@ async function diagRun(silent) {
 function rProb(b) {
   b.appendChild(el("div", {className: "row"}, [el("button", {className: "btn primary", textContent: "Controlla il file aperto", disabled: PROB.running, onclick: () => diagRun(false)}),
     el("button", {className: "btn sm", textContent: "Svuota", title: "Toglie dall'elenco i problemi di Esegui e Test (non tocca i file)", onclick: () => { PROB.extra = []; PROB.resolved = []; renderRight(); }})]));
-  b.appendChild(el("div", {className: "note", textContent: "Raccoglie: Correttore di LoneCode (mentre scrivi), controllo del compilatore/interprete reale, server dei linguaggi (LSP), errori dell'ultima esecuzione (Esegui) e test falliti. Niente viene modificato da solo."}));
+  b.appendChild(el("div", {className: "note", textContent: "Raccoglie: Correttore di KlyvCode (mentre scrivi), controllo del compilatore/interprete reale, server dei linguaggi (LSP), errori dell'ultima esecuzione (Esegui) e test falliti. Niente viene modificato da solo."}));
   { const [ci, cl] = chk("Correttore mentre scrivi"); ci.checked = smartOn(); ci.onchange = smartToggle; const ct = curTab(), safe = smartItems(ct).filter((p) => p.fix && p.fix.safe).length;
     b.appendChild(el("div", {className: "row"}, [cl].concat(safe ? [el("button", {className: "btn sm", textContent: "Correggi tutto (" + safe + " sicure)…", title: "Applica insieme le correzioni sicure del Correttore, con anteprima", onclick: smartFixAll})] : []))); }
   if (PROB.note) b.appendChild(el("pre", {className: "lcmsg", textContent: PROB.note, style: "white-space:pre-wrap;color:var(--muted);font-size:12px"}));

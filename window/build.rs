@@ -1,4 +1,4 @@
-//! Inserisce nel file .exe (solo Windows) l'icona di LoneCode e le
+//! Inserisce nel file .exe (solo Windows) l'icona di KlyvCode e le
 //! informazioni mostrate in Proprietà → Dettagli (versione, autore,
 //! copyright). Se non riesce (per esempio manca il compilatore di risorse)
 //! il programma funziona lo stesso, solo senza queste informazioni.
@@ -6,8 +6,8 @@
 const AUTHOR: &str = "Clessio Barone";
 
 fn main() {
-    println!("cargo:rerun-if-changed=lonecode.rc");
-    println!("cargo:rerun-if-changed=lonecode.ico");
+    println!("cargo:rerun-if-changed=klyvcode.rc");
+    println!("cargo:rerun-if-changed=klyvcode.ico");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }
@@ -16,7 +16,7 @@ fn main() {
     let ver = std::env::var("CARGO_PKG_VERSION").unwrap_or_else(|_| "0.0.0".into());
     let mut n: Vec<u32> = ver.split('.').map(|p| p.parse().unwrap_or(0)).collect();
     n.resize(4, 0);
-    let ico = std::path::Path::new(&dir).join("lonecode.ico");
+    let ico = std::path::Path::new(&dir).join("klyvcode.ico");
     let ico = ico.to_string_lossy().replace('\\', "\\\\");
     let rc = format!(
         r#"1 ICON "{ico}"
@@ -31,12 +31,12 @@ BEGIN
     BLOCK "041004B0"
     BEGIN
       VALUE "CompanyName", "{AUTHOR}"
-      VALUE "FileDescription", "LoneCode"
+      VALUE "FileDescription", "KlyvCode"
       VALUE "FileVersion", "{ver}"
-      VALUE "InternalName", "LoneCode-App"
+      VALUE "InternalName", "KlyvCode-App"
       VALUE "LegalCopyright", "Copyright (C) {AUTHOR}"
-      VALUE "OriginalFilename", "LoneCode-App.exe"
-      VALUE "ProductName", "LoneCode"
+      VALUE "OriginalFilename", "KlyvCode-App.exe"
+      VALUE "ProductName", "KlyvCode"
       VALUE "ProductVersion", "{ver}"
     END
   END
@@ -55,6 +55,6 @@ END
     if std::fs::write(&path, rc).is_ok() {
         let _ = embed_resource::compile(&path, embed_resource::NONE).manifest_optional();
     } else {
-        let _ = embed_resource::compile("lonecode.rc", embed_resource::NONE).manifest_optional();
+        let _ = embed_resource::compile("klyvcode.rc", embed_resource::NONE).manifest_optional();
     }
 }

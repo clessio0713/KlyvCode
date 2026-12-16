@@ -1,6 +1,6 @@
 //! Database Explorer: connessioni, tabelle, colonne, relazioni, query ed esportazione.
 //!
-//! Nessuna libreria di database dentro LoneCode: si usano i programmi ufficiali, se ci
+//! Nessuna libreria di database dentro KlyvCode: si usano i programmi ufficiali, se ci
 //! sono sul computer: SQLite con il modulo `sqlite3` di Python (incluso in Python) o con
 //! la riga di comando `sqlite3`; PostgreSQL con `psql`; MySQL e MariaDB con `mysql` (o
 //! `mariadb`); SQL Server con `sqlcmd`.
@@ -144,7 +144,7 @@ pub fn pw_set(dir: &Path, id: &str, pw: &str, where_: &str) -> Result<String, St
     match where_ {
         "session" => {
             SESSION_PW.lock().unwrap().get_or_insert_with(HashMap::new).insert(id.into(), pw.into());
-            Ok("Password tenuta solo in memoria fino alla chiusura di LoneCode.".into())
+            Ok("Password tenuta solo in memoria fino alla chiusura di KlyvCode.".into())
         }
         "saved" => {
             if !crate::ai::CAN_SAVE {

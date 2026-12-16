@@ -1419,9 +1419,9 @@ fn lib_missing(name: &str) -> String {
         return format!("libreria standard di Python «{name}»: non ancora convertibile (il convertitore sa tradurre math, random e sys.exit)");
     }
     if EXTERNAL.contains(&root) {
-        return format!("libreria esterna «{name}»: non c'è un equivalente che LoneCode sappia convertire in modo affidabile");
+        return format!("libreria esterna «{name}»: non c'è un equivalente che KlyvCode sappia convertire in modo affidabile");
     }
-    format!("modulo «{name}»: non è una libreria che LoneCode sa convertire; se è un tuo file .py, i progetti con più file non sono ancora convertibili")
+    format!("modulo «{name}»: non è una libreria che KlyvCode sa convertire; se è un tuo file .py, i progetti con più file non sono ancora convertibili")
 }
 
 #[cfg(test)]

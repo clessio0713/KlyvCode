@@ -1,4 +1,4 @@
-# LoneCode language pack: English (UK) (en)
+# KlyvCode language pack: English (UK) (en)
 # riga: testo italiano<TAB>traduzione; «^» davanti = vale anche come inizio di un testo più lungo
 Comandi	Commands
 Pannello	Panel
@@ -111,7 +111,7 @@ CodeFlow: attività del progetto	CodeFlow: project activity
 CodeFlow: modifiche messe da parte (stash)	CodeFlow: changes set aside (stash)
 Strumenti: Snapshot	Tools: Snapshot
 Strumenti: Catalogo linguaggi	Tools: Language catalogue
-Aggiornamenti di LoneCode…	LoneCode updates…
+Aggiornamenti di KlyvCode…	KlyvCode updates…
 Esegui: compila (Debug) — C, C++, Rust, Go	Run: build (Debug) — C, C++, Rust, Go
 Esegui: compila (Release) — C, C++, Rust, Go	Run: build (Release) — C, C++, Rust, Go
 Vista: anteprima HTML (si aggiorna mentre scrivi)	View: HTML preview (updates as you type)
@@ -167,7 +167,7 @@ Vista: mostra/nascondi spazi, tabulazioni e a capo	View: show/hide spaces, tabs 
 Modifica: formatta documento	Edit: format document
 File: fine riga (LF / CRLF / CR)…	File: line ending (LF / CRLF / CR)…
 File: codifica (UTF-8, UTF-16, Latin-1…)…	File: encoding (UTF-8, UTF-16, Latin-1…)…
-Aiuto: diagnostica interna di LoneCode	Help: LoneCode internal diagnostics
+Aiuto: diagnostica interna di KlyvCode	Help: KlyvCode internal diagnostics
 CodeFlow: Converti codice…	CodeFlow: Convert code…
 CodeFlow: Clona repository…	CodeFlow: Clone repository…
 CodeFlow: Repository recenti…	CodeFlow: Recent repositories…
@@ -232,7 +232,7 @@ Schede: riapri l'ultima chiusa	Tabs: reopen the last closed
 Schede: chiudi tutte	Tabs: close all
 Schede: chiudi le altre	Tabs: close the others
 Aiuto: scorciatoie e limiti noti	Help: shortcuts and known limits
-Aiuto: manuale di LoneCode	Help: LoneCode manual
+Aiuto: manuale di KlyvCode	Help: KlyvCode manual
 Documentazione: documenta la funzione sotto il cursore	Documentation: document the function under the cursor
 Documentazione: genera la documentazione del progetto…	Documentation: generate the project documentation…
 Documentazione: crea README.md del progetto	Documentation: create the project README.md
@@ -305,7 +305,7 @@ Aggiornamento disponibile	Update available
 ^Versione installata:	Installed version:
 ^Nuova versione:	New version:
 Sì, aggiorna	Yes, update
-^LoneCode è aggiornato (v.	LoneCode is up to date (v.
+^KlyvCode è aggiornato (v.	KlyvCode is up to date (v.
 Nessun aggiornamento	No updates
 Questa è già l'ultima versione pubblicata nella repository ufficiale.	This is already the latest version published in the official repository.
 ^Stato del controllo:	Check status:
@@ -320,7 +320,7 @@ Eliminare le bozze?	Delete the drafts?
 Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati.	Pending unsaved changes will be lost. The files on disk are not touched.
 Bozze eliminate.	Drafts deleted.
 Impostazioni esportate in «lonecode-impostazioni.json».	Settings exported to «lonecode-impostazioni.json».
-Il file non contiene impostazioni di LoneCode.	The file does not contain LoneCode settings.
+Il file non contiene impostazioni di KlyvCode.	The file does not contain KlyvCode settings.
 Impostazioni importate dal file.	Settings imported from the file.
 ^Importazione non riuscita:	Import failed:
 Ripristinare tutte le impostazioni?	Restore all settings?
@@ -449,7 +449,7 @@ Compilatori e interpreti	Compilers and interpreters
 Rilevati sul computer	Detected on the computer
 Compilatori e interpreti…	Compilers and interpreters…
 Installa…	Install…
-LoneCode non installa nulla da solo: chiede sempre conferma	LoneCode never installs anything by itself: it always asks for confirmation
+KlyvCode non installa nulla da solo: chiede sempre conferma	KlyvCode never installs anything by itself: it always asks for confirmation
 Catalogo linguaggi	Language catalogue
 Apri il Catalogo	Open the Catalogue
 Quali strumenti sono presenti e come si esegue ogni linguaggio	Which tools are present and how each language is run
@@ -483,16 +483,16 @@ Funzioni AI: stato reale nell'architettura attuale	AI features: actual status in
 Intelligenza artificiale	Artificial intelligence
 Stato	Status
 Non disponibile in questa versione	Not available in this version
-LoneCode non contiene funzioni AI	LoneCode contains no AI features
+KlyvCode non contiene funzioni AI	KlyvCode contains no AI features
 Estensioni installate e stato del sistema di plugin	Installed extensions and status of the plugin system
 Installate	Installed
 Nessuna estensione installata	No extensions installed
 La cartella delle estensioni è vuota	The extensions folder is empty
 Aggiornamenti	Updates
 Controllo della repository GitHub ufficiale	Check of the official GitHub repository
-Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale.	Press «Check for updates»: LoneCode compares the installed version with the latest official release.
+Premi «Controlla aggiornamenti»: KlyvCode confronta la versione installata con l'ultima release ufficiale.	Press «Check for updates»: KlyvCode compares the installed version with the latest official release.
 CONTROLLA AGGIORNAMENTI	CHECK FOR UPDATES
-Aggiornamenti di LoneCode	LoneCode updates
+Aggiornamenti di KlyvCode	KlyvCode updates
 Controllo	Check
 Contatta GitHub solo quando lo premi	Contacts GitHub only when you press it
 Repository e opzioni	Repository and options
@@ -534,7 +534,7 @@ Dipendenze mancanti	Missing dependencies
 Esegui npm install	Run npm install
 Avviare il server PHP?	Start the PHP server?
 Avviare il progetto?	Start the project?
-Non chiedermelo più per questo progetto (finché non chiudi LoneCode)	Don't ask again for this project (until you close LoneCode)
+Non chiedermelo più per questo progetto (finché non chiudi KlyvCode)	Don't ask again for this project (until you close KlyvCode)
 Vista divisa	Split view
 Scegli uno strumento e premi il pulsante	Choose a tool and press the button
 Centro Impostazioni (Ctrl+,)	Settings Centre (Ctrl+,)
@@ -651,10 +651,10 @@ Configurazione di esecuzione salvata nel progetto	Run configuration saved in the
 Argomenti	Arguments
 Variabili d'ambiente	Environment variables
 queste variabili fanno caricare altro codice prima del programma. Se il progetto non l'hai preparato tu, annulla e controlla «Esegui: configurazione	these variables make other code load before the program. If you did not prepare the project yourself, cancel and check «Run: configuration
-Non chiedermelo più per questo file (finché non chiudi LoneCode)	Don't ask again for this file (until you close LoneCode)
+Non chiedermelo più per questo file (finché non chiudi KlyvCode)	Don't ask again for this file (until you close KlyvCode)
 Eseguire il file	Run the file
 sta per essere eseguito con i tuoi permessi, come se lo lanciassi tu da un terminale. Non è isolato	is about to be run with your permissions, as if you launched it yourself from a terminal. It is not isolated
-Se serve un compilatore o un interprete che non hai, LoneCode non lo installa da solo: te lo segnala (vedi Catalogo)	If a compiler or interpreter you don't have is needed, LoneCode does not install it by itself: it tells you (see Catalogue)
+Se serve un compilatore o un interprete che non hai, KlyvCode non lo installa da solo: te lo segnala (vedi Catalogo)	If a compiler or interpreter you don't have is needed, KlyvCode does not install it by itself: it tells you (see Catalogue)
 Avvio di	Starting
 compilazione se serve)	compiling if needed)
 In esecuzione	Running
@@ -781,7 +781,7 @@ Più recenti prima	Newest first
 Più vecchi prima	Oldest first
 Per nome	By name
 Per dimensione	By size
-Gli snapshot stanno in .lonecode-snapshots dentro il progetto. Ripristinare chiede conferma e salva prima lo stato attuale in uno snapshot di sicurezza; se qualcosa va storto a metà, LoneCode rimette i file com'erano. Nessuno snapshot viene eliminato automaticamente	Snapshots are kept in .lonecode-snapshots inside the project. Restoring asks for confirmation and first saves the current state in a safety snapshot; if something goes wrong halfway, LoneCode puts the files back as they were. No snapshot is deleted automatically
+Gli snapshot stanno in .lonecode-snapshots dentro il progetto. Ripristinare chiede conferma e salva prima lo stato attuale in uno snapshot di sicurezza; se qualcosa va storto a metà, KlyvCode rimette i file com'erano. Nessuno snapshot viene eliminato automaticamente	Snapshots are kept in .lonecode-snapshots inside the project. Restoring asks for confirmation and first saves the current state in a safety snapshot; if something goes wrong halfway, KlyvCode puts the files back as they were. No snapshot is deleted automatically
 Nessuno snapshot: creane uno a sinistra	No snapshots: create one on the left
 non valido	not valid
 Snapshot interrotto o danneggiato (manca o è illeggibile l'elenco dei file): non si può usare per ripristinare	Interrupted or damaged snapshot (the file list is missing or unreadable): it cannot be used to restore
@@ -809,7 +809,7 @@ Solo con strumento installato	Only with tool installed
 Cerca nel catalogo	Search the catalogue
 Nuova categoria	New category
 Nome della categoria	Category name
-il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug e gli strumenti necessari. LoneCode non installa nulla da solo: se manca uno strumento, il link/winget è solo un suggerimento che decidi tu. Le categorie che crei e gli spostamenti restano salvati	the command is in the PATH. «Card» shows for each language extensions, colours, formatting, running, diagnostics, debugging and the tools needed. LoneCode installs nothing by itself: if a tool is missing, the link/winget is only a suggestion that you decide on. The categories you create and the moves stay saved
+il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug e gli strumenti necessari. KlyvCode non installa nulla da solo: se manca uno strumento, il link/winget è solo un suggerimento che decidi tu. Le categorie che crei e gli spostamenti restano salvati	the command is in the PATH. «Card» shows for each language extensions, colours, formatting, running, diagnostics, debugging and the tools needed. KlyvCode installs nothing by itself: if a tool is missing, the link/winget is only a suggestion that you decide on. The categories you create and the moves stay saved
 I linguaggi di	The languages of
 tornano alla loro categoria originale	go back to their original category
 Strumento trovato	Tool found
@@ -819,7 +819,7 @@ Crea un nuovo file	Create a new file
 Sposta in un'altra categoria	Move to another category
 Sposta	Move
 Scheda	Card
-Cosa sa fare LoneCode con	What LoneCode can do with
+Cosa sa fare KlyvCode con	What KlyvCode can do with
 e quali strumenti servono	and which tools are needed
 Confermo: scarica e installa il software scelto (Windows: winget)	I confirm: download and install the chosen software (Windows: winget)
 Installa	Install
@@ -902,7 +902,7 @@ Le schede con modifiche non salvate restano aperte	Tabs with unsaved changes sta
 non apribile	cannot be opened
 Da Windows sono arrivati file che non posso aprire	Files arrived from Windows that I cannot open
 Aperti	Opened
-Nessun file viene eseguito: LoneCode apre solo file di testo nell'editor	No file is run: LoneCode only opens text files in the editor
+Nessun file viene eseguito: KlyvCode apre solo file di testo nell'editor	No file is run: KlyvCode only opens text files in the editor
 Aperto da Windows	Opened from Windows
 Cartella in cui crearlo	Folder to create it in
 Nome del progetto	Project name
@@ -914,13 +914,13 @@ Progetto	Project
 operazione non riuscita	operation failed
 Programma non raggiungibile	Program unreachable
 modalità	mode
-Processi avviati da LoneCode in esecuzione	Processes started by LoneCode running
+Processi avviati da KlyvCode in esecuzione	Processes started by KlyvCode running
 Server dei linguaggi attivi	Active language servers
 Cartelle temporanee di esecuzione presenti	Temporary run folders present
 rimaste da sessioni precedenti)	left over from previous sessions)
 ATTENZIONE: catena non valida)	WARNING: invalid chain)
 nessuna misura	no measurement
-Reazione a un tasto (parte di LoneCode)	Response to a key (LoneCode's part)
+Reazione a un tasto (parte di KlyvCode)	Response to a key (KlyvCode's part)
 Programma: attivo da	Program: active for
 non disponibile	not available
 Richieste più lente	Slowest requests
@@ -935,7 +935,7 @@ Codifica di salvataggio	Save encoding
 Fine riga di salvataggio	Save line ending
 Scegli	Choose
 Il testo nell'editor non cambia: cambia come viene scritto sul disco al prossimo salvataggio	The text in the editor does not change: what changes is how it is written to disk at the next save
-LoneCode è stato chiuso	LoneCode was closed
+KlyvCode è stato chiuso	KlyvCode was closed
 Ci sono file con modifiche non salvate	There are files with unsaved changes
 ). Le bozze restano recuperabili al prossimo avvio	). The drafts can be recovered at the next start
 Uscire comunque	Exit anyway
@@ -1082,7 +1082,7 @@ Controlla: se la riga è dentro un blocco senza graffe (es. condizione di un if/
 Nome della nuova funzione	Name of the new function
 Attenzione: non passo parametri né valori di ritorno. Le variabili usate dalle righe estratte e definite fuori non saranno visibili nella nuova funzione: sistemale a mano. La funzione viene messa in cima al file	Warning: I don't pass parameters or return values. Variables used by the extracted lines and defined outside will not be visible in the new function: fix them by hand. The function is placed at the top of the file
 non c'è un controllo del compilatore configurato (disponibili: Python, JS, Rust, Go, C, C++, shell, PHP, Ruby, Lua)	there is no compiler check configured (available: Python, JS, Rust, Go, C, C++, shell, PHP, Ruby, Lua)
-vedi le segnalazioni del Correttore di LoneCode	see the reports of LoneCode's Checker
+vedi le segnalazioni del Correttore di KlyvCode	see the reports of KlyvCode's Checker
 Controllo in corso	Check in progress
 Diagnostica	Diagnostics
 Nessun problema trovato da	No problems found by
@@ -1091,7 +1091,7 @@ ma non so leggere l'output	but I can't read the output
 Nessun problema trovato	No problems found
 Controlla il file aperto	Check the open file
 Toglie dall'elenco i problemi di Esegui e Test (non tocca i file)	Removes the Run and Test problems from the list (does not touch the files)
-Raccoglie: Correttore di LoneCode (mentre scrivi), controllo del compilatore/interprete reale, server dei linguaggi (LSP), errori dell'ultima esecuzione (Esegui) e test falliti. Niente viene modificato da solo	Collects: LoneCode's Checker (as you type), the real compiler/interpreter check, language servers (LSP), errors of the last run (Run) and failed tests. Nothing is changed by itself
+Raccoglie: Correttore di KlyvCode (mentre scrivi), controllo del compilatore/interprete reale, server dei linguaggi (LSP), errori dell'ultima esecuzione (Esegui) e test falliti. Niente viene modificato da solo	Collects: KlyvCode's Checker (as you type), the real compiler/interpreter check, language servers (LSP), errors of the last run (Run) and failed tests. Nothing is changed by itself
 Correggi tutto	Fix everything
 Applica insieme le correzioni sicure del Correttore, con anteprima	Applies the Checker's safe fixes together, with preview
 Tutte le gravità	All severities
@@ -1325,7 +1325,7 @@ Minimappa nascosta	Minimap hidden
 Il file ha blocchi ripiegati: espandili per modificarlo dalla vista divisa	The file has folded blocks: expand them to edit it from the split view
 La cronologia degli appunti è vuota: copia (Ctrl+C) o taglia (Ctrl+X) del testo nell'editor	The clipboard history is empty: copy (Ctrl+C) or cut (Ctrl+X) some text in the editor
 Cronologia degli appunti	Clipboard history
-Gli ultimi 20 testi copiati o tagliati nell'editor in questa sessione. Restano solo in memoria (non vanno sul disco, perché potrebbero contenere password) e spariscono chiudendo LoneCode	The last 20 texts copied or cut in the editor in this session. They stay only in memory (they do not go to disk, because they might contain passwords) and disappear when you close LoneCode
+Gli ultimi 20 testi copiati o tagliati nell'editor in questa sessione. Restano solo in memoria (non vanno sul disco, perché potrebbero contenere password) e spariscono chiudendo KlyvCode	The last 20 texts copied or cut in the editor in this session. They stay only in memory (they do not go to disk, because they might contain passwords) and disappear when you close KlyvCode
 Cronologia degli appunti svuotata	Clipboard history cleared
 Seleziona le righe da formattare (per tutto il file c'è «Formatta il documento»)	Select the lines to format (for the whole file there is «Format document»)
 Per questo tipo di file non c'è un server dei linguaggi: usa «Formatta il documento	There is no language server for this type of file: use «Format document
@@ -1339,8 +1339,8 @@ Interrompo	Stopping
 Operazione completata	Operation completed
 Operazione annullata	Operation cancelled
 Operazione non riuscita (codice	Operation failed (code
-LoneCode userà Git (reale) con questo comando	LoneCode will use (real) Git with this command
-Password e token non vengono salvati da LoneCode. Per i server che chiedono l'accesso usa il gestore delle credenziali di Git o la tua chiave SSH	Passwords and tokens are not saved by LoneCode. For servers that ask for access use Git's credential manager or your SSH key
+KlyvCode userà Git (reale) con questo comando	KlyvCode will use (real) Git with this command
+Password e token non vengono salvati da KlyvCode. Per i server che chiedono l'accesso usa il gestore delle credenziali di Git o la tua chiave SSH	Passwords and tokens are not saved by KlyvCode. For servers that ask for access use Git's credential manager or your SSH key
 Operazione non riuscita	Operation failed
 Suggerimento: autenticazione non riuscita. Per HTTPS inserisci un token personale (campo «Token») o configura il gestore delle credenziali di Git; per SSH carica la chiave nell'agente SSH	Hint: authentication failed. For HTTPS enter a personal token («Token» field) or configure Git's credential manager; for SSH load the key in the SSH agent
 Suggerimento: server non raggiungibile. Controlla la connessione e l'indirizzo	Hint: server unreachable. Check the connection and the address
@@ -1361,10 +1361,10 @@ Conferma la clonazione	Confirm the clone
 Repository clonata in	Repository cloned into
 Linguaggi	Languages
 Configurazione	Configuration
-LoneCode non installa dipendenze da solo	LoneCode does not install dependencies by itself
+KlyvCode non installa dipendenze da solo	KlyvCode does not install dependencies by itself
 Clonazione completata	Clone completed
-Apri in LoneCode	Open in LoneCode
-Nessuna repository recente: appaiono qui quelle clonate o aperte da LoneCode	No recent repositories: those cloned or opened by LoneCode appear here
+Apri in KlyvCode	Open in KlyvCode
+Nessuna repository recente: appaiono qui quelle clonate o aperte da KlyvCode	No recent repositories: those cloned or opened by KlyvCode appear here
 non è un repository Git)	not a Git repository)
 non più disponibile (spostata o cancellata)	no longer available (moved or deleted)
 Togli dall'elenco	Remove from the list
@@ -1390,7 +1390,7 @@ nuovo ramo sul server)	new branch on the server)
 Il server ha	The server has
 commit che non hai: il push verrà probabilmente rifiutato. Fai prima «Pull	commits you don't have: the push will probably be refused. First do «Pull
 Non c'è niente da inviare	There is nothing to send
-Password e token non vengono salvati da LoneCode	Passwords and tokens are not saved by LoneCode
+Password e token non vengono salvati da KlyvCode	Passwords and tokens are not saved by KlyvCode
 Aggiungi/togli remoto	Add/remove remote
 Scarica gli aggiornamenti senza toccare i tuoi file	Downloads the updates without touching your files
 Scarica e unisce gli aggiornamenti	Downloads and merges the updates
@@ -1433,7 +1433,7 @@ Installa compilatori	Install compilers
 Python, C/C++, Java, Rust, C#… una casella per linguaggio, installati solo con la tua conferma	Python, C/C++, Java, Rust, C#… one box per language, installed only with your confirmation
 Crea programma	Create program
 Compila il file aperto in versione Release e prepara una cartella da distribuire, con le DLL necessarie	Compiles the open file in the Release version and prepares a folder to distribute, with the needed DLLs
-Controlla, scarica e installa nuove versioni di LoneCode (solo quando lo chiedi)	Check, download and install new versions of LoneCode (only when you ask)
+Controlla, scarica e installa nuove versioni di KlyvCode (solo quando lo chiedi)	Check, download and install new versions of KlyvCode (only when you ask)
 Colori del logo	Logo colours
 Clic per cambiare il linguaggio di questa scheda	Click to change the language of this tab
 Apri un file per cambiarne il linguaggio	Open a file to change its language
@@ -1451,7 +1451,7 @@ Comando da cercare nel PATH	Command to look for in the PATH
 Estensioni dei file (separate da virgola)	File extensions (comma-separated)
 Link di download (facoltativo, https://…)	Download link (optional, https://…)
 Colori e file di	Colours and files of
-LoneCode avvierà	LoneCode will start
+KlyvCode avvierà	KlyvCode will start
 in background, il server dei linguaggi ufficiale per questo tipo di file. Gira con i tuoi permessi sulla cartella del progetto e viene chiuso quando esci. Senza, resta la ricerca testuale	in the background, the official language server for this type of file. It runs with your permissions on the project folder and is closed when you exit. Without it, text search remains
 analisi in corso	analysis in progress
 non trova una definizione per questo simbolo	finds no definition for this symbol
@@ -1463,27 +1463,27 @@ file. Non salvato: Ctrl+Z annulla	files. Not saved: Ctrl+Z undoes
 Non riesco a leggere	I can't read
 Le modifiche vanno nell'editor e non vengono salvate: Ctrl+Z annulla	Changes go into the editor and are not saved: Ctrl+Z undoes
 Il server chiede anche di creare, rinominare o cancellare	The server also asks to create, rename or delete
-file: LoneCode non lo fa da solo, mostra solo le modifiche al testo	files: LoneCode does not do it by itself, it only shows the text changes
+file: KlyvCode non lo fa da solo, mostra solo le modifiche al testo	files: KlyvCode does not do it by itself, it only shows the text changes
 non cambia il testo	does not change the text
 applicata. Non salvato: Ctrl+Z annulla	applied. Not saved: Ctrl+Z undoes
-Per questo tipo di file non c'è un server dei linguaggi previsto: restano le correzioni rapide di LoneCode (Ctrl+.)	There is no language server planned for this type of file: LoneCode's quick fixes remain (Ctrl+.)
+Per questo tipo di file non c'è un server dei linguaggi previsto: restano le correzioni rapide di KlyvCode (Ctrl+.)	There is no language server planned for this type of file: KlyvCode's quick fixes remain (Ctrl+.)
 non propone azioni qui (prova sulla riga di un errore o selezionando del codice)	proposes no actions here (try on the line of an error or by selecting some code)
 Proposte dal server del linguaggio. Prima di applicarle vedi le differenze	Proposed by the language server. Before applying them you see the differences
-Serve il server dei linguaggi di questo file: intanto c'è «Organizza gli import» di LoneCode in Correzioni rapide (Ctrl+.)	This file's language server is needed: meanwhile there is LoneCode's «Organise imports» in Quick fixes (Ctrl+.)
+Serve il server dei linguaggi di questo file: intanto c'è «Organizza gli import» di KlyvCode in Correzioni rapide (Ctrl+.)	This file's language server is needed: meanwhile there is KlyvCode's «Organise imports» in Quick fixes (Ctrl+.)
 gli import sono già in ordine	the imports are already in order
 Organizza gli import	Organise imports
 Import organizzati. Non salvato: Ctrl+Z annulla	Imports organised. Not saved: Ctrl+Z undoes
 non installato	not installed
-non ancora provato da LoneCode	not yet tested by LoneCode
+non ancora provato da KlyvCode	not yet tested by KlyvCode
 Si riavvia (con la tua conferma) alla prossima richiesta	It restarts (with your confirmation) at the next request
 Messaggi	Messages
 messaggi del server	server messages
 Come installarlo	How to install it
 Si installa con	It is installed with
-Dopo l'installazione riapri LoneCode (o il terminale) perché trovi il programma nel PATH	After installing, reopen LoneCode (or the terminal) so it finds the program in the PATH
+Dopo l'installazione riapri KlyvCode (o il terminale) perché trovi il programma nel PATH	After installing, reopen KlyvCode (or the terminal) so it finds the program in the PATH
 Ultimo errore	Last error
 Server dei linguaggi (LSP)	Language servers (LSP)
-Danno definizione, riferimenti, informazioni, completamento, rinomina, azioni rapide e diagnostica precisi. LoneCode usa i server veri installati sul computer e li avvia solo dopo la tua conferma; senza, resta la ricerca testuale. «Non ancora provato» vuol dire che LoneCode li sa avviare ma non li ha verificati con test automatici	They give precise definition, references, information, completion, rename, quick actions and diagnostics. LoneCode uses the real servers installed on the computer and starts them only after your confirmation; without them, text search remains. «Not yet tested» means LoneCode can start them but has not verified them with automatic tests
+Danno definizione, riferimenti, informazioni, completamento, rinomina, azioni rapide e diagnostica precisi. KlyvCode usa i server veri installati sul computer e li avvia solo dopo la tua conferma; senza, resta la ricerca testuale. «Non ancora provato» vuol dire che KlyvCode li sa avviare ma non li ha verificati con test automatici	They give precise definition, references, information, completion, rename, quick actions and diagnostics. KlyvCode uses the real servers installed on the computer and starts them only after your confirmation; without them, text search remains. «Not yet tested» means KlyvCode can start them but has not verified them with automatic tests
 Nessuna posizione precedente	No previous position
 Nessuna posizione successiva	No next position
 proprietà	property
@@ -1617,12 +1617,12 @@ Modalità	Mode
 clic per cambiare	click to change
 Puoi cambiarla quando vuoi: i file, le impostazioni e i progetti restano uguali. È salvata nel profilo attivo	You can change it whenever you want: files, settings and projects stay the same. It is saved in the active profile
 Scegli una cartella	Choose a folder
-È dove LoneCode salva i tuoi file. Scrivila nel campo in alto a sinistra e premi «Vai», oppure crea un progetto nuovo da un modello	It is where LoneCode saves your files. Type it in the field at the top left and press «Go», or create a new project from a template
+È dove KlyvCode salva i tuoi file. Scrivila nel campo in alto a sinistra e premi «Vai», oppure crea un progetto nuovo da un modello	It is where KlyvCode saves your files. Type it in the field at the top left and press «Go», or create a new project from a template
 Nuovo progetto da modello	New project from template
 Crea un file	Create a file
 Nuovo file»: scegli il linguaggio (per iniziare va benissimo Python) e un nome. L'estensione giusta si aggiunge da sola	New file»: choose the language (Python is great to start with) and a name. The right extension is added by itself
 Scrivi il codice	Write the code
-Scrivi nell'editor, o parti da un esempio commentato. Mentre scrivi, LoneCode suggerisce i nomi e, dopo «(», i parametri delle funzioni	Write in the editor, or start from a commented example. While you type, LoneCode suggests names and, after «(», the function parameters
+Scrivi nell'editor, o parti da un esempio commentato. Mentre scrivi, KlyvCode suggerisce i nomi e, dopo «(», i parametri delle funzioni	Write in the editor, or start from a commented example. While you type, KlyvCode suggests names and, after «(», the function parameters
 Apri un esempio	Open an example
 Ctrl+S oppure il pulsante «Salva». Il pallino ● sulla scheda vuol dire «modifiche non salvate	Ctrl+S or the «Save» button. The dot ● on the tab means «unsaved changes
 Premi «▶ Esegui» (F5): il risultato compare nel terminale in basso. Se il programma chiede qualcosa, scrivi nel campo sotto e premi Invio	Press «▶ Run» (F5): the result appears in the terminal below. If the program asks for something, type in the field below and press Enter
@@ -1723,7 +1723,7 @@ Nella cartella di lavoro non ci sono raccolte. Puoi creare quella di esempio o u
 Raccolte di esercizi	Collections of exercises
 aprilo con «Apri raccolta…» oppure scegli un altro nome	open it with «Open collection…» or choose another name
 Python: primi esercizi	Python: first exercises
-LoneCode (esempio)	LoneCode (example)
+KlyvCode (esempio)	KlyvCode (example)
 Scrivi un programma che stampa esattamente	Write a program that prints exactly
 Si usa la funzione print()	The print() function is used
 Il testo va tra virgolette: print("...")	The text goes between quotes: print("...")
@@ -1762,7 +1762,7 @@ Per questo esercizio non ci sono suggerimenti	There are no hints for this exerci
 Nome dello studente (va nel file)	Student's name (goes in the file)
 Risultati esportati	Results exported
 si apre con Excel o LibreOffice)	opens with Excel or LibreOffice)
-Laboratorio: raccolte di esercizi con verifica automatica. Lo studente scrive il programma, LoneCode lo esegue con gli input del docente e confronta l'output	Lab: collections of exercises with automatic checking. The student writes the program, LoneCode runs it with the teacher's inputs and compares the output
+Laboratorio: raccolte di esercizi con verifica automatica. Lo studente scrive il programma, KlyvCode lo esegue con gli input del docente e confronta l'output	Lab: collections of exercises with automatic checking. The student writes the program, KlyvCode runs it with the teacher's inputs and compares the output
 Apri raccolta	Open collection
 Crea la raccolta di esempio (Python)	Create the sample collection (Python)
 Nuova raccolta (docente)	New collection (teacher)
@@ -1821,7 +1821,7 @@ Correttore	Checker
 Correttore: correggi tutto (solo correzioni sicure)	Checker: fix everything (safe fixes only)
 Correttore mentre scrivi: acceso	Checker as you type: on
 Correttore mentre scrivi: spento (resta «Controlla il file»)	Checker as you type: off («Check the file» remains)
-contiene di solito password o chiavi: LoneCode non ne tiene copie nella cronologia né nelle bozze, e non va messo in Git	usually contains passwords or keys: LoneCode keeps no copies of it in the history or the drafts, and it must not go into Git
+contiene di solito password o chiavi: KlyvCode non ne tiene copie nella cronologia né nelle bozze, e non va messo in Git	usually contains passwords or keys: KlyvCode keeps no copies of it in the history or the drafts, and it must not go into Git
 Inizio	Start
 Fine	End
 Apri un file salvato	Open a saved file
@@ -1834,7 +1834,7 @@ Salva come immagine SVG	Save as SVG image
 Solo Python	Python only
 Il debugger visuale registra i programmi Python (.py): apri un file Python	The visual debugger records Python programs (.py): open a Python file
 Per C, C++ e Rust c'è il debugger normale (gdb) nel pannello Debug; il diagramma di flusso (pannello «Flusso») funziona anche per C, C++, Java, C#, JavaScript, Go e Rust	For C, C++ and Rust there is the normal debugger (gdb) in the Debug panel; the flowchart («Flow» panel) also works for C, C++, Java, C#, JavaScript, Go and Rust
-LoneCode esegue il programma una volta, per davvero, e registra ogni passo: la riga, le variabili, le funzioni in corso e l'output. Poi puoi andare avanti e indietro con calma (anche tornare indietro, cosa che un debugger normale non fa)	LoneCode runs the program once, for real, and records every step: the line, the variables, the running functions and the output. Then you can go forwards and backwards calmly (even going back, which a normal debugger does not do)
+KlyvCode esegue il programma una volta, per davvero, e registra ogni passo: la riga, le variabili, le funzioni in corso e l'output. Poi puoi andare avanti e indietro con calma (anche tornare indietro, cosa che un debugger normale non fa)	KlyvCode runs the program once, for real, and records every step: the line, the variables, the running functions and the output. Then you can go forwards and backwards calmly (even going back, which a normal debugger does not do)
 Input del programma (una riga per ogni input(); facoltativo)	Program input (one line for each input(); optional)
 Il programma gira con i tuoi permessi, per al massimo 20 secondi. Funziona con un file Python alla volta	The program runs with your permissions, for at most 20 seconds. It works with one Python file at a time
 Registra ed esplora	Record and explore
@@ -1863,15 +1863,15 @@ Registra di nuovo	Record again
 Cerca nel manuale (es. breakpoint, zip, laboratorio)	Search the manual (e.g. breakpoint, zip, lab)
 Introduzione	Introduction
 Nessun capitolo contiene	No chapter contains
-Manuale di LoneCode	LoneCode manual
+Manuale di KlyvCode	KlyvCode manual
 Troppi file con lo stesso nome in questa cartella	Too many files with the same name in this folder
 Apri il file con la funzione da documentare	Open the file with the function to document
 Commento di documentazione nello stile del linguaggio, con i parametri già elencati. Dopo «Applica» sostituisci le frasi «Descrivi…» e «descrizione…» con le tue	Documentation comment in the language's style, with the parameters already listed. After «Apply» replace the phrases «Describe…» and «description…» with yours
 Scegli prima la cartella del progetto	First choose the project folder
-Markdown (.md) — si legge su GitHub e in LoneCode	Markdown (.md) — readable on GitHub and in LoneCode
+Markdown (.md) — si legge su GitHub e in KlyvCode	Markdown (.md) — readable on GitHub and in KlyvCode
 Pagina web (.html) — si apre con il browser e si stampa	Web page (.html) — opens with the browser and can be printed
 Documentazione del progetto	Project documentation
-LoneCode legge i file del progetto (Python, C, C++, Java, C#, JavaScript/TypeScript, Go, Rust, Kotlin, PHP, Swift, Dart, Scala), trova funzioni e metodi con i loro commenti di documentazione e crea un documento nuovo con indice e descrizioni. Nessun file esistente viene modificato	LoneCode reads the project files (Python, C, C++, Java, C#, JavaScript/TypeScript, Go, Rust, Kotlin, PHP, Swift, Dart, Scala), finds functions and methods with their documentation comments and creates a new document with index and descriptions. No existing file is modified
+KlyvCode legge i file del progetto (Python, C, C++, Java, C#, JavaScript/TypeScript, Go, Rust, Kotlin, PHP, Swift, Dart, Scala), trova funzioni e metodi con i loro commenti di documentazione e crea un documento nuovo con indice e descrizioni. Nessun file esistente viene modificato	KlyvCode reads the project files (Python, C, C++, Java, C#, JavaScript/TypeScript, Go, Rust, Kotlin, PHP, Swift, Dart, Scala), finds functions and methods with their documentation comments and creates a new document with index and descriptions. No existing file is modified
 sono escluse node_modules, target, build, dist, .git e le cartelle nascoste)	node_modules, target, build, dist, .git and hidden folders are excluded)
 Analizza	Analyse
 Analisi del progetto	Project analysis
@@ -1884,15 +1884,15 @@ Creato	Created
 Per aggiornarlo rigeneralo: viene creato un file nuovo, quello vecchio resta	To update it regenerate it: a new file is created, the old one stays
 README.md esiste già: l'ho aperto, non l'ho cambiato	README.md already exists: I opened it, I did not change it
 README.md creato: completa le parti da descrivere	README.md created: complete the parts to describe
-LoneCode è installato	LoneCode is installed
-LoneCode conosce	LoneCode knows
+KlyvCode è installato	KlyvCode is installed
+KlyvCode conosce	KlyvCode knows
 linguaggi: qui sotto ci sono i compilatori e gli interpreti per	languages: below are the compilers and interpreters for
 di questi	of these
 installazioni, alcune valgono per più linguaggi). Per gli altri	installations, some apply to several languages). For the others
 non serve installare niente, o non si può da qui: il perché è in fondo. Quelli con ✓ sono già sul computer e vengono saltati	nothing needs to be installed, or it cannot be done from here: the reason is at the bottom. Those with ✓ are already on the computer and are skipped
 L'installazione automatica funziona su Windows. Su questo sistema usa il gestore di pacchetti (apt, brew…) o i link «sito ufficiale	Automatic installation works on Windows. On this system use the package manager (apt, brew…) or the «official site» links
 già presente	already present
-portatile di LoneCode)	LoneCode portable)
+portatile di KlyvCode)	KlyvCode portable)
 versione portatile dal sito ufficiale, controllata con SHA-256 · circa	portable version from the official site, checked with SHA-256 · about
 si installa a mano dal sito ufficiale	installed by hand from the official site
 Scelti	Chosen
@@ -1905,12 +1905,12 @@ Spunta anche Swift, Crystal, Clang, Wolfram e Docker (grandi, o con bisogno di a
 Gli altri	The others
 linguaggi del catalogo (niente da installare da qui)	languages of the catalogue (nothing to install from here)
 Le versioni portatili vanno in	Portable versions go into
-una cartella «compilatori» di LoneCode	a «compilers» folder of LoneCode
-niente installazione nel sistema; LoneCode le mette nel PATH solo dei programmi che avvia lui. Quelle con winget si installano in Windows come un programma normale (si tolgono da Impostazioni → App)	no installation in the system; LoneCode puts them in the PATH only of the programs it starts. Those with winget are installed in Windows like a normal program (removed from Settings → Apps)
+una cartella «compilatori» di KlyvCode	a «compilers» folder of KlyvCode
+niente installazione nel sistema; KlyvCode le mette nel PATH solo dei programmi che avvia lui. Quelle con winget si installano in Windows come un programma normale (si tolgono da Impostazioni → App)	no installation in the system; KlyvCode puts them in the PATH only of the programs it starts. Those with winget are installed in Windows like a normal program (removed from Settings → Apps)
 Mi fermo dopo quello in corso	I stop after the current one
 ⏳ in corso	⏳ in progress
 Installo	Installing
-LoneCode non risponde	LoneCode does not respond
+KlyvCode non risponde	KlyvCode does not respond
 ✗ non riuscito	✗ failed
 Clic per vedere i dettagli	Click to see the details
 Compilatori	Compilers
@@ -1936,7 +1936,7 @@ Tipo di documento	Document type
 Colori della sintassi	Syntax colours
 Compila Debug/Release	Compile Debug/Release
 Strumenti necessari	Tools needed
-Nessuno: LoneCode apre, colora e salva questi file da solo	None: LoneCode opens, colours and saves these files by itself
+Nessuno: KlyvCode apre, colora e salva questi file da solo	None: KlyvCode opens, colours and saves these files by itself
 Per installarlo: «Compilatori e interpreti	To install it: «Compilers and interpreters
 Non viene installato nulla senza la tua conferma	Nothing is installed without your confirmation
 Cambia tema	Change theme
@@ -2021,8 +2021,8 @@ Senza finestra nera della console (programmi con interfaccia grafica)	Without th
 Crea anche un file .zip della cartella	Also create a .zip file of the folder
 Viene creata la cartella	The folder is created
 per distribuire il programma copia tutta la cartella	to distribute the program copy the whole folder
-La cartella esiste già (creata da LoneCode): verrà sostituita	The folder already exists (created by LoneCode): it will be replaced
-ATTENZIONE: esiste già una cartella con questo nome non creata da LoneCode: scegli un altro nome	WARNING: a folder with this name already exists that was not created by LoneCode: choose another name
+La cartella esiste già (creata da KlyvCode): verrà sostituita	The folder already exists (created by KlyvCode): it will be replaced
+ATTENZIONE: esiste già una cartella con questo nome non creata da KlyvCode: scegli un altro nome	WARNING: a folder with this name already exists that was not created by KlyvCode: choose another name
 Manca	Missing
 Rileva e installa i linguaggi (con conferma)	Detect and install the languages (with confirmation)
 Compila in versione Release e prepara la cartella	Compile in the Release version and prepare the folder
@@ -2047,8 +2047,8 @@ Legge Cargo.toml/Cargo.lock, package.json/package-lock.json, requirements.txt, p
 File .env, chiavi, database di password, file temporanei, eseguibili inattesi; se la cartella è un repository Git, anche file sensibili tracciati o non esclusi dal .gitignore. Non cancella né sposta nulla	.env files, keys, password databases, temporary files, unexpected executables; if the folder is a Git repository, also sensitive files tracked or not excluded by .gitignore. It does not delete or move anything
 Aggiorna stato	Refresh status
 Mostra quali protezioni sono davvero attive quando esegui un programma e quali non esistono su questo sistema	Shows which protections are really active when you run a program and which do not exist on this system
-Verifica la sicurezza di LoneCode	Check LoneCode's security
-Controlla LoneCode stesso su questo computer: server locale, accesso, cartella delle impostazioni, password o token salvati per sbaglio, copie di file riservati, cartelle temporanee, rete. Non cambia nulla senza la tua conferma	Checks LoneCode itself on this computer: local server, access, settings folder, passwords or tokens saved by mistake, copies of confidential files, temporary folders, network. It changes nothing without your confirmation
+Verifica la sicurezza di KlyvCode	Check KlyvCode's security
+Controlla KlyvCode stesso su questo computer: server locale, accesso, cartella delle impostazioni, password o token salvati per sbaglio, copie di file riservati, cartelle temporanee, rete. Non cambia nulla senza la tua conferma	Checks KlyvCode itself on this computer: local server, access, settings folder, passwords or tokens saved by mistake, copies of confidential files, temporary folders, network. It changes nothing without your confirmation
 Aggiorna registro	Refresh log
 Eventi registrati solo su questo PC (scansioni, problemi trovati, esaminati, controlli delle dipendenze, errori). Le credenziali vengono oscurate e i percorsi completi non vengono salvati. Nessuna telemetria	Events recorded only on this PC (scans, problems found, reviewed, dependency checks, errors). Credentials are hidden and full paths are not saved. No telemetry
 Scansione in corso	Scan in progress
@@ -2082,22 +2082,22 @@ Lo strumento contatta il servizio ufficiale	The tool contacts the official servi
 ) per scaricare il database delle vulnerabilità e invia l'elenco dei nomi e delle versioni delle dipendenze. Il codice sorgente NON viene inviato	) to download the vulnerability database and sends the list of names and versions of the dependencies. The source code is NOT sent
 Procedere	Proceed
 in corso (fino a 4 minuti)	in progress (up to 4 minutes)
-Sicurezza di LoneCode	LoneCode security
+Sicurezza di KlyvCode	KlyvCode security
 punto da sistemare	item to fix
 punti da sistemare	items to fix
-Sicurezza di LoneCode: tutto a posto	LoneCode security: all good
+Sicurezza di KlyvCode: tutto a posto	KlyvCode security: all good
 Copie di file riservati	Copies of confidential files
 Cancella le copie dei file riservati	Delete the copies of confidential files
 Cancellare le copie	Delete the copies
-Vengono cancellate dalla cronologia locale e dalle bozze di LoneCode le copie di .env, chiavi e file di credenziali. I tuoi file nel progetto NON vengono toccati	The copies of .env, keys and credential files are deleted from LoneCode's local history and drafts. Your files in the project are NOT touched
+Vengono cancellate dalla cronologia locale e dalle bozze di KlyvCode le copie di .env, chiavi e file di credenziali. I tuoi file nel progetto NON vengono toccati	The copies of .env, keys and credential files are deleted from KlyvCode's local history and drafts. Your files in the project are NOT touched
 L'operazione non si può annullare	The operation cannot be undone
 Cancellate	Deleted
 Protezioni durante l'esecuzione	Protections while running
-LoneCode NON offre un isolamento completo: esegui solo codice di cui ti fidi	LoneCode does NOT offer complete isolation: run only code you trust
+KlyvCode NON offre un isolamento completo: esegui solo codice di cui ti fidi	KlyvCode does NOT offer complete isolation: run only code you trust
 Registro sicurezza	Security log
 ATTENZIONE: il registro risulta modificato o danneggiato	WARNING: the log appears modified or damaged
 Nessun evento registrato	No events recorded
-Le quattro aree sono indipendenti: puoi dare a ciascuna il colore che vuoi. L'anteprima qui sotto e l'interfaccia di LoneCode si aggiornano subito; i colori diventano permanenti solo con «Applica	The four areas are independent: you can give each one the colour you want. The preview below and LoneCode's interface update immediately; the colours become permanent only with «Apply
+Le quattro aree sono indipendenti: puoi dare a ciascuna il colore che vuoi. L'anteprima qui sotto e l'interfaccia di KlyvCode si aggiornano subito; i colori diventano permanenti solo con «Applica	The four areas are independent: you can give each one the colour you want. The preview below and KlyvCode's interface update immediately; the colours become permanent only with «Apply
 Annulla» riporta l'interfaccia ai colori di prima	Cancel» brings the interface back to the previous colours
 Colori delle quattro aree applicati e salvati	Colours of the four areas applied and saved
 Cerca un comando o una combinazione	Search a command or a combination
@@ -2110,14 +2110,14 @@ cambia prima quella	change that one first
 Nessun comando trovato	No command found
 Ripristinare le scorciatoie	Restore the shortcuts
 Tutte le combinazioni del profilo	All the combinations of the profile
-tornano quelle originali di LoneCode	go back to LoneCode's original ones
+tornano quelle originali di KlyvCode	go back to KlyvCode's original ones
 Scorciatoie ripristinate	Shortcuts restored
 Vale per il profilo attivo	Applies to the active profile
 Controllo in corso: contatto la repository GitHub ufficiale	Checking: contacting the official GitHub repository
 Nuova versione disponibile: v	New version available: v
 Nuova versione	New version
-Vuoi aggiornare? Il pacchetto viene scaricato dalla repository GitHub ufficiale, controllato con SHA-256 e installato con una copia di sicurezza; se qualcosa va storto LoneCode torna alla versione precedente. Progetti, file e impostazioni non vengono toccati	Do you want to update? The package is downloaded from the official GitHub repository, checked with SHA-256 and installed with a backup copy; if something goes wrong LoneCode goes back to the previous version. Projects, files and settings are not touched
-LoneCode è aggiornato (v	LoneCode is up to date (v
+Vuoi aggiornare? Il pacchetto viene scaricato dalla repository GitHub ufficiale, controllato con SHA-256 e installato con una copia di sicurezza; se qualcosa va storto KlyvCode torna alla versione precedente. Progetti, file e impostazioni non vengono toccati	Do you want to update? The package is downloaded from the official GitHub repository, checked with SHA-256 and installed with a backup copy; if something goes wrong KlyvCode goes back to the previous version. Projects, files and settings are not touched
+KlyvCode è aggiornato (v	KlyvCode is up to date (v
 Questa è già l'ultima versione pubblicata nella repository ufficiale	This is already the latest version published in the official repository
 Stato del controllo	Check status
 Non riesco a contattare la repository	I can't contact the repository
@@ -2129,19 +2129,19 @@ Eliminare le bozze	Delete the drafts
 Le modifiche non salvate in sospeso andranno perse. I file sul disco non vengono toccati	The pending unsaved changes will be lost. The files on disk are not touched
 Bozze eliminate	Drafts deleted
 Impostazioni esportate in «lonecode-impostazioni.json	Settings exported to «lonecode-impostazioni.json
-Il file non contiene impostazioni di LoneCode	The file does not contain LoneCode settings
+Il file non contiene impostazioni di KlyvCode	The file does not contain KlyvCode settings
 Impostazioni importate dal file	Settings imported from the file
 Importazione non riuscita	Import failed
 Ripristinare tutte le impostazioni	Restore all settings
-Tornano i valori predefiniti di LoneCode: colori delle quattro aree, tema, font, editor, terminale, salvataggio e scorciatoie del profilo	LoneCode's default values come back: colours of the four areas, theme, font, editor, terminal, saving and the profile's shortcuts
+Tornano i valori predefiniti di KlyvCode: colori delle quattro aree, tema, font, editor, terminale, salvataggio e scorciatoie del profilo	KlyvCode's default values come back: colours of the four areas, theme, font, editor, terminal, saving and the profile's shortcuts
 Non vengono toccati progetti, file, codice, repository Git o documenti	Projects, files, code, Git repositories or documents are not touched
 Impostazioni predefinite ripristinate. I tuoi file non sono stati toccati	Default settings restored. Your files were not touched
 Versione del programma	Program version
 Account	Account
 Cartella personale	Personal folder
-Le impostazioni stanno nella cartella di LoneCode (%APPDATA%\LoneCode su Windows). Nessun dato esce dal computer	Settings are in the LoneCode folder (%APPDATA%\LoneCode on Windows). No data leaves the computer
+Le impostazioni stanno nella cartella di KlyvCode (%APPDATA%\KlyvCode su Windows). Nessun dato esce dal computer	Settings are in the KlyvCode folder (%APPDATA%\KlyvCode on Windows). No data leaves the computer
 Da modello	From template
-Il codice nell'editor, l'output dei programmi e il testo dei file non vengono tradotti: cambia solo l'interfaccia di LoneCode	The code in the editor, the programs' output and the text of the files are not translated: only LoneCode's interface changes
+Il codice nell'editor, l'output dei programmi e il testo dei file non vengono tradotti: cambia solo l'interfaccia di KlyvCode	The code in the editor, the programs' output and the text of the files are not translated: only KlyvCode's interface changes
 Editor, pannello inferiore, sidebar sinistra e pannello destro: ognuno con il suo colore, indipendente e salvato	Editor, bottom panel, left sidebar and right panel: each with its own colour, independent and saved
 Il testo delle quattro aree diventa chiaro o scuro da solo in base al colore scelto, così resta leggibile. I colori della sintassi si scuriscono quando l'editor ha uno sfondo chiaro	The text of the four areas turns light or dark by itself according to the chosen colour, so it stays readable. Syntax colours darken when the editor has a light background
 In pixel, da 8 a	In pixels, from 8 to
@@ -2149,16 +2149,16 @@ A capo automatico (Word Wrap): l'editor disegna cursore, selezione e minimappa u
 Argomenti, cartella e variabili	Arguments, folder and variables
 I percorsi di compilatori e interpreti sono quelli del sistema (PATH) e si gestiscono dal Catalogo; non c'è un campo manuale separato, per non duplicare la stessa impostazione in due posti	The paths of compilers and interpreters are the system ones (PATH) and are managed from the Catalogue; there is no separate manual field, so the same setting is not duplicated in two places
 Output del terminale svuotato	Terminal output cleared
-Il terminale di LoneCode mostra l'output dei programmi che esegui (e i comandi del terminale integrato). La shell è quella di Windows e non si sceglie da qui; la cronologia dei comandi non viene salvata su disco	LoneCode's terminal shows the output of the programs you run (and the commands of the built-in terminal). The shell is Windows' and is not chosen from here; the command history is not saved to disk
-LoneCode non elimina mai da solo progetti, file o cartelle. Le bozze e la cronologia restano nella cartella di LoneCode; le cartelle non vengono escluse automaticamente perché il backup lavora solo sui file aperti	LoneCode never deletes projects, files or folders by itself. Drafts and history stay in the LoneCode folder; folders are not excluded automatically because the backup works only on open files
+Il terminale di KlyvCode mostra l'output dei programmi che esegui (e i comandi del terminale integrato). La shell è quella di Windows e non si sceglie da qui; la cronologia dei comandi non viene salvata su disco	KlyvCode's terminal shows the output of the programs you run (and the commands of the built-in terminal). The shell is Windows' and is not chosen from here; the command history is not saved to disk
+KlyvCode non elimina mai da solo progetti, file o cartelle. Le bozze e la cronologia restano nella cartella di KlyvCode; le cartelle non vengono escluse automaticamente perché il backup lavora solo sui file aperti	KlyvCode never deletes projects, files or folders by itself. Drafts and history stay in the KlyvCode folder; folders are not excluded automatically because the backup works only on open files
 Non esistono provider, modelli o prompt collegati: per non simulare nulla, qui non ci sono campi che sembrano funzionare e non fanno niente. Il correttore e le spiegazioni degli errori sono locali e non usano servizi esterni. Se in futuro arriverà un servizio AI, la configurazione starà in questa categoria, con la chiave salvata solo sul computer	There are no connected providers, models or prompts: so as not to simulate anything, there are no fields here that seem to work and do nothing. The checker and the error explanations are local and use no external services. If an AI service arrives in the future, its configuration will be in this category, with the key saved only on the computer
-LoneCode sa leggere e verificare il manifesto e i permessi di un'estensione (crate lonecode-plugins), ma non esegue ancora codice di terze parti: per questo non ci sono pulsanti Installa/Attiva/Disinstalla che non farebbero nulla. Le funzioni del Catalogo linguaggi non sono estensioni	LoneCode can read and verify an extension's manifest and permissions (crate lonecode-plugins), but does not yet run third-party code: that is why there are no Install/Enable/Uninstall buttons that would do nothing. The functions of the Language catalogue are not extensions
-Premi «Controlla aggiornamenti»: LoneCode confronta la versione installata con l'ultima release ufficiale	Press «Check for updates»: LoneCode compares the installed version with the latest official release
+KlyvCode sa leggere e verificare il manifesto e i permessi di un'estensione (crate lonecode-plugins), ma non esegue ancora codice di terze parti: per questo non ci sono pulsanti Installa/Attiva/Disinstalla che non farebbero nulla. Le funzioni del Catalogo linguaggi non sono estensioni	KlyvCode can read and verify an extension's manifest and permissions (crate lonecode-plugins), but does not yet run third-party code: that is why there are no Install/Enable/Uninstall buttons that would do nothing. The functions of the Language catalogue are not extensions
+Premi «Controlla aggiornamenti»: KlyvCode confronta la versione installata con l'ultima release ufficiale	Press «Check for updates»: KlyvCode compares the installed version with the latest official release
 Apri le opzioni	Open the options
 Se scegli «Sì, aggiorna» si apre la procedura completa: download dalla repository ufficiale, verifica SHA-256, copia di sicurezza e ritorno alla versione precedente se qualcosa va storto. Impostazioni, progetti e file non vengono toccati	If you choose «Yes, update» the full procedure opens: download from the official repository, SHA-256 check, backup copy and return to the previous version if something goes wrong. Settings, projects and files are not touched
 Esporta tutte le impostazioni	Export all settings
 Importa da un file	Import from a file
-LoneCode salva le preferenze nella cartella di LoneCode e le ricarica all'avvio. Se un valore manca o è danneggiato, usa il valore predefinito senza fermarsi	LoneCode saves the preferences in the LoneCode folder and reloads them at start-up. If a value is missing or damaged, it uses the default value without stopping
+KlyvCode salva le preferenze nella cartella di KlyvCode e le ricarica all'avvio. Se un valore manca o è danneggiato, usa il valore predefinito senza fermarsi	KlyvCode saves the preferences in the KlyvCode folder and reloads them at start-up. If a value is missing or damaged, it uses the default value without stopping
 Nessuna impostazione contiene	No setting contains
 Modello: Tab passa al punto successivo, Esc o un clic fuori termina	Template: Tab goes to the next point, Esc or a click outside ends
 Non ci sono modelli per i file	There are no templates for the files
@@ -2191,8 +2191,8 @@ Pronto da installare	Ready to install
 Installazione in corso	Installing
 Completato: riavvia per usarlo	Completed: restart to use it
 Ripristino eseguito	Restore done
-LoneCode è installato con LoneCode-Setup (o in una cartella protetta come Programmi): l'aggiornamento scarica l'installatore nuovo, ne controlla l'SHA-256 e lo avvia solo quando premi «Installa». Così anche il disinstallatore resta aggiornato	LoneCode is installed with LoneCode-Setup (or in a protected folder like Program Files): the update downloads the new installer, checks its SHA-256 and starts it only when you press «Install». This way the uninstaller stays up to date too
-LoneCode è in una tua cartella: l'aggiornamento sostituisce i programmi accanto all'eseguibile, con copia di sicurezza e ritorno automatico alla versione precedente se qualcosa va storto	LoneCode is in one of your folders: the update replaces the programs next to the executable, with a backup copy and automatic return to the previous version if something goes wrong
+KlyvCode è installato con KlyvCode-Setup (o in una cartella protetta come Programmi): l'aggiornamento scarica l'installatore nuovo, ne controlla l'SHA-256 e lo avvia solo quando premi «Installa». Così anche il disinstallatore resta aggiornato	KlyvCode is installed with KlyvCode-Setup (or in a protected folder like Program Files): the update downloads the new installer, checks its SHA-256 and starts it only when you press «Install». This way the uninstaller stays up to date too
+KlyvCode è in una tua cartella: l'aggiornamento sostituisce i programmi accanto all'eseguibile, con copia di sicurezza e ritorno automatico alla versione precedente se qualcosa va storto	KlyvCode is in one of your folders: the update replaces the programs next to the executable, with a backup copy and automatic return to the previous version if something goes wrong
 proprietario/nome (la repository GitHub delle release)	owner/name (the GitHub repository of the releases)
 Repository GitHub delle release	GitHub repository of the releases
 Controlla all'avvio (al massimo una volta al giorno; di default spento)	Check at start-up (at most once a day; off by default)
@@ -2200,7 +2200,7 @@ Salva impostazioni	Save settings
 Impostazioni di aggiornamento salvate	Update settings saved
 Scaricati	Downloaded
 Nuova versione: v	New version: v
-Questa release non contiene LoneCode-Setup.exe e il suo file .sha256: scarica l'installatore dalla pagina della release	This release does not contain LoneCode-Setup.exe and its .sha256 file: download the installer from the release page
+Questa release non contiene KlyvCode-Setup.exe e il suo file .sha256: scarica l'installatore dalla pagina della release	This release does not contain KlyvCode-Setup.exe and its .sha256 file: download the installer from the release page
 Questa release non contiene il pacchetto e il file dell'hash richiesti: non si può installare da qui	This release does not contain the required package and hash file: it cannot be installed from here
 Hai scelto di saltare questa versione: il controllo all'avvio non la segnala	You chose to skip this version: the start-up check does not report it
 Non saltarla più	Do not skip it any more
@@ -2211,15 +2211,15 @@ Contatta GitHub (solo questa richiesta)	Contact GitHub (this request only)
 Imposta prima la repository	First set the repository
 Scarica e verifica v	Download and verify v
 Ci sono file con modifiche non salvate. Salvale prima di aggiornare e riavviare	There are files with unsaved changes. Save them before updating and restarting
-scaricato da GitHub, SHA-256 verificato). LoneCode si chiude per lasciargli aggiornare i file; i tuoi progetti e le impostazioni restano	downloaded from GitHub, SHA-256 verified). LoneCode closes to let it update the files; your projects and settings stay
-LoneCode si è chiuso per l'aggiornamento: segui le finestre dell'installatore	LoneCode closed for the update: follow the installer windows
+scaricato da GitHub, SHA-256 verificato). KlyvCode si chiude per lasciargli aggiornare i file; i tuoi progetti e le impostazioni restano	downloaded from GitHub, SHA-256 verified). KlyvCode closes to let it update the files; your projects and settings stay
+KlyvCode si è chiuso per l'aggiornamento: segui le finestre dell'installatore	KlyvCode closed for the update: follow the installer windows
 Riavvia e aggiorna	Restart and update
 Ci sono file con modifiche non salvate: salvale, poi riavvia	There are files with unsaved changes: save them, then restart
 Riavvio… se la nuova versione non parte, ripristino la precedente	Restarting… if the new version does not start, I restore the previous one
 Nessun dato personale o di progetto viene inviato. Il pacchetto si installa solo se l'hash SHA-256 coincide con quello pubblicato nella release. La firma digitale non è supportata. I tuoi progetti e le impostazioni non vengono toccati. Guida: GUIDA-AGGIORNAMENTI.md	No personal or project data is sent. The package is installed only if the SHA-256 hash matches the one published in the release. Digital signatures are not supported. Your projects and settings are not touched. Guide: GUIDA-AGGIORNAMENTI.md
 Aggiornamento disponibile: v	Update available: v
 CodeFlow → Aggiornamenti)	CodeFlow → Updates)
-Novità di LoneCode v	What's new in LoneCode v
+Novità di KlyvCode v	What's new in KlyvCode v
 Aggiornamento completato. Ecco cosa c'è di nuovo	Update completed. Here is what's new
 la release non ha note)	the release has no notes)
 anteprima di	preview of
@@ -2249,24 +2249,24 @@ Ricarica la pagina	Reload the page
 Apre la pagina nel browser predefinito (indirizzo di questo PC)	Opens the page in the default browser (address of this PC)
 La pagina usa CDN	The page uses CDN
 ): sono bloccate finché non le consenti	): they are blocked until you allow them
-La pagina gira in un riquadro isolato: non può leggere LoneCode	The page runs in an isolated frame: it cannot read LoneCode
-Gli script della pagina girano isolati: non possono leggere LoneCode né i tuoi file	The page's scripts run isolated: they cannot read LoneCode or your files
+La pagina gira in un riquadro isolato: non può leggere KlyvCode	The page runs in an isolated frame: it cannot read KlyvCode
+Gli script della pagina girano isolati: non possono leggere KlyvCode né i tuoi file	The page's scripts run isolated: they cannot read KlyvCode or your files
 manca il parametro	the parameter is missing
 non è un file	is not a file
 non è un file di testo UTF	is not a UTF text file
 linguaggio non presente nell'elenco	language not in the list
 il sito ufficiale del linguaggio	the language's official site
 non si installa con winget: scaricalo da	is not installed with winget: download it from
-non si installa da LoneCode: scaricalo da	is not installed from LoneCode: download it from
-serve la tua conferma: LoneCode scaricherà	your confirmation is needed: LoneCode will download
+non si installa da KlyvCode: scaricalo da	is not installed from KlyvCode: download it from
+serve la tua conferma: KlyvCode scaricherà	your confirmation is needed: KlyvCode will download
 dal sito ufficiale (versione portatile, controllata con SHA-256) nella cartella	from the official site (portable version, checked with SHA-256) into the folder
 serve la tua conferma: verrà eseguito «winget install -e --id	your confirmation is needed: it will run «winget install -e --id
 che scarica e installa software	which downloads and installs software
 winget esiste solo su Windows: su questo sistema scarica	winget exists only on Windows: on this system download
 winget non trovato: è incluso in Windows 10/11 aggiornato (App Installer). Puoi anche scaricare il linguaggio dal sito ufficiale	winget not found: it is included in updated Windows 10/11 (App Installer). You can also download the language from the official site
 winget ha impiegato più di 30 minuti ed è stato fermato	winget took more than 30 minutes and was stopped
-LoneCode lo trova già: puoi usarlo subito	LoneCode already finds it: you can use it right away
-Se LoneCode non lo vede ancora, chiudi e riapri LoneCode (alcuni installatori aggiornano il PATH solo dopo)	If LoneCode does not see it yet, close and reopen LoneCode (some installers update the PATH only afterwards)
+KlyvCode lo trova già: puoi usarlo subito	KlyvCode already finds it: you can use it right away
+Se KlyvCode non lo vede ancora, chiudi e riapri KlyvCode (alcuni installatori aggiornano il PATH solo dopo)	If KlyvCode does not see it yet, close and reopen KlyvCode (some installers update the PATH only afterwards)
 winget non è riuscito (codice	winget failed (code
 winget non trova il pacchetto (forse ha cambiato nome): usa il sito ufficiale	winget cannot find the package (maybe it changed name): use the official site
 nessuna cartella delle impostazioni disponibile	no settings folder available
@@ -2303,7 +2303,7 @@ ripristino non riuscito	restore failed
 ) e anche il ritorno allo stato precedente	) and also the return to the previous state
 ): i tuoi file di prima sono nello snapshot	): your previous files are in the snapshot
 Prima del ripristino di	Before restoring
-creato automaticamente da LoneCode	created automatically by LoneCode
+creato automaticamente da KlyvCode	created automatically by KlyvCode
 file da	files from
 Lo stato di prima è salvato nello snapshot	The previous state is saved in the snapshot
 puoi tornare indietro ripristinando quello	you can go back by restoring that one
@@ -2464,7 +2464,7 @@ __init__» non chiama super().__init__(…): in Java il costruttore della classe
 __init__» usa self prima di super().__init__(…): in Java non è permesso	__init__» uses self before super().__init__(…): in Java it is not allowed
 i valori predefiniti dei parametri diventano versioni del metodo con meno parametri (Java non li ha)	parameter default values become versions of the method with fewer parameters (Java does not have them)
 la variabile globale	the global variable
-funzioni di supporto aggiunte da LoneCode: riproducono il comportamento di Python	support functions added by LoneCode: they reproduce Python's behaviour
+funzioni di supporto aggiunte da KlyvCode: riproducono il comportamento di Python	support functions added by KlyvCode: they reproduce Python's behaviour
 numero intero oltre 2^53: in JavaScript perde precisione	integer beyond 2^53: in JavaScript it loses precision
 dizionari con chiavi che sono liste o tuple: non convertibili in JavaScript (Map confronta le liste per riferimento)	dictionaries with keys that are lists or tuples: not convertible to JavaScript (Map compares lists by reference)
 operazioni sui bit: in JavaScript valgono su 32 bit, in Python su interi di qualsiasi grandezza	bitwise operations: in JavaScript they work on 32 bits, in Python on integers of any size
@@ -2519,8 +2519,8 @@ deriva da	derives from
 che non è nel programma	which is not in the program
 libreria standard di Python	Python standard library
 non ancora convertibile (il convertitore sa tradurre math, random e sys.exit)	not yet convertible (the converter can translate math, random and sys.exit)
-non c'è un equivalente che LoneCode sappia convertire in modo affidabile	there is no equivalent that LoneCode can convert reliably
-non è una libreria che LoneCode sa convertire; se è un tuo file .py, i progetti con più file non sono ancora convertibili	is not a library that LoneCode can convert; if it is one of your .py files, projects with several files are not yet convertible
+non c'è un equivalente che KlyvCode sappia convertire in modo affidabile	there is no equivalent that KlyvCode can convert reliably
+non è una libreria che KlyvCode sa convertire; se è un tuo file .py, i progetti con più file non sono ancora convertibili	is not a library that KlyvCode can convert; if it is one of your .py files, projects with several files are not yet convertible
 gestioni delle eccezioni	exception handling
 conversione da	conversion from
 non ancora disponibile	not yet available
@@ -2540,7 +2540,7 @@ il documento è vuoto: scrivi o apri un programma da convertire	the document is 
 programma troppo grande per la conversione (oltre 2 MB)	program too large for conversion (over 2 MB)
 manca il linguaggio di destinazione	the target language is missing
 il programma usa numeri casuali: i due output non possono coincidere, confronto non eseguito	the program uses random numbers: the two outputs cannot match, comparison not run
-Convertito da LoneCode da	Converted by LoneCode from
+Convertito da KlyvCode da	Converted by KlyvCode from
 da controllare (riga	to check (line
 rientro non coerente con le righe precedenti	indentation inconsistent with the previous lines
 ): non convertibili	): not convertible
@@ -2595,7 +2595,7 @@ Serve Java 17 o più recente installato sul PC che riceve il programma (comando 
 non si può creare il programma per	the program cannot be created for
 da qui	from here
 la compilazione è finita ma non trovo	the compilation finished but I can't find
-il file deve poter essere eseguito: il .zip creato da LoneCode conserva questo permesso. Se copi la cartella in un altro modo, dal Terminale: chmod +x	the file must be executable: the .zip created by LoneCode keeps this permission. If you copy the folder another way, from the Terminal: chmod +x
+il file deve poter essere eseguito: il .zip creato da KlyvCode conserva questo permesso. Se copi la cartella in un altro modo, dal Terminale: chmod +x	the file must be executable: the .zip created by KlyvCode keeps this permission. If you copy the folder another way, from the Terminal: chmod +x
 ATTENZIONE: il file prodotto non sembra un programma per	WARNING: the file produced does not seem a program for
 ATTENZIONE: il file prodotto non è per	WARNING: the file produced is not for
 Librerie: nessuna libreria esterna (programma statico): parte su qualunque Linux con lo stesso processore	Libraries: no external library (static program): it starts on any Linux with the same processor
@@ -2627,7 +2627,7 @@ per i file	for the files
 non conosco un formattatore: il testo resta com'è	I don't know a formatter: the text stays as it is
 nessun formattatore installato per	no formatter installed for
 Installa uno di questi	Install one of these
-LoneCode non installa nulla da solo)	LoneCode installs nothing by itself)
+KlyvCode non installa nulla da solo)	KlyvCode installs nothing by itself)
 il token si può usare solo con indirizzi https:// (con ssh usa la tua chiave)	the token can be used only with https:// addresses (with ssh use your key)
 il token contiene caratteri non ammessi (sono ammessi lettere, numeri, «_», «-» e «.»)	the token contains characters not allowed (letters, numbers, «_», «-» and «.» are allowed)
 nome utente non valido per il token	invalid user name for the token
@@ -2702,7 +2702,7 @@ il programma non è fermo: le variabili si cambiano quando è fermo	the program 
 valore non valido	invalid value
 manca il file	the file is missing
 manca la riga	the line is missing
-Creato da LoneCode	Created by LoneCode
+Creato da KlyvCode	Created by KlyvCode
 serve Zig (ziglang.org)	Zig is needed (ziglang.org)
 serve GHC (ghcup, www.haskell.org/ghcup)	GHC is needed (ghcup, www.haskell.org/ghcup)
 serve l'SDK Dart (dart.dev)	the Dart SDK is needed (dart.dev)
@@ -2719,11 +2719,11 @@ serve OCaml (ocaml.org, con opam)	OCaml is needed (ocaml.org, with opam)
 i file .bat e .cmd non vanno compilati: funzionano già su ogni Windows. Basta copiare il file	.bat and .cmd files do not need compiling: they already work on every Windows. Just copy the file
 gli script della shell Linux non diventano programmi per Windows: servirebbe bash (WSL o Git Bash) sul PC di arrivo	Linux shell scripts do not become programs for Windows: bash (WSL or Git Bash) would be needed on the target PC
 R non ha uno strumento affidabile per creare un .exe: chi riceve il programma deve installare R	R has no reliable tool to create an .exe: whoever receives the program must install R
-Julia richiede PackageCompiler.jl (da usare dentro Julia, molto pesante): non è gestito da LoneCode	Julia requires PackageCompiler.jl (to be used inside Julia, very heavy): it is not handled by LoneCode
+Julia richiede PackageCompiler.jl (da usare dentro Julia, molto pesante): non è gestito da KlyvCode	Julia requires PackageCompiler.jl (to be used inside Julia, very heavy): it is not handled by KlyvCode
 Elixir ed Erlang si distribuiscono come «release» di un progetto mix/rebar3 (mix release): non da un singolo file	Elixir and Erlang are distributed as a «release» of a mix/rebar3 project (mix release): not from a single file
 Clojure: crea un .jar con il suo strumento (per esempio uberjar) e poi usa jpackage	Clojure: create a .jar with its tool (for example uberjar) and then use jpackage
-Groovy: compila in un .jar con le librerie di Groovy e poi usa jpackage; non è gestito da LoneCode	Groovy: compile into a .jar with Groovy's libraries and then use jpackage; it is not handled by LoneCode
-per Scheme e Lisp ogni implementazione ha un suo modo (per esempio SBCL save-lisp-and-die): non è gestito da LoneCode	for Scheme and Lisp every implementation has its own way (for example SBCL save-lisp-and-die): it is not handled by LoneCode
+Groovy: compila in un .jar con le librerie di Groovy e poi usa jpackage; non è gestito da KlyvCode	Groovy: compile into a .jar with Groovy's libraries and then use jpackage; it is not handled by KlyvCode
+per Scheme e Lisp ogni implementazione ha un suo modo (per esempio SBCL save-lisp-and-die): non è gestito da KlyvCode	for Scheme and Lisp every implementation has its own way (for example SBCL save-lisp-and-die): it is not handled by KlyvCode
 per questo linguaggio non c'è uno strumento affidabile per creare un .exe: chi riceve il programma deve installare l'interprete	for this language there is no reliable tool to create an .exe: whoever receives the program must install the interpreter
 CoffeeScript: compilalo in JavaScript (coffee -c) e usa «Crea programma» sul file .js	CoffeeScript: compile it to JavaScript (coffee -c) and use «Create program» on the .js file
 Mojo non funziona su Windows	Mojo does not work on Windows
@@ -2734,7 +2734,7 @@ questo file non è un programma	this file is not a program
 installalo da «Compilatori e interpreti» (Ctrl+Shift+P)	install it from «Compilers and interpreters» (Ctrl+Shift+P)
 file non trovato. Salva il file e riprova	file not found. Save the file and try again
 manca PyInstaller (lo strumento che mette Python dentro il programma). Installalo una volta da un terminale con	PyInstaller is missing (the tool that puts Python inside the program). Install it once from a terminal with
-m pip install pyinstaller  (serve internet; LoneCode non lo scarica da solo)	m pip install pyinstaller  (internet needed; LoneCode does not download it by itself)
+m pip install pyinstaller  (serve internet; KlyvCode non lo scarica da solo)	m pip install pyinstaller  (internet needed; KlyvCode does not download it by itself)
 serve prima Python	Python is needed first
 serve Python	Python is needed
 Il programma sarà una cartella con Nome.exe e la sottocartella _internal (Python e librerie): vanno copiati insieme	The program will be a folder with Name.exe and the _internal subfolder (Python and libraries): they must be copied together
@@ -2750,7 +2750,7 @@ serve Scala CLI (scala-cli.virtuslab.org); la prima volta scarica i suoi compone
 serve un JDK 17 o più recente (per esempio Temurin)	a JDK 17 or newer is needed (for example Temurin)
 Viene creato un .jar con tutte le librerie e poi jpackage ci mette dentro anche Java	A .jar with all the libraries is created and then jpackage also puts Java inside
 Deno crea un unico .exe (circa 80-100 MB, contiene il motore JavaScript): è l'unico modo che ha	Deno creates a single .exe (about 80-100 MB, it contains the JavaScript engine): it is the only way it has
-Il programma parte senza permessi speciali, come quando lo esegui in LoneCode	The program starts without special permissions, as when you run it in LoneCode
+Il programma parte senza permessi speciali, come quando lo esegui in KlyvCode	The program starts without special permissions, as when you run it in KlyvCode
 serve OCRAN: installalo una volta da un terminale con «gem install ocran» (serve internet)	OCRAN is needed: install it once from a terminal with «gem install ocran» (internet needed)
 OCRAN crea un unico .exe con Ruby dentro. Le gem usate dal programma vanno indicate a mano (opzioni di ocran)	OCRAN creates a single .exe with Ruby inside. The gems used by the program must be indicated by hand (ocran options)
 pp crea un unico .exe con Perl e i moduli usati	pp creates a single .exe with Perl and the modules used
@@ -2773,8 +2773,8 @@ troppi file (oltre 50.000): controlla la cartella del progetto	too many files (o
 jpackage ha finito ma non trovo	jpackage finished but I cannot find
 Per creare il programma manca	To create the program you are missing
 la creazione del programma	the program creation
-esiste già e non l'ha creata LoneCode: non la tocco. Scegli un altro nome o spostala	already exists and LoneCode did not create it: I will not touch it. Choose another name or move it
-esiste già e non l'ha creato LoneCode: non lo sovrascrivo. Scegli un altro nome o spostalo	already exists and LoneCode did not create it: I will not overwrite it. Choose another name or move it
+esiste già e non l'ha creata KlyvCode: non la tocco. Scegli un altro nome o spostala	already exists and KlyvCode did not create it: I will not touch it. Choose another name or move it
+esiste già e non l'ha creato KlyvCode: non lo sovrascrivo. Scegli un altro nome o spostalo	already exists and KlyvCode did not create it: I will not overwrite it. Choose another name or move it
 cargo ha finito ma non trovo	cargo finished but I cannot find
 PyInstaller ha finito ma non trovo	PyInstaller finished but I cannot find
 la cartella _internal deve restare accanto)	the _internal folder must stay next to it)
@@ -2852,7 +2852,7 @@ nessun output)	no output)
 terminato con codice	ended with code
 impossibile avviare il programma	unable to start the program
 non è un programma da lanciare da riga di comando (si apre in un browser o richiede un bundler)	is not a program to launch from the command line (it opens in a browser or needs a bundler)
-serve un passaggio di collegamento, un simulatore o una piattaforma specifica che LoneCode non gestisce ancora	needs a linking step, a simulator or a specific platform that LoneCode does not handle yet
+serve un passaggio di collegamento, un simulatore o una piattaforma specifica che KlyvCode non gestisce ancora	needs a linking step, a simulator or a specific platform that KlyvCode does not handle yet
 ha bisogno di un server o di un ambiente dedicato, non di un comando di avvio semplice	needs a server or a dedicated environment, not a simple start command
 è un formato di testo o di configurazione, non un programma	is a text or configuration format, not a program
 non ha l'estensione, quindi non so che linguaggio sia. Rinominalo (pulsante «Rinomina»), per esempio	has no extension, so I do not know what language it is. Rename it («Rename» button), for example
@@ -2895,14 +2895,14 @@ I programmi vengono fermati dopo	Programs are stopped after
 Nessun limite: imposta «Tempo massimo» nelle impostazioni per fermare i programmi bloccati	No limit: set «Maximum time» in the settings to stop stuck programs
 I programmi ricevono solo le variabili di sistema necessarie: token o password nelle variabili d'ambiente (es. GITHUB_TOKEN) non vengono passati	Programs receive only the necessary system variables: tokens or passwords in environment variables (e.g. GITHUB_TOKEN) are not passed
 Limite dell'output in memoria	In-memory output limit
-L'output molto lungo viene troncato in memoria per non bloccare LoneCode	Very long output is truncated in memory so as not to block LoneCode
+L'output molto lungo viene troncato in memoria per non bloccare KlyvCode	Very long output is truncated in memory so as not to block KlyvCode
 Conferma prima di eseguire	Confirmation before running
 Ogni esecuzione parte solo da un tuo comando; il codice non viene mai eseguito all'apertura del file	Every run starts only from a command of yours; the code is never run when the file is opened
 I file compilati vanno in cartelle temporanee lonecode-run-* che vengono cancellate alla fine	Compiled files go into temporary lonecode-run-* folders that are deleted at the end
 Isolamento della rete	Network isolation
 solo da riga di comando	command line only
 Su Linux «lonecode sandbox» isola rete, processi e IPC con i namespace. «Esegui» nell'interfaccia NON isola la rete	On Linux «lonecode sandbox» isolates network, processes and IPC with namespaces. «Run» in the interface does NOT isolate the network
-Su Windows 10/11 LoneCode non isola la rete: un programma eseguito può usare Internet come qualsiasi altro programma	On Windows 10/11 LoneCode does not isolate the network: a program that runs can use the Internet like any other program
+Su Windows 10/11 KlyvCode non isola la rete: un programma eseguito può usare Internet come qualsiasi altro programma	On Windows 10/11 KlyvCode does not isolate the network: a program that runs can use the Internet like any other program
 Namespace non disponibili su questo sistema	Namespaces not available on this system
 Isolamento del filesystem	Filesystem isolation
 Il programma eseguito può leggere e scrivere i file a cui hai accesso tu. Esegui solo codice di cui ti fidi	The program that runs can read and write the files you have access to. Run only code you trust
@@ -2927,19 +2927,19 @@ controllo vulnerabilità note	known vulnerabilities check
 controllo vulnerabilità non eseguito	vulnerability check not run
 non riesco a creare una cartella temporanea privata	I cannot create a private temporary folder
 ascolta solo su 127.0.0.1 (non è raggiungibile da altri computer), porta casuale, intestazione Host controllata contro il DNS rebinding. Verificato dai test automatici del programma	listens only on 127.0.0.1 (not reachable from other computers), random port, Host header checked against DNS rebinding. Verified by the program's automatic tests
-ogni richiesta vuole il token segreto di questa sessione (64 caratteri casuali, confronto a tempo costante) e un'origine uguale a quella di LoneCode: un sito web aperto nel browser non può comandare LoneCode	every request needs this session's secret token (64 random characters, constant-time comparison) and an origin equal to LoneCode's: a website open in the browser cannot control LoneCode
+ogni richiesta vuole il token segreto di questa sessione (64 caratteri casuali, confronto a tempo costante) e un'origine uguale a quella di KlyvCode: un sito web aperto nel browser non può comandare KlyvCode	every request needs this session's secret token (64 random characters, constant-time comparison) and an origin equal to KlyvCode's: a website open in the browser cannot control KlyvCode
 solo tu puoi leggerla	only you can read it
-altri utenti del computer possono leggerla (LoneCode la protegge all'avvio)	other users of the computer can read it (LoneCode protects it at startup)
+altri utenti del computer possono leggerla (KlyvCode la protegge all'avvio)	other users of the computer can read it (KlyvCode protects it at startup)
 non ancora creata	not created yet
 nella cartella del tuo utente di Windows (gli altri utenti non hanno accesso)	in your Windows user's folder (other users have no access)
 Cartella delle impostazioni	Settings folder
 non trovata	not found
 Password e token nelle impostazioni	Passwords and tokens in the settings
 nessuno trovato in	none found in
-file (LoneCode non salva password né token: quelli di Git si usano una volta e poi si dimenticano)	files (LoneCode does not save passwords or tokens: Git ones are used once and then forgotten)
+file (KlyvCode non salva password né token: quelli di Git si usano una volta e poi si dimenticano)	files (KlyvCode does not save passwords or tokens: Git ones are used once and then forgotten)
 possibili segreti in	possible secrets in
 controlla questi file (i valori non vengono mostrati)	check these files (the values are not shown)
-nessuna: per .env, chiavi e file di credenziali LoneCode non tiene versioni nella cronologia né bozze di recupero	none: for .env, keys and credential files LoneCode keeps no versions in the history and no recovery drafts
+nessuna: per .env, chiavi e file di credenziali KlyvCode non tiene versioni nella cronologia né bozze di recupero	none: for .env, keys and credential files KlyvCode keeps no versions in the history and no recovery drafts
 cronologie e	histories and
 bozze di file riservati rimaste da versioni precedenti	drafts of confidential files left over from previous versions
 Puoi cancellarle con il pulsante qui sotto	You can delete them with the button below
@@ -2967,9 +2967,9 @@ Versione GNU: funziona senza Visual Studio	GNU version: works without Visual Stu
 Contiene anche gfortran per il Fortran	It also contains gfortran for Fortran
 Serve anche Java	Java is also needed
 Su Windows Swift vuole anche Visual Studio (Build Tools) di Microsoft: winget può chiederlo a parte	On Windows Swift also wants Microsoft Visual Studio (Build Tools): winget may ask for it separately
-Si installa con GHCup dal sito ufficiale (un comando di PowerShell): LoneCode non lo fa da solo	It is installed with GHCup from the official site (a PowerShell command): LoneCode does not do it by itself
+Si installa con GHCup dal sito ufficiale (un comando di PowerShell): KlyvCode non lo fa da solo	It is installed with GHCup from the official site (a PowerShell command): KlyvCode does not do it by itself
 Elixir ha bisogno anche di Erlang/OTP (è nell'elenco)	Elixir also needs Erlang/OTP (it is in the list)
-LoneCode lo usa per eseguire i file TypeScript	LoneCode uses it to run TypeScript files
+KlyvCode lo usa per eseguire i file TypeScript	KlyvCode uses it to run TypeScript files
 Si installa con npm: serve prima Node.js	It is installed with npm: Node.js is needed first
 Windows PowerShell 5 è già in Windows: questo è PowerShell	Windows PowerShell 5 is already in Windows: this is PowerShell
 Scala CLI scarica da solo Java e Scala la prima volta che lo usi	Scala CLI downloads Java and Scala by itself the first time you use it
@@ -2981,7 +2981,7 @@ GnuCOBOL per Windows si scarica a mano (non è su winget)	GnuCOBOL for Windows i
 Clang compila l'Objective-C; per le librerie di Apple (Foundation) su Windows serve anche GNUstep	Clang compiles Objective-C; for Apple's libraries (Foundation) on Windows GNUstep is also needed
 Su Windows Odin vuole Visual Studio (Build Tools) di Microsoft: si installa a mano	On Windows Odin wants Microsoft Visual Studio (Build Tools): it is installed by hand
 Bash e AWK (Git per Windows)	Bash and AWK (Git for Windows)
-Git per Windows contiene Bash, AWK e gli altri comandi Unix: LoneCode li trova da solo	Git for Windows contains Bash, AWK and the other Unix commands: LoneCode finds them by itself
+Git per Windows contiene Bash, AWK e gli altri comandi Unix: KlyvCode li trova da solo	Git for Windows contains Bash, AWK and the other Unix commands: KlyvCode finds them by itself
 Gratis per uso personale, ma va attivato con un account Wolfram dopo l'installazione	Free for personal use, but it must be activated with a Wolfram account after installation
 Si installa con pip in una cartella sua: serve prima Python	It is installed with pip in its own folder: Python is needed first
 Docker Desktop vuole WSL 2 e di solito un riavvio del PC	Docker Desktop wants WSL 2 and usually a PC restart
@@ -3029,7 +3029,7 @@ pacchetto vuoto o troppo grande	empty or too large package
 VERIFICA FALLITA: l'hash del pacchetto	CHECK FAILED: the hash of the package
 ) non coincide con quello pubblicato	) does not match the published one
 ). Non installo	). I will not install
-LoneCode è installato con l'installatore, ma la release non contiene	LoneCode is installed with the installer, but the release does not contain
+KlyvCode è installato con l'installatore, ma la release non contiene	KlyvCode is installed with the installer, but the release does not contain
 scarica l'installatore nuovo dalla pagina della release, oppure chiedi a chi pubblica di aggiungerlo (vedi GUIDA-AGGIORNAMENTI.md)	download the new installer from the release page, or ask whoever publishes to add it (see GUIDA-AGGIORNAMENTI.md)
 installatore vuoto o troppo grande	empty or too large installer
 ). Non lo avvio	). I will not start it
@@ -3043,9 +3043,9 @@ pacchetto senza file VERSION: non compatibile	package without VERSION file: not 
 il pacchetto è la versione	the package is version
 piattaforma non compatibile: il pacchetto è per	platform not compatible: the package is for
 questa è	this is
-il pacchetto non contiene nessun programma di LoneCode	the package does not contain any LoneCode program
+il pacchetto non contiene nessun programma di KlyvCode	the package does not contain any KlyvCode program
 non posso scrivere in	I cannot write in
-). Se LoneCode è in una cartella protetta (es. Programmi) sposta la cartella in una tua (Documenti, Desktop) oppure avvia l'aggiornamento da un account con i permessi	). If LoneCode is in a protected folder (e.g. Program Files) move the folder into one of yours (Documents, Desktop) or start the update from an account with the permissions
+). Se KlyvCode è in una cartella protetta (es. Programmi) sposta la cartella in una tua (Documenti, Desktop) oppure avvia l'aggiornamento da un account con i permessi	). If KlyvCode is in a protected folder (e.g. Program Files) move the folder into one of yours (Documents, Desktop) or start the update from an account with the permissions
 copia di sicurezza di	backup copy of
 è in uso o protetto	is in use or protected
 scrittura di	writing of
@@ -3060,18 +3060,18 @@ aggiornamento alla versione	update to version
 Aggiornamento alla versione	Update to version
 cartella di installazione sconosciuta	unknown installation folder
 scrivi la repository come «proprietario/nome», per esempio mario/lonecode	write the repository as «owner/name», for example mario/lonecode
-LoneCode è aggiornato	LoneCode is up to date
+KlyvCode è aggiornato	KlyvCode is up to date
 controllo non riuscito	check failed
 un'operazione è già in corso	an operation is already in progress
 prima controlla gli aggiornamenti	check for updates first
 Installatore di v	Installer of v
-scaricato e verificato (SHA-256 coincidente). «Installa» lo avvia: LoneCode si chiude e l'installatore aggiorna i file (Windows chiederà il permesso di amministratore se LoneCode è in Programmi)	downloaded and verified (SHA-256 matching). «Install» starts it: LoneCode closes and the installer updates the files (Windows will ask for administrator permission if LoneCode is in Program Files)
+scaricato e verificato (SHA-256 coincidente). «Installa» lo avvia: KlyvCode si chiude e l'installatore aggiorna i file (Windows chiederà il permesso di amministratore se KlyvCode è in Programmi)	downloaded and verified (SHA-256 matching). «Install» starts it: KlyvCode closes and the installer updates the files (Windows will ask for administrator permission if KlyvCode is in Program Files)
 scaricata e verificata (SHA-256 coincidente). Pronta da installare	downloaded and verified (SHA-256 matching). Ready to install
 nessun aggiornamento pronto	no update ready
 scarica e verifica prima l'aggiornamento	download and verify the update first
 non riesco ad avviare l'installatore	I cannot start the installer
 avviato l'installatore di v	started the installer of v
-avviato: segui le sue finestre. LoneCode si chiude per lasciargli aggiornare i file	started: follow its windows. LoneCode closes to let it update the files
+avviato: segui le sue finestre. KlyvCode si chiude per lasciargli aggiornare i file	started: follow its windows. KlyvCode closes to let it update the files
 il pacchetto non contiene	the package does not contain
 il programma che stai usando: non installo (al riavvio partirebbe ancora la versione vecchia)	the program you are using: I will not install (at restart the old version would start again)
 installata. Riavvia per usarla	installed. Restart to use it
@@ -3080,10 +3080,10 @@ versione non valida	invalid version
 Riavvio con la nuova versione	Restarting with the new version
 nuova versione avviata e confermata	new version started and confirmed
 la nuova versione non è partita; ripristino	the new version did not start; restoring
-La nuova versione non è partita: ho ripristinato la precedente. Riavvia LoneCode	The new version did not start: I restored the previous one. Restart LoneCode
+La nuova versione non è partita: ho ripristinato la precedente. Riavvia KlyvCode	The new version did not start: I restored the previous one. Restart KlyvCode
 la nuova versione non si è avviata: versione precedente ripristinata	the new version did not start: previous version restored
 nome non valido (1-30 caratteri, senza tabulazioni)	invalid name (1-30 characters, no tabs)
-è già nell'elenco di LoneCode	is already in LoneCode's list
+è già nell'elenco di KlyvCode	is already in KlyvCode's list
 programma non valido: scrivi solo il nome del comando, per esempio «php» (lettere, numeri, . _ + -)	invalid program: write only the command name, for example «php» (letters, numbers, . _ + -)
 Il debugger visuale registra i programmi Python (.py). Per C, C++ e Rust usa il debugger normale (gdb) nel pannello Debug	The visual debugger records Python programs (.py). For C, C++ and Rust use the normal debugger (gdb) in the Debug panel
 Python non trovato: installalo da «Compilatori e interpreti	Python not found: install it from «Compilers and interpreters
@@ -3385,9 +3385,9 @@ Inserisci modello	Insert template
 Abbreviazione	Abbreviation
 Installare comunque	Install anyway
 Avviare l'installatore	Start the installer
-Viene avviato LoneCode-Setup.exe v	LoneCode-Setup.exe is started v
+Viene avviato KlyvCode-Setup.exe v	KlyvCode-Setup.exe is started v
 Avvia l'installatore	Start the installer
-Installatore avviato: LoneCode si chiude	Installer started: LoneCode is closing
+Installatore avviato: KlyvCode si chiude	Installer started: KlyvCode is closing
 Riavvia comunque	Restart anyway
 dal pannello Anteprima	from the Preview panel
 risorse esterne	external resources
@@ -3619,7 +3619,7 @@ Accesso all'interfaccia	Access to the interface
 presenti adesso	present now
 Rete	Network
 host non consentito	host not allowed
-token mancante o errato: apri LoneCode dal programma	missing or wrong token: open LoneCode from the program
+token mancante o errato: apri KlyvCode dal programma	missing or wrong token: open KlyvCode from the program
 non consentito da una pagina web	not allowed from a web page
 troppi dati	too much data
 file in coda	files queued
@@ -3683,7 +3683,7 @@ Account creato	Account created
 Sei il primo docente di questo server: sei l'amministratore (autorizzi gli altri docenti)	You are the first teacher on this server: you are the administrator (you authorize the other teachers)
 Account creato: l'amministratore deve autorizzarlo prima che tu possa accedere	Account created: the administrator must authorize it before you can log in
 Codice di recupero (mostrato solo ora)	Recovery code (shown only now)
-Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. LoneCode non lo salva in chiaro e non può mostrarlo di nuovo	Write it down and keep it in a safe place: it is needed to reset the password if you forget it. LoneCode does not save it in plain text and cannot show it again
+Scrivilo e conservalo in un posto sicuro: serve per reimpostare la password se la dimentichi. KlyvCode non lo salva in chiaro e non può mostrarlo di nuovo	Write it down and keep it in a safe place: it is needed to reset the password if you forget it. KlyvCode does not save it in plain text and cannot show it again
 L'ho scritto	I wrote it down
 nuova password	new password
 Recupero dell'accesso (docenti)	Access recovery (teachers)
@@ -3702,7 +3702,7 @@ Password temporanea	Temporary password
 Password attuale	Current password
 Password cambiata	Password changed
 esercizio	exercise
-in LoneCode	in LoneCode
+in KlyvCode	in KlyvCode
 dopo l'interruzione della rete	after the network interruption
 Caricamento	Loading
 In attesa di invio	Waiting to be sent
@@ -3713,7 +3713,7 @@ Ho letto: togli l'avviso	I have read it: remove the notice
 Server	Server
 senza rete	offline
 Apri l'area docente	Open the teacher area
-Il docente vede soltanto: che sei collegato a LoneCode	The teacher only sees: that you are connected to LoneCode
+Il docente vede soltanto: che sei collegato a KlyvCode	The teacher only sees: that you are connected to KlyvCode
 le tue consegne e i messaggi. Non vede lo schermo, altri programmi o i tuoi file	your submissions and messages. They do not see the screen, other programs or your files
 Non sei ancora in una classe: chiedi al docente di aggiungerti	You are not in a class yet: ask the teacher to add you
 Compiti	Assignments
@@ -3790,7 +3790,7 @@ Attività della classe	Class activity
 Studenti	Students
 media dei voti della classe	class grade average
 Studenti che hanno consegnato	Students who submitted
-Solo l'attività didattica dentro LoneCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	Only the learning activity inside LoneCode, which the student sees in their panel: connection, open exercise, submissions. Updated every 20 seconds
+Solo l'attività didattica dentro KlyvCode, che lo studente vede nel suo pannello: collegamento, esercizio aperto, consegne. Si aggiorna ogni 20 secondi	Only the learning activity inside KlyvCode, which the student sees in their panel: connection, open exercise, submissions. Updated every 20 seconds
 Ultima consegna	Last submission
 Tutta la classe	The whole class
 Avviso o messaggio	Notice or message
@@ -3803,7 +3803,7 @@ Disattiva	Disable
 Togli amministratore	Remove administrator
 Rendi amministratore	Make administrator
 Collegato a	Connected to
-Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di LoneCode non li toccano	The school server is started on the school computer with «lonecode edu-server» (options --port and --dir). The data stay in that folder, with one backup a day; LoneCode updates do not touch them
+Il server della scuola si avvia sul computer della scuola con «lonecode edu-server» (opzioni --port e --dir). I dati restano in quella cartella, con una copia di sicurezza al giorno; gli aggiornamenti di KlyvCode non li toccano	The school server is started on the school computer with «lonecode edu-server» (options --port and --dir). The data stay in that folder, with one backup a day; KlyvCode updates do not touch them
 Nuovo codice di recupero	New recovery code
 Il codice precedente non vale più. Conservalo in un posto sicuro	The previous code is no longer valid. Keep it in a safe place
 voto (vuoto = senza voto)	grade (empty = no grade)
@@ -3885,13 +3885,13 @@ intestazioni troppo grandi	headers too large
 connessione chiusa	connection closed
 richiesta troppo grande	request too large
 richiesta incompleta	incomplete request
-richiesta da una pagina web rifiutata: il server di Education risponde solo a LoneCode	request from a web page refused: the Education server only answers LoneCode
+richiesta da una pagina web rifiutata: il server di Education risponde solo a KlyvCode	request from a web page refused: the Education server only answers KlyvCode
 percorso sconosciuto	unknown path
 dati non salvati	data not saved
 ): forse il server è già avviato o un altro programma la usa	): maybe the server is already started or another program uses it
 non raggiungibile	not reachable
 risposta non valida	invalid response
-risposta non valida dal server (è davvero un server LoneCode Education?)	invalid response from the server (is it really a LoneCode Education server?)
+risposta non valida dal server (è davvero un server KlyvCode Education?)	invalid response from the server (is it really a KlyvCode Education server?)
 protezione del token (DPAPI) non riuscita	token protection (DPAPI) failed
 token non leggibile (creato da un altro account di Windows?)	token not readable (created by another Windows account?)
 risposta senza token	response without token
@@ -3905,7 +3905,7 @@ compito non valido	invalid assignment
 Repository ufficiale delle release	Official release repository
 la repository degli aggiornamenti è fissa (	the update repository is fixed (
 ) e non si può cambiare	) and cannot be changed
-Il controllo usa la repository GitHub ufficiale di LoneCode: controlla la connessione a internet e riprova	The check uses LoneCode's official GitHub repository: check the internet connection and try again
+Il controllo usa la repository GitHub ufficiale di KlyvCode: controlla la connessione a internet e riprova	The check uses KlyvCode's official GitHub repository: check the internet connection and try again
 ^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
 CodeFlow: Crea interfaccia grafica	CodeFlow: Create graphical interface
 Crea interfaccia grafica	Create graphical interface
@@ -4028,7 +4028,7 @@ Ora	Time
 parametro	parameter
 ^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
 Salva (Ctrl+S)	Save (Ctrl+S)
-Esci da LoneCode	Quit LoneCode
+Esci da KlyvCode	Quit KlyvCode
 ^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
 è una parola riservata di Go: rinominato	is a reserved word in Go: renamed
 in Go le chiavi di un dizionario devono essere numeri o testi	in Go dictionary keys must be numbers or strings
@@ -4069,7 +4069,7 @@ nessuna: nella pagina sys.exit ferma il programma	none: in the page sys.exit sto
 Il programma gira nel browser: input() usa una finestra di richiesta (una per ogni valore) e non può leggere file del computer	The program runs in the browser: input() uses a prompt window (one per value) and can't read files on the computer
 Numeri interi: PHP usa 64 bit; oltre 2^63 un calcolo diventa decimale (le potenze si fermano con OverflowError); in Python non c'è limite	Integers: PHP uses 64 bits; beyond 2^63 a calculation becomes a decimal (powers stop with OverflowError); Python has no limit
 Testo: lunghezza, indici e sezioni contano i caratteri come Python; maiuscole/minuscole fuori dall'alfabeto inglese richiedono l'estensione mbstring (di solito attiva)	Text: length, indexes and slices count characters like Python; upper/lower case outside the English alphabet needs the mbstring extension (usually enabled)
-Il file contiene in testa le funzioni di supporto (spazio dei nomi LoneCode\Py) che riproducono Python: servono al programma, non vanno tolte	At the top the file contains support functions (namespace LoneCode\Py) that reproduce Python: the program needs them, don't remove them
+Il file contiene in testa le funzioni di supporto (spazio dei nomi KlyvCode\Py) che riproducono Python: servono al programma, non vanno tolte	At the top the file contains support functions (namespace KlyvCode\Py) that reproduce Python: the program needs them, don't remove them
 la pagina si prova nel browser: aprila con Esegui (anteprima integrata); il confronto automatico vale per i programmi da riga di comando	the page is tested in the browser: open it with Run (built-in preview); the automatic comparison is for command-line programs
 ^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
 è una parola riservata di Rust (o del supporto): rinominato	is a reserved word in Rust (or of the support code): renamed
@@ -4135,13 +4135,13 @@ Serve GCC o Clang (il programma usa le «statement expression» di GNU C); con G
 Numeri interi: C usa 64 bit (int64_t); se una moltiplicazione supera 2^63 il programma si ferma con OverflowError; in Python non c'è limite. Maiuscole e minuscole valgono per l'alfabeto inglese e le lettere accentate dell'Europa occidentale	Integers: C uses 64 bits (int64_t); if a multiplication exceeds 2^63 the program stops with OverflowError; Python has no limit. Upper and lower case work for the English alphabet and Western European accented letters
 Le eccezioni di Python usano setjmp/longjmp: le variabili di una funzione con try sono volatile. Le dichiarazioni del supporto sono in testa al file, le sue funzioni in fondo: servono al programma, non vanno tolte. None come valore non è ancora convertibile	Python exceptions use setjmp/longjmp: the variables of a function with try are volatile. The support declarations are at the top of the file, its functions at the end: the program needs them, don't remove them. None as a value isn't convertible yet
 ^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
-il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug, gli strumenti necessari e permette di spostarlo in un'altra categoria. «Scarica» apre nel browser la pagina di download ufficiale del linguaggio: LoneCode non installa nulla da solo. Le categorie che crei e gli spostamenti restano salvati	the command is in the PATH. «Sheet» shows for each language extensions, colors, formatting, running, diagnostics, debugging, the required tools and lets you move it to another category. «Download» opens the language's official download page in the browser: LoneCode doesn't install anything by itself. The categories you create and the moves stay saved
+il comando è nel PATH. «Scheda» mostra per ogni linguaggio estensioni, colori, formattazione, esecuzione, diagnostica, debug, gli strumenti necessari e permette di spostarlo in un'altra categoria. «Scarica» apre nel browser la pagina di download ufficiale del linguaggio: KlyvCode non installa nulla da solo. Le categorie che crei e gli spostamenti restano salvati	the command is in the PATH. «Sheet» shows for each language extensions, colors, formatting, running, diagnostics, debugging, the required tools and lets you move it to another category. «Download» opens the language's official download page in the browser: KlyvCode doesn't install anything by itself. The categories you create and the moves stay saved
 quali strumenti servono e in che categoria sta	which tools are needed and which category it is in
 ⤓ Scarica	⤓ Download
 Apre nel browser la pagina ufficiale di download	Opens the official download page in the browser
-Non serve scaricare nulla: LoneCode apre questi file da solo	Nothing to download: LoneCode opens these files by itself
+Non serve scaricare nulla: KlyvCode apre questi file da solo	Nothing to download: KlyvCode opens these files by itself
 Sposta in	Move to
-non c'è niente da scaricare, LoneCode apre questi file da solo	there's nothing to download, LoneCode opens these files by itself
+non c'è niente da scaricare, KlyvCode apre questi file da solo	there's nothing to download, KlyvCode opens these files by itself
 Aperta nel browser la pagina ufficiale di	Opened in the browser the official page of
 ^  inizio riga   $  fine riga   \b  confine di parola	^  start of line   $  end of line   \b  word boundary
 In fondo al file ci sono le funzioni di supporto (liste, dizionari, stampa come Python): servono al programma, non vanno tolte. Serve Rust 1.77 o più recente; None va bene per gli oggetti (riferimento vuoto, is None); per numeri, testi e liste non è ancora convertibile	At the end of the file are the support functions (lists, dictionaries, printing like Python): the program needs them, don't remove them. Rust 1.77 or newer is required; None works for objects (empty reference, is None); for numbers, strings and lists it isn't convertible yet
@@ -4193,7 +4193,7 @@ Windows Forms (incluso in .NET, solo Windows)	Windows Forms (included in .NET, W
 l'SDK .NET (dotnet) non è installato: l'interfaccia si crea ma non si può provare qui; installalo da CodeFlow → Installa compilatori	the .NET SDK (dotnet) isn't installed: the interface is created but can't be tested here; install it from CodeFlow → Install compilers
 C# con Windows Forms	C# with Windows Forms
 Visual Basic con Windows Forms	Visual Basic with Windows Forms
-e premi Esegui: LoneCode crea il progetto Windows Forms e avvia la finestra	and press Run: LoneCode creates the Windows Forms project and opens the window
+e premi Esegui: KlyvCode crea il progetto Windows Forms e avvia la finestra	and press Run: KlyvCode creates the Windows Forms project and opens the window
 Windows con l'SDK .NET 8 o più recente	Windows with the .NET 8 SDK or newer
 il programma non si converte in	the program doesn't convert to
 System.Math (incluso in .NET)	System.Math (included in .NET)
@@ -4248,7 +4248,7 @@ Togliere la chiave di	Remove the key of
 se c'è, resta: è del sistema	if set, stays: it belongs to the system
 Stato della chiave	Key status
 Oppure imposta la variabile d'ambiente	Or set the environment variable
-LoneCode la legge e basta)	LoneCode only reads it)
+KlyvCode la legge e basta)	KlyvCode only reads it)
 Prova	Test
 Prova la connessione	Test the connection
 Verrà inviata a	Will be sent to
@@ -4302,7 +4302,7 @@ Che cos'è un progetto	What a project is
 Campo della cartella, in alto a sinistra	Folder field, top left
 Salvare i file sparsi sul Desktop	Saving files scattered on the Desktop
 contenitore di file	container of files
-Come è fatto LoneCode	How LoneCode is laid out
+Come è fatto KlyvCode	How KlyvCode is laid out
 Tutta la finestra	The whole window
 A sinistra: la cartella di lavoro e i file	Left: the working folder and the files
 Al centro: l'editor, dove scrivi	Centre: the editor, where you write
@@ -4430,7 +4430,7 @@ Hai i file che ti servono aperti in schede	You have the files you need open in t
 Aprire un file binario come testo	Opening a binary file as text
 Usa il Visualizzatore esadecimale	Use the Hex viewer
 Riconoscimento dei linguaggi e Catalogo	Language recognition and Catalogue
-Sapere come LoneCode riconosce i formati	Know how LoneCode recognises formats
+Sapere come KlyvCode riconosce i formati	Know how KlyvCode recognises formats
 Piede della finestra (linguaggio) e Catalogo	Window footer (language) and Catalogue
 Linguaggio sbagliato	Wrong language
 Editor, modifica e salvataggio	Editor, editing and saving
@@ -4473,7 +4473,7 @@ Installare senza internet	Installing without internet
 Apri le dipendenze	Open the dependencies
 Eseguire comandi nella cartella del progetto	Run commands in the project folder
 Palette → «Terminale: nuovo» (Ctrl+Alt+T)	Palette → «Terminal: new» (Ctrl+Alt+T)
-Esegui comandi senza uscire da LoneCode	You run commands without leaving LoneCode
+Esegui comandi senza uscire da KlyvCode	You run commands without leaving KlyvCode
 Programmi a schermo intero (vim, top)	Full-screen programs (vim, top)
 Compilazione e distribuzione	Building and distribution
 Hai il programma compilato	You have the compiled program
@@ -4503,7 +4503,7 @@ Sapere cosa fanno oggi le estensioni	Know what extensions do today
 Pannello laterale → «Estensioni	Side panel → «Extensions
 Aspettarsi che un'estensione funzioni	Expecting an extension to work
 Capire subito com'è fatto un progetto	Understand right away how a project is built
-Apri il Hub e scegli «LoneCode Auto-Detect	Open the Hub and choose «LoneCode Auto-Detect
+Apri il Hub e scegli «KlyvCode Auto-Detect	Open the Hub and choose «KlyvCode Auto-Detect
 Conosci la struttura del progetto	You know the project's structure
 Progetto enorme	Huge project
 L'analisi si ferma a 20 000 file e lo dice	The analysis stops at 20,000 files and says so
@@ -4521,7 +4521,7 @@ Hai la risposta dell'AI accanto al tuo codice	You have the AI's reply next to yo
 Risposta sbagliata	Wrong answer
 Usare un agente completo sul progetto	Use a full agent on the project
 Agente non trovato	Agent not found
-Installalo e riavvia LoneCode	Install it and restart LoneCode
+Installalo e riavvia KlyvCode	Install it and restart KlyvCode
 Fai una domanda: «Come creo un file Python	Ask a question: «How do I create a Python file
 Cerca nella guida	Search the guide
 Tutorial preferiti	Favourite tutorials
@@ -4573,8 +4573,8 @@ Apri il tutorial	Open the tutorial
 Suggerimento: c'è un tutorial sulla Sicurezza	Hint: there's a tutorial on Security
 Suggerimento: c'è un tutorial sui test	Hint: there's a tutorial on tests
 Suggerimento: c'è un tutorial sul debugger	Hint: there's a tutorial on the debugger
-LoneCode Guide: centro assistenza e tutorial	LoneCode Guide: help centre and tutorials
-LoneCode Guide: guida della modalità attuale	LoneCode Guide: guide for the current mode
+KlyvCode Guide: centro assistenza e tutorial	KlyvCode Guide: help centre and tutorials
+KlyvCode Guide: guida della modalità attuale	KlyvCode Guide: guide for the current mode
 Formattare e validare	Format and validate
 Dati e conversioni	Data and conversions
 Testo e confronto	Text and comparison
@@ -4783,7 +4783,7 @@ fermato a 20 000)	stopped at 20,000)
 nessun file modificato, niente installato	no files changed, nothing installed
 Framework e librerie principali	Main frameworks and libraries
 Build e distribuzione	Build and distribution
-Debugger disponibili in LoneCode	Debuggers available in LoneCode
+Debugger disponibili in KlyvCode	Debuggers available in KlyvCode
 Dipendenze dichiarate	Declared dependencies
 Comandi del progetto	Project commands
 Analizza la cartella di lavoro	Analyse the working folder
@@ -4899,7 +4899,7 @@ lascia vuoto per non cambiarla	leave empty to keep it
 Solo per questa sessione (in memoria)	Only for this session (in memory)
 Salvata cifrata (DPAPI, account di Windows)	Saved encrypted (DPAPI, Windows account)
 File del database	Database file
-Il file deve esistere: LoneCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura	The file must exist: LoneCode never creates databases by mistake. Read queries open the file read-only
+Il file deve esistere: KlyvCode non crea database per sbaglio. Le query di lettura aprono il file in sola lettura	The file must exist: KlyvCode never creates databases by mistake. Read queries open the file read-only
 Dove tenerla	Where to keep it
 La password non finisce mai nella riga di comando né nel file delle connessioni: passa al programma ufficiale come variabile d'ambiente	The password never goes on the command line or into the connections file: it reaches the official program as an environment variable
 Programma usato	Program used
@@ -4916,7 +4916,7 @@ Password tolta	Password removed
 Togli la connessione	Remove the connection
 Togliere la connessione	Remove the connection
 Si toglie solo la voce	Only the entry
-da LoneCode (e la sua password). Il database non viene toccato	is removed from LoneCode (with its password). The database is not touched
+da KlyvCode (e la sua password). Il database non viene toccato	is removed from KlyvCode (with its password). The database is not touched
 Manca il programma per questo tipo di database (vedi «Modifica»)	The program for this type of database is missing (see «Edit»)
 Tabelle e viste	Tables and views
 Nessuna tabella	No tables
@@ -4930,7 +4930,7 @@ Prime righe	First rows
 Scegli o crea una connessione	Choose or create a connection
 Modificare il database	Modify the database
 Questa query può modificare dati o struttura di	This query can change the data or structure of
-Non si può annullare da LoneCode	It can't be undone from LoneCode
+Non si può annullare da KlyvCode	It can't be undone from KlyvCode
 righe (mostrate le prime 1000)	rows (first 1000 shown)
 sola lettura	read only
 righe modificate	rows changed
@@ -4960,7 +4960,7 @@ nessun messaggio)	no messages)
 collegamento	connecting
 Collegati prima	Connect first
 Invia (Ctrl+Invio)	Send (Ctrl+Enter)
-La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di LoneCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto	The connection starts from an isolated frame that can only open WebSocket connections: the LoneCode page itself has no network access. It asks permission for each server. → sent, ← received
+La connessione parte da un riquadro isolato che può solo aprire connessioni WebSocket: la pagina di KlyvCode resta senza accesso alla rete. Chiede il permesso per ogni server. → inviato, ← ricevuto	The connection starts from an isolated frame that can only open WebSocket connections: the KlyvCode page itself has no network access. It asks permission for each server. → sent, ← received
 Client WebSocket	WebSocket client
 Collegati a un server WebSocket (ws:// o wss://), invia messaggi e guarda le risposte in tempo reale	Connect to a WebSocket server (ws:// or wss://), send messages and see the replies in real time
 rete: solo verso il server che autorizzi	network: only to the server you authorise
@@ -5017,13 +5017,13 @@ Chiede anche	It also asks for
 il motore isolato NON li concede (niente rete, file o processi)	the isolated engine does NOT grant them (no network, files or processes)
 L'approvazione vale per il codice di questa versione	The approval applies to the code of this version
 Attiva	Enable
-Si cancella la copia installata in LoneCode (cartella	The copy installed in LoneCode is deleted (folder
+Si cancella la copia installata in KlyvCode (cartella	The copy installed in KlyvCode is deleted (folder
 ). La cartella da cui l'hai installata non viene toccata	). The folder you installed it from is not touched
 Disinstalla	Uninstall
 Aggiorna un'estensione	Update an extension
 Installa un'estensione	Install an extension
 Cartella dell'estensione (con manifest.toml)	Extension folder (with manifest.toml)
-Viene copiata nella cartella delle estensioni di LoneCode e resta spenta finché non la attivi	It is copied into LoneCode's extensions folder and stays off until you enable it
+Viene copiata nella cartella delle estensioni di KlyvCode e resta spenta finché non la attivi	It is copied into KlyvCode's extensions folder and stays off until you enable it
 Installa da una cartella	Install from a folder
 Aggiorna da una cartella	Update from a folder
 Crea un'estensione di esempio	Create a sample extension
@@ -5045,7 +5045,7 @@ indirizzo del server non valido	invalid server address
 porta non valida	invalid port
 utente o nome del database non validi	invalid user or database name
 password non valida	invalid password
-Password tenuta solo in memoria fino alla chiusura di LoneCode	Password kept only in memory until LoneCode closes
+Password tenuta solo in memoria fino alla chiusura di KlyvCode	Password kept only in memory until KlyvCode closes
 salvare la password cifrata è possibile solo su Windows (DPAPI): qui usala solo per la sessione	saving the password encrypted is only possible on Windows (DPAPI): here use it for the session only
 Password salvata cifrata con l'account di Windows	Password saved encrypted with the Windows account
 per SQLite serve Python (che contiene il modulo sqlite3) oppure il programma sqlite	SQLite needs Python (which contains the sqlite3 module) or the sqlite
@@ -5109,12 +5109,12 @@ Programmare vuol dire scrivere istruzioni precise che il computer esegue una dop
 Le istruzioni si scrivono qui, nell'editor: è il grande riquadro al centro	Instructions are written here, in the editor: the big box in the middle
 Un'istruzione per riga è la regola più semplice; le righe rientrate (spostate a destra) appartengono al blocco sopra	One instruction per line is the simplest rule; indented lines (moved right) belong to the block above
 Quando il programma è pronto, il pulsante «▶ Esegui» lo fa partire e il risultato compare in basso	When the program is ready, the «▶ Run» button starts it and the result appears at the bottom
-Sai che un programma è una lista di istruzioni e dove scriverla in LoneCode	You know a program is a list of instructions and where to write it in LoneCode
+Sai che un programma è una lista di istruzioni e dove scriverla in KlyvCode	You know a program is a list of instructions and where to write it in KlyvCode
 Pensare che il computer «capisca» cosa intendi	Thinking the computer «understands» what you mean
 Il computer fa esattamente ciò che scrivi: ogni virgola e parentesi conta	The computer does exactly what you write: every comma and bracket matters
-Sapere perché esistono tanti linguaggi e dove vederli in LoneCode	Know why there are so many languages and where to see them in LoneCode
+Sapere perché esistono tanti linguaggi e dove vederli in KlyvCode	Know why there are so many languages and where to see them in KlyvCode
 Un linguaggio di programmazione è un insieme di parole e regole per scrivere istruzioni: Python, JavaScript, C, Java	A programming language is a set of words and rules for writing instructions: Python, JavaScript, C, Java
-LoneCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso	LoneCode recognises more than 90: you'll find them in the Catalogue, in the bottom panel
+KlyvCode ne riconosce più di 90: li trovi nel Catalogo, nel pannello in basso	KlyvCode recognises more than 90: you'll find them in the Catalogue, in the bottom panel
 Ogni riga del Catalogo dice se il linguaggio si può eseguire sul tuo computer e, con «⤓ Scarica», porta alla pagina ufficiale per installarlo	Each Catalogue row tells you whether the language can run on your computer and, with «⤓ Download», takes you to the official page to install it
 Per iniziare va benissimo Python: è leggibile e si usa ovunque, dalla scuola all'intelligenza artificiale	Python is great to start with: it's readable and used everywhere, from school to artificial intelligence
 Sai che i linguaggi sono diversi modi di scrivere istruzioni e dove vederli tutti	You know languages are different ways of writing instructions and where to see them all
@@ -5123,22 +5123,22 @@ Capire che il codice si salva in file, come i documenti	Understand that code is 
 Le schede sopra l'editor mostrano i file aperti	The tabs above the editor show the open files
 Il codice si scrive in un file di testo con un nome, per esempio «ciao.py». Ogni file aperto ha una scheda	Code is written in a text file with a name, for example «ciao.py». Each open file has a tab
 Il contenuto del file è quello che vedi nell'editor	The file's content is what you see in the editor
-In basso a destra LoneCode mostra il linguaggio riconosciuto dal nome del file	At the bottom right LoneCode shows the language recognised from the file name
+In basso a destra KlyvCode mostra il linguaggio riconosciuto dal nome del file	At the bottom right KlyvCode shows the language recognised from the file name
 ciao.py  →  un file Python	ciao.py  →  a Python file
 index.html  →  una pagina web	index.html  →  a web page
 main.c  →  un programma in C	main.c  →  a C program
 Sai che ogni programma vive in uno o più file e dove vederli	You know every program lives in one or more files and where to see them
 Scrivere codice in Word o in un programma di videoscrittura	Writing code in Word or a word processor
-Usa un editor di codice come LoneCode: Word aggiunge formattazione che rompe il codice	Use a code editor like LoneCode: Word adds formatting that breaks code
+Usa un editor di codice come KlyvCode: Word aggiunge formattazione che rompe il codice	Use a code editor like KlyvCode: Word adds formatting that breaks code
 un contenitore di testo con un nome, salvato sul disco	a named container of text, saved on disk
 Capire la parte del nome dopo il punto e perché è importante	Understand the part of the name after the dot and why it matters
 Si sceglie quando crei un file con «+ Nuovo file	You choose it when you create a file with «+ New file
 L'estensione è la parte finale del nome dopo il punto: .py per Python, .js per JavaScript, .html per le pagine web	The extension is the last part of the name after the dot: .py for Python, .js for JavaScript, .html for web pages
-Con «+ Nuovo file» scegli il linguaggio e LoneCode aggiunge da solo l'estensione giusta	With «+ New file» you choose the language and LoneCode adds the right extension by itself
-Dall'estensione LoneCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui	From the extension LoneCode knows the code colours and how to run it; the recognised language is written here
-Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: LoneCode li riconosce lo stesso	Some files have a fixed name without extension, like Dockerfile or Makefile: LoneCode recognises them anyway
+Con «+ Nuovo file» scegli il linguaggio e KlyvCode aggiunge da solo l'estensione giusta	With «+ New file» you choose the language and KlyvCode adds the right extension by itself
+Dall'estensione KlyvCode capisce i colori del codice e come eseguirlo; il linguaggio riconosciuto è scritto qui	From the extension KlyvCode knows the code colours and how to run it; the recognised language is written here
+Alcuni file hanno un nome fisso senza estensione, come Dockerfile o Makefile: KlyvCode li riconosce lo stesso	Some files have a fixed name without extension, like Dockerfile or Makefile: KlyvCode recognises them anyway
 saluti.py (Python) · pagina.html (web) · dati.json (dati)	saluti.py (Python) · pagina.html (web) · dati.json (data)
-Sai leggere un'estensione e lasciare che LoneCode la metta giusta	You can read an extension and let LoneCode set it correctly
+Sai leggere un'estensione e lasciare che KlyvCode la metta giusta	You can read an extension and let KlyvCode set it correctly
 Salvare «programma.py.txt	Saving «programma.py.txt
 Togli il .txt finale: il file deve finire con .py	Remove the final .txt: the file must end with .py
 Cambiare estensione e aspettarsi che cambi linguaggio	Changing the extension and expecting the language to change
@@ -5154,14 +5154,14 @@ Crea una cartella per ogni progetto: tutto resta in ordine	Create a folder for e
 la cartella con tutto il necessario per un programma	the folder with everything a program needs
 Orientarsi nella finestra: dove sono le cose principali	Finding your way around the window: where the main things are
 In alto: «▶ Esegui» fa partire il programma, «Salva» salva il file	At the top: «▶ Run» starts the program, «Save» saves the file
-Comandi» apre l'elenco di tutto quello che LoneCode sa fare, con una ricerca	Commands» opens the list of everything LoneCode can do, with a search
+Comandi» apre l'elenco di tutto quello che KlyvCode sa fare, con una ricerca	Commands» opens the list of everything KlyvCode can do, with a search
 In basso: il pannello con Catalogo, CodeFlow e gli altri strumenti	At the bottom: the panel with Catalogue, CodeFlow and the other tools
 Sai dove sono editor, file, Esegui, Salva, comandi e guida	You know where the editor, files, Run, Save, commands and guide are
 Usa «Comandi» e scrivi cosa vuoi fare (es. «nuovo file»)	Use «Commands» and type what you want to do (e.g. «new file»)
 In alto a sinistra: campo cartella e «+ Nuovo file	Top left: folder field and «+ New file
 Scrivi la cartella di lavoro (es. Documenti\Prove) e premi «Vai	Type the working folder (e.g. Documents\Tests) and press «Go
 Scegli il linguaggio (es. Python) e scrivi il nome, per esempio «ciao». L'estensione si aggiunge da sola	Choose the language (e.g. Python) and type the name, for example «ciao». The extension is added automatically
-Se un file con quel nome esiste già, LoneCode non lo sovrascrive: te lo dice	If a file with that name already exists, LoneCode doesn't overwrite it: it tells you
+Se un file con quel nome esiste già, KlyvCode non lo sovrascrive: te lo dice	If a file with that name already exists, KlyvCode doesn't overwrite it: it tells you
 Il file si apre in una nuova scheda: puoi scrivere	The file opens in a new tab: you can write
 Nome: ciao  →  diventa ciao.py	Name: ciao  →  becomes ciao.py
 Hai un file vuoto aperto, pronto per il codice	You have an empty file open, ready for code
@@ -5169,7 +5169,7 @@ Scegliere il linguaggio giusto per quello che vuoi fare	Choose the right languag
 Catalogo (pannello in basso) e finestra «+ Nuovo file	Catalogue (bottom panel) and «+ New file» window
 Per imparare: Python. Per pagine web: HTML, CSS e JavaScript. Per videogiochi e programmi veloci: C#, C++ o Rust	To learn: Python. For web pages: HTML, CSS and JavaScript. For video games and fast programs: C#, C++ or Rust
 Nel Catalogo vedi se il linguaggio si può già eseguire sul tuo computer	In the Catalogue you see whether the language can already run on your computer
-Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; LoneCode non installa niente senza chiedere	If the compiler is missing, «⤓ Download» opens the official page; LoneCode installs nothing without asking
+Se manca il compilatore, «⤓ Scarica» apre la pagina ufficiale; KlyvCode non installa niente senza chiedere	If the compiler is missing, «⤓ Download» opens the official page; KlyvCode installs nothing without asking
 Quando crei il file con «+ Nuovo file» scegli quel linguaggio	When you create the file with «+ New file», choose that language
 Hai scelto un linguaggio e sai se è pronto da usare	You've chosen a language and know whether it's ready to use
 Guarda il Catalogo: dice cosa manca e dove scaricarlo	Look at the Catalogue: it says what's missing and where to download it
@@ -5180,15 +5180,15 @@ Premi «▶ Esegui»: in basso compare Ciao, mondo	Press «▶ Run»: Ciao, mond
 Python distingue maiuscole e minuscole: si scrive print	Python is case-sensitive: it's written print
 Il pallino ● sulla scheda vuol dire «modifiche non salvate	The ● dot on the tab means «unsaved changes
 Ogni salvataggio conserva anche la versione precedente: si ritrova in Pannello → Cronologia	Every save also keeps the previous version: you'll find it in Panel → History
-Se LoneCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate	If LoneCode closes suddenly, on restart it offers drafts of unsaved changes
+Se KlyvCode si chiude all'improvviso, al riavvio propone le bozze delle modifiche non salvate	If KlyvCode closes suddenly, on restart it offers drafts of unsaved changes
 Il pallino sparisce: il file è salvato sul disco	The dot disappears: the file is saved on disk
-LoneCode chiede conferma prima di chiudere un file non salvato	LoneCode asks for confirmation before closing an unsaved file
+KlyvCode chiede conferma prima di chiudere un file non salvato	KlyvCode asks for confirmation before closing an unsaved file
 Campo cartella in alto a sinistra e «Apri file	Folder field at the top left and «Open file
 Oppure usa «Apri file…» per scegliere un file preciso	Or use «Open file…» to choose a specific file
-LoneCode ricorda l'ultima cartella e i file aperti per la volta successiva	LoneCode remembers the last folder and the open files for next time
+KlyvCode ricorda l'ultima cartella e i file aperti per la volta successiva	KlyvCode remembers the last folder and the open files for next time
 I file del progetto sono di nuovo davanti a te	The project's files are in front of you again
 Far partire il programma e vedere il risultato	Start the program and see the result
-Premi «▶ Esegui» (o F5): LoneCode salva e avvia il programma	Press «▶ Run» (or F5): LoneCode saves and starts the program
+Premi «▶ Esegui» (o F5): KlyvCode salva e avvia il programma	Press «▶ Run» (or F5): KlyvCode saves and starts the program
 Funziona per i linguaggi installati sul computer (il Catalogo dice quali). Le pagine HTML si aprono nell'anteprima integrata	It works for the languages installed on the computer (the Catalogue tells you which). HTML pages open in the built-in preview
 Il risultato compare nel terminale in basso; se il programma chiede qualcosa, scrivi la risposta e premi Invio	The result appears in the terminal at the bottom; if the program asks something, type the answer and press Enter
 Manca l'interprete o il compilatore: guarda il Catalogo	The interpreter or compiler is missing: check the Catalogue
@@ -5237,7 +5237,7 @@ Deve essere un file .lclab.json valido: chiedi al docente	It must be a valid .lc
 Scegli l'esercizio nell'elenco e leggi il testo	Choose the exercise in the list and read the text
 Premi «Apri / inizia»: si apre il file con il codice di partenza	Press «Open / start»: the file with the starter code opens
 Ctrl+Z annulla; la cronologia del file conserva le versioni salvate	Ctrl+Z undoes; the file history keeps the saved versions
-Premi «Verifica»: LoneCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso	Press «Check»: LoneCode runs your program with the teacher's inputs and compares the output with the expected one
+Premi «Verifica»: KlyvCode esegue il tuo programma con gli input del docente e confronta l'output con quello atteso	Press «Check»: KlyvCode runs your program with the teacher's inputs and compares the output with the expected one
 La verifica è vera: il programma viene davvero compilato ed eseguito per ogni caso di prova	The check is real: the program is actually compiled and run for each test case
 Per ogni caso vedi se è superato e, se no, la differenza tra il tuo output e quello atteso	For each case you see whether it passed and, if not, the difference between your output and the expected one
 Correggi e verifica di nuovo: conta il punteggio migliore	Fix it and check again: the best score counts
@@ -5275,16 +5275,16 @@ I file molto grandi o binari si aprono in modo protetto; per vederne i byte c'è
 Il linguaggio del file aperto è scritto qui; clic per cambiarlo solo per questa scheda	The open file's language is written here; click to change it for this tab only
 Il Catalogo elenca linguaggi, formati e file di progetto (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), con strumenti e stato	The Catalogue lists languages, formats and project files (Dockerfile, Makefile, CMakeLists.txt, .gitignore, .env…), with tools and status
 Il catalogo è espandibile: puoi aggiungere linguaggi tuoi e spostarli tra categorie	The catalogue can be extended: you can add your own languages and move them between categories
-Sai cosa riconosce LoneCode e cosa serve per eseguire ogni linguaggio	You know what LoneCode recognises and what each language needs to run
+Sai cosa riconosce KlyvCode e cosa serve per eseguire ogni linguaggio	You know what KlyvCode recognises and what each language needs to run
 Clic sul nome del linguaggio in basso e scegli quello giusto	Click the language name at the bottom and choose the right one
 Suggerimenti mentre scrivi (Ctrl+Spazio), selezione multipla (Ctrl+D), modalità colonna, segnalibri, ripiegamento dei blocchi	Suggestions as you type (Ctrl+Space), multiple selection (Ctrl+D), column mode, bookmarks, code folding
 Ctrl+F cerca nel file; Ctrl+Maiusc+F cerca in tutti i file	Ctrl+F searches in the file; Ctrl+Shift+F searches all files
 Salva con Ctrl+S: ogni salvataggio conserva la versione precedente (Pannello → Cronologia)	Save with Ctrl+S: every save keeps the previous version (Panel → History)
-LoneCode si accorge se un altro programma cambia il file e chiede cosa fare	LoneCode notices if another program changes the file and asks what to do
+KlyvCode si accorge se un altro programma cambia il file e chiede cosa fare	KlyvCode notices if another program changes the file and asks what to do
 Palette → «Modifica: formatta documento» e Universal Developer Hub	Palette → «Edit: format document» and Universal Developer Hub
 Alt+Maiusc+F formatta il file con il formatter reale del linguaggio (se installato)	Alt+Shift+F formats the file with the language's real formatter (if installed)
 Nel Hub trovi formattatori e validatori per JSON, XML, YAML, SQL, CSS, HTML e JavaScript	In the Hub you'll find formatters and validators for JSON, XML, YAML, SQL, CSS, HTML and JavaScript
-LoneCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni	LoneCode says so and shows how to install it; the Hub has tools that need no installation
+KlyvCode lo dice e indica come installarlo; nel Hub ci sono strumenti senza installazioni	KlyvCode says so and shows how to install it; the Hub has tools that need no installation
 Trasformare un programma Python in un altro linguaggio	Turn a Python program into another language
 CodeFlow → «Converti codice…» (anche dalla palette)	CodeFlow → «Convert code…» (also from the palette)
 Destinazioni: JavaScript, TypeScript, pagina web, PHP, Java, Go, Rust, C, C# e Visual Basic. Il controllo usa il compilatore vero; «Verifica il comportamento» esegue i due programmi e li confronta	Targets: JavaScript, TypeScript, web page, PHP, Java, Go, Rust, C, C# and Visual Basic. The check uses the real compiler; «Check the behaviour» runs both programs and compares them
@@ -5316,7 +5316,7 @@ Prima fai pull per prendere le novità del remoto	First pull to get the remote's
 Legge Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod e .csproj; i comandi ufficiali partono nel terminale solo dopo conferma	It reads Cargo.toml, package.json, requirements.txt, pyproject.toml, go.mod and .csproj; the official commands run in the terminal only after confirmation
 I file delle dipendenze non vengono mai modificati da soli	Dependency files are never changed automatically
 Sai quali librerie usa il progetto e come aggiornarle	You know which libraries the project uses and how to update them
-Le installazioni richiedono la rete: LoneCode lo dice prima	Installations need the network: LoneCode tells you first
+Le installazioni richiedono la rete: KlyvCode lo dice prima	Installations need the network: KlyvCode tells you first
 Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro	Open a terminal with Ctrl+Alt+T: it asks for confirmation and starts in the working folder
 Scrivi i comandi nel campo in basso del terminale	Type the commands in the field at the bottom of the terminal
 Non funzionano in questo terminale: usa un terminale del sistema	They don't work in this terminal: use a system terminal
@@ -5328,7 +5328,7 @@ Argomenti, cartella e variabili d'ambiente si salvano per ogni file nel progetto
 Il programma parte con la configurazione giusta	The program starts with the right configuration
 Imposta un tempo massimo in Impostazioni → Esecuzione	Set a time limit in Settings → Run
 F6 avvia il debug (Python, JavaScript, Java, C, C++, Rust, Go): passo dentro, passo sopra, esci, continua, variabili, stack, espressioni osservate	F6 starts debugging (Python, JavaScript, Java, C, C++, Rust, Go): step into, step over, step out, continue, variables, stack, watch expressions
-Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, LoneCode non lo simula	For Python there's also the visual debugger that moves forward and backward in time. Where no debugger exists, LoneCode doesn't fake one
+Per Python c'è anche il debugger visuale che va avanti e indietro nel tempo. Dove un debugger non esiste, KlyvCode non lo simula	For Python there's also the visual debugger that moves forward and backward in time. Where no debugger exists, KlyvCode doesn't fake one
 Il programma si ferma sul breakpoint e vedi le variabili	The program stops at the breakpoint and you see the variables
 Il file va salvato e la riga deve contenere codice eseguibile	The file must be saved and the line must contain executable code
 Apri il Test Explorer: cerca ed esegue i test (pytest, cargo test, go test, npm test…)	Open the Test Explorer: it finds and runs the tests (pytest, cargo test, go test, npm test…)
@@ -5343,7 +5343,7 @@ Leggi la spiegazione: puoi segnarlo come risolto	Read the explanation: you can m
 Installare, attivare e usare le estensioni in modo sicuro	Install, enable and use extensions safely
 Pannello laterale → «Estensioni» (anche Impostazioni → Estensioni)	Side panel → «Extensions» (also Settings → Extensions)
 Apri il pannello laterale sulla scheda «Estensioni	Open the side panel on the «Extensions» tab
-Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in LoneCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro	Install from a folder…» copies an extension (folder with manifest.toml and main.js) into LoneCode; it stays off. «Create a sample extension» writes one to try into the working folder
+Installa da una cartella…» copia un'estensione (cartella con manifest.toml e main.js) in KlyvCode; resta spenta. «Crea un'estensione di esempio» ne scrive una da provare nella cartella di lavoro	Install from a folder…» copies an extension (folder with manifest.toml and main.js) into KlyvCode; it stays off. «Create a sample extension» writes one to try into the working folder
 Attiva…» mostra cosa potrà fare (leggere o sostituire la selezione, aggiungere comandi alla palette, mostrare messaggi): approvi solo quello	Enable…» shows what it will be able to do (read or replace the selection, add commands to the palette, show messages): you approve only that
 Le estensioni girano in un riquadro isolato del browser: niente rete, niente file, niente impostazioni. Se il loro codice cambia, tornano spente finché non le riapprovi	Extensions run in an isolated browser frame: no network, no files, no settings. If their code changes, they switch off until you approve them again
 I comandi delle estensioni attive compaiono nella palette (Ctrl+Maiusc+P) come «Estensione	Commands of enabled extensions appear in the palette (Ctrl+Shift+P) as «Extension
@@ -5377,7 +5377,7 @@ Chiudi altri programmi e aumenta il numero di esecuzioni	Close other programs an
 Apri Performance Analyzer	Open Performance Analyzer
 Vedi linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger. Non installa e non modifica niente	You see languages, frameworks, libraries, package managers, main files, commands, tests, build and debuggers. It installs and changes nothing
 Nella categoria «Intelligenza artificiale» accendi l'interruttore (è spento all'inizio)	In the «Artificial intelligence» category turn on the switch (it's off at first)
-Finché è spento, LoneCode non invia niente a nessun servizio AI	While it's off, LoneCode sends nothing to any AI service
+Finché è spento, KlyvCode non invia niente a nessun servizio AI	While it's off, KlyvCode sends nothing to any AI service
 Attiva un provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, compatibile OpenAI o Ollama locale), inserisci la chiave e scegli il modello	Enable a provider (Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, OpenAI-compatible or local Ollama), enter the key and choose the model
 La chiave si salva cifrata (Windows) o solo per la sessione, oppure si usa la variabile d'ambiente; «Scollega» la toglie	The key is saved encrypted (Windows) or for the session only, or the environment variable is used; «Disconnect» removes it
 L'assistente AI è pronto; puoi spegnerlo quando vuoi	The AI assistant is ready; you can turn it off whenever you like
@@ -5390,14 +5390,14 @@ L'AI può sbagliare: verifica sempre con Esegui e i test	AI can be wrong: always
 Agenti: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI	Agents: Claude Code, OpenAI Codex, Gemini CLI, Copilot CLI
 Impostazioni → Intelligenza artificiale → Agenti	Settings → Artificial intelligence → Agents
 Un agente è un programma a sé che lavora nella cartella del progetto (legge, modifica, esegue comandi). Si installa dal sito ufficiale	An agent is a separate program that works in the project folder (reads, edits, runs commands). It's installed from the official site
-Se è installato, LoneCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma	If it's installed, LoneCode opens it in a terminal window in the working folder, after your confirmation
+Se è installato, KlyvCode lo apre in una finestra di terminale nella cartella di lavoro, dopo la tua conferma	If it's installed, KlyvCode opens it in a terminal window in the working folder, after your confirmation
 Prima di usarlo fai un commit o uno snapshot: così puoi tornare indietro	Before using it make a commit or a snapshot: that way you can go back
 L'agente lavora sul progetto in una finestra separata	The agent works on the project in a separate window
 ★ Preferiti	★ Favourites
 Hai completato gran parte del percorso Beginner. Quando vuoi puoi passare a Education (strumenti completi con spiegazioni) o a Developer	You've completed most of the Beginner path. Whenever you like you can move to Education (full tools with explanations) or Developer
 dettagliato	detailed
 Prova con parole diverse (es. «file», «eseguire», «errore», «esercizio», «progressi», «git»)	Try different words (e.g. «file», «run», «error», «exercise», «progress», «git»)
-LoneCode Guide – Il tuo assistente per imparare a utilizzare LoneCode	LoneCode Guide – Your assistant for learning to use LoneCode
+KlyvCode Guide – Il tuo assistente per imparare a utilizzare KlyvCode	KlyvCode Guide – Your assistant for learning to use KlyvCode
 Tutorial interrotto: lo riprendi dalla guida («Riprendi»)	Tutorial paused: resume it from the guide («Resume»)
 L'elemento indicato non è visibile adesso (forse è nascosto nella modalità attuale o il pannello è chiuso)	The indicated element isn't visible now (it may be hidden in the current mode or the panel is closed)
 Tutorial passo passo per Beginner, Education, Developer e AI; funziona senza internet e senza AI	Step-by-step tutorials for Beginner, Education, Developer and AI; works without internet and without AI
@@ -5409,3 +5409,158 @@ Suggerimento: c'è un tutorial su CodeFlow e Git	Hint: there's a tutorial on Cod
 Suggerimento: c'è un tutorial sul Catalogo dei linguaggi	Hint: there's a tutorial on the language Catalogue
 Suggerimento: c'è un tutorial su come svolgere e verificare gli esercizi	Hint: there's a tutorial on doing and checking exercises
 Suggerimento: c'è un tutorial per accedere a Education	Hint: there's a tutorial on signing in to Education
+File	File
+Nuovo file…	New file…
+Nuova cartella…	New folder…
+Salva con nome…	Save as…
+Salva tutto	Save all
+Pulisci codice (svuota l'editor)	Clear code (empty the editor)
+Fine riga (LF / CRLF / CR)…	Line ending (LF / CRLF / CR)…
+Codifica (UTF-8, UTF-16, Latin-1…)…	Encoding (UTF-8, UTF-16, Latin-1…)…
+Chiudi scheda	Close tab
+Riapri l'ultima chiusa	Reopen last closed
+Incolla dalla cronologia degli appunti…	Paste from clipboard history…
+Commenta/decommenta righe	Comment/uncomment lines
+Duplica riga	Duplicate line
+Elimina riga	Delete line
+Sposta riga su	Move line up
+Sposta riga giù	Move line down
+Aumenta rientro	Increase indent
+Riduci rientro	Decrease indent
+Righe e testo	Lines and text
+Ordina A→Z (selezione o tutto il file)	Sort A→Z (selection or whole file)
+Ordina Z→A	Sort Z→A
+Rimuovi le righe doppie	Remove duplicate lines
+Rimuovi le righe vuote	Remove empty lines
+Unisci le righe selezionate	Join selected lines
+Minuscole	Lowercase
+Iniziali Maiuscole	Title Case
+Macro	Macros
+Registra	Record
+Ferma la registrazione	Stop recording
+Riproduci l'ultima	Play the last one
+Gestisci/salvate…	Manage/saved…
+Selezione	Selection
+Selezione multipla — aggiungi la prossima occorrenza	Multiple selection — add next occurrence
+Selezione multipla — tutte le occorrenze	Multiple selection — all occurrences
+Modalità colonna (Alt+Maiusc+frecce, Alt+trascina)	Column mode (Alt+Shift+arrows, Alt+drag)
+Inserisci in colonna…	Insert in column…
+Suggerimenti	Suggestions
+Mostra i parametri della funzione (cursore dentro le parentesi)	Show function parameters (cursor inside the parentheses)
+Visualizza	View
+Mostra/nascondi la barra laterale	Show/hide the sidebar
+Pannello laterale	Side panel
+Mostra/nascondi	Show/hide
+Anteprima HTML (si aggiorna mentre scrivi)	HTML preview (updates as you type)
+Dividi/chiudi la vista divisa	Split/close the split view
+Apri nell'editor principale il file della vista divisa	Open the split view file in the main editor
+Mostra/nascondi la minimappa	Show/hide the minimap
+Mostra/nascondi il percorso nel codice (breadcrumbs)	Show/hide the code path (breadcrumbs)
+Mostra/nascondi spazi, tabulazioni e a capo	Show/hide spaces, tabs and line breaks
+Ingrandisci testo (Ctrl++ o Ctrl+rotellina)	Zoom in text (Ctrl++ or Ctrl+wheel)
+Riduci testo (Ctrl+-)	Zoom out text (Ctrl+-)
+Dimensione testo predefinita (Ctrl+0)	Default text size (Ctrl+0)
+Elenco funzioni	Function list
+Cronologia del file	File history
+Pannello Debug	Debug panel
+Cambia tema…	Change theme…
+Navigazione	Navigation
+Posizione precedente	Previous position
+Posizione successiva	Next position
+Metti/togli sulla riga	Toggle on the line
+Successivo	Next
+Precedente	Previous
+Elenco…	List…
+Togli tutti	Remove all
+Ripiegamento	Folding
+Ripiega tutto	Fold all
+Espandi tutto	Unfold all
+Trova successivo	Find next
+Trova precedente	Find previous
+Sostituisci nei file trovati…	Replace in found files…
+Configurazione (argomenti, cartella, variabili)…	Configuration (arguments, folder, variables)…
+Compila (Debug) — C, C++, Rust, Go	Build (Debug) — C, C++, Rust, Go
+Compila (Release) — C, C++, Rust, Go	Build (Release) — C, C++, Rust, Go
+Crea programma da distribuire (Release)…	Create a program to distribute (Release)…
+Avvia (Python, JavaScript, C, C++, Rust)	Start (Python, JavaScript, C, C++, Rust)
+Breakpoint sulla riga corrente	Breakpoint on the current line
+Condizione del breakpoint sulla riga corrente…	Breakpoint condition on the current line…
+Aggiungi espressione da osservare (Watch)…	Add watch expression…
+Cambia il valore di una variabile…	Change a variable's value…
+Passo passo avanti e indietro (Python)…	Step forward and back (Python)…
+Cerca ed esegui	Find and run
+Test Explorer	Test Explorer
+CodeFlow	CodeFlow
+CodeFlow (codice, versioni, Git e repository)	CodeFlow (code, versions, Git and repositories)
+Versioni del file aperto (confronta, ripristina)	Versions of the open file (compare, restore)
+Clona repository…	Clone repository…
+Repository recenti…	Recent repositories…
+Apri repository locale…	Open local repository…
+Converti codice…	Convert code…
+Crea interfaccia grafica…	Create graphical interface…
+Scheda del linguaggio del file aperto	Language card of the open file
+Generale	General
+Salva lo stato ora	Save the state now
+Nuovo da modello…	New from template…
+Correggi tutto (correzioni sicure)…	Fix all (safe fixes)…
+Education	Education
+Classe, compiti e consegne	Class, assignments and submissions
+Esercizi con verifica automatica	Exercises with automatic checking
+Apri raccolta di esercizi…	Open exercise collection…
+Nuova raccolta (docente)…	New collection (teacher)…
+Primi passi (guida per chi inizia)	First steps (guide for beginners)
+Esempi commentati…	Commented examples…
+Riferimenti rapidi (Python, JS, C, Rust, Git, SQL, regex)	Quick references (Python, JS, C, Rust, Git, SQL, regex)
+Utili	Utilities
+JSON (controlla, formatta, CSV)	JSON (check, format, CSV)
+XML (controlla, formatta)	XML (check, format)
+SQL (formatta)	SQL (format)
+Base64, URL, HTML, hash, UUID, maiuscole/minuscole	Base64, URL, HTML, hash, UUID, upper/lowercase
+Generatore di classi/strutture	Class/struct generator
+Finestra	Window
+Salva il layout…	Save the layout…
+Richiama un layout…	Load a layout…
+Personalizza i menu…	Customize the menus…
+Aiuto	Help
+Centro assistenza e tutorial…	Help centre and tutorials…
+Scorciatoie e limiti noti	Shortcuts and known limits
+Diagnostica interna di KlyvCode	KlyvCode internal diagnostics
+Developer	Developer
+Universal Developer Hub (tutti gli strumenti)…	Universal Developer Hub (all tools)…
+Strumenti dell'Hub	Hub tools
+CSV / JSON → SQL	CSV / JSON → SQL
+CURL ↔ codice	cURL ↔ code
+Generatore di .gitignore	.gitignore generator
+KlyvCode Auto-Detect	KlyvCode Auto-Detect
+Database Explorer	Database Explorer
+Performance Analyzer	Performance Analyzer
+Documenta la funzione sotto il cursore	Document the function under the cursor
+Genera la documentazione del progetto…	Generate project documentation…
+Crea README.md del progetto	Create the project README.md
+Ferma tutti	Stop all
+Jellykit per sviluppatori (sito)	Jellykit for developers (website)
+Assistente…	Assistant…
+Progetti	Projects
+Nuovo…	New…
+Impostazioni…	Settings…
+Dipendenze (elenco, installa, aggiorna, aggiungi)…	Dependencies (list, install, update, add)…
+Aggiungi cartella…	Add folder…
+Togli cartella…	Remove folder…
+Personalizza i menu	Customize the menus
+Togli la spunta alle voci che non usi. Le voci nascoste restano nella palette dei comandi (Ctrl+Maiusc+P). Le scelte sono salvate nel profilo attivo.	Untick the items you don't use. Hidden items stay in the command palette (Ctrl+Shift+P). Your choices are saved in the active profile.
+Comandi personalizzati	Custom commands
+Aggiungi al menu	Add to the menu
+Ripristina menu iniziali	Restore original menus
+Menu salvati.	Menus saved.
+Menu ripristinati.	Menus restored.
+Salva layout	Save layout
+Nome del layout	Layout name
+Il mio layout	My layout
+Richiama layout	Load layout
+Solo editor	Editor only
+Finestra: personalizza i menu…	Window: customize the menus…
+Finestra: salva il layout…	Window: save the layout…
+Finestra: richiama un layout…	Window: load a layout…
+Vista: mostra/nascondi la barra laterale	View: show/hide the sidebar
+Trascina per cambiare la larghezza della barra laterale	Drag to change the sidebar width
+Menu	Menu

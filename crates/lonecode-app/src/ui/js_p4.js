@@ -37,7 +37,7 @@ function previewEdited(t) {
 }
 /* rPrev (pannello Anteprima) è in js_web.js: pagine, server locali, console della pagina */
 
-/* ---------- Catalogo linguaggi: scheda di un linguaggio (dalle tabelle vere di LoneCode) ---------- */
+/* ---------- Catalogo linguaggi: scheda di un linguaggio (dalle tabelle vere di KlyvCode) ---------- */
 async function catInfoDialog(name) {
   let c; try { c = await callJ("cat_info", {name}); } catch (e) { showMsg(e.message); return; }
   const hl = typeof LANGS !== "undefined" && LANGS[c.ext] ? "sì (colori per parole chiave, stringhe, numeri e commenti)" : "testo semplice (formato senza sintassi da colorare)";
@@ -46,7 +46,7 @@ async function catInfoDialog(name) {
   [["Estensioni", "." + c.ext + (c.more.length ? "  (anche " + c.more.map((m) => "." + m).join(" ") + ")" : "")], ["Categoria", c.category], ["Tipo di documento", c.doctype], ["Colori della sintassi", hl],
    ["Formattazione", c.format], ["Esecuzione", c.run], ["Compila Debug/Release", c.build], ["Diagnostica", c.diag], ["Debug", c.debug], ["Crea programma", c.package]].forEach(([k, v]) => box.appendChild(row(k, v)));
   box.appendChild(el("div", {className: "grp", textContent: "Strumenti necessari", style: "margin-top:8px"}));
-  if (!c.tools.length) box.appendChild(el("div", {className: "note", textContent: "Nessuno: LoneCode apre, colora e salva questi file da solo."}));
+  if (!c.tools.length) box.appendChild(el("div", {className: "note", textContent: "Nessuno: KlyvCode apre, colora e salva questi file da solo."}));
   c.tools.forEach((x) => box.appendChild(el("div", {}, [el("span", {textContent: (x.found ? "✓ " : "✗ ") + x.name, style: x.found ? "color:var(--ok)" : "color:var(--err2)"}), el("small", {className: "note", textContent: x.found ? "  " + x.path : "  non trovato nel PATH"})])));
   const missing = c.tools.some((x) => !x.found);
   if (missing && (c.winget || c.manual)) box.appendChild(el("div", {className: "note", textContent: "Per installarlo: «Compilatori e interpreti» → " + c.install_name + (c.winget ? " (winget " + c.winget + ")" : "") + (c.manual ? " · oppure " + c.manual : "") + ". Non viene installato nulla senza la tua conferma."}));

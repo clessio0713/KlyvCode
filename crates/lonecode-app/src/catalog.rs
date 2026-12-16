@@ -74,7 +74,7 @@ pub fn download_url(name: &str) -> Option<&'static str> {
 
 /// Apre la pagina di download nel browser predefinito (solo indirizzi del catalogo).
 pub fn open_download(name: &str) -> Result<String, String> {
-    let url = download_url(name).ok_or_else(|| format!("{name}: non c'è niente da scaricare, LoneCode apre questi file da solo"))?;
+    let url = download_url(name).ok_or_else(|| format!("{name}: non c'è niente da scaricare, KlyvCode apre questi file da solo"))?;
     let (prog, args): (&str, Vec<&str>) = if cfg!(windows) {
         ("explorer.exe", vec![url])
     } else if cfg!(target_os = "macos") {
@@ -92,7 +92,7 @@ pub fn open_download(name: &str) -> Result<String, String> {
     Ok(format!("Aperta nel browser la pagina ufficiale di {name}: {url}"))
 }
 
-/// Estensioni che Windows esegue con il doppio clic (script di sistema): LoneCode
+/// Estensioni che Windows esegue con il doppio clic (script di sistema): KlyvCode
 /// non si registra mai in «Apri con» per queste, altrimenti Windows chiederebbe
 /// con quale app aprirle invece di eseguirle (successo con gli script .bat).
 pub const SCRIPT_EXTS: &[&str] = &["bat", "cmd", "ps1", "psm1", "vbs", "ahk"];
@@ -592,11 +592,11 @@ mod tests {
         assert!(Prefs::default().move_lang("Python", "boh").is_err());
     }
 
-    /// «Apri con LoneCode» deve valere per tutti i linguaggi del catalogo: lo script di Windows
+    /// «Apri con KlyvCode» deve valere per tutti i linguaggi del catalogo: lo script di Windows
     /// e il disinstallatore devono elencare tutte le loro estensioni.
     #[test]
     fn windows_open_with_scripts_list_every_catalog_extension() {
-        let reg = include_str!("../../../apri-con-lonecode.bat");
+        let reg = include_str!("../../../apri-con-klyvcode.bat");
         // gli script eseguibili non devono MAI essere nell'elenco delle registrazioni
         let exts_line = reg.lines().find(|l| l.starts_with("set \"EXTS=")).unwrap();
         for s in SCRIPT_EXTS {
@@ -609,7 +609,7 @@ mod tests {
                 "{s} va ripulito dallo script"
             );
         }
-        let unreg = include_str!("../../../uninstalla-lonecode.bat");
+        let unreg = include_str!("../../../uninstalla-klyvcode.bat");
         for l in LANGS {
             for e in std::iter::once(&l.ext).chain(l.more.iter()) {
                 let w = format!(" {e} ");
@@ -622,12 +622,12 @@ mod tests {
                 };
                 assert!(
                     listed(reg),
-                    "apri-con-lonecode.bat non elenca .{e} ({})",
+                    "apri-con-klyvcode.bat non elenca .{e} ({})",
                     l.name
                 );
                 assert!(
                     listed(unreg),
-                    "uninstalla-lonecode.bat non elenca .{e} ({})",
+                    "uninstalla-klyvcode.bat non elenca .{e} ({})",
                     l.name
                 );
             }

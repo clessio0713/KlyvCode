@@ -41,7 +41,7 @@ function logoUpdate() {
   LG.key = key;
   document.querySelectorAll("img.lgimg").forEach((img) => {
     let m = img.nextElementSibling; if (!(m && m.classList.contains("lgm"))) { m = el("span", {className: "lgm"}); img.after(m); }
-    if (cats) { const s = logoStops(cats); m.style.background = s.css; m.style.display = "inline-block"; m.setAttribute("role", "img"); m.setAttribute("aria-label", "Logo LoneCode, " + logoNames(cats)); img.style.display = "none"; }
+    if (cats) { const s = logoStops(cats); m.style.background = s.css; m.style.display = "inline-block"; m.setAttribute("role", "img"); m.setAttribute("aria-label", "Logo KlyvCode, " + logoNames(cats)); img.style.display = "none"; }
     else { m.style.display = "none"; img.style.display = ""; }
   });
   logoFavicon(cats);

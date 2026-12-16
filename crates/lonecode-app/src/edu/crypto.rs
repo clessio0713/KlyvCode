@@ -1,5 +1,5 @@
 //! Crittografia di Education, solo con la libreria standard e lo SHA-256 già presente
-//! in LoneCode (`lonecode-audit`):
+//! in KlyvCode (`lonecode-audit`):
 //! - numeri casuali del sistema operativo (`BCryptGenRandom` su Windows, `/dev/urandom` altrove);
 //! - HMAC-SHA-256 e PBKDF2-HMAC-SHA-256 per le password (sale individuale, 210.000 iterazioni,
 //!   come raccomandato da OWASP per PBKDF2-SHA256);

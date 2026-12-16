@@ -32,9 +32,9 @@ async function modeDialog() {
 /* ---------- Primi passi: guida passo passo con le azioni vere ---------- */
 async function guideDialog() {
   const steps = [
-    ["1. Scegli una cartella", "È dove LoneCode salva i tuoi file. Scrivila nel campo in alto a sinistra e premi «Vai», oppure crea un progetto nuovo da un modello.", "Nuovo progetto da modello…", () => newProjectDialog()],
+    ["1. Scegli una cartella", "È dove KlyvCode salva i tuoi file. Scrivila nel campo in alto a sinistra e premi «Vai», oppure crea un progetto nuovo da un modello.", "Nuovo progetto da modello…", () => newProjectDialog()],
     ["2. Crea un file", "«+ Nuovo file»: scegli il linguaggio (per iniziare va benissimo Python) e un nome. L'estensione giusta si aggiunge da sola.", "Nuovo file…", () => newFileDialog()],
-    ["3. Scrivi il codice", "Scrivi nell'editor, o parti da un esempio commentato. Mentre scrivi, LoneCode suggerisce i nomi e, dopo «(», i parametri delle funzioni.", "Apri un esempio…", () => examplesDialog()],
+    ["3. Scrivi il codice", "Scrivi nell'editor, o parti da un esempio commentato. Mentre scrivi, KlyvCode suggerisce i nomi e, dopo «(», i parametri delle funzioni.", "Apri un esempio…", () => examplesDialog()],
     ["4. Salva", "Ctrl+S oppure il pulsante «Salva». Il pallino ● sulla scheda vuol dire «modifiche non salvate».", "", null],
     ["5. Esegui", "Premi «▶ Esegui» (F5): il risultato compare nel terminale in basso. Se il programma chiede qualcosa, scrivi nel campo sotto e premi Invio.", "", null],
     ["6. Se c'è un errore", "La riga sbagliata viene sottolineata in rosso e il pannello Problemi spiega in italiano cosa vuol dire e cosa provare. F8 porta all'errore.", "Apri il pannello Problemi", () => showRight(true, "prob")]

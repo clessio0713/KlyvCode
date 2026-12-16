@@ -1,21 +1,23 @@
-<p align="center"><img src="assets/logo.webp" alt="Logo di LoneCode" width="200"></p>
+<p align="center"><a href="https://clessio0713.github.io/KlyvCode/"><img src="docs/presentazione.png" alt="KlyvCode: apri qualsiasi codice, con un solo programma"></a></p>
 
-LoneCode v.0.2.17
+Pagina di presentazione: https://clessio0713.github.io/KlyvCode/
+
+KlyvCode v.0.2.18
 Ambiente di sviluppo (IDE) per Windows, gratuito e open source, di Clessio Barone.
 
-LoneCode serve per scrivere, eseguire e correggere programmi in molti linguaggi, in un'unica finestra. È pensato sia per chi programma da tempo sia per studenti, docenti e principianti.
+KlyvCode serve per scrivere, eseguire e correggere programmi in molti linguaggi, in un'unica finestra. È pensato sia per chi programma da tempo sia per studenti, docenti e principianti.
 
 Scaricare e installare
 - Vai su Releases (a destra in questa pagina) e scarica l'ultima versione.
-- LoneCode-Setup.exe: doppio clic e segui le domande. Lo trovi poi nel menu Start.
-- LoneCode-windows-x64.zip: la versione senza installazione. Estrai lo zip in una cartella e avvia LoneCode-App.exe.
+- KlyvCode-Setup.exe: doppio clic e segui le domande. Lo trovi poi nel menu Start.
+- KlyvCode-windows-x64.zip: la versione senza installazione. Estrai lo zip in una cartella e avvia KlyvCode-App.exe.
 - Serve Windows 10 o 11 a 64 bit. Se Windows mostra «Windows ha protetto il PC», clicca Ulteriori informazioni → Esegui comunque (il programma non è ancora firmato digitalmente).
 - I compilatori non sono dentro il download: li installi quando vuoi da CodeFlow → Installa compilatori, una casella per linguaggio.
 
 Cosa sa fare
 - Editor: colori della sintassi, numeri di riga, schede, cerca e sostituisci (anche su più file), più cursori, minimappa, percorso nel codice (progetto › file › classe › metodo), modelli di codice con Tab, formatta al salvataggio, vista divisa modificabile, cronologia degli appunti (solo in memoria), zoom, temi, salvataggio automatico, ripristino delle schede aperte.
 - Interfaccia in 10 lingue (Centro Impostazioni → Lingua): italiano, inglese UK e US, spagnolo, francese, tedesco, portoghese, russo, cinese, giapponese; dalla v.0.2.1 si traduce tutta l'interfaccia, compresi i messaggi del programma (non il codice né l'output). Centro Impostazioni con colori indipendenti per le quattro aree.
-- Navigazione: cerca simbolo in tutto il progetto, vai alla definizione e all'implementazione, gerarchia del tipo e delle chiamate (con il server dei linguaggi o con l'indice dei simboli di LoneCode).
+- Navigazione: cerca simbolo in tutto il progetto, vai alla definizione e all'implementazione, gerarchia del tipo e delle chiamate (con il server dei linguaggi o con l'indice dei simboli di KlyvCode).
 - Catalogo linguaggi: 95 linguaggi riconosciuti dall'estensione del file (Python, C, C++, C#, Java, JavaScript, TypeScript, Rust, Go, Kotlin, Swift, PHP, Ruby, Dart, HTML, CSS, SQL, Lua, R, Assembly, Visual Basic, PowerShell, Bash e molti altri).
 - Esegui (F5): compila ed esegue il file con i compilatori veri, mostra l'output, accetta l'input da tastiera e si ferma con Stop. Gli errori compaiono nel pannello Problemi con la riga giusta.
 - Esegui per il web: pagine HTML, CSS e JavaScript da browser nell'anteprima integrata (con le altre pagine, i file collegati e gli errori della pagina); pagine PHP con il server PHP locale; progetti React, Vue, Angular, Svelte, Vite, TypeScript e server Node.js con il loro script `dev`/`start`, solo su questo PC. Se mancano le dipendenze propone npm install.
@@ -32,14 +34,14 @@ Cosa sa fare
 - Universal Developer Hub (dalla v.0.2.16, pulsante Strumenti): 41 strumenti con ricerca, preferiti e cronologia: formattatori e validatori (JSON, XML, YAML, SQL, CSS, HTML, JS), regex, confronto testi, JSON Schema/diff/JSONPath, CSV/JSON → SQL, API Studio (HTTP, GraphQL, raccolte, OpenAPI, generazione di codice), cURL, URL, Playground HTML/CSS/JS, SVG, JWT, hash e HMAC, chiavi SSH, UUID, dati di prova, timestamp, cron, MIME, colori e contrasto, codice in immagine, visualizzatore esadecimale, Auto-Detect del progetto e, dalla v.0.2.17, Database Explorer (SQLite, PostgreSQL, MySQL, MariaDB, SQL Server), Performance Analyzer (tempo, CPU, memoria, profiler per funzione), copertura del codice (Python, JavaScript, Go) e client WebSocket.
 - Intelligenza artificiale facoltativa (spenta finché non la accendi): Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, servizi compatibili OpenAI e Ollama in locale; agenti Claude Code, Codex, Gemini CLI e Copilot CLI aperti nel terminale. Anteprima di ogni invio, chiavi cifrate, codice ricevuto mai eseguito da solo.
 - Estensioni JavaScript (dalla v.0.2.17): installazione da cartella, attivazione con approvazione delle funzioni, esecuzione in un riquadro isolato senza rete né file.
-- LoneCode Guide (pulsante ?): 52 tutorial per Beginner, Education, Developer e IA con evidenziazione dell'interfaccia vera, ricerca per domande, progressi e ripresa.
+- KlyvCode Guide (pulsante ?): 52 tutorial per Beginner, Education, Developer e IA con evidenziazione dell'interfaccia vera, ricerca per domande, progressi e ripresa.
 - Tre modalità: Developer, Education (laboratorio con esercizi e verifica automatica; classi, compiti, consegne, correzioni e registro con il server della scuola) e Beginner (interfaccia semplice, guide, esempi).
 - Manuale in italiano dentro il programma (F1).
-- Apri con LoneCode da Esplora file; una sola finestra anche aprendo più file.
+- Apri con KlyvCode da Esplora file; una sola finestra anche aprendo più file.
 - Aggiornamenti da questa pagina, solo quando lo chiedi, controllati con SHA-256 e con ritorno alla versione precedente se qualcosa va storto.
 
 Sicurezza e privacy
-- Nessuna telemetria: LoneCode non manda niente su internet se non lo chiedi tu.
+- Nessuna telemetria: KlyvCode non manda niente su internet se non lo chiedi tu.
 - Non esegue mai da solo i file che apri.
 - La disinstallazione toglie il programma ma non i tuoi progetti né le tue impostazioni.
 

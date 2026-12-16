@@ -1,4 +1,4 @@
-//! Scheda di un linguaggio del Catalogo: cosa sa fare LoneCode con quel tipo
+//! Scheda di un linguaggio del Catalogo: cosa sa fare KlyvCode con quel tipo
 //! di file (estensioni, tipo di documento, esecuzione, formattazione,
 //! diagnostica, debug, creazione del programma) e quali strumenti servono,
 //! con lo stato «trovato / manca» letto dal PATH. Tutto ricavato dalle stesse

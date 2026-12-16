@@ -160,7 +160,7 @@ pub fn format_text(ext: &str, name: &str, text: &str) -> Result<(String, String)
         .iter()
         .find_map(|t| t.names.iter().find_map(|n| find_working(n)).map(|p| (t, p)))
     else {
-        return Err(format!("nessun formattatore installato per «.{ext}». Installa uno di questi: {} (LoneCode non installa nulla da solo)", suggestions(ext)));
+        return Err(format!("nessun formattatore installato per «.{ext}». Installa uno di questi: {} (KlyvCode non installa nulla da solo)", suggestions(ext)));
     };
     let safe_name: String = name
         .chars()

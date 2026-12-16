@@ -35,7 +35,7 @@ async function netPermit(url) {
   let host; try { host = new URL(url).host; } catch (e) { throw new Error("Indirizzo non valido"); }
   if (NET_OK.has(host)) return true;
   const v = await dialog("Permesso di rete", [el("p", {textContent: "Questo strumento vuole collegarsi a:"}), el("pre", {textContent: url}),
-    el("div", {className: "note", textContent: "LoneCode non si collega a internet senza il tuo permesso. La richiesta parte dal tuo computer (con curl) e la risposta resta qui. Il permesso vale fino alla chiusura di LoneCode e si può revocare dal Hub (Moduli)."})],
+    el("div", {className: "note", textContent: "KlyvCode non si collega a internet senza il tuo permesso. La richiesta parte dal tuo computer (con curl) e la risposta resta qui. Il permesso vale fino alla chiusura di KlyvCode e si può revocare dal Hub (Moduli)."})],
     [{label: "Annulla", value: null}, {label: "Solo questa volta", value: "once"}, {label: "Permetti " + host + " in questa sessione", cls: "primary", value: "session"}], {wide: true});
   if (!v) return false;
   if (v === "session") NET_OK.add(host);
@@ -166,7 +166,7 @@ hubModule({id: "url", name: "URL: analizza e codifica", cat: "Web e API", desc: 
   void r; go();
 }, test: () => eqT(urlParts("https://a.it/x?k=v").query, [["k", "v"]])});
 
-hubModule({id: "play", name: "Playground HTML, CSS e JavaScript", cat: "Web e API", desc: "Prova al volo pagina, stile e script in un riquadro isolato, con la console", perms: ["esegue il tuo JavaScript in un riquadro isolato (senza accesso a LoneCode e ai file)"], ui: (b) => {
+hubModule({id: "play", name: "Playground HTML, CSS e JavaScript", cat: "Web e API", desc: "Prova al volo pagina, stile e script in un riquadro isolato, con la console", perms: ["esegue il tuo JavaScript in un riquadro isolato (senza accesso a KlyvCode e ai file)"], ui: (b) => {
   const h = mono("HTML", "<h1>Ciao!</h1>\n<button id=\"b\">Clic</button>", 90), c = mono("CSS", "h1 { color: #e85d04; font-family: sans-serif; }", 70), j = mono("JavaScript", "document.getElementById('b').onclick = () => console.log('cliccato', 1 + 1);", 80);
   const fr = el("iframe", {sandbox: "allow-scripts", style: "width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff"}), con = el("pre", {className: "nt", style: "max-height:120px;overflow:auto;font-size:12px"});
   const run = () => {
@@ -177,7 +177,7 @@ hubModule({id: "play", name: "Playground HTML, CSS e JavaScript", cat: "Web e AP
   const onMsg = (e) => { if (e.source !== fr.contentWindow || !e.data || !e.data.lcPlay) return; con.textContent += (e.data.k === "log" ? "" : e.data.k.toUpperCase() + ": ") + e.data.a.join(" ") + "\n"; };
   window.addEventListener("message", onMsg); const stop = setInterval(() => { if (!document.contains(fr)) { window.removeEventListener("message", onMsg); clearInterval(stop); } }, 2000);
   b.append(labelOf("HTML", h), labelOf("CSS", c), labelOf("JavaScript", j), el("div", {className: "row"}, [el("button", {className: "btn sm primary", textContent: "▶ Aggiorna l'anteprima", onclick: run}), el("button", {className: "btn sm", textContent: "Salva come pagina nel progetto", onclick: () => hubNewFile("<!doctype html>\n<html lang=\"it\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Pagina</title>\n  <style>\n" + c.value + "\n  </style>\n</head>\n<body>\n" + h.value + "\n<scr" + "ipt>\n" + j.value + "\n<\/script>\n</body>\n</html>\n", "html")})]), fr, el("div", {className: "grp", textContent: "Console"}), con,
-    el("div", {className: "note", textContent: "Il riquadro è isolato (sandbox): lo script non vede LoneCode, il token, i tuoi file o i cookie. Per un progetto vero usa Esegui sulla pagina HTML: anteprima integrata."}));
+    el("div", {className: "note", textContent: "Il riquadro è isolato (sandbox): lo script non vede KlyvCode, il token, i tuoi file o i cookie. Per un progetto vero usa Esegui sulla pagina HTML: anteprima integrata."}));
   run();
 }, test: () => { if (!document.createElement("iframe").sandbox) throw new Error("iframe sandbox non disponibile"); return true; }});
 
@@ -219,7 +219,7 @@ hubModule({id: "jwt", name: "Decodifica JWT", cat: "Sicurezza", desc: "Intestazi
 }, test: async () => { const t = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"; return eqT(await jwtVerifyHmac(t, "your-256-bit-secret"), true); }});
 
 hubModule({id: "hash", name: "Hash e HMAC", cat: "Sicurezza", desc: "MD5, SHA-1, SHA-256, SHA-384, SHA-512 e HMAC con una chiave", ui: (b) => {
-  const inp = mono("Testo", "LoneCode"), key = el("input", {type: "password", placeholder: "Chiave HMAC (facoltativa)", spellcheck: false}), box = el("div"), n = errNote();
+  const inp = mono("Testo", "KlyvCode"), key = el("input", {type: "password", placeholder: "Chiave HMAC (facoltativa)", spellcheck: false}), box = el("div"), n = errNote();
   const go = async () => {
     box.textContent = ""; const rows = [["MD5", md5(inp.value)]];
     for (const a of ["SHA-1", "SHA-256", "SHA-384", "SHA-512"]) rows.push([a, await hashText(a, inp.value)]);
@@ -239,7 +239,7 @@ hubModule({id: "ssh", name: "Chiavi SSH", cat: "Sicurezza", desc: "Crea una copp
       if (!(await confirmBox("Chiavi SSH", "Verranno creati due file nuovi in " + dir.value + ":\n\n" + name.value + " (chiave PRIVATA: non darla a nessuno)\n" + name.value + ".pub (chiave pubblica: questa si copia su GitHub, sul server…)\n\nLa chiave privata è senza passphrase: per aggiungerne una, dal terminale: ssh-keygen -p -f " + name.value, "Genera"))) return;
       try { const r = await callJ("ssh_keygen", {dir: dir.value.trim(), name: name.value.trim(), kind: kind.value, comment: com.value.trim(), confirm: "1"}); out.value = r.pub; n.set("Creata. Chiave privata: " + r.key + " — la pubblica è qui sotto."); } catch (e) { n.set(e.message, true); }
     }}), out, n, resultBtns(() => out.value, "pub"),
-    el("div", {className: "note", textContent: "La chiave privata non viene mai mostrata né copiata da LoneCode. Un file con lo stesso nome non viene sovrascritto."}));
+    el("div", {className: "note", textContent: "La chiave privata non viene mai mostrata né copiata da KlyvCode. Un file con lo stesso nome non viene sovrascritto."}));
 }, test: async () => { const r = await api("ssh_keygen", {dir: "x", name: "y"}); if (r.ok || !/conferma/.test(r.error)) throw new Error("senza conferma doveva essere rifiutato"); return true; }});
 
 hubModule({id: "uuid", name: "Generatore di UUID", cat: "Generatori", desc: "UUID v4 (casuali) e v7 (ordinati nel tempo), anche in blocco", ui: (b) => {
@@ -269,7 +269,7 @@ hubModule({id: "gitignore", name: "Generatore di .gitignore", cat: "Git", desc: 
   Object.keys(GITIGNORE).forEach((k) => { const [i, lab] = chk(k); checks[k] = i; i.onchange = go; box.appendChild(lab); });
   function go() { out.value = gitignoreFor(Object.keys(checks).filter((k) => checks[k].checked)); }
   const t = curTab(); const guess = t && {py: "Python", js: "Node.js", ts: "Node.js", rs: "Rust", java: "Java", c: "C / C++", cpp: "C / C++", cs: "C# / .NET", go: "Go", php: "PHP", rb: "Ruby"}[t.ext];
-  ["Windows", "LoneCode"].concat(guess ? [guess] : []).forEach((k) => { checks[k].checked = true; });
+  ["Windows", "KlyvCode"].concat(guess ? [guess] : []).forEach((k) => { checks[k].checked = true; });
   b.append(box, out, el("div", {className: "row", style: "gap:4px"}, [el("button", {className: "btn sm primary", textContent: "Crea .gitignore nel progetto", onclick: async () => {
     if (!cwd) { toast("Scegli prima una cartella di lavoro."); return; }
     try { const p = await call("create", {dir: cwd, name: ".gitignore", kind: "file"}); const r = await api("save", {path: p, content: out.value}); if (!r.ok) throw new Error(r.error); await openFile(p); toast(".gitignore creato."); }
@@ -334,7 +334,7 @@ hubModule({id: "hex", name: "Visualizzatore esadecimale", cat: "File e progetto"
   if (path.value) load();
 }, test: async () => { const r = await api("hex_dump", {path: ""}); if (r.ok) throw new Error("doveva chiedere il percorso"); return true; }});
 
-hubModule({id: "detect", name: "LoneCode Auto-Detect", cat: "File e progetto", desc: "Analisi del progetto: linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger", perms: ["file: solo lettura della cartella di lavoro"], ui: (b) => detectUI(b),
+hubModule({id: "detect", name: "KlyvCode Auto-Detect", cat: "File e progetto", desc: "Analisi del progetto: linguaggi, framework, librerie, gestori di pacchetti, file principali, comandi, test, build e debugger", perms: ["file: solo lettura della cartella di lavoro"], ui: (b) => detectUI(b),
   test: async () => { const r = await api("auto_detect", {dir: ""}); if (r.ok) throw new Error("doveva chiedere la cartella"); return true; }});
 
 hubModule({id: "minify", name: "Formatta e minifica CSS, HTML, JavaScript", cat: "Formattare e validare", desc: "CSS formattato o compatto, HTML compatto, JavaScript senza commenti e righe vuote (sicuro)", ui: (b) => ioBlock(b, "Incolla il codice", [
@@ -419,7 +419,7 @@ async function detectUI(b) {
       const r = await callJ("auto_detect", {dir: cwd}); n.set(r.files + " file esaminati" + (r.truncated ? " (fermato a 20 000)" : "") + " · nessun file modificato, niente installato");
       const sec = (t, v) => { box.appendChild(el("div", {className: "grp", textContent: t, style: "margin-top:8px"})); box.appendChild(Array.isArray(v) ? el("div", {className: "nt", textContent: v.length ? v.join(", ") : "—"}) : v); };
       sec("Linguaggi", r.langs.map(([l, c]) => l + " (" + c + ")")); sec("Framework e librerie principali", r.frameworks); sec("Gestori di pacchetti", r.managers); sec("Build e distribuzione", r.build);
-      sec("File principali", r.main); sec("Test", r.tests); sec("Debugger disponibili in LoneCode", r.debug); sec("Cartelle", r.dirs); sec("Dipendenze dichiarate", r.libs.slice(0, 40));
+      sec("File principali", r.main); sec("Test", r.tests); sec("Debugger disponibili in KlyvCode", r.debug); sec("Cartelle", r.dirs); sec("Dipendenze dichiarate", r.libs.slice(0, 40));
       sec("Comandi del progetto", r.commands.length ? el("div", {}, r.commands.map(([what, c]) => el("div", {style: "margin:3px 0"}, [el("span", {className: "note", textContent: what + ": "}), copyable(c)]))) : ["—"]);
       box.appendChild(el("div", {className: "note", textContent: "I comandi si copiano con un clic e si eseguono nel terminale (non partono da soli). Le dipendenze si gestiscono da Progetto: dipendenze, sempre con conferma."}));
     } catch (e) { n.set(e.message, true); }

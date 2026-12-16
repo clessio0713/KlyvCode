@@ -1,13 +1,13 @@
 //! Debugger per Java con `jdb`, il debugger ufficiale incluso nel JDK.
 //!
-//! Il programma parte (come processo normale di LoneCode, con il suo terminale e il suo
-//! input) con l'agente JDWP fermo all'avvio e in ascolto solo su 127.0.0.1; LoneCode avvia
+//! Il programma parte (come processo normale di KlyvCode, con il suo terminale e il suo
+//! input) con l'agente JDWP fermo all'avvio e in ascolto solo su 127.0.0.1; KlyvCode avvia
 //! `jdb -attach` e lo comanda dallo stdin/stdout. Lo stato (fermo/in corsa, riga, call
 //! stack, variabili) viene esposto con le stesse API `ndbg_*` del debugger di Node.js, così
 //! l'interfaccia è la stessa.
 //!
 //! Niente è simulato: breakpoint, passi, variabili, espressioni e cambio di valore sono
-//! quelli di jdb. Condizioni e «fermati alla N-esima volta» li calcola LoneCode chiedendo a
+//! quelli di jdb. Condizioni e «fermati alla N-esima volta» li calcola KlyvCode chiedendo a
 //! jdb il valore della condizione a ogni passaggio (jdb da solo non le ha).
 
 use crate::procs::Bp;

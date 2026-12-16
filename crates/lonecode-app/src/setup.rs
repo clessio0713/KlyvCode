@@ -1,4 +1,4 @@
-//! `lonecode setup` e «Installa compilatori»: quali linguaggi mancano e come
+//! `klyvcode setup` e «Installa compilatori»: quali linguaggi mancano e come
 //! installarli, sempre dopo un piano e una conferma esplicita.
 //!
 //! Tre modi, scelti per ogni linguaggio:
@@ -6,7 +6,7 @@
 //!   `microsoft/winget-pkgs`. Se un ID sparisse, winget dà errore e non installa nulla.
 //! - **script** (`scarica-compilatori.ps1`): versione portatile scaricata dal sito
 //!   ufficiale, controllata con SHA-256/SHA-512 e messa in una cartella
-//!   `compilatori` di LoneCode (niente installazione nel sistema). Serve per i
+//!   `compilatori` di KlyvCode (niente installazione nel sistema). Serve per i
 //!   linguaggi che winget non ha (Kotlin, TypeScript) e per Rust, che così funziona
 //!   senza Visual Studio (versione GNU).
 //! - **a mano**: solo il link al sito ufficiale (Haskell).
@@ -77,9 +77,9 @@ pub const CATALOG: [Entry; 54] = [
     e("Perl", &["perl"], &["Perl"], Some("StrawberryPerl.StrawberryPerl"), None, "https://strawberryperl.com", 600, ""),
     e("R", &["Rscript"], &["R"], Some("RProject.R"), None, "https://cran.r-project.org/bin/windows/base/", 400, ""),
     e("Julia", &["julia"], &["Julia"], Some("Julialang.Julia"), None, "https://julialang.org/downloads/", 900, ""),
-    e("Haskell", &["ghc"], &["Haskell"], None, None, "https://www.haskell.org/ghcup/", 3000, "Si installa con GHCup dal sito ufficiale (un comando di PowerShell): LoneCode non lo fa da solo."),
+    e("Haskell", &["ghc"], &["Haskell"], None, None, "https://www.haskell.org/ghcup/", 3000, "Si installa con GHCup dal sito ufficiale (un comando di PowerShell): KlyvCode non lo fa da solo."),
     e("Elixir", &["elixir"], &["Elixir"], Some("Elixir.Elixir"), None, "https://elixir-lang.org/install.html", 150, "Elixir ha bisogno anche di Erlang/OTP (è nell'elenco)."),
-    e("Deno", &["deno"], &[], Some("DenoLand.Deno"), None, "https://deno.com", 120, "LoneCode lo usa per eseguire i file TypeScript."),
+    e("Deno", &["deno"], &[], Some("DenoLand.Deno"), None, "https://deno.com", 120, "KlyvCode lo usa per eseguire i file TypeScript."),
     e("TypeScript", &["tsc"], &["TypeScript", "TSX"], None, Some("typescript"), "https://www.typescriptlang.org/download", 25, "Si installa con npm: serve prima Node.js."),
     e("PowerShell", &["pwsh"], &["PowerShell"], Some("Microsoft.PowerShell"), None, "https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows", 200, "Windows PowerShell 5 è già in Windows: questo è PowerShell 7."),
     e("Scala", &["scala", "scala-cli"], &["Scala"], Some("VirtusLab.ScalaCLI"), None, "https://www.scala-lang.org/download/", 60, "Scala CLI scarica da solo Java e Scala la prima volta che lo usi."),
@@ -103,7 +103,7 @@ pub const CATALOG: [Entry; 54] = [
     e("Objective-C (Clang/LLVM)", &["clang"], &["Objective-C"], Some("LLVM.LLVM"), None, "https://releases.llvm.org", 2500, "Clang compila l'Objective-C; per le librerie di Apple (Foundation) su Windows serve anche GNUstep."),
     e("VHDL (GHDL)", &["ghdl"], &["VHDL"], Some("ghdl.ghdl"), None, "https://github.com/ghdl/ghdl/releases", 200, ""),
     e("Odin", &["odin"], &["Odin"], None, None, "https://odin-lang.org/docs/install/", 200, "Su Windows Odin vuole Visual Studio (Build Tools) di Microsoft: si installa a mano."),
-    e("Bash e AWK (Git per Windows)", &["bash", "awk"], &["Bash", "AWK"], Some("Git.Git"), None, "https://git-scm.com/download/win", 400, "Git per Windows contiene Bash, AWK e gli altri comandi Unix: LoneCode li trova da solo."),
+    e("Bash e AWK (Git per Windows)", &["bash", "awk"], &["Bash", "AWK"], Some("Git.Git"), None, "https://git-scm.com/download/win", 400, "Git per Windows contiene Bash, AWK e gli altri comandi Unix: KlyvCode li trova da solo."),
     e("Raku", &["raku"], &["Raku"], Some("Rakudo.Rakudo"), None, "https://rakudo.org/downloads", 200, ""),
     e("Tcl", &["tclsh"], &["Tcl"], Some("Magicsplat.TclTk"), None, "https://www.magicsplat.com/tcl-installer/", 100, ""),
     e("SQL (SQLite)", &["sqlite3"], &["SQL"], Some("SQLite.SQLite"), None, "https://www.sqlite.org/download.html", 5, ""),
@@ -117,7 +117,7 @@ pub const CATALOG: [Entry; 54] = [
 ];
 
 /// Programmi che Windows non mette nel PATH ma che stanno in una cartella fissa:
-/// (variabile d'ambiente, resto del percorso). LoneCode li aggiunge in FONDO al PATH
+/// (variabile d'ambiente, resto del percorso). KlyvCode li aggiunge in FONDO al PATH
 /// dei programmi che avvia (così i comandi di Windows restano quelli di prima).
 pub const KNOWN_DIRS: &[(&str, &str)] = &[
     ("ProgramFiles", r"Git\bin"),

@@ -342,7 +342,7 @@ fn api_lists_targets_from_the_catalog_and_converts_verifies_and_compares() {
             .unwrap()
             .as_str()
             .unwrap()
-            .contains("Convertito da LoneCode da «doppio.py»"));
+            .contains("Convertito da KlyvCode da «doppio.py»"));
     }
     // programma non convertibile: stato «non completata» e nessun codice
     let r = crate::json::parse(
@@ -548,7 +548,7 @@ fn python_to_go_programs_behave_the_same() {
         )
         .expect("go build");
         if b.exit_code != Some(0) {
-            failures.push(format!("{name}: non compila:\n{}{}\n--- codice\n{}", b.stdout, b.stderr, c.code.split("// ---- supporto aggiunto da LoneCode").next().unwrap_or("")));
+            failures.push(format!("{name}: non compila:\n{}{}\n--- codice\n{}", b.stdout, b.stderr, c.code.split("// ---- supporto aggiunto da KlyvCode").next().unwrap_or("")));
             continue;
         }
         let (po, pok) = run(py.to_str().unwrap(), &[pf.to_str().unwrap()], &dir, input);
@@ -556,7 +556,7 @@ fn python_to_go_programs_behave_the_same() {
         if po != go_out || pok != gok {
             failures.push(format!(
                 "{name}:\n--- Python ({pok})\n{po}\n--- Go ({gok})\n{go_out}\n--- codice\n{}",
-                c.code.split("// ---- supporto aggiunto da LoneCode").next().unwrap_or("")
+                c.code.split("// ---- supporto aggiunto da KlyvCode").next().unwrap_or("")
             ));
         }
     }
@@ -592,7 +592,7 @@ fn python_to_rust_programs_behave_the_same() {
             &crate::runner::cfg(&dir, 180, None),
         )
         .expect("rustc");
-        let body = c.code.split("// ---- supporto aggiunto da LoneCode").next().unwrap_or("").to_string();
+        let body = c.code.split("// ---- supporto aggiunto da KlyvCode").next().unwrap_or("").to_string();
         if b.exit_code != Some(0) {
             failures.push(format!("{name}: non compila:\n{}{}\n--- codice\n{}", b.stdout, b.stderr, numbered(&body)));
             continue;
@@ -635,7 +635,7 @@ fn python_to_c_programs_behave_the_same() {
             &crate::runner::cfg(&dir, 180, None),
         )
         .expect("gcc");
-        let body = c.code.split("// ---- fine delle dichiarazioni del supporto").nth(1).unwrap_or("").split("// ---- supporto aggiunto da LoneCode (continua)").next().unwrap_or("").to_string();
+        let body = c.code.split("// ---- fine delle dichiarazioni del supporto").nth(1).unwrap_or("").split("// ---- supporto aggiunto da KlyvCode (continua)").next().unwrap_or("").to_string();
         if b.exit_code != Some(0) {
             failures.push(format!("{name}: non compila:\n{}{}\n--- codice\n{}", b.stdout, b.stderr, numbered(&body)));
             continue;
@@ -691,7 +691,7 @@ fn dotnet_programs(py: &std::path::Path, dotnet: &std::path::Path, ext: &str, la
         let pj = sub.join(format!("programma.{ext}proj"));
         std::fs::write(&pj, proj(cf.to_str().unwrap(), major)).unwrap();
         let b = lonecode_run::run(dotnet.to_str().unwrap(), &["build", pj.to_str().unwrap(), "-o", sub.join("bin").to_str().unwrap(), "-v", "q"], &crate::runner::cfg(&sub, 300, None)).expect("dotnet build");
-        let body = c.code.split("supporto aggiunto da LoneCode").next().unwrap_or("").to_string();
+        let body = c.code.split("supporto aggiunto da KlyvCode").next().unwrap_or("").to_string();
         if b.exit_code != Some(0) {
             failures.push(format!("{name}: non compila:\n{}{}\n--- codice\n{}", b.stdout, b.stderr, numbered(&body)));
             continue;

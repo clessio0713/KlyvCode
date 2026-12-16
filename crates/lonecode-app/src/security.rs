@@ -311,8 +311,8 @@ pub fn run_scan(dir: &Path, area: &str) -> Report {
             .collect();
         let expected = [
             "build-windows.bat",
-            "uninstalla-lonecode.bat",
-            "apri-con-lonecode.bat",
+            "uninstalla-klyvcode.bat",
+            "apri-con-klyvcode.bat",
             "crea-pacchetto-aggiornamento.bat",
             "gradlew.bat",
             "mvnw.cmd",
@@ -489,10 +489,10 @@ fn sandbox_status(run_secs: u64) -> String {
         ("Terminazione dell'intero albero dei processi", "attiva", if win { "«Ferma» usa taskkill /T /F: chiude anche i processi figli. (Verificato dai test su Linux; su Windows dal codice, non da me su un PC Windows.)".into() } else { "«Ferma» chiude il gruppo di processi (anche i figli). Verificato dai test.".into() }),
         ("Tempo massimo di esecuzione", if run_secs > 0 { "attiva" } else { "spenta" }, if run_secs > 0 { format!("I programmi vengono fermati dopo {run_secs} secondi (Impostazioni).") } else { "Nessun limite: imposta «Tempo massimo» nelle impostazioni per fermare i programmi bloccati.".into() }),
         ("Variabili d'ambiente ridotte", "attiva", "I programmi ricevono solo le variabili di sistema necessarie: token o password nelle variabili d'ambiente (es. GITHUB_TOKEN) non vengono passati.".into()),
-        ("Limite dell'output in memoria", "attiva", "L'output molto lungo viene troncato in memoria per non bloccare LoneCode.".into()),
+        ("Limite dell'output in memoria", "attiva", "L'output molto lungo viene troncato in memoria per non bloccare KlyvCode.".into()),
         ("Conferma prima di eseguire", "attiva", "Ogni esecuzione parte solo da un tuo comando; il codice non viene mai eseguito all'apertura del file.".into()),
         ("Cartelle temporanee", "attiva", "I file compilati vanno in cartelle temporanee lonecode-run-* che vengono cancellate alla fine.".into()),
-        ("Isolamento della rete", if ns { "solo da riga di comando" } else { "non disponibile" }, if ns { "Su Linux «lonecode sandbox» isola rete, processi e IPC con i namespace. «Esegui» nell'interfaccia NON isola la rete.".into() } else if win { "Su Windows 10/11 LoneCode non isola la rete: un programma eseguito può usare Internet come qualsiasi altro programma.".into() } else { "Namespace non disponibili su questo sistema.".into() }),
+        ("Isolamento della rete", if ns { "solo da riga di comando" } else { "non disponibile" }, if ns { "Su Linux «lonecode sandbox» isola rete, processi e IPC con i namespace. «Esegui» nell'interfaccia NON isola la rete.".into() } else if win { "Su Windows 10/11 KlyvCode non isola la rete: un programma eseguito può usare Internet come qualsiasi altro programma.".into() } else { "Namespace non disponibili su questo sistema.".into() }),
         ("Isolamento del filesystem", "non disponibile", "Il programma eseguito può leggere e scrivere i file a cui hai accesso tu. Esegui solo codice di cui ti fidi.".into()),
         ("Limiti di memoria/CPU", "non disponibile", if win { "Non sono usati Job Object di Windows: nessun limite di memoria o CPU.".into() } else { "Non sono usati cgroup/rlimit: nessun limite di memoria o CPU.".into() }),
     ];

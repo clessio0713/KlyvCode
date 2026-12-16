@@ -1,5 +1,5 @@
 
-/* ===================== LoneCode: pannello laterale destro, comandi, impostazioni, avvio ===================== */
+/* ===================== KlyvCode: pannello laterale destro, comandi, impostazioni, avvio ===================== */
 const RT = [["func", "Funzioni"], ["hist", "Cronologia"], ["prob", "Problemi"], ["test", "Test"], ["task", "Attività"], ["dbg", "Debug"], ["prev", "Anteprima"], ["lab", "Laboratorio"], ["edu", "Classe"], ["flow", "Flusso"], ["ext", "Estensioni"]];
 let rtab = "func", rtimer = 0;
 function showRight(on, tab) { if (tab) rtab = tab; $("rside").hidden = !on; if (on) renderRight(); }
@@ -170,7 +170,7 @@ const CMDS = [
   ["side", "Vista: pannello laterale", "Ctrl+B", () => showRight($("rside").hidden)], ["fn", "Vista: elenco funzioni", "", () => showRight(true, "func")], ["hist", "Vista: cronologia del file", "", () => showRight(true, "hist")], ["tasks", "Vista: attività", "", () => showRight(true, "task")], ["ext", "Vista: estensioni", "", () => showRight(true, "ext")],
   ["t_scan", "Strumenti: Sicurezza", "", () => openTool("scan")], ["t_search", "Strumenti: Cerca nei file", "Ctrl+Shift+F", () => openTool("search")], ["t_diff", "Strumenti: Confronta", "", () => openTool("diff")],
   ["t_git", "Strumenti: CodeFlow (codice, versioni, Git e repository)", "", () => openTool("git")], ["cf_versions", "CodeFlow: versioni del file aperto (confronta, ripristina)", "", () => cfFileVersions()], ["cf_activity", "CodeFlow: attività del progetto", "", () => cwd ? cfActivity(cwd) : toast("Imposta una cartella di lavoro.")], ["cf_stash", "CodeFlow: modifiche messe da parte (stash)", "", async () => { if (!cwd) { toast("Imposta una cartella di lavoro."); return; } let st; try { st = await callJ("git_state", {dir: cwd}); } catch (e) { toast(e.message); return; } if (!st.repo) { toast("Questa cartella non è un repository."); return; } openTool("git"); cfStashDialog(cwd, $("tform"), st); }], ["t_snap", "Strumenti: Snapshot", "", () => openTool("snap")], ["t_cat", "Strumenti: Catalogo linguaggi", "", () => openTool("cat")],
-  ["updates", "Aggiornamenti di LoneCode…", "", updateDialog], ["builddbg", "Esegui: compila (Debug) — C, C++, Rust, Go", "Ctrl+Shift+B", () => buildLocal(false)], ["buildrel", "Esegui: compila (Release) — C, C++, Rust, Go", "", () => buildLocal(true)],
+  ["updates", "Aggiornamenti di KlyvCode…", "", updateDialog], ["builddbg", "Esegui: compila (Debug) — C, C++, Rust, Go", "Ctrl+Shift+B", () => buildLocal(false)], ["buildrel", "Esegui: compila (Release) — C, C++, Rust, Go", "", () => buildLocal(true)],
   ["preview", "Vista: anteprima HTML (si aggiorna mentre scrivi)", "", previewOpen], ["watch", "Debug: aggiungi espressione da osservare (Watch)…", "", async () => { const x = await askText("Espressione da osservare", "Variabile o espressione (es. totale, lista[0])", ""); if (x) { watchAdd(x); showRight(true, "dbg"); } }],
   ["probnext", "Vai al problema successivo nel file", "F8", () => probGo(1)], ["probprev", "Vai al problema precedente nel file", "Shift+F8", () => probGo(-1)],
   ["msnext", "Modifica: selezione multipla — aggiungi la prossima occorrenza", "Ctrl+D", () => msNext(false)], ["msall", "Modifica: selezione multipla — tutte le occorrenze", "Ctrl+Shift+L", () => msNext(true)],
@@ -191,7 +191,7 @@ const CMDS = [
   ["newproj", "Progetto: nuovo…", "", newProjectDialog],
   ["zoomin", "Vista: ingrandisci testo (Ctrl++ o Ctrl+rotellina)", "", () => zoomBy(1)], ["zoomout", "Vista: riduci testo (Ctrl+-)", "", () => zoomBy(-1)], ["zoom0", "Vista: dimensione testo predefinita (Ctrl+0)", "", zoomReset],
   ["showws", "Vista: mostra/nascondi spazi, tabulazioni e a capo", "", toggleWs], ["format", "Modifica: formatta documento", "Alt+Shift+F", formatDoc],
-  ["eolpick", "File: fine riga (LF / CRLF / CR)…", "", () => pickMeta("eol")], ["encpick", "File: codifica (UTF-8, UTF-16, Latin-1…)…", "", () => pickMeta("enc")], ["diaginfo", "Aiuto: diagnostica interna di LoneCode", "", diagInfoDialog],
+  ["eolpick", "File: fine riga (LF / CRLF / CR)…", "", () => pickMeta("eol")], ["encpick", "File: codifica (UTF-8, UTF-16, Latin-1…)…", "", () => pickMeta("enc")], ["diaginfo", "Aiuto: diagnostica interna di KlyvCode", "", diagInfoDialog],
   ["convert", "CodeFlow: Converti codice…", "", convertCode], ["gui", "CodeFlow: Crea interfaccia grafica…", "", () => guiCreate()], ["clone", "CodeFlow: Clona repository…", "", cloneDialog], ["recentrepos", "CodeFlow: Repository recenti…", "", recentReposDialog], ["openrepo", "CodeFlow: Apri repository locale…", "", openRepoLocal],
   ["compilers", "Compilatori e interpreti (rileva / installa)", "", compilersDialog], ["compinst", "Installa compilatori… (scegli i linguaggi)", "", () => compilersInstallDialog(false)], ["theme", "Vista: cambia tema…", "", themePick], ["dbgview", "Vista: pannello Debug", "", () => showRight(true, "dbg")], ["langcard", "Catalogo linguaggi: scheda del linguaggio del file aperto", "", () => { const t = curTab(); const n = t && langName(t.ext); if (n) catInfoDialog(n); else openTool("cat"); }],
   ["workspace", "Workspace: salva lo stato ora", "", async () => { wsSave(); toast("Stato dell'area di lavoro salvato (cartella e file aperti)."); }],
@@ -205,7 +205,7 @@ const CMDS = [
   ["tests", "Vista: Test Explorer", "", () => { showRight(true, "test"); if (!TST.items.length && !TST.busy) testDiscover(); }], ["testall", "Test: cerca ed esegui", "", () => { showRight(true, "test"); testDiscover(); }],
   ["wsadd", "Workspace: aggiungi cartella…", "", wsAddFolder], ["wsrm", "Workspace: togli cartella…", "", wsRemoveFolder], ["projset", "Progetto: impostazioni…", "", projectSettings],
   ["profnew", "Profilo: nuovo da modello…", "", profileNewFromTemplate], ["reopen", "Schede: riapri l'ultima chiusa", "Ctrl+Shift+T", reopenClosed], ["closeall", "Schede: chiudi tutte", "", closeAllTabs], ["closeoth", "Schede: chiudi le altre", "", () => { const t = curTab(); if (t) closeOthers(t); }],
-  ["help", "Aiuto: scorciatoie e limiti noti", "", helpDialog], ["manual", "Aiuto: manuale di LoneCode", "F1", () => manualDialog()],
+  ["help", "Aiuto: scorciatoie e limiti noti", "", helpDialog], ["manual", "Aiuto: manuale di KlyvCode", "F1", () => manualDialog()],
   ["docfn", "Documentazione: documenta la funzione sotto il cursore", "Ctrl+Alt+D", docFunction], ["docproj", "Documentazione: genera la documentazione del progetto…", "", docProject], ["docreadme", "Documentazione: crea README.md del progetto", "", docReadme]
 ];
 if (typeof hubPaletteCmds === "function") CMDS.push(...hubPaletteCmds());
@@ -264,7 +264,7 @@ async function openStartupFiles() {
       if (await openFile(f.path, null, o)) opened.push(baseName(f.path)); else failed.push(f.path + ": " + (o.error || "non apribile"));
     }
     const bad = sf.rejected.concat(failed);
-    if (bad.length) showMsg("Da Windows sono arrivati file che non posso aprire:\n\n" + bad.join("\n") + (opened.length ? "\n\nAperti: " + opened.join(", ") : "") + "\n\nNessun file viene eseguito: LoneCode apre solo file di testo nell'editor.");
+    if (bad.length) showMsg("Da Windows sono arrivati file che non posso aprire:\n\n" + bad.join("\n") + (opened.length ? "\n\nAperti: " + opened.join(", ") : "") + "\n\nNessun file viene eseguito: KlyvCode apre solo file di testo nell'editor.");
     else if (opened.length) toast("Aperto da Windows: " + opened.join(", "));
   } catch (e) { /* niente da aprire */ }
   STARTUP_BUSY = false;
@@ -296,8 +296,8 @@ async function diagInfoDialog() {
   const lines = [];
   if (d.error) lines.push("Programma non raggiungibile: " + d.error);
   else {
-    lines.push("LoneCode v." + d.version + " · " + d.os + " · modalità " + (d.portable ? "portatile (portable.txt)" : "normale") + " · cartella impostazioni: " + d.config);
-    lines.push("Processi avviati da LoneCode in esecuzione: " + d.running + " (registrati: " + d.procs + ")");
+    lines.push("KlyvCode v." + d.version + " · " + d.os + " · modalità " + (d.portable ? "portatile (portable.txt)" : "normale") + " · cartella impostazioni: " + d.config);
+    lines.push("Processi avviati da KlyvCode in esecuzione: " + d.running + " (registrati: " + d.procs + ")");
     lines.push("Server dei linguaggi attivi: " + d.lsp);
     lines.push("Cartelle temporanee di esecuzione presenti: " + d.temp + (d.cleaned ? " (eliminate all'avvio " + d.cleaned + " rimaste da sessioni precedenti)" : ""));
     lines.push("Registro sicurezza: " + d.seclog + " eventi" + (d.seclog_ok ? " (catena integra)" : " (ATTENZIONE: catena non valida)"));
@@ -308,7 +308,7 @@ async function diagInfoDialog() {
   let pf = null; try { pf = await callJ("perf_info"); } catch (e) { /* vecchio server */ }
   lines.push("", "Prestazioni:");
   lines.push("  Disegno dell'editor: " + st("paint"));
-  lines.push("  Reazione a un tasto (parte di LoneCode): " + st("input"));
+  lines.push("  Reazione a un tasto (parte di KlyvCode): " + st("input"));
   const t = curTab(); if (t) { const w = viewWin(t); lines.push("  File aperto: " + lineCount(t.text) + " righe, " + (t.text.length / 1024).toFixed(0) + " KB" + (w.all ? " (disegnato tutto)" : " (disegnate solo le righe vicine allo schermo: " + (w.r1 - w.r0) + ")")); }
   if (performance.memory) lines.push("  Memoria dell'interfaccia (JavaScript): " + (performance.memory.usedJSHeapSize / 1048576).toFixed(1) + " MB");
   if (pf) {
@@ -352,13 +352,13 @@ $("gut").onclick = (e) => { const t = curTab(); if (!t || e.target.classList.con
 $("gut").onwheel = (e) => { const a = edTa(); if (a) a.scrollTop += e.deltaY; };
 window.addEventListener("resize", () => { measure(); syncScroll(); });
 /* chiusura senza domande (es. per lasciare lavorare l'installatore dell'aggiornamento) */
-async function quitNow(msg) { alive = false; try { await api("quit"); } catch (e) { /* già chiuso */ } document.body.textContent = msg || "LoneCode è stato chiuso."; }
+async function quitNow(msg) { await flushProfiles(); alive = false; try { await api("quit"); } catch (e) { /* già chiuso */ } document.body.textContent = msg || "KlyvCode è stato chiuso."; }
 $("quit").onclick = async () => {
   const d = tabs.filter(isDirty);
   if (d.length && !(await confirmBox("Uscire?", "Ci sono file con modifiche non salvate (" + d.map((t) => baseName(t.path)).join(", ") + "). Le bozze restano recuperabili al prossimo avvio.\n\nUscire comunque?", "Esci", true))) return;
   if (PR.list.some((p) => p.running) && !(await confirmBox("Programmi in esecuzione", "Uscendo fermo i programmi ancora in esecuzione.", "Esci e ferma", true))) return;
-  alive = false; try { await api("quit"); } catch (e) { /* già chiuso */ }
-  document.body.innerHTML = "<div style='height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#c9ccd3;font:16px Segoe UI,sans-serif'><img src='/logo.png' width=110><b style='letter-spacing:.08em'>LoneCode</b><span>LoneCode è stato chiuso. Puoi chiudere questa scheda.</span></div>";
+  await flushProfiles(); alive = false; try { await api("quit"); } catch (e) { /* già chiuso */ }
+  document.body.innerHTML = "<div style='height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#c9ccd3;font:16px Segoe UI,sans-serif'><img src='/logo.png' width=110><b style='letter-spacing:.08em'>KlyvCode</b><span>KlyvCode è stato chiuso. Puoi chiudere questa scheda.</span></div>";
 };
 setInterval(async () => {
   if (!alive) return;
@@ -397,6 +397,3 @@ async function recoverDrafts() {
     setTimeout(() => { BOOT_DONE = true; }, 2500);   // poi può aprirsi «Installa compilatori» (se chiesto dall'installatore)
   } catch (e) { setMsg("Non riesco a parlare con il programma. Riaprilo."); }
 })();
-</script>
-</body>
-</html>

@@ -1,5 +1,5 @@
-//! LoneCode in una finestra nativa: stessa interfaccia, ma con una finestra
-//! tutta sua (icona di LoneCode sulla barra delle applicazioni e sul titolo)
+//! KlyvCode in una finestra nativa: stessa interfaccia, ma con una finestra
+//! tutta sua (icona di KlyvCode sulla barra delle applicazioni e sul titolo)
 //! invece di una finestra di Edge. Usa WebView2, già presente in Windows 11 e
 //! nella maggior parte dei Windows 10.
 //!
@@ -46,10 +46,10 @@ fn wait_until(flag: &AtomicBool) {
 }
 
 fn main() {
-    // Compilatori portatili di LoneCode (cartelle «compilatori»): nel PATH di questo
+    // Compilatori portatili di KlyvCode (cartelle «compilatori»): nel PATH di questo
     // processo prima di avviare qualunque thread, così Esegui e il terminale li vedono.
     lonecode_app::compilers::startup();
-    // Se LoneCode è già aperto, i file vanno a quella finestra e questo processo esce.
+    // Se KlyvCode è già aperto, i file vanno a quella finestra e questo processo esce.
     let Some(files) = lonecode_app::instance::startup() else {
         return;
     };
@@ -62,7 +62,7 @@ fn main() {
     lonecode_app::api2::CLEANED_TEMP.store(lonecode_app::runner::cleanup_stale_temp(), std::sync::atomic::Ordering::Relaxed);
     lonecode_app::api2::set_startup(files);
     let url = app.url();
-    println!("LoneCode v.{} pronto su {url}", lonecode_app::VERSION);
+    println!("KlyvCode v.{} pronto su {url}", lonecode_app::VERSION);
     // indirizzo con il token: solo nella cartella privata delle impostazioni
     lonecode_app::selfcheck::at_startup(&url);
 
@@ -82,7 +82,7 @@ fn main() {
     }
 
     // Installato (es. in C:\Program Files): i dati della finestra vanno in
-    // %LOCALAPPDATA%\LoneCode\WebView2, perché accanto all'exe non si può scrivere.
+    // %LOCALAPPDATA%\KlyvCode\WebView2, perché accanto all'exe non si può scrivere.
     if let Some(d) = lonecode_app::store::webview_data_dir() {
         let _ = std::fs::create_dir_all(&d);
         std::env::set_var("WEBVIEW2_USER_DATA_FOLDER", &d);

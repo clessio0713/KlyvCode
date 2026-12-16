@@ -1,4 +1,4 @@
-//! Processi interattivi di LoneCode: «Esegui», terminale, attività (Tasks) e
+//! Processi interattivi di KlyvCode: «Esegui», terminale, attività (Tasks) e
 //! debugger (pdb, gdb, Node.js). Ogni processo è una `Session` con output a pezzi e
 //! input scritto nello stdin del processo vivo.
 //!

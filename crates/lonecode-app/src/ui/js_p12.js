@@ -1,5 +1,5 @@
 /* ===================== Punto 12: strumenti per sviluppatori (scheda CodeFlow, gruppo Altri strumenti) =====================
-   Tutto gira dentro LoneCode, senza rete e senza eseguire codice: niente eval. */
+   Tutto gira dentro KlyvCode, senza rete e senza eseguire codice: niente eval. */
 
 /* ---------- Calcolatrice: parser vero (precedenza, parentesi, funzioni), niente eval ---------- */
 const CALC_FN = {sqrt: Math.sqrt, abs: Math.abs, sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, ln: Math.log, log: Math.log10, log2: Math.log2, exp: Math.exp, round: Math.round, floor: Math.floor, ceil: Math.ceil};

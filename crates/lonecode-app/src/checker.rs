@@ -1,6 +1,6 @@
 //! Correttore intelligente (punto 15 del Prompt Master).
 //!
-//! Controlli fatti da LoneCode stesso, senza compilatori né rete, mentre scrivi:
+//! Controlli fatti da KlyvCode stesso, senza compilatori né rete, mentre scrivi:
 //! parentesi e stringhe non chiuse, due punti e rientri di Python, punto e
 //! virgola mancanti, `=` al posto di `==` nelle condizioni, errori di battitura
 //! comuni (`pritn`, `lenght`, `system.out`…), include mancanti, `scanf` senza

@@ -20,7 +20,7 @@ async function packageDialog() {
   const upd = () => {
     if (!c) return;
     const n = name.value.trim() || "Programma";
-    where.textContent = "Viene creata la cartella " + c.dist + (c.dist.includes("\\") ? "\\" : "/") + n + ": per distribuire il programma copia tutta la cartella." + (c.exists && n === c.name ? (c.owned ? " La cartella esiste già (creata da LoneCode): verrà sostituita." : " ATTENZIONE: esiste già una cartella con questo nome non creata da LoneCode: scegli un altro nome.") : "");
+    where.textContent = "Viene creata la cartella " + c.dist + (c.dist.includes("\\") ? "\\" : "/") + n + ": per distribuire il programma copia tutta la cartella." + (c.exists && n === c.name ? (c.owned ? " La cartella esiste già (creata da KlyvCode): verrà sostituita." : " ATTENZIONE: esiste già una cartella con questo nome non creata da KlyvCode: scegli un altro nome.") : "");
   };
   const load = async () => {
     info.textContent = ""; go.disabled = true; c = null;

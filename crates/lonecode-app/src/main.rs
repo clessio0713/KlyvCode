@@ -1,4 +1,4 @@
-//! LoneCode: applicazione con interfaccia. Si avvia con un doppio clic, senza
+//! KlyvCode: applicazione con interfaccia. Si avvia con un doppio clic, senza
 //! terminale (in release su Windows). La schermata si apre in una finestra
 //! propria (modalità «app» di Edge o Chrome, senza barra degli indirizzi né
 //! schede, come fanno VS Code e altri programmi); se non c'è né Edge né Chrome
@@ -86,10 +86,10 @@ fn open_browser(url: &str) -> bool {
 }
 
 fn main() {
-    // Compilatori portatili di LoneCode (cartelle «compilatori»): nel PATH di questo
+    // Compilatori portatili di KlyvCode (cartelle «compilatori»): nel PATH di questo
     // processo prima di avviare qualunque thread, così Esegui e il terminale li vedono.
     lonecode_app::compilers::startup();
-    // Se LoneCode è già aperto, i file vanno a quella finestra e questo processo esce.
+    // Se KlyvCode è già aperto, i file vanno a quella finestra e questo processo esce.
     let Some(files) = lonecode_app::instance::startup() else {
         return;
     };
@@ -106,7 +106,7 @@ fn main() {
     lonecode_app::api2::set_startup(files);
     let url = app.url();
     // Utile da terminale e per i test; in release su Windows non c'è console.
-    println!("LoneCode v.{} pronto su {url}", lonecode_app::VERSION);
+    println!("KlyvCode v.{} pronto su {url}", lonecode_app::VERSION);
     // Copia dell'indirizzo (con il token), nel caso il browser non si apra da solo:
     // nella cartella privata delle impostazioni, leggibile solo dall'utente.
     lonecode_app::selfcheck::at_startup(&url);

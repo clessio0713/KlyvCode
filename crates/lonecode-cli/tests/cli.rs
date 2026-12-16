@@ -3,7 +3,7 @@ use std::path::PathBuf;
 use std::process::{Command, Output};
 
 fn bin(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_lonecode"))
+    Command::new(env!("CARGO_BIN_EXE_klyvcode"))
         .args(args)
         .output()
         .unwrap()
@@ -190,7 +190,7 @@ fn no_character_lines_anywhere_in_the_output() {
 
 #[test]
 fn version_flags() {
-    let expected = format!("LoneCode v.{}", env!("CARGO_PKG_VERSION"));
+    let expected = format!("KlyvCode v.{}", env!("CARGO_PKG_VERSION"));
     for f in ["--version", "-V", "version"] {
         let o = bin(&[f]);
         assert_eq!(o.status.code(), Some(0), "{f}");

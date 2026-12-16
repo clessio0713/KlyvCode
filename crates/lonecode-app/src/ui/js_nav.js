@@ -8,7 +8,7 @@ const NAV_ICON = {classe: "C", interfaccia: "I", struct: "S", enum: "E", trait: 
 const navIcon = (k) => el("span", {className: "navk", textContent: NAV_ICON[k] || "•", title: k || ""});
 const navKey = (p, line) => String(p).replace(/\\/g, "/").toLowerCase() + ":" + line;
 
-/* ---------- simboli del file aperto (dal motore di LoneCode, con contenitori e righe di fine) ---------- */
+/* ---------- simboli del file aperto (dal motore di KlyvCode, con contenitori e righe di fine) ---------- */
 async function navFileSyms(t) {
   if (!t || !t.ta) return [];
   const text = t.ta.value;
@@ -99,7 +99,7 @@ async function symProject() {
     if (my !== seq) return;
     shown = items.slice(0, 300); sel = 0; draw();
     info.textContent = meta.symbols + " simboli in " + meta.files + " file del progetto (cartelle generate escluse)" + (meta.truncated ? ", elenco dei file fermato a 20.000" : "") + "." +
-      (lspOn ? " Risultati anche da " + li.name + "." : " Indice di LoneCode: legge il testo dei sorgenti (non risolve import e tipi).");
+      (lspOn ? " Risultati anche da " + li.name + "." : " Indice di KlyvCode: legge il testo dei sorgenti (non risolve import e tipi).");
   };
   q.oninput = () => { clearTimeout(timer); timer = setTimeout(run, 140); };
   q.onkeydown = (e) => {

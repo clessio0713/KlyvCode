@@ -1,8 +1,8 @@
-//! Manifesto dei plugin di LoneCode e calcolo dei permessi effettivi.
+//! Manifesto dei plugin di KlyvCode e calcolo dei permessi effettivi.
 //!
 //! Questo crate definisce e valida il manifesto e garantisce che un plugin ottenga
 //! solo i permessi che (a) ha dichiarato e (b) l'utente ha approvato. Le estensioni
-//! JavaScript (`main`) vengono eseguite dall'interfaccia di LoneCode in un riquadro
+//! JavaScript (`main`) vengono eseguite dall'interfaccia di KlyvCode in un riquadro
 //! isolato, senza rete e senza file, con le sole funzioni dell'editor elencate in `api`.
 //!
 //! Formato del manifesto (sottoinsieme di TOML, una chiave per riga):

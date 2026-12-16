@@ -1,6 +1,6 @@
-//! Una sola finestra di LoneCode per i file aperti da Windows.
+//! Una sola finestra di KlyvCode per i file aperti da Windows.
 //!
-//! Quando LoneCode parte con dei file (doppio clic, «Apri con», trascinamento) e
+//! Quando KlyvCode parte con dei file (doppio clic, «Apri con», trascinamento) e
 //! un'altra istanza è già aperta, i percorsi vengono consegnati a quella e il
 //! nuovo processo termina: niente finestre doppie.
 //!

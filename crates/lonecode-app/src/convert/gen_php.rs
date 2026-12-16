@@ -1,5 +1,5 @@
 //! Generatore PHP. Il programma usa un piccolo supporto (`php_rt.php`, nello spazio dei
-//! nomi `LoneCode\Py`) che riproduce Python dove PHP è diverso: liste e dizionari come
+//! nomi `KlyvCode\Py`) che riproduce Python dove PHP è diverso: liste e dizionari come
 //! oggetti (due variabili possono indicare la stessa lista), stampa dei valori come
 //! Python, divisione intera e resto con i negativi, errori ValueError, IndexError…
 //! Il programma sta nello spazio dei nomi `Programma`, così le sue funzioni non si
@@ -1147,12 +1147,12 @@ impl<'a> Gen<'a> {
         ];
         if !fns.is_empty() {
             out.push(format!(
-                "    use function LoneCode\\Py\\{{{}}};",
+                "    use function KlyvCode\\Py\\{{{}}};",
                 fns.into_iter().collect::<Vec<_>>().join(", ")
             ));
         }
         if !classes.is_empty() {
-            out.push(format!("    use LoneCode\\Py\\{{{}}};", classes.join(", ")));
+            out.push(format!("    use KlyvCode\\Py\\{{{}}};", classes.join(", ")));
         }
         out.push(String::new());
         out.push(text_body);
