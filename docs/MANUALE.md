@@ -99,7 +99,7 @@ Visual Studio e VS Code avviano il debug con **F5** da un **progetto**, non da u
 | File | Progetto scritto | Come aprirlo |
 |---|---|---|
 | `.vb`, `.cs` | `nome.vbproj`, `nome.csproj` | doppio clic, si apre Visual Studio, poi F5 |
-| `.c` | `CMakeLists.txt` | Visual Studio o VS Code: File → Apri cartella, poi F5 |
+| `.c` | `CMakeLists.txt` | Visual Studio (anche col suo compilatore C) o VS Code: File → Apri cartella, poi F5 |
 | `.rs` | `Cargo.toml` | VS Code (estensioni rust-analyzer e CodeLLDB): Apri cartella, F5 |
 | `.go` | `go.mod` (Go 1.21) | VS Code (estensione Go): Apri cartella, F5 |
 | `.java` | `pom.xml` (Java 17) | VS Code (Extension Pack for Java) o IntelliJ: Apri cartella, F5 |

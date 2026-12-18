@@ -794,12 +794,12 @@ pub fn ide_project(file: &Path) -> Result<(PathBuf, &'static str), String> {
             let text = gen.replace(&format!("Include=\"{}\"", esc(&abs_s)), &format!("Include=\"{}\"", esc(&name)));
             (abs.with_extension(format!("{ext}proj")), "aprilo con Visual Studio (doppio clic) e premi F5", text)
         }
-        "rs" => (dir.join("Cargo.toml"), CODE, format!("[package]\nname = \"{id}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[[bin]]\nname = \"{id}\"\npath = {}\n", q(&name))),
+        "rs" => (dir.join("Cargo.toml"), CODE, format!("[package]\nname = \"{id}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[[bin]]\nname = \"{id}\"\npath = {}\n\n# progetto a sé anche dentro la cartella di un altro progetto Rust\n[workspace]\n", q(&name))),
         "go" => (dir.join("go.mod"), CODE, format!("module {id}\n\ngo 1.21\n")), // il codice convertito usa min/max di Go 1.21
         "c" => (
             dir.join("CMakeLists.txt"),
             "apri la cartella con Visual Studio o VS Code (File → Apri cartella) e premi F5",
-            format!("cmake_minimum_required(VERSION 3.10)\nproject({id} C)\nadd_executable({id} {})\nif(NOT MSVC)\n  target_link_libraries({id} m)\nendif()\n", q(&name)),
+            format!("cmake_minimum_required(VERSION 3.10)\nproject({id} C)\nset(CMAKE_C_STANDARD 11)\nset(CMAKE_C_STANDARD_REQUIRED ON)\nadd_executable({id} {})\nif(MSVC)\n  # sorgente in UTF-8 (lettere accentate) e nessun avviso sulle funzioni standard di C\n  target_compile_options({id} PRIVATE /utf-8)\n  target_compile_definitions({id} PRIVATE _CRT_SECURE_NO_WARNINGS)\nelse()\n  target_link_libraries({id} m)\nendif()\n", q(&name)),
         ),
         "java" => (
             dir.join("pom.xml"),
@@ -1381,6 +1381,9 @@ mod tests {
         const PY: &str = "import random\nsegreto = random.randint(1, 100)\nwhile True:\n    n = int(input(\"Indovina il numero (1-100): \"))\n    if n < segreto:\n        print(\"Più grande\")\n    elif n > segreto:\n        print(\"Più piccolo\")\n    else:\n        print(\"Indovinato!\")\n        break\n";
         let base = std::env::temp_dir().join(format!("lc_ideproj_{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);
+        // le prove stanno dentro la cartella di un altro progetto Rust (come succede sul PC)
+        fs::create_dir_all(&base).unwrap();
+        fs::write(base.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
         let tool = |n: &str| lonecode_run::find_working(n);
         let ok = |dir: &Path, exe: &Path, args: &[&str]| {
             let o = std::process::Command::new(exe).args(args).current_dir(dir).output().unwrap();

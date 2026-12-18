@@ -551,7 +551,12 @@ impl<'a> Gen<'a> {
                 }
                 let s = self.expr(o);
                 let f = self.id(n);
-                if s == "self" { format!("self->{f}") } else { format!("PY_NN({s})->{f}") }
+                if s == "self" {
+                    format!("self->{f}")
+                } else {
+                    let ct = self.cty(&o.ty, line, "oggetto");
+                    format!("(({ct})py_nn({s}))->{f}")
+                }
             }
             E::Index(o, i) => {
                 let s = self.expr(o);
@@ -1254,7 +1259,8 @@ impl<'a> Gen<'a> {
                 if s == "self" {
                     self.line(format!("self->{f} = {val};"));
                 } else {
-                    self.line(format!("PY_NN({s})->{f} = {val};"));
+                    let ct = self.cty(&o.ty, line, "oggetto");
+                    self.line(format!("(({ct})py_nn({s}))->{f} = {val};"));
                 }
             }
             Target::Index(o, i) => {
@@ -1882,7 +1888,7 @@ impl<'a> Gen<'a> {
             let header = format!("{rt} {name}_{mn}({})", Self::params_str(Some(&name), &ps));
             self.protos.push(format!("{header};"));
             self.line(format!("{header} {{"));
-            self.line("    PY_NN(self);");
+            self.line("    py_nn(self);");
             for c in &classes {
                 if let Some(imp) = self.impl_of(&c.name, m) {
                     let ii = self.id(&imp);

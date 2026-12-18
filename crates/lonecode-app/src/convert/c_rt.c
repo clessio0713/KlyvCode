@@ -33,7 +33,8 @@ extern PyTry *py_tries;
 extern PyExc *py_exc_cur;
 
 /// oggetto usato con . : se è None (NULL) l'errore è AttributeError, come in Python
-#define PY_NN(p) ({ __typeof__(p) py_p_ = (p); if (!py_p_) py_raise("AttributeError", "'NoneType' object has no attribute"); py_p_; })
+/// (funzione e non macro con ({ }): così compila anche con il compilatore di Visual Studio)
+void *py_nn(void *p);
 
 static inline Val py_vi(int64_t x) { Val v; v.i = x; return v; }
 static inline Val py_vf(double x) { Val v; v.f = x; return v; }
@@ -227,6 +228,10 @@ _Noreturn void py_throw(PyExc *e) {
 }
 _Noreturn void py_raise(const char *ty, const char *msg) {
     py_throw(py_exc_new(ty, py_sdup(msg, strlen(msg))));
+}
+void *py_nn(void *p) {
+    if (!p) py_raise("AttributeError", "'NoneType' object has no attribute");
+    return p;
 }
 
 // ---------------------------------------------------------------- ingresso e uscita
@@ -1160,9 +1165,11 @@ double py_mod_f(double a, double b) {
 }
 /// moltiplicazione tra interi: errore invece di un risultato sbagliato se supera i 64 bit
 int64_t py_mul(int64_t a, int64_t b) {
-    int64_t c;
-    if (__builtin_mul_overflow(a, b, &c)) py_raise("OverflowError", "risultato troppo grande per un intero di C (64 bit)");
-    return c;
+    // controllo prima di moltiplicare (C standard: anche Visual Studio, senza __builtin_mul_overflow)
+    bool over = a > 0 ? (b > 0 ? a > INT64_MAX / b : b < INT64_MIN / a)
+                      : (b > 0 ? a < INT64_MIN / b : (a != 0 && b < INT64_MAX / a));
+    if (over) py_raise("OverflowError", "risultato troppo grande per un intero di C (64 bit)");
+    return a * b;
 }
 int64_t py_ipow(int64_t b, int64_t e) {
     if (e < 0) py_raise("ValueError", "esponente negativo tra interi: usa un decimale (2.0 ** -1)");
