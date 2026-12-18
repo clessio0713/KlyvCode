@@ -5564,7 +5564,6 @@ Finestra: richiama un layout…	Window: load a layout…
 Vista: mostra/nascondi la barra laterale	View: show/hide the sidebar
 Trascina per cambiare la larghezza della barra laterale	Drag to change the sidebar width
 Menu	Menu
-Salva e crea progetto Visual Studio	Save and create Visual Studio project
-Esegui: crea progetto Visual Studio (.vbproj / .csproj)	Run: create Visual Studio project (.vbproj / .csproj)
-Crea progetto Visual Studio (.vbproj / .csproj)	Create Visual Studio project (.vbproj / .csproj)
-Apri un file .vb o .cs.	Open a .vb or .cs file.
+Salva e crea il progetto per il debug (F5)	Save and create the debug project (F5)
+Esegui: crea il progetto per il debug (F5)	Run: create the debug project (F5)
+Crea il progetto per il debug (F5)	Create the debug project (F5)

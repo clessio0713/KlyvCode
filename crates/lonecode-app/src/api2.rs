@@ -137,12 +137,9 @@ pub fn handle(name: &str, p: &Params) -> Option<Res> {
         "lsp_servers" => crate::lsp::servers(p),
         "conv_targets" => crate::convert::api_targets(p),
         "conv_run" => crate::convert::api_run(p),
-        "vs_project" => (|| {
-            let d = crate::runner::vs_project(std::path::Path::new(arg(p, "path")?))?;
-            ok(format!(
-                "Creato {}: aprilo con Visual Studio (doppio clic) e premi F5.",
-                d.display()
-            ))
+        "ide_project" => (|| {
+            let (d, how) = crate::runner::ide_project(std::path::Path::new(arg(p, "path")?))?;
+            ok(format!("Creato {}: {how}.", d.display()))
         })(),
         "gui_analyze" => crate::convert::gui_api::api_analyze(p),
         "gui_preview" => crate::convert::gui_api::api_preview(p),

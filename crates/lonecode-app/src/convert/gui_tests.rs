@@ -413,6 +413,17 @@ fn dotnet_gui_folder_has_a_visual_studio_project() {
         assert!(t.contains(&format!("<Compile Include=\"{file}\" />")), "{t}");
         assert!(r.contains(&format!("Gui.{ext}proj")), "{r}");
     }
+    // Java: pom.xml accanto alla finestra (un file solo, Swing incluso nel JDK)
+    let mut p = crate::actions::Params::new();
+    p.insert("kind".into(), "java".into());
+    p.insert("path".into(), py.to_string_lossy().into());
+    p.insert("text".into(), PROG.into());
+    let r = gui_api::api_build(&p).unwrap().text;
+    let j = crate::json::parse(&r).unwrap();
+    let main = std::path::PathBuf::from(j.get("main").and_then(crate::json::Json::as_str).unwrap());
+    let pom = std::fs::read_to_string(main.with_file_name("pom.xml")).unwrap();
+    assert!(pom.contains(&format!("<include>{}</include>", main.file_name().unwrap().to_string_lossy())), "{pom}");
+    assert!(r.contains("interfaccia/pom.xml"), "{r}");
     // un programma senza funzioni (cerca il numero): in VB un array vuoto va scritto «{}», non «{ riga vuota }»
     let py = base.join("cerca.py");
     let src = "n = int(input(\"Il tuo numero: \"))\nprint(\"grande\" if n > 42 else \"piccolo\")\n";

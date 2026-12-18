@@ -111,10 +111,10 @@ function convReport(r, orig, nt, srcText) {
   const btns = [{label: "Chiudi", cls: "primary", value: null}];
   if (r.code) btns.unshift({label: "Mostra le differenze", value: "diff"});
   if (r.code && r.from_ext === "py") btns.unshift({label: "Crea interfaccia grafica…", value: "gui"});
-  if (r.code && nt && /^(vb|cs)$/.test(r.to_ext)) btns.unshift({label: "Salva e crea progetto Visual Studio", value: "vs"});
+  if (r.code && nt && /^(vb|cs|rs|go|c|java|js|ts|html|php)$/.test(r.to_ext)) btns.unshift({label: "Salva e crea il progetto per il debug (F5)", value: "vs"});
   dialog("Resoconto della conversione", kids, btns, {wide: true}).then(async (v) => {
     if (v === "gui") { guiCreate(orig, r.to_ext); return; }
-    if (v === "vs") { vsProject(nt); return; }
+    if (v === "vs") { ideProject(nt); return; }
     if (v === "diff" || (CONV.last.diff && r.code && v !== "closed")) convDiff(srcText, nt ? nt.ta.value : r.code, r);
   });
   showOut(title + " — " + r.src_name + " → " + (r.code ? r.new_name : "nessun file") + (errs.length ? " · " + errs.length + " errori" : "") + (warns.length ? " · " + warns.length + " avvisi" : ""), r.status === "fail");

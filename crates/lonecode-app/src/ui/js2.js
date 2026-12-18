@@ -773,11 +773,11 @@ async function compilersDialog() {
   await dialog("Compilatori e interpreti", [el("pre", {className: "lcmsg", textContent: r1 + "\n\n" + r2}), confL, box, el("button", {className: "btn sm", textContent: "Installa più linguaggi insieme…", onclick: () => compilersInstallDialog(false)}), el("button", {className: "btn sm", textContent: "Aggiungi linguaggio…", onclick: async () => { await customLangDialog(); compilersDialog(); }}), el("div", {className: "note", textContent: "Nulla viene installato senza che tu spunti la conferma e premi «Installa»."})], [{label: "Chiudi", cls: "primary", value: true}], {wide: true});
 }
 
-/* Visual Studio avvia con F5 solo un progetto: scrive <nome>.vbproj / .csproj accanto al file
-   (lo stesso progetto che Esegui crea da solo in una cartella temporanea) */
-async function vsProject(t) {
+/* Visual Studio e VS Code avviano con F5 solo un progetto: lo scrive accanto al file
+   (.vbproj/.csproj, Cargo.toml, go.mod, CMakeLists.txt, pom.xml, package.json, deno.json, composer.json, .vscode/launch.json) */
+async function ideProject(t) {
   t = t || curTab();
-  if (!t || !/\.(vb|cs)$/i.test(t.path)) { toast("Apri un file .vb o .cs."); return; }
+  if (!t) { toast("Nessun file aperto."); return; }
   if ((!t.mtime || t.text !== t.saved) && !(await saveTab(t))) return;   // un file nuovo della conversione non è ancora sul disco
-  try { showMsg(await call("vs_project", {path: t.path})); } catch (e) { showMsg(e.message); }
+  try { showMsg(await call("ide_project", {path: t.path})); } catch (e) { showMsg(e.message); }
 }

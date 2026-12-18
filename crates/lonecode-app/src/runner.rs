@@ -763,41 +763,70 @@ pub fn csproj_for(cs_file: &str, major: u32) -> String {
     format!("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net{major}.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateDocumentationFile>false</GenerateDocumentationFile></PropertyGroup><ItemGroup><Compile Include=\"{esc}\" /></ItemGroup></Project>")
 }
 
-/// Progetto per Visual Studio accanto a un file .vb o .cs (F5 parte solo da un progetto).
-/// Stesso progetto di Esegui, ma col nome del file relativo: la cartella si può spostare.
-/// Non sovrascrive un progetto che c'è già.
-pub fn vs_project(file: &Path) -> Result<PathBuf, String> {
-    let ext = file.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
-    let gen: fn(&str, u32) -> String = match ext.as_str() {
-        "vb" => vbproj_for,
-        "cs" => csproj_for,
-        _ => return Err("il progetto per Visual Studio si crea per i file .vb e .cs".into()),
-    };
+/// Progetto accanto a un file (convertito o no): Visual Studio e VS Code avviano il debug con F5
+/// da un progetto, non da un file sciolto. Per .vb/.cs è lo stesso progetto di Esegui, col nome
+/// del file relativo (la cartella si può spostare). Non sovrascrive mai un file che c'è già.
+/// Restituisce il file scritto e come aprirlo.
+pub fn ide_project(file: &Path) -> Result<(PathBuf, &'static str), String> {
     let abs = std::fs::canonicalize(file).map_err(|e| format!("{}: {e}", file.display()))?;
-    let name = abs.file_name().and_then(|n| n.to_str()).ok_or("nome del file non valido")?;
-    let dest = abs.with_extension(format!("{ext}proj"));
-    if dest.exists() {
-        return Err(format!("{} c'è già: aprilo con Visual Studio", dest.display()));
+    let name = abs.file_name().and_then(|n| n.to_str()).ok_or("nome del file non valido")?.to_string();
+    let ext = abs.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
+    let dir = abs.parent().ok_or("cartella non valida")?.to_path_buf();
+    // nome del pacchetto valido per Cargo, npm, Maven, Go e CMake: minuscole, cifre e trattini
+    let mut id: String = abs.file_stem().and_then(|n| n.to_str()).unwrap_or("").to_lowercase().chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '-' }).collect();
+    id = id.trim_matches('-').to_string();
+    if !id.starts_with(|c: char| c.is_ascii_lowercase()) {
+        id = format!("programma-{id}").trim_end_matches('-').to_string();
     }
-    // versione dell'SDK installato; senza dotnet .NET 8 (quella che installa Visual Studio 2022)
-    let major = find_working("dotnet")
-        .and_then(|d| run(&d.to_string_lossy(), &["--version"], &cfg(abs.parent()?, 30, None)).ok())
-        .and_then(|v| v.stdout.trim().split('.').next()?.parse::<u32>().ok())
-        .filter(|m| *m >= 5)
-        .unwrap_or(8);
-    let esc = |s: &str| s.replace('&', "&amp;").replace('<', "&lt;").replace('"', "&quot;");
-    let abs_s = abs.to_string_lossy().trim_start_matches(r"\\?\").to_string();
-    let text = gen(&abs_s, major).replace(
-        &format!("Include=\"{}\"", esc(&abs_s)),
-        &format!("Include=\"{}\"", esc(name)),
-    );
+    let q = |s: &str| crate::server::json_str(s); // stringa JSON: valida anche in TOML
+    const CODE: &str = "apri la cartella con VS Code (File → Apri cartella), installa l'estensione del linguaggio se te la propone, e premi F5";
+    let (dest, how, text) = match ext.as_str() {
+        "vb" | "cs" => {
+            // versione dell'SDK installato; senza dotnet .NET 8 (quella che installa Visual Studio 2022)
+            let major = find_working("dotnet")
+                .and_then(|d| run(&d.to_string_lossy(), &["--version"], &cfg(&dir, 30, None)).ok())
+                .and_then(|v| v.stdout.trim().split('.').next()?.parse::<u32>().ok())
+                .filter(|m| *m >= 5)
+                .unwrap_or(8);
+            let esc = |s: &str| s.replace('&', "&amp;").replace('<', "&lt;").replace('"', "&quot;");
+            let abs_s = abs.to_string_lossy().trim_start_matches(r"\\?\").to_string();
+            let gen = if ext == "vb" { vbproj_for(&abs_s, major) } else { csproj_for(&abs_s, major) };
+            let text = gen.replace(&format!("Include=\"{}\"", esc(&abs_s)), &format!("Include=\"{}\"", esc(&name)));
+            (abs.with_extension(format!("{ext}proj")), "aprilo con Visual Studio (doppio clic) e premi F5", text)
+        }
+        "rs" => (dir.join("Cargo.toml"), CODE, format!("[package]\nname = \"{id}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[[bin]]\nname = \"{id}\"\npath = {}\n", q(&name))),
+        "go" => (dir.join("go.mod"), CODE, format!("module {id}\n\ngo 1.21\n")), // il codice convertito usa min/max di Go 1.21
+        "c" => (
+            dir.join("CMakeLists.txt"),
+            "apri la cartella con Visual Studio o VS Code (File → Apri cartella) e premi F5",
+            format!("cmake_minimum_required(VERSION 3.10)\nproject({id} C)\nadd_executable({id} {})\nif(NOT MSVC)\n  target_link_libraries({id} m)\nendif()\n", q(&name)),
+        ),
+        "java" => (
+            dir.join("pom.xml"),
+            CODE,
+            format!("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <groupId>klyvcode</groupId>\n  <artifactId>{id}</artifactId>\n  <version>0.1.0</version>\n  <properties>\n    <maven.compiler.release>17</maven.compiler.release>\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n  </properties>\n  <build>\n    <sourceDirectory>.</sourceDirectory>\n    <plugins>\n      <plugin>\n        <artifactId>maven-compiler-plugin</artifactId>\n        <configuration><includes><include>{}</include></includes></configuration>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n", name.replace('&', "&amp;").replace('<', "&lt;")),
+        ),
+        "js" | "mjs" | "cjs" => (dir.join("package.json"), CODE, format!("{{\n  \"name\": \"{id}\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": {},\n  \"scripts\": {{ \"start\": {} }}\n}}\n", q(&name), q(&format!("node \"{name}\"")))),
+        "ts" => (dir.join("deno.json"), CODE, format!("{{\n  \"tasks\": {{ \"start\": {} }}\n}}\n", q(&format!("deno run \"{name}\"")))),
+        // F5 apre la pagina in Edge (incluso in Windows) col debugger di VS Code
+        "html" | "htm" => (dir.join(".vscode").join("launch.json"), CODE, format!("{{\n  \"version\": \"0.2.0\",\n  \"configurations\": [{{ \"type\": \"msedge\", \"request\": \"launch\", \"name\": {}, \"file\": {} }}]\n}}\n", q(&name), q(&format!("${{workspaceFolder}}/{name}")))),
+        // F5 con l'estensione PHP Debug (serve Xdebug); senza, «composer start» lo esegue
+        "php" => (dir.join("composer.json"), CODE, format!("{{\n  \"name\": \"klyvcode/{id}\",\n  \"scripts\": {{ \"start\": {} }}\n}}\n", q(&format!("php \"{name}\"")))),
+        _ => return Err(format!("per i file .{ext} non serve un progetto: Esegui (F5) li avvia così come sono")),
+    };
+    if dest.exists() {
+        return Err(format!("{} c'è già: non lo sovrascrivo", dest.display()));
+    }
+    if let Some(d) = dest.parent() {
+        std::fs::create_dir_all(d).map_err(|e| format!("{}: {e}", d.display()))?;
+    }
     std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
         .open(&dest)
         .and_then(|mut f| std::io::Write::write_all(&mut f, text.as_bytes()))
         .map_err(|e| format!("{}: {e}", dest.display()))?;
-    Ok(dest)
+    Ok((dest, how))
 }
 
 /// Il sorgente usa Windows Forms (serve il progetto per Windows).
@@ -1325,23 +1354,65 @@ mod tests {
     }
 
     #[test]
-    fn vs_project_next_to_the_file_relative_and_never_overwritten() {
+    fn ide_project_next_to_the_file_relative_and_never_overwritten() {
         let d = std::env::temp_dir().join(format!("lc_vsproj_{}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         fs::write(d.join("cerca numero.vb"), "Module Programma\nSub Main()\nEnd Sub\nEnd Module\n").unwrap();
-        let p = vs_project(&d.join("cerca numero.vb")).unwrap();
+        let p = ide_project(&d.join("cerca numero.vb")).unwrap().0;
         assert_eq!(p.file_name().unwrap(), "cerca numero.vbproj");
         let t = fs::read_to_string(&p).unwrap();
         assert!(t.contains("<Compile Include=\"cerca numero.vb\" />"), "{t}");
         assert!(t.contains("<OutputType>Exe</OutputType>"));
-        assert!(vs_project(&d.join("cerca numero.vb")).unwrap_err().contains("c'è già"));
+        assert!(ide_project(&d.join("cerca numero.vb")).unwrap_err().contains("c'è già"));
         fs::write(d.join("f.cs"), "using System.Windows.Forms;\nclass A {}\n").unwrap();
-        let t = fs::read_to_string(vs_project(&d.join("f.cs")).unwrap()).unwrap();
+        let t = fs::read_to_string(ide_project(&d.join("f.cs")).unwrap().0).unwrap();
         assert!(t.contains("<UseWindowsForms>true</UseWindowsForms>") && t.contains("Include=\"f.cs\""), "{t}");
         fs::write(d.join("x.py"), "print(1)").unwrap();
-        assert!(vs_project(&d.join("x.py")).is_err());
+        assert!(ide_project(&d.join("x.py")).is_err());
         let _ = fs::remove_dir_all(&d);
+    }
+
+    /// Il programma «cerca il numero» convertito in ogni linguaggio: il progetto accanto al file
+    /// si compila davvero con lo strumento del linguaggio (quando è installato), quindi F5 ha
+    /// qualcosa da avviare. Strumento mancante: si controlla solo il progetto scritto.
+    #[test]
+    fn ide_project_builds_every_converted_language() {
+        const PY: &str = "import random\nsegreto = random.randint(1, 100)\nwhile True:\n    n = int(input(\"Indovina il numero (1-100): \"))\n    if n < segreto:\n        print(\"Più grande\")\n    elif n > segreto:\n        print(\"Più piccolo\")\n    else:\n        print(\"Indovinato!\")\n        break\n";
+        let base = std::env::temp_dir().join(format!("lc_ideproj_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&base);
+        let tool = |n: &str| lonecode_run::find_working(n);
+        let ok = |dir: &Path, exe: &Path, args: &[&str]| {
+            let o = std::process::Command::new(exe).args(args).current_dir(dir).output().unwrap();
+            assert!(o.status.success(), "{} {args:?}: {}{}", exe.display(), String::from_utf8_lossy(&o.stdout), String::from_utf8_lossy(&o.stderr));
+        };
+        for (ext, want) in [("rs", "Cargo.toml"), ("go", "go.mod"), ("c", "CMakeLists.txt"), ("java", "pom.xml"), ("js", "package.json"), ("ts", "deno.json"), ("html", "launch.json"), ("php", "composer.json"), ("cs", "Cerca numero.csproj"), ("vb", "Cerca numero.vbproj")] {
+            let opt = crate::convert::Options { main_class: "CercaNumero".into(), ..Default::default() };
+            let code = crate::convert::convert(PY, "py", ext, &opt).code;
+            assert!(!code.is_empty(), "{ext}: conversione vuota");
+            let dir = base.join(ext);
+            fs::create_dir_all(&dir).unwrap();
+            let file = if ext == "java" { "CercaNumero.java".to_string() } else { format!("Cerca numero.{ext}") };
+            fs::write(dir.join(&file), &code).unwrap();
+            let (p, _) = ide_project(&dir.join(&file)).unwrap_or_else(|e| panic!("{ext}: {e}"));
+            assert_eq!(p.file_name().unwrap(), want);
+            let t = fs::read_to_string(&p).unwrap();
+            assert!(t.contains(&file) || ext == "go", "{ext}: {t}");
+            assert!(ide_project(&dir.join(&file)).unwrap_err().contains("c'è già"), "{ext}");
+            match ext {
+                "rs" => if let Some(c) = tool("cargo") { ok(&dir, &c, &["build", "--offline", "-q"]) },
+                "go" => if let Some(g) = tool("go") { ok(&dir, &g, &["build", "-o", "prog", "."]) },
+                "c" => if let Some(c) = tool("cmake") { ok(&dir, &c, &["-S", ".", "-B", "build"]); ok(&dir, &c, &["--build", "build"]) },
+                "java" => if let Some(j) = tool("javac") { ok(&dir, &j, &["-encoding", "UTF-8", "-d", "out", &file]) },
+                "js" => if let Some(n) = tool("node") { ok(&dir, &n, &["--check", &file]) },
+                "php" => if let Some(ph) = tool("php") { ok(&dir, &ph, &["-l", &file]) },
+                _ => {}
+            }
+            if t.starts_with('{') {
+                crate::json::parse(&t).unwrap_or_else(|e| panic!("{ext}: {e:?}\n{t}"));
+            }
+        }
+        let _ = fs::remove_dir_all(&base);
     }
 
     #[test]

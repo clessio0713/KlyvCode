@@ -92,9 +92,23 @@ Per i linguaggi che ne hanno uno, KlyvCode usa il **server dei linguaggi ufficia
 - **Crea programma** (CodeFlow → Crea programma…): prepara la cartella `dist\Nome` con il programma e le librerie che gli servono, da copiare su un altro PC; anche per Linux e Mac quando il linguaggio lo permette. Il file `pacchetto-info.txt` spiega come avviarlo e cosa manca.
 - **Anteprima HTML** (pannello Anteprima): la pagina si aggiorna mentre scrivi; gira isolata e non può leggere i tuoi file.
 
-### Aprire il codice convertito in Visual Studio (dalla v.0.2.19)
+### Debug con F5 in Visual Studio o VS Code (dalla v.0.2.19)
 
-Visual Studio avvia con **F5** solo un **progetto** (`.vbproj` per Visual Basic, `.csproj` per C#), non un file `.vb` o `.cs` da solo. Esegui di KlyvCode crea da sé un progetto temporaneo; per Visual Studio usa **Esegui → Crea progetto Visual Studio (.vbproj / .csproj)** o il pulsante **Salva e crea progetto Visual Studio** nel resoconto di **Converti codice**: KlyvCode salva il file e scrive accanto `nome.vbproj` (o `.csproj`). Apri quel file con Visual Studio (doppio clic) e premi F5. Un progetto già esistente con lo stesso nome non viene mai sovrascritto. Anche **Crea interfaccia grafica** per Visual Basic e C# scrive il progetto nella cartella `interfaccia/`: la finestra (Windows Forms) è creata dal codice, quindi parte con F5 ma il designer visuale di Visual Studio non la mostra.
+Visual Studio e VS Code avviano il debug con **F5** da un **progetto**, non da un file sciolto. Esegui di KlyvCode non ne ha bisogno, ma per aprire il codice in un altro IDE usa **Esegui → Crea il progetto per il debug (F5)**, o il pulsante **Salva e crea il progetto per il debug (F5)** nel resoconto di **Converti codice**. KlyvCode salva il file e scrive accanto il progetto del suo linguaggio:
+
+| File | Progetto scritto | Come aprirlo |
+|---|---|---|
+| `.vb`, `.cs` | `nome.vbproj`, `nome.csproj` | doppio clic, si apre Visual Studio, poi F5 |
+| `.c` | `CMakeLists.txt` | Visual Studio o VS Code: File → Apri cartella, poi F5 |
+| `.rs` | `Cargo.toml` | VS Code (estensioni rust-analyzer e CodeLLDB): Apri cartella, F5 |
+| `.go` | `go.mod` (Go 1.21) | VS Code (estensione Go): Apri cartella, F5 |
+| `.java` | `pom.xml` (Java 17) | VS Code (Extension Pack for Java) o IntelliJ: Apri cartella, F5 |
+| `.js` | `package.json` | VS Code: Apri cartella, F5 |
+| `.ts` | `deno.json` | VS Code (estensione Deno): Apri cartella, F5 |
+| `.html` | `.vscode/launch.json` | VS Code: Apri cartella, F5 apre la pagina in Edge con il debugger |
+| `.php` | `composer.json` | VS Code (estensione PHP Debug, serve Xdebug); senza, `composer start` |
+
+Un file con lo stesso nome già presente nella cartella non viene mai sovrascritto: KlyvCode lo segnala e si ferma (un `Cargo.toml` o un `package.json` vale per tutta la cartella). Anche **Crea interfaccia grafica** per Visual Basic, C# e Java scrive il progetto accanto alla finestra. La finestra è creata dal codice: parte con F5, ma il designer visuale di Visual Studio non la mostra.
 
 ### Esegui per le pagine web e i progetti (dalla v.0.2.0)
 

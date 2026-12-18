@@ -481,10 +481,11 @@ pub fn api_build(p: &Params) -> Result<Reply, String> {
         std::io::Write::write_all(&mut h, content.as_bytes()).map_err(|e| format!("{}: {e}", f.display()))?;
     }
     let mut list: Vec<String> = files.iter().map(|(r, _)| json_str(r)).collect();
-    if kind == "cs" || kind == "vb" {
-        // Visual Studio avvia con F5 solo un progetto: lo stesso che Esegui crea da solo
-        crate::runner::vs_project(&dir.join(&main))?;
-        list.push(json_str(&format!("{main}proj"))); // accanto al file: interfaccia/<nome>Gui.vbproj
+    if matches!(kind.as_str(), "cs" | "vb" | "java") {
+        // Visual Studio e VS Code avviano con F5 solo un progetto: lo scrive accanto alla finestra
+        let (proj, _) = crate::runner::ide_project(&dir.join(&main))?;
+        let rel = std::path::Path::new(&main).with_file_name(proj.file_name().unwrap_or_default());
+        list.push(json_str(&rel.to_string_lossy().replace('\\', "/")));
     }
     let c = check(&dir, &kind, &main);
     Ok(Reply {

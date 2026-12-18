@@ -179,7 +179,7 @@ function sideToggle() { setSetting("sideHidden", !$("side").hidden); }
   };
 }
 
-CMDS.push(["menu_custom", "Finestra: personalizza i menu…", "", menuCustomDialog], ["layout_save", "Finestra: salva il layout…", "", layoutSave], ["layout_load", "Finestra: richiama un layout…", "", layoutLoad], ["sidetog", "Vista: mostra/nascondi la barra laterale", "Ctrl+Alt+E", sideToggle], ["vsproj", "Esegui: crea progetto Visual Studio (.vbproj / .csproj)", "", () => vsProject()]);
+CMDS.push(["menu_custom", "Finestra: personalizza i menu…", "", menuCustomDialog], ["layout_save", "Finestra: salva il layout…", "", layoutSave], ["layout_load", "Finestra: richiama un layout…", "", layoutLoad], ["sidetog", "Vista: mostra/nascondi la barra laterale", "Ctrl+Alt+E", sideToggle], ["vsproj", "Esegui: crea il progetto per il debug (F5)", "", () => ideProject()]);
 MENU_DEF[3][1].unshift("sidetog"); MENU_DEF[14][1].unshift("sidetog");
 if (typeof buildKeymap === "function") buildKeymap();
 buildMenubar();
