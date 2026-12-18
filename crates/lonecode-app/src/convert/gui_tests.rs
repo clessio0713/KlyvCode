@@ -389,3 +389,41 @@ fn dotnet_winforms_interfaces_are_generated() {
         let _ = std::fs::remove_dir_all(&d);
     }
 }
+
+/// «Crea interfaccia grafica» in C# e VB scrive anche il progetto per Visual Studio (F5 parte solo da un progetto).
+#[test]
+fn dotnet_gui_folder_has_a_visual_studio_project() {
+    let base = std::env::temp_dir().join(format!("lc_gui_vs_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    std::fs::create_dir_all(&base).unwrap();
+    let py = base.join("calcoli.py");
+    std::fs::write(&py, PROG).unwrap();
+    for (kind, ext) in [("vb", "vb"), ("cs", "cs")] {
+        let mut p = crate::actions::Params::new();
+        p.insert("kind".into(), kind.into());
+        p.insert("path".into(), py.to_string_lossy().into());
+        p.insert("text".into(), PROG.into());
+        let r = gui_api::api_build(&p).unwrap().text;
+        let j = crate::json::parse(&r).unwrap();
+        let main = j.get("main").and_then(crate::json::Json::as_str).unwrap().to_string();
+        let proj = std::path::PathBuf::from(format!("{main}proj"));
+        let t = std::fs::read_to_string(&proj).unwrap_or_else(|e| panic!("{}: {e}", proj.display()));
+        assert!(t.contains("<UseWindowsForms>true</UseWindowsForms>") && t.contains("<OutputType>WinExe</OutputType>"), "{t}");
+        let file = std::path::Path::new(&main).file_name().unwrap().to_string_lossy().to_string();
+        assert!(t.contains(&format!("<Compile Include=\"{file}\" />")), "{t}");
+        assert!(r.contains(&format!("Gui.{ext}proj")), "{r}");
+    }
+    // un programma senza funzioni (cerca il numero): in VB un array vuoto va scritto «{}», non «{ riga vuota }»
+    let py = base.join("cerca.py");
+    let src = "n = int(input(\"Il tuo numero: \"))\nprint(\"grande\" if n > 42 else \"piccolo\")\n";
+    std::fs::write(&py, src).unwrap();
+    let mut p = crate::actions::Params::new();
+    p.insert("kind".into(), "vb".into());
+    p.insert("path".into(), py.to_string_lossy().into());
+    p.insert("text".into(), src.into());
+    let j = crate::json::parse(&gui_api::api_build(&p).unwrap().text).unwrap();
+    let vb = std::fs::read_to_string(j.get("main").and_then(crate::json::Json::as_str).unwrap()).unwrap();
+    assert!(vb.contains("Shared ReadOnly FUNZIONI As Funzione() = {}\n"), "{vb}");
+    assert!(!vb.contains("{\n\n"), "{vb}");
+    let _ = std::fs::remove_dir_all(&base);
+}

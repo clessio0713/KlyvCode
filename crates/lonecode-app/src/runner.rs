@@ -763,6 +763,43 @@ pub fn csproj_for(cs_file: &str, major: u32) -> String {
     format!("<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net{major}.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateDocumentationFile>false</GenerateDocumentationFile></PropertyGroup><ItemGroup><Compile Include=\"{esc}\" /></ItemGroup></Project>")
 }
 
+/// Progetto per Visual Studio accanto a un file .vb o .cs (F5 parte solo da un progetto).
+/// Stesso progetto di Esegui, ma col nome del file relativo: la cartella si può spostare.
+/// Non sovrascrive un progetto che c'è già.
+pub fn vs_project(file: &Path) -> Result<PathBuf, String> {
+    let ext = file.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
+    let gen: fn(&str, u32) -> String = match ext.as_str() {
+        "vb" => vbproj_for,
+        "cs" => csproj_for,
+        _ => return Err("il progetto per Visual Studio si crea per i file .vb e .cs".into()),
+    };
+    let abs = std::fs::canonicalize(file).map_err(|e| format!("{}: {e}", file.display()))?;
+    let name = abs.file_name().and_then(|n| n.to_str()).ok_or("nome del file non valido")?;
+    let dest = abs.with_extension(format!("{ext}proj"));
+    if dest.exists() {
+        return Err(format!("{} c'è già: aprilo con Visual Studio", dest.display()));
+    }
+    // versione dell'SDK installato; senza dotnet .NET 8 (quella che installa Visual Studio 2022)
+    let major = find_working("dotnet")
+        .and_then(|d| run(&d.to_string_lossy(), &["--version"], &cfg(abs.parent()?, 30, None)).ok())
+        .and_then(|v| v.stdout.trim().split('.').next()?.parse::<u32>().ok())
+        .filter(|m| *m >= 5)
+        .unwrap_or(8);
+    let esc = |s: &str| s.replace('&', "&amp;").replace('<', "&lt;").replace('"', "&quot;");
+    let abs_s = abs.to_string_lossy().trim_start_matches(r"\\?\").to_string();
+    let text = gen(&abs_s, major).replace(
+        &format!("Include=\"{}\"", esc(&abs_s)),
+        &format!("Include=\"{}\"", esc(name)),
+    );
+    std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&dest)
+        .and_then(|mut f| std::io::Write::write_all(&mut f, text.as_bytes()))
+        .map_err(|e| format!("{}: {e}", dest.display()))?;
+    Ok(dest)
+}
+
 /// Il sorgente usa Windows Forms (serve il progetto per Windows).
 fn uses_winforms(file: &str) -> bool {
     std::fs::read_to_string(file).is_ok_and(|t| t.contains("using System.Windows.Forms;") || t.contains("Imports System.Windows.Forms"))
@@ -1285,6 +1322,26 @@ mod tests {
         );
         assert!(RUNNABLE.split(", ").any(|e| e == "cs"));
         assert!(plan_for("cobol").is_none() && plan_for("asm").is_none());
+    }
+
+    #[test]
+    fn vs_project_next_to_the_file_relative_and_never_overwritten() {
+        let d = std::env::temp_dir().join(format!("lc_vsproj_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir_all(&d).unwrap();
+        fs::write(d.join("cerca numero.vb"), "Module Programma\nSub Main()\nEnd Sub\nEnd Module\n").unwrap();
+        let p = vs_project(&d.join("cerca numero.vb")).unwrap();
+        assert_eq!(p.file_name().unwrap(), "cerca numero.vbproj");
+        let t = fs::read_to_string(&p).unwrap();
+        assert!(t.contains("<Compile Include=\"cerca numero.vb\" />"), "{t}");
+        assert!(t.contains("<OutputType>Exe</OutputType>"));
+        assert!(vs_project(&d.join("cerca numero.vb")).unwrap_err().contains("c'è già"));
+        fs::write(d.join("f.cs"), "using System.Windows.Forms;\nclass A {}\n").unwrap();
+        let t = fs::read_to_string(vs_project(&d.join("f.cs")).unwrap()).unwrap();
+        assert!(t.contains("<UseWindowsForms>true</UseWindowsForms>") && t.contains("Include=\"f.cs\""), "{t}");
+        fs::write(d.join("x.py"), "print(1)").unwrap();
+        assert!(vs_project(&d.join("x.py")).is_err());
+        let _ = fs::remove_dir_all(&d);
     }
 
     #[test]

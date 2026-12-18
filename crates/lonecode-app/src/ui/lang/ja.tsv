@@ -5564,3 +5564,7 @@ Finestra: richiama un layout…	ウィンドウ: レイアウトを読み込む�
 Vista: mostra/nascondi la barra laterale	表示: サイドバーの表示/非表示
 Trascina per cambiare la larghezza della barra laterale	ドラッグしてサイドバーの幅を変更
 Menu	メニュー
+Salva e crea progetto Visual Studio	保存して Visual Studio プロジェクトを作成
+Esegui: crea progetto Visual Studio (.vbproj / .csproj)	実行: Visual Studio プロジェクトを作成 (.vbproj / .csproj)
+Crea progetto Visual Studio (.vbproj / .csproj)	Visual Studio プロジェクトを作成 (.vbproj / .csproj)
+Apri un file .vb o .cs.	.vb または .cs ファイルを開いてください。

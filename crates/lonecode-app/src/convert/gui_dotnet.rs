@@ -178,7 +178,6 @@ pub fn file(sp: &Spec, m: &Module, info: &Info, name: &str, to: &str) -> Result<
         o.push_str(&format!("    Const DUE_COLONNE As Boolean = {}\n", if sp.layout == "due" { "True" } else { "False" }));
         o.push_str(&format!("    Const ESEGUI As String = {}\n", run_label.as_deref().map(vb).unwrap_or_else(|| "Nothing".into())));
         o.push_str(&format!("    Const USCITA As String = {}\n\n", vb(&sp.out_label)));
-        o.push_str("    Shared ReadOnly CAMPI As Campo() = {\n");
         let fl: Vec<String> = sp
             .fields
             .iter()
@@ -195,8 +194,7 @@ pub fn file(sp: &Spec, m: &Module, info: &Info, name: &str, to: &str) -> Result<
                 )
             })
             .collect();
-        o.push_str(&fl.join(",\n"));
-        o.push_str("\n    }\n\n    Shared ReadOnly FUNZIONI As Funzione() = {\n");
+        o.push_str(&format!("    Shared ReadOnly CAMPI As Campo() = {}\n\n", vb_list(&fl)));
         let fs: Vec<String> = funcs
             .iter()
             .map(|f| {
@@ -219,8 +217,7 @@ pub fn file(sp: &Spec, m: &Module, info: &Info, name: &str, to: &str) -> Result<
                 )
             })
             .collect();
-        o.push_str(&fs.join(",\n"));
-        o.push_str("\n    }\n\n    ' chiama la funzione vera del programma con i valori già convertiti\n    Shared Function Invoca(nome As String, a As Object()) As Object\n        Select Case nome\n");
+        o.push_str(&format!("    Shared ReadOnly FUNZIONI As Funzione() = {}\n\n    ' chiama la funzione vera del programma con i valori già convertiti\n    Shared Function Invoca(nome As String, a As Object()) As Object\n        Select Case nome\n", vb_list(&fs)));
         for f in &funcs {
             let dopt = Options::default();
             let mut gen = super::gen_vb::Gen::new(info, &dopt);
@@ -857,3 +854,12 @@ Public Class Funzione
     End Sub
 End Class
 "##;
+
+/// Array di VB: vuoto «{}» sulla stessa riga; una riga vuota dentro «{ }» chiude l'istruzione e non compila
+fn vb_list(items: &[String]) -> String {
+    if items.is_empty() {
+        "{}".into()
+    } else {
+        format!("{{\n{}\n    }}", items.join(",\n"))
+    }
+}

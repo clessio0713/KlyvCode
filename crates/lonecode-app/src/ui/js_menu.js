@@ -10,7 +10,7 @@ const MENU_DEF = [
   ["Visualizza", ["side", "termtog", "preview", "-", "split", "splitedit", "minimap", "crumbs", "showws", "-", "zoomin", "zoomout", "zoom0", "-", "fn", "hist", "tasks", "problems", "dbgview", "-", "theme", "mode"]],
   ["Navigazione", ["goline", "gotosym", "gotosymall", "-", "godef", "godecl", "goimpl", "refs", "-", "navback", "navfwd", "-", "probnext", "probprev", {sub: "Segnalibri", items: ["bmtog", "bmnext", "bmprev", "bmlist", "bmclear"]}, {sub: "Ripiegamento", items: ["fold", "unfold", "foldall", "unfoldall"]}]],
   ["Cerca", ["find", "replace", "findnext", "findprev", "-", "t_search", "replfiles", "symproj"]],
-  ["Esegui", ["run", "stop", "rerun", "runcfg", "runhist", "-", "builddbg", "buildrel", "package", "-", "dbg", "bp", "bpcond", "watch", "dbgsetvar", "visual", "-", "testall", "tests", "profile"]],
+  ["Esegui", ["run", "stop", "rerun", "runcfg", "runhist", "-", "builddbg", "buildrel", "package", "vsproj", "-", "dbg", "bp", "bpcond", "watch", "dbgsetvar", "visual", "-", "testall", "tests", "profile"]],
   ["Terminale", ["term", "termtog", "stop"]],
   ["CodeFlow", ["t_git", "cf_versions", "cf_activity", "cf_stash", "-", "clone", "recentrepos", "openrepo", "-", "convert", "gui", "flowview"]],
   ["Catalogo", ["t_cat", "langcard", "-", "compilers", "compinst", "lspservers"]],
@@ -179,7 +179,7 @@ function sideToggle() { setSetting("sideHidden", !$("side").hidden); }
   };
 }
 
-CMDS.push(["menu_custom", "Finestra: personalizza i menu…", "", menuCustomDialog], ["layout_save", "Finestra: salva il layout…", "", layoutSave], ["layout_load", "Finestra: richiama un layout…", "", layoutLoad], ["sidetog", "Vista: mostra/nascondi la barra laterale", "Ctrl+Alt+E", sideToggle]);
+CMDS.push(["menu_custom", "Finestra: personalizza i menu…", "", menuCustomDialog], ["layout_save", "Finestra: salva il layout…", "", layoutSave], ["layout_load", "Finestra: richiama un layout…", "", layoutLoad], ["sidetog", "Vista: mostra/nascondi la barra laterale", "Ctrl+Alt+E", sideToggle], ["vsproj", "Esegui: crea progetto Visual Studio (.vbproj / .csproj)", "", () => vsProject()]);
 MENU_DEF[3][1].unshift("sidetog"); MENU_DEF[14][1].unshift("sidetog");
 if (typeof buildKeymap === "function") buildKeymap();
 buildMenubar();

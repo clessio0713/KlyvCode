@@ -92,6 +92,10 @@ Per i linguaggi che ne hanno uno, KlyvCode usa il **server dei linguaggi ufficia
 - **Crea programma** (CodeFlow → Crea programma…): prepara la cartella `dist\Nome` con il programma e le librerie che gli servono, da copiare su un altro PC; anche per Linux e Mac quando il linguaggio lo permette. Il file `pacchetto-info.txt` spiega come avviarlo e cosa manca.
 - **Anteprima HTML** (pannello Anteprima): la pagina si aggiorna mentre scrivi; gira isolata e non può leggere i tuoi file.
 
+### Aprire il codice convertito in Visual Studio (dalla v.0.2.19)
+
+Visual Studio avvia con **F5** solo un **progetto** (`.vbproj` per Visual Basic, `.csproj` per C#), non un file `.vb` o `.cs` da solo. Esegui di KlyvCode crea da sé un progetto temporaneo; per Visual Studio usa **Esegui → Crea progetto Visual Studio (.vbproj / .csproj)** o il pulsante **Salva e crea progetto Visual Studio** nel resoconto di **Converti codice**: KlyvCode salva il file e scrive accanto `nome.vbproj` (o `.csproj`). Apri quel file con Visual Studio (doppio clic) e premi F5. Un progetto già esistente con lo stesso nome non viene mai sovrascritto. Anche **Crea interfaccia grafica** per Visual Basic e C# scrive il progetto nella cartella `interfaccia/`: la finestra (Windows Forms) è creata dal codice, quindi parte con F5 ma il designer visuale di Visual Studio non la mostra.
+
 ### Esegui per le pagine web e i progetti (dalla v.0.2.0)
 
 Il pulsante **Esegui** (F5) riconosce da solo che cosa è il file e lo apre nel modo giusto; tutti gli altri linguaggi (Python, Node.js da riga di comando, C, Java…) continuano come prima, nel terminale.

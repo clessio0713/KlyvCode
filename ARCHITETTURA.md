@@ -519,3 +519,9 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - Colori che a volte non restavano salvati: le impostazioni si scrivono 250 ms dopo l'ultima modifica e l'uscita subito dopo le perdeva. Ora `flushProfiles()` le scrive prima di `quit` e `pagehide` le invia con `fetch(..., {keepalive: true})`.
 - Logo ufficiale vettoriale `assets/logo.svg` (ricostruito da `logo.webp`); pagina di presentazione `docs/index.html` (GitHub Pages dalla cartella `docs`) con `docs/logo.svg` e `docs/presentazione.png` in cima al README.
 - Traduzioni: 155 nuove voci nei 9 pacchetti (menu, personalizzazione, layout).
+
+## v.0.2.19: progetto Visual Studio per il codice convertito
+
+- `runner::vs_project(file)`: scrive `<file>.vbproj` / `.csproj` accanto a un `.vb` / `.cs` (stesso modello di `vbproj_for` / `csproj_for`, `Compile Include` relativo, versione di .NET da `dotnet --version`, 8 se manca), con `create_new`: non sovrascrive mai. API `vs_project`; UI `vsProject()` in `js2.js` (fuori da `js_convert.js`, che non deve contenere salvataggi), comando `vsproj` nel menu Esegui e pulsante nel resoconto della conversione. Prova: `vs_project_next_to_the_file_relative_and_never_overwritten`.
+- `convert/gui_api.rs::api_build`: per VB e C# scrive anche `interfaccia/<nome>Gui.vbproj` / `.csproj` (WinExe, Windows Forms). Prova: `dotnet_gui_folder_has_a_visual_studio_project`.
+- Correzione: in VB un array vuoto (`FUNZIONI` di un programma senza funzioni) veniva scritto `{` riga vuota `}` e non compilava (BC30201); ora `vb_list` scrive `{}`. Prova nello stesso test.

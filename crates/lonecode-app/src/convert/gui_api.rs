@@ -236,7 +236,7 @@ pub fn build_files(sp: &Spec, m: &super::ir::Module, info: &super::infer::Info, 
             (
                 format!("interfaccia/{g}"),
                 if kind == "cs" { "C# con Windows Forms" } else { "Visual Basic con Windows Forms" },
-                format!("Apri interfaccia/{g} e premi Esegui: KlyvCode crea il progetto Windows Forms e avvia la finestra ({lang})."),
+                format!("Apri interfaccia/{g} e premi Esegui: KlyvCode crea il progetto Windows Forms e avvia la finestra ({lang}). In Visual Studio: apri interfaccia/{g}proj e premi F5."),
                 "Windows con l'SDK .NET 8 o più recente",
             )
         }
@@ -480,8 +480,13 @@ pub fn api_build(p: &Params) -> Result<Reply, String> {
             .map_err(|e| format!("{}: {e}", f.display()))?;
         std::io::Write::write_all(&mut h, content.as_bytes()).map_err(|e| format!("{}: {e}", f.display()))?;
     }
+    let mut list: Vec<String> = files.iter().map(|(r, _)| json_str(r)).collect();
+    if kind == "cs" || kind == "vb" {
+        // Visual Studio avvia con F5 solo un progetto: lo stesso che Esegui crea da solo
+        crate::runner::vs_project(&dir.join(&main))?;
+        list.push(json_str(&format!("{main}proj"))); // accanto al file: interfaccia/<nome>Gui.vbproj
+    }
     let c = check(&dir, &kind, &main);
-    let list: Vec<String> = files.iter().map(|(r, _)| json_str(r)).collect();
     Ok(Reply {
         text: format!(
             r#"{{"dir":{},"main":{},"files":[{}],"check":{{"done":{},"ok":{},"tool":{},"output":{}}},"problems":{},"kind":{}}}"#,
