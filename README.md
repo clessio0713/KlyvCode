@@ -2,7 +2,7 @@
 
 Pagina di presentazione: https://clessio0713.github.io/KlyvCode/
 
-KlyvCode v.0.2.19
+KlyvCode v.0.2.20
 Ambiente di sviluppo (IDE) per Windows, gratuito e open source, di Clessio Barone.
 
 KlyvCode serve per scrivere, eseguire e correggere programmi in molti linguaggi, in un'unica finestra. È pensato sia per chi programma da tempo sia per studenti, docenti e principianti.

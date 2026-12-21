@@ -14,12 +14,15 @@ const MODE_MENUS = {
   developer: null
 };
 const MODE_TOOLS = {beginner: ["search", "cat", "git"], education: ["search", "cat", "git"], developer: null};
-const BEGINNER_RIGHT = ["func", "hist", "prob", "prev", "flow"], EDU_RIGHT = ["lab", "edu"];
+/* pannello destro: Beginner e Developer le stesse cinque schede; Education tutte, con Laboratorio e Classe in evidenza */
+const BASE_RIGHT = ["func", "hist", "prob", "prev", "flow"], EDU_RIGHT = ["lab", "edu"];
 /* strumenti didattici: in Developer non compaiono né nei menu né nella palette */
 const EDU_CMD = /^(edu|edudash|lab|labopen|labnew|guide|examples|quickref)$/;
 const menuVisible = (name) => { const l = MODE_MENUS[modeNow()]; return l ? l.includes(name) : name !== "Education"; };
 const toolVisible = (id) => { const l = MODE_TOOLS[modeNow()]; return !l || l.includes(id); };
-const rightVisible = (id) => { const m = modeNow(); return m === "beginner" ? BEGINNER_RIGHT.includes(id) : m === "developer" ? !EDU_RIGHT.includes(id) : true; };
+const rightVisible = (id) => modeNow() === "education" || BASE_RIGHT.includes(id);
+/* in Developer una scheda chiesta da un comando (Debug, Test, Attività, Estensioni) compare finché serve */
+const rightExtraOk = (id) => modeNow() === "developer" && !EDU_RIGHT.includes(id);
 const cmdVisible = (id) => modeNow() !== "developer" || !EDU_CMD.test(id);
 
 function applyMode() {
@@ -29,7 +32,7 @@ function applyMode() {
   if (typeof welcomeRender === "function") welcomeRender();
   if (typeof TOOLS !== "undefined" && typeof tool !== "undefined" && !toolVisible(tool.id)) { tool = TOOLS.find((t) => toolVisible(t.id)); if (typeof buildForm === "function") buildForm(); }
   if (typeof buildTabs === "function") buildTabs();
-  if (typeof rtab !== "undefined" && !rightVisible(rtab)) rtab = "func";
+  if (typeof rtab !== "undefined" && !rightVisible(rtab) && !(rtab === RT_CMD && rightExtraOk(rtab))) rtab = "func";
   if (typeof renderRight === "function") renderRight();
 }
 async function modeDialog() {

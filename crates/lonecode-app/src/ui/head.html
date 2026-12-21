@@ -471,8 +471,9 @@ kbd{
 #tools{background:var(--area-bottom);--text:var(--area-bottom-text);--silver:var(--area-bottom-text);--muted:var(--area-bottom-muted);--dim:var(--area-bottom-muted);border-top:1px solid var(--line);display:flex;flex-direction:column;min-height:0;height:268px;position:relative}
 /* chiuso: altezza zero e fuori dal Tab (resta nella griglia, così la barra di stato non si sposta) */
 #tools.off{height:0;visibility:hidden;border-top:0}
-#toolsx{position:absolute;top:5px;right:8px;z-index:2;width:28px;height:28px;padding:0;display:grid;place-items:center;font-size:18px;line-height:1;border-radius:8px}
-#ttabs{padding-right:44px!important}
+#toolsx,#rsidex{position:absolute;top:5px;right:8px;z-index:2;width:28px;height:28px;padding:0;display:grid;place-items:center;font-size:18px;line-height:1;border-radius:8px}
+#ttabs,#rtabs{padding-right:44px!important}
+#rside{position:relative}
 #ttabs{display:flex;gap:2px;padding:6px 10px 0;border-bottom:1px solid var(--line);overflow-x:auto}
 .tt{
   padding:6px 13px;cursor:pointer;color:var(--muted);white-space:nowrap;font-size:13.5px;
@@ -843,6 +844,7 @@ body.theme-light #minimap{background:var(--panel2)}
 body.theme-light .plist{background:var(--panel2)}
 body.theme-light .plist div:hover{background:var(--acc-soft)}
 body.theme-light .plist div.on{background:var(--acc-soft)}
+body.theme-light #rbody input[type=text],body.theme-light #rbody select,body.theme-light #rbody textarea,
 body.theme-light #tform input[type=text],body.theme-light #tform input[type=password],body.theme-light #tform select,body.theme-light #tform textarea{background:#fff;color:var(--text);border-color:var(--line2)}
 </style>
 </head>
@@ -903,7 +905,7 @@ body.theme-light #tform input[type=text],body.theme-light #tform input[type=pass
         <div id="tin"><input id="tinp" type="text" spellcheck="false" autocomplete="off" placeholder="Scrivi qui e premi Invio: il testo va al programma in esecuzione" aria-label="Input del programma"><button class="btn" id="tsend">Invia</button></div>
       </section>
     </section>
-    <aside id="rside" hidden><div id="rtabs"></div><div id="rbody"></div></aside>
+    <aside id="rside" hidden><button class="btn" id="rsidex" title="Chiudi il pannello (si riapre con «Pannello»)" aria-label="Chiudi il pannello laterale">&times;</button><div id="rtabs"></div><div id="rbody"></div></aside>
   </main>
   <section id="tools" class="off" aria-label="Pannello strumenti">
     <button class="btn" id="toolsx" title="Chiudi il pannello (si riapre dai menu)" aria-label="Chiudi il pannello strumenti">&times;</button>

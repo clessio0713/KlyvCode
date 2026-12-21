@@ -2,14 +2,26 @@
 /* ===================== KlyvCode: pannello laterale destro, comandi, impostazioni, avvio ===================== */
 const RT = [["func", "Funzioni"], ["hist", "Cronologia"], ["prob", "Problemi"], ["test", "Test"], ["task", "Attività"], ["dbg", "Debug"], ["prev", "Anteprima"], ["lab", "Laboratorio"], ["edu", "Classe"], ["flow", "Flusso"], ["ext", "Estensioni"]];
 let rtab = "func", rtimer = 0;
-function showRight(on, tab) { if (tab) rtab = tab; $("rside").hidden = !on; if (on) renderRight(); }
+/* pannello destro: chiuso all'avvio; lo aprono il pulsante «Pannello» e i comandi; si chiude con la X o dopo 60 s
+   senza attività (non durante una sessione di debug con la scheda Debug aperta). RT_CMD = scheda chiesta da un comando:
+   in Developer compare anche se non è tra le schede fisse (Test, Attività, Debug, Estensioni restano raggiungibili) */
+let RT_CMD = "";
+function showRight(on, tab) {
+  const r = $("rside");
+  if (tab) { rtab = tab; RT_CMD = tab; }
+  if (!on && !r.hidden && r.contains(document.activeElement)) { const t = curTab(); if (t && t.ta) t.ta.focus(); else document.activeElement.blur(); }
+  r.hidden = !on; if (on) { renderRight(); rightKeep(); }
+}
+const rightKeep = idleCloser($("rside"), () => !$("rside").hidden, () => showRight(false), () => rtab === "dbg" && typeof DBG !== "undefined" && DBG && !!DBG.id);
+$("rsidex").onclick = () => showRight(false);
 function renderRight() {
   if ($("rside").hidden) return;
   $("rside").classList.toggle("wide", rtab === "prev" || rtab === "lab" || rtab === "flow" || rtab === "edu");
   const bar = $("rtabs"); bar.textContent = "";
-  if (typeof rightVisible === "function" && !rightVisible(rtab)) rtab = "func";
+  const vis = (id) => typeof rightVisible !== "function" || rightVisible(id) || (id === RT_CMD && rightExtraOk(id));
+  if (!vis(rtab)) rtab = "func";
   const hl = (id) => typeof EDU_RIGHT !== "undefined" && EDU_RIGHT.includes(id) && document.body.dataset.mode === "education"; // Laboratorio e Classe in evidenza in Education
-  RT.filter(([id]) => typeof rightVisible !== "function" || rightVisible(id)).forEach(([id, l]) => bar.appendChild(el("div", {className: "rt" + (id === rtab ? " on" : "") + (hl(id) ? " hl" : ""), textContent: l, onclick: () => { rtab = id; renderRight(); }})));
+  RT.filter(([id]) => vis(id)).forEach(([id, l]) => bar.appendChild(el("div", {className: "rt" + (id === rtab ? " on" : "") + (hl(id) ? " hl" : ""), textContent: l, onclick: () => { rtab = id; renderRight(); }})));
   const b = $("rbody"); b.textContent = "";
   ({func: rFunc, hist: rHist, task: rTask, dbg: rDbg2, ext: rExt, prob: rProb, test: rTest, prev: rPrev, lab: rLab, edu: rEdu, flow: rFlow}[rtab])(b);
 }

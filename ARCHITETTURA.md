@@ -537,3 +537,9 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - Temi (`js5.js`): `THEMES` ha anche `areas` (colori delle aree se l'utente non li ha scelti, letti da `scAreaMap`), `acc` (accento del tema se l'utente non ne ha scelto uno) e `light` (classe `body.theme-light`, con le regole in fondo a `head.html` per le superfici scure scritte a mano). Nuovi: «Chiaro soft», «Educazione (pastello)». `applyLookSettings` calcola `--acc-ink` dalla luminosità dell'accento; `.btn.primary` usa l'accento pieno.
 - Densità: «Comoda» si chiama Ampia (il valore salvato resta `comoda`) e cambia anche la grandezza del testo; senza scelta Beginner ed Education usano `comoda`.
 - Toast in basso a destra con `data-kind` (ok/warn/err/info) dedotto dal testo (shortcut segnato nel codice); file attivo `.rec.on` nella barra laterale; catalogo con `.inst.yes/.no`; `body.running` evidenzia «In esecuzione…» e il pulsante Esegui; header a 48 px; raggi 8-10 px.
+
+## v.0.2.20: pannello destro come il pannello strumenti
+
+- `idleCloser(el, isOpen, close, busy)` in `js2.js`: chiusura dopo `PANEL_IDLE_MS` (60 s) senza pointerdown/pointermove/keydown/input/wheel/focusin sul pannello; la usano `#tools` (più il MutationObserver su `#out`) e `#rside`.
+- `showRight` (`js3.js`): pulsante `#rsidex`; `rightKeep` con `busy` = scheda Debug aperta con `DBG.id` attivo. All'avvio `loadProfiles` applica il layout salvato con `right: false`.
+- Schede: `BASE_RIGHT` (Funzioni, Cronologia, Problemi, Anteprima, Flusso) per Beginner e Developer, tutte in Education. `RT_CMD` = ultima scheda chiesta da un comando: in Developer compare anche se non è tra quelle fisse (`rightExtraOk`: mai Laboratorio e Classe), così Debug, Test, Attività ed Estensioni restano raggiungibili.

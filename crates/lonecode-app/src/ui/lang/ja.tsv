@@ -5578,3 +5578,5 @@ Git, sicurezza, snapshot e strumenti avanzati sono in modalità Developer: clic 
 Per chi programma già: tutti gli strumenti di sviluppo (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate), senza gli strumenti didattici.	すでにプログラミングする人向け：すべての開発ツール（ターミナル、デバッガー、Git、ビルド、セキュリティ、スナップショット、詳細設定）、学習用ツールなし。
 Per studenti e docenti: strumenti didattici, spiegazioni degli errori in italiano, esempi commentati, riferimenti rapidi, guida «Primi passi», Laboratorio e Classe.	学生と先生向け：学習用ツール、イタリア語のエラー説明、コメント付きの例、クイックリファレンス、「はじめの一歩」ガイド、ラボとクラス。
 Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test, Laboratorio e Classe), guida passo passo, esempi, spiegazioni degli errori e suggerimenti.	初心者向け：シンプルな画面（Git、セキュリティ、スナップショット、デバッガー、テスト、ラボ、クラスは非表示）、ステップごとのガイド、例、エラー説明、ヒント。
+Chiudi il pannello (si riapre con «Pannello»)	パネルを閉じる（「パネル」で再度開けます）
+Chiudi il pannello laterale	サイドパネルを閉じる

@@ -187,7 +187,7 @@ buildMenubar();
 /* preferenze dei menu, modalità e barra laterale: si riapplicano dopo ogni applySettings */
 { const prev = applySettings; applySettings = function () { prev.apply(this, arguments); sideApply(); buildMenubar(); }; }
 /* all'avvio, quando il profilo è caricato, si riapre l'ultimo layout scelto */
-{ const prev = loadProfiles; loadProfiles = async function () { const r = await prev.apply(this, arguments); sideApply(); const s = SET(), l = s.layouts && s.layoutActive && s.layouts[s.layoutActive]; if (l) layoutApply(l); buildMenubar(); return r; }; }
+{ const prev = loadProfiles; loadProfiles = async function () { const r = await prev.apply(this, arguments); sideApply(); const s = SET(), l = s.layouts && s.layoutActive && s.layouts[s.layoutActive]; if (l) layoutApply(Object.assign({}, l, {right: false})); /* all'avvio il pannello destro resta chiuso */ buildMenubar(); return r; }; }
 </script>
 </body>
 </html>

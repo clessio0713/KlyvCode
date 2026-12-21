@@ -338,15 +338,22 @@ let tool = TOOLS[0];
 function openTool(id) { const t = TOOLS.find((x) => x.id === id); if (!t) return; tool = t; buildTabs(); buildForm(); toolsShow(true); }
 /* pannello strumenti in basso: chiuso all'avvio; lo aprono solo i comandi (menu, palette, scorciatoie),
    mai i messaggi; si chiude con la X o dopo 60 s senza attività sul pannello */
-const TOOLS_IDLE_MS = 60000; let toolsTimer = 0;
-function toolsKeep() { clearTimeout(toolsTimer); if (!$("tools").classList.contains("off")) toolsTimer = setTimeout(() => toolsShow(false), TOOLS_IDLE_MS); }
+/* chiude un pannello dopo 60 s senza attività dell'utente su di esso; busy() = motivo per lasciarlo aperto.
+   Restituisce la funzione che fa ripartire il conto (da chiamare quando il pannello si apre) */
+const PANEL_IDLE_MS = 60000;
+function idleCloser(elm, isOpen, close, busy) {
+  let timer = 0;
+  const keep = () => { clearTimeout(timer); if (isOpen()) timer = setTimeout(() => (busy && busy() ? keep() : close()), PANEL_IDLE_MS); };
+  ["pointerdown", "pointermove", "keydown", "input", "wheel", "focusin"].forEach((ev) => elm.addEventListener(ev, keep, {passive: true}));
+  return keep;
+}
+const toolsKeep = idleCloser($("tools"), () => !$("tools").classList.contains("off"), () => toolsShow(false));
 function toolsShow(on) {
   const p = $("tools"), was = !p.classList.contains("off");
   p.classList.toggle("off", !on); toolsKeep();
   if (!on && was && p.contains(document.activeElement)) { const t = curTab(); if (t && t.ta) t.ta.focus(); else document.activeElement.blur(); } // il fuoco non resta in un pannello invisibile
   if (on !== was && typeof measure === "function") measure();
 }
-["pointerdown", "pointermove", "keydown", "input", "wheel", "focusin"].forEach((ev) => $("tools").addEventListener(ev, toolsKeep, {passive: true}));
 new MutationObserver(toolsKeep).observe($("out"), {childList: true, characterData: true, subtree: true}); // una ricerca lunga che scrive risultati è attività
 $("toolsx").onclick = () => toolsShow(false);
 function buildTabs() {
