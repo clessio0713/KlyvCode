@@ -339,6 +339,9 @@ pub struct Check {
     pub newer: bool,
 }
 
+/// GitHub risponde 404 su `releases/latest` quando la repository non ha ancora release.
+pub const NO_RELEASE: &str = "nessuna versione pubblicata";
+
 pub fn check(f: &dyn Fetch, repo: &str, current: &str) -> Result<Check, String> {
     if !valid_repo(repo) {
         return Err(
@@ -346,9 +349,17 @@ pub fn check(f: &dyn Fetch, repo: &str, current: &str) -> Result<Check, String> 
                 .into(),
         );
     }
-    let body = f.get_text(&format!(
-        "https://api.github.com/repos/{repo}/releases/latest"
-    ))?;
+    let body = f
+        .get_text(&format!(
+            "https://api.github.com/repos/{repo}/releases/latest"
+        ))
+        .map_err(|e| {
+            if e.contains("404") {
+                NO_RELEASE.to_string()
+            } else {
+                e
+            }
+        })?;
     let release = parse_release(&body, repo)?;
     let newer = version::is_newer(&release.version, current);
     Ok(Check {
@@ -920,6 +931,14 @@ pub fn api(name: &str, p: &crate::actions::Params) -> Option<Result<String, Stri
                     drop(s);
                     Ok(status_json())
                 }
+                Err(e) if e == NO_RELEASE => {
+                    set(
+                        "uptodate",
+                        format!("Nessuna versione pubblicata su github.com/{} per ora: v.{} è la più recente.", c.repo, crate::VERSION),
+                    );
+                    STATUS.lock().unwrap().release = None;
+                    Ok(status_json())
+                }
                 Err(e) => {
                     set("error", format!("Controllo non riuscito: {e}"));
                     let _ = data_dir().map(|d| log(&d, &format!("controllo non riuscito: {e}")));
@@ -1291,6 +1310,10 @@ mod tests {
             "versione remota precedente"
         );
         assert!(check(&f, "non valido", "0.1.16").is_err());
+        assert_eq!(
+            check(&f, "senza/release", "0.1.16").unwrap_err(),
+            NO_RELEASE
+        );
         assert!(
             check(&f, "altro/repo", "0.1.16").is_err(),
             "repo diversa: nessuna risposta"

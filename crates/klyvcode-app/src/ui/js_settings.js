@@ -258,7 +258,7 @@ async function scUpdateCheck(status, btn) {
     status.textContent = "KlyvCode è aggiornato (v." + cur + ").";
     await dialog("Nessun aggiornamento", [
       el("p", {}, [el("b", {textContent: "Versione installata: "}), document.createTextNode("v." + cur)]),
-      el("p", {textContent: "Questa è già l'ultima versione pubblicata nella repository ufficiale."})
+      el("p", {textContent: s.release ? "Questa è già l'ultima versione pubblicata nella repository ufficiale." : s.message})
     ], [{label: "OK", cls: "primary", value: true}]);
     return;
   }

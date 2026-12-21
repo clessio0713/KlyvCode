@@ -548,3 +548,7 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - Crate e cartelle `crates/klyvcode-*`, eseguibili `klyvcode-ide`, `klyvcode`, `klyvcode-setup`, variabili d'ambiente `KLYVCODE_*` (per esempio `KLYVCODE_CONFIG_DIR`, `KLYVCODE_PAYLOAD_DIR`), file temporanei `klyvcode-*`, cartelle di progetto `.klyvcode/` e `.klyvcode-snapshots/`, file di impostazioni esportate `klyvcode-impostazioni.json`.
 - Progetti creati con la versione precedente: `klyvcode_snapshot::adopt_old_project_dirs` rinomina le loro cartelle alla prima apertura (`ls`, `proj_file`, archivio degli snapshot, riga di comando), mai sopra una cartella nuova che esiste già. Prova: `old_project_dirs_are_renamed_never_over_new_ones`.
 - La migrazione delle impostazioni scrive `migrato-dalla-versione-precedente.txt`; la funzione si chiama `migrate_from_old_name`.
+
+## v.0.2.22: repository senza versioni pubblicate
+
+- `updater::check`: il 404 di GitHub su `releases/latest` (repository senza release) diventa `NO_RELEASE`; `update_check` lo mostra come «aggiornato» con il messaggio «Nessuna versione pubblicata su github.com/… per ora», non come errore, e non lo scrive in `update.log`.
