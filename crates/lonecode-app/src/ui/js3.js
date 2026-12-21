@@ -8,7 +8,8 @@ function renderRight() {
   $("rside").classList.toggle("wide", rtab === "prev" || rtab === "lab" || rtab === "flow" || rtab === "edu");
   const bar = $("rtabs"); bar.textContent = "";
   if (typeof rightVisible === "function" && !rightVisible(rtab)) rtab = "func";
-  RT.filter(([id]) => typeof rightVisible !== "function" || rightVisible(id)).forEach(([id, l]) => bar.appendChild(el("div", {className: "rt" + (id === rtab ? " on" : ""), textContent: l, onclick: () => { rtab = id; renderRight(); }})));
+  const hl = (id) => typeof EDU_RIGHT !== "undefined" && EDU_RIGHT.includes(id) && document.body.dataset.mode === "education"; // Laboratorio e Classe in evidenza in Education
+  RT.filter(([id]) => typeof rightVisible !== "function" || rightVisible(id)).forEach(([id, l]) => bar.appendChild(el("div", {className: "rt" + (id === rtab ? " on" : "") + (hl(id) ? " hl" : ""), textContent: l, onclick: () => { rtab = id; renderRight(); }})));
   const b = $("rbody"); b.textContent = "";
   ({func: rFunc, hist: rHist, task: rTask, dbg: rDbg2, ext: rExt, prob: rProb, test: rTest, prev: rPrev, lab: rLab, edu: rEdu, flow: rFlow}[rtab])(b);
 }
@@ -158,7 +159,7 @@ const CMDS = [
   ["save", "File: Salva", "Ctrl+S", save], ["saveas", "File: Salva con nome…", "Ctrl+Shift+S", saveAs], ["saveall", "File: Salva tutto", "Ctrl+Alt+S", saveAll],
   ["open", "File: Apri…", "Ctrl+O", openDialog], ["new", "File: Nuovo file…", "Ctrl+Alt+N", () => newItem("file")], ["newdir", "File: Nuova cartella…", "", () => newItem("dir")],
   ["rename", "File: Rinomina", "F2", renameCurrent], ["clear", "File: Pulisci codice (svuota l'editor)", "", clearCode], ["close", "File: Chiudi scheda", "Ctrl+W", () => { if (cur >= 0) closeTab(cur); }],
-  ["run", "Esegui il file aperto", "F5", runCurrent], ["rerun", "Esegui di nuovo l'ultimo file", "", () => (PR.lastRun ? runPath(PR.lastRun) : toast("Nessuna esecuzione in questa sessione."))], ["runcfg", "Esegui: configurazione (argomenti, cartella, variabili)…", "", runConfigDialog], ["runhist", "Esegui: cronologia delle esecuzioni", "", runHistoryDialog], ["lang", "Linguaggio: cambia per questa scheda…", "", pickLang], ["term", "Terminale: nuovo", "Ctrl+Alt+T", newTerminal], ["termtog", "Terminale: mostra/nascondi", "Ctrl+`", () => showTerm($("term").hidden)],
+  ["run", "Esegui il file aperto", "F5", runCurrent], ["rerun", "Esegui di nuovo l'ultimo file", "", () => (PR.lastRun ? runPath(PR.lastRun) : toast("Nessuna esecuzione in questa sessione."))], ["runcfg", "Esegui: configurazione (argomenti, cartella, variabili)…", "", runConfigDialog], ["runhist", "Esegui: cronologia delle esecuzioni", "", runHistoryDialog], ["lang", "Linguaggio: cambia per questa scheda…", "", pickLang], ["term", "Terminale: nuovo", "Ctrl+Alt+T", newTerminal], ["termtog", "Terminale: mostra/nascondi", "Ctrl+`", () => showTerm($("term").hidden)], ["toolstog", "Pannello strumenti in basso: mostra/nascondi", "", () => toolsShow($("tools").classList.contains("off"))],
   ["stop", "Ferma il programma in esecuzione", "Shift+F5", () => { const p = procOf(PR.sel); if (p && p.running) stopProc(p); else toast("Niente in esecuzione."); }],
   ["find", "Modifica: Cerca", "Ctrl+F", () => openFind(false)], ["replace", "Modifica: Sostituisci", "Ctrl+H", () => openFind(true)], ["findnext", "Modifica: Trova successivo", "F3", () => findStep(1)], ["findprev", "Modifica: Trova precedente", "Shift+F3", () => findStep(-1)],
   ["goline", "Vai alla riga…", "Ctrl+G", async () => { const n = await askText("Vai alla riga", "Numero di riga", ""); if (n && /^\d+$/.test(n.trim())) goLine(parseInt(n, 10)); }],
@@ -233,7 +234,7 @@ async function paletteOpen() {
   const draw = () => {
     const n = q.value.trim().toLowerCase();
     const nm = (c) => (window.LC_T ? LC_T(c[1]) : c[1]), hay = (c) => (c[1] + "\n" + nm(c)).toLowerCase();
-    items = CMDS.filter((c) => !n || hay(c).includes(n) || n.split(/\s+/).every((w) => hay(c).includes(w)));
+    items = CMDS.filter((c) => (typeof cmdVisible !== "function" || cmdVisible(c[0])) && (!n || hay(c).includes(n) || n.split(/\s+/).every((w) => hay(c).includes(w))));
     sel = Math.min(sel, Math.max(0, items.length - 1)); list.textContent = "";
     items.forEach((c, i) => list.appendChild(el("div", {className: i === sel ? "on" : "", onclick: () => closeModal && closeModal(c)}, [el("span", {textContent: nm(c)}), el("small", {textContent: keyOf(c)})])));
     const on = list.querySelector(".on"); if (on) on.scrollIntoView({block: "nearest"});

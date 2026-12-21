@@ -360,7 +360,7 @@ function guideOpen(topic) {
 
 /* ===================== tutorial guidato sull'interfaccia vera ===================== */
 const GRUN = {t: null, i: 0, hl: null};
-function guideFind(sel) { if (!sel) return null; const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? e : null; }
+function guideFind(sel) { if (!sel) return null; if (sel === "#tools" && typeof toolsShow === "function") toolsShow(true); /* il tour lo mostra: lo ha chiesto l'utente */ const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? e : null; }
 function guideStop(save) {
   if (GRUN.hl) GRUN.hl.classList.remove("lcg-hl"); GRUN.hl = null;
   const tip = $("lcgtip"); if (tip) tip.remove();

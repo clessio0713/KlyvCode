@@ -7,7 +7,7 @@ const MENU_DEF = [
   ["File", ["new", "newdir", "open", "quickopen", "-", "save", "saveas", "saveall", "rename", "clear", "-", "eolpick", "encpick", "-", "close", "closeall", "closeoth", "reopen"]],
   ["Modifica", ["undo", "redo", "-", "cliphist", "-", "comment", "dup", "delline", "up", "down", "indent", "outdent", "-", "format", "fmtsel", "fmtsave", "-", {sub: "Righe e testo", items: ["sortaz", "sortza", "dedup", "blanks", "trimend", "joinl", "-", "upper", "lower", "titlec"]}, {sub: "Macro", items: ["macrorec", "macrostop", "macroplay", "macrodlg"]}]],
   ["Selezione", ["msnext", "msall", "-", "colmode", "col", "-", "suggest", "paramhint"]],
-  ["Visualizza", ["side", "termtog", "preview", "-", "split", "splitedit", "minimap", "crumbs", "showws", "-", "zoomin", "zoomout", "zoom0", "-", "fn", "hist", "tasks", "problems", "dbgview", "-", "theme", "mode"]],
+  ["Visualizza", ["side", "termtog", "toolstog", "preview", "-", "split", "splitedit", "minimap", "crumbs", "showws", "-", "zoomin", "zoomout", "zoom0", "-", "fn", "hist", "tasks", "problems", "dbgview", "-", "theme", "mode"]],
   ["Navigazione", ["goline", "gotosym", "gotosymall", "-", "godef", "godecl", "goimpl", "refs", "-", "navback", "navfwd", "-", "probnext", "probprev", {sub: "Segnalibri", items: ["bmtog", "bmnext", "bmprev", "bmlist", "bmclear"]}, {sub: "Ripiegamento", items: ["fold", "unfold", "foldall", "unfoldall"]}]],
   ["Cerca", ["find", "replace", "findnext", "findprev", "-", "t_search", "replfiles", "symproj"]],
   ["Esegui", ["run", "stop", "rerun", "runcfg", "runhist", "-", "builddbg", "buildrel", "package", "vsproj", "-", "dbg", "bp", "bpcond", "watch", "dbgsetvar", "visual", "-", "testall", "tests", "profile"]],
@@ -18,14 +18,14 @@ const MENU_DEF = [
   ["Sicurezza", ["t_scan", "t_snap", "-", "smart", "smartall", "smartlive", "diag"]],
   ["Education", ["edu", "edudash", "-", "lab", "labopen", "labnew", "-", "guide", "examples", "quickref"]],
   ["Utili", ["calc", "units", "jsontool", "xmltool", "sqltool", "enctool", "gentool", "-", "t_diff", "tplins", "tplmgr"]],
-  ["Finestra", ["side", "termtog", "split", "-", "layout_save", "layout_load", "-", "menu_custom"]],
+  ["Finestra", ["side", "termtog", "toolstog", "split", "-", "layout_save", "layout_load", "-", "menu_custom"]],
   ["Aiuto", ["guidecenter", "manual", "help", "-", "guide", "examples", "quickref", "-", "diaginfo"]],
   ["Developer", ["hub", "tools", {sub: "Strumenti dell'Hub", hub: true}, "-", "docfn", "docproj", "docreadme", "-", "hover", "quickfix", "lspactions", "lsporganize", "renamesym", "typehier", "callhier", "lspstop", "-", {url: JELLYKIT_URL, label: "Jellykit per sviluppatori (sito)"}]],
   ["Estensioni", ["ext", "ai"]],
   ["Progetti", ["newproj", "projset", "deps", "-", "wsadd", "wsrm", "-", "openrepo", "clone", "recentrepos"]]
 ];
 /* in Beginner si vede solo quello che la modalità mostra (gli strumenti restano nella palette) */
-const MENU_BEGINNER_HIDE = /^(t_scan|t_snap|t_git|cf_|bp|dbg|watch|tests|testall|visual|lsp|typehier|callhier|macro)/;
+const MENU_BEGINNER_HIDE = /^(t_scan|t_snap|t_git|cf_|bp|dbg|watch|tests|testall|visual|lsp|typehier|callhier|macro|edu$|edudash|lab)/;
 const cmdById = (id) => CMDS.find((c) => c[0] === id);
 const menuHidden = () => new Set(Array.isArray(SET().menuHidden) ? SET().menuHidden : []);
 const menuCustom = () => (Array.isArray(SET().menuCustom) ? SET().menuCustom : []).filter((x) => x && typeof x.menu === "string" && typeof x.id === "string");
@@ -45,7 +45,7 @@ function menuItems(name, list) {
       return;
     }
     const c = cmdById(it);
-    if (c && !hid.has(name + "/" + it) && !(beg && MENU_BEGINNER_HIDE.test(it))) out.push(c);
+    if (c && !hid.has(name + "/" + it) && !(beg && MENU_BEGINNER_HIDE.test(it)) && (typeof cmdVisible !== "function" || cmdVisible(it))) out.push(c);
   });
   while (out.length && out[out.length - 1] === "-") out.pop();
   return out;
@@ -94,6 +94,7 @@ function buildMenubar() {
   const bar = $("menubar"); if (!bar) return;
   bar.textContent = "";
   menuList().forEach(([name, list], i) => {
+    if (typeof menuVisible === "function" && !menuVisible(name)) return; // menu non previsto in questa modalità
     if (!menuItems(name, list).length) return; // menu vuoto in questa modalità: non si mostra
     const b = el("button", {textContent: name, "aria-haspopup": "true", "aria-expanded": "false", onclick: (e) => { e.stopPropagation(); menuOpen(i, b); }});
     b.onmouseenter = () => { if (MENU_OPEN !== null && MENU_OPEN !== i) menuOpen(i, b); }; // come nei menu di sistema: solo se un menu è già aperto con un clic

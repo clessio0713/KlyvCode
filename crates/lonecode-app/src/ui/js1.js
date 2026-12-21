@@ -67,6 +67,8 @@ const fmtSize = (n) => (n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(1
 let toastTimer = 0;
 function toast(msg, label, fn, ms) {
   const t = $("toast"); t.textContent = ""; t.hidden = false;
+  // shortcut: il tipo (colore) si deduce dal testo; se serve precisione, passarlo dai chiamanti
+  t.dataset.kind = /^(errore|impossibile|non riesco|non è stato|fallit)/i.test(msg) ? "err" : /^(attenzione|nessun|prima |manca|non trovo)/i.test(msg) ? "warn" : /(salvat|creat|copiat|installat|aggiornat|completat|fatto|pronto|aggiunt)/i.test(msg) ? "ok" : "info";
   t.appendChild(el("span", {textContent: msg}));
   if (label) t.appendChild(el("button", {className: "btn sm", textContent: label, onclick: () => { t.hidden = true; fn(); }}));
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms || 6000);
@@ -477,7 +479,7 @@ function renderSide() {
   if (typeof WS !== "undefined" && WS.folders.length) { s.appendChild(el("h4", {textContent: "Workspace (altre cartelle)"})); WS.folders.forEach((d) => s.appendChild(el("div", {className: "rec", textContent: d, title: d + " (clic: apri come cartella di lavoro)", onclick: () => setCwd(d)}))); }
   s.appendChild(el("h4", {textContent: "File aperti"}));
   if (!tabs.length) s.appendChild(el("div", {textContent: "Nessun file aperto."}));
-  tabs.forEach((t, i) => s.appendChild(el("div", {className: "rec", textContent: (isDirty(t) ? "● " : "") + baseName(t.path), title: t.path, onclick: () => activate(i)})));
+  tabs.forEach((t, i) => s.appendChild(el("div", {className: "rec" + (i === cur ? " on" : ""), textContent: (isDirty(t) ? "● " : "") + baseName(t.path), title: t.path, onclick: () => activate(i)})));
   const rf = recent.files.filter((f) => !tabs.some((t) => t.path === f)).slice(0, 6);
   if (rf.length) { s.appendChild(el("h4", {textContent: "File recenti"})); rf.forEach((f) => s.appendChild(el("div", {className: "rec", textContent: baseName(f), title: f, onclick: () => openFile(f)}))); }
   const rd = recent.dirs.filter((d) => d !== cwd).slice(0, 5);

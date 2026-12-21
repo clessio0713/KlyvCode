@@ -1,20 +1,32 @@
 /* ===================== Punto 13: tre modalità (Developer, Education, Beginner) =====================
    Un solo programma: la modalità cambia cosa si vede e quanto aiuto arriva, non il codice che lavora. */
 const MODES = {
-  developer: {label: "Developer", desc: "Per chi programma già: tutti gli strumenti (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate). È la modalità di sempre."},
-  education: {label: "Education", desc: "Per studenti e docenti: tutti gli strumenti, più le spiegazioni degli errori in italiano, gli esempi commentati, i riferimenti rapidi e la guida «Primi passi»."},
-  beginner: {label: "Beginner", desc: "Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test), guida passo passo, esempi, spiegazioni degli errori e un suggerimento su cosa fare dopo."}
+  developer: {label: "Developer", desc: "Per chi programma già: tutti gli strumenti di sviluppo (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate), senza gli strumenti didattici."},
+  education: {label: "Education", desc: "Per studenti e docenti: strumenti didattici, spiegazioni degli errori in italiano, esempi commentati, riferimenti rapidi, guida «Primi passi», Laboratorio e Classe."},
+  beginner: {label: "Beginner", desc: "Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test, Laboratorio e Classe), guida passo passo, esempi, spiegazioni degli errori e suggerimenti."}
 };
 const modeNow = () => (MODES[SET().mode] ? SET().mode : "developer");
 const modeExplains = () => modeNow() !== "developer" || !!SET().explainErrors;
-/* cosa si vede in ogni modalità (Developer ed Education: tutto) */
-const BEGINNER_TOOLS = ["search", "git", "cat"], BEGINNER_RIGHT = ["func", "hist", "prob", "prev", "lab", "edu", "flow"];
-const toolVisible = (id) => modeNow() !== "beginner" || BEGINNER_TOOLS.includes(id);
-const rightVisible = (id) => modeNow() !== "beginner" || BEGINNER_RIGHT.includes(id);
+/* cosa si vede in ogni modalità; null = tutto. Si nasconde, non si toglie: la palette ha il resto */
+const MODE_MENUS = {
+  beginner: ["File", "Modifica", "Visualizza", "Esegui", "Terminale", "Education", "Aiuto"],
+  education: ["File", "Modifica", "Visualizza", "Esegui", "Terminale", "Catalogo", "Education", "Utili", "Aiuto"],
+  developer: null
+};
+const MODE_TOOLS = {beginner: ["search", "cat", "git"], education: ["search", "cat", "git"], developer: null};
+const BEGINNER_RIGHT = ["func", "hist", "prob", "prev", "flow"], EDU_RIGHT = ["lab", "edu"];
+/* strumenti didattici: in Developer non compaiono né nei menu né nella palette */
+const EDU_CMD = /^(edu|edudash|lab|labopen|labnew|guide|examples|quickref)$/;
+const menuVisible = (name) => { const l = MODE_MENUS[modeNow()]; return l ? l.includes(name) : name !== "Education"; };
+const toolVisible = (id) => { const l = MODE_TOOLS[modeNow()]; return !l || l.includes(id); };
+const rightVisible = (id) => { const m = modeNow(); return m === "beginner" ? BEGINNER_RIGHT.includes(id) : m === "developer" ? !EDU_RIGHT.includes(id) : true; };
+const cmdVisible = (id) => modeNow() !== "developer" || !EDU_CMD.test(id);
 
 function applyMode() {
   const m = modeNow(); document.body.dataset.mode = m;
   const b = $("modeb"); if (b) { b.textContent = MODES[m].label; b.title = "Modalità " + MODES[m].label + ": clic per cambiare"; }
+  const hub = $("hubbtn"); if (hub) hub.hidden = m === "beginner";
+  if (typeof welcomeRender === "function") welcomeRender();
   if (typeof TOOLS !== "undefined" && typeof tool !== "undefined" && !toolVisible(tool.id)) { tool = TOOLS.find((t) => toolVisible(t.id)); if (typeof buildForm === "function") buildForm(); }
   if (typeof buildTabs === "function") buildTabs();
   if (typeof rtab !== "undefined" && !rightVisible(rtab)) rtab = "func";
@@ -27,6 +39,20 @@ async function modeDialog() {
   if (!v || v === now) return;
   setSetting("mode", v); toast("Modalità " + MODES[v].label + ".");
   if (v === "beginner" && !SET().beginnerSeen) { setSetting("beginnerSeen", true); guideDialog(); }
+}
+
+/* ---------- schermata iniziale: tre azioni per modalità (il primo pulsante è quello principale) ---------- */
+const runCmd = (id) => { const c = CMDS.find((x) => x[0] === id); if (c) c[3](); };
+async function openProjectAsk() { const d = await askText("Apri progetto", "Percorso della cartella del progetto", cwd || ""); if (d) setCwd(d.trim()); }
+const WELCOME_ACTS = {
+  beginner: [["Primi passi", () => guideDialog()], ["Esempi commentati", () => examplesDialog()], ["Apri un file", () => runCmd("open")]],
+  education: [["Laboratorio", () => runCmd("lab")], ["Esempi commentati", () => examplesDialog()], ["Guida Primi passi", () => guideDialog()]],
+  developer: [["Nuovo file", () => runCmd("new")], ["Apri progetto", openProjectAsk], ["Terminale", () => runCmd("term")]]
+};
+function welcomeRender() {
+  const box = $("wacts"); if (!box) return;
+  box.textContent = "";
+  WELCOME_ACTS[modeNow()].forEach(([l, fn], i) => box.appendChild(el("button", {className: "btn" + (i ? "" : " primary"), textContent: l, onclick: fn})));
 }
 
 /* ---------- Primi passi: guida passo passo con le azioni vere ---------- */
@@ -158,7 +184,7 @@ function beginnerHint(kind) {
   if (t) setMsg(t);
 }
 
-/* CodeFlow in modalità Beginner: solo gli strumenti utili per imparare (Git resta in Developer/Education) */
+/* CodeFlow in Beginner ed Education: gli strumenti per imparare (Git e gli strumenti avanzati restano in Developer) */
 function utiliBeginner(f) {
   $("gitb").textContent = "";
   f.appendChild(el("div", {className: "grp", textContent: "Strumenti", style: "margin:2px 0"}));
@@ -168,6 +194,6 @@ function utiliBeginner(f) {
   f.appendChild(el("button", {className: "btn", textContent: "Riferimenti rapidi", onclick: () => toolsDialog("Riferimenti rapidi")}));
   f.appendChild(el("button", {className: "btn", textContent: "Converti codice…", title: "Riscrive il programma aperto in un altro linguaggio; l'originale resta com'è", onclick: () => convertCode()}));
   f.appendChild(el("button", {className: "btn", textContent: "Crea interfaccia grafica…", title: "Crea una finestra con campi e pulsanti collegati al programma aperto", onclick: () => guiCreate()}));
-  f.appendChild(el("div", {className: "note", textContent: "Modalità Beginner: Git, sicurezza, snapshot e strumenti avanzati sono nascosti. Per vederli: clic su «Beginner» in alto e scegli Developer o Education."}));
+  f.appendChild(el("div", {className: "note", textContent: "Git, sicurezza, snapshot e strumenti avanzati sono in modalità Developer: clic sull'etichetta della modalità in alto per cambiarla."}));
 }
 $("modeb").onclick = modeDialog; $("modeb").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); modeDialog(); } };

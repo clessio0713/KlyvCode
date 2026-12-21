@@ -34,8 +34,9 @@ function scLum(h) {
 }
 function scAreaMap(s) {
   const a = (s && s.areas && typeof s.areas === "object") ? s.areas : {};
+  const th = (typeof THEMES !== "undefined" && s && THEMES[s.theme] && THEMES[s.theme].areas) || {}; // il tema decide le aree non scelte a mano
   const out = {};
-  SC_AREAS.forEach((x) => { out[x.k] = scHex(a[x.k]) || SC_AREA_DEF[x.k]; });
+  SC_AREAS.forEach((x) => { out[x.k] = scHex(a[x.k]) || th[x.k] || SC_AREA_DEF[x.k]; });
   return out;
 }
 /* scrive i colori delle quattro aree e sceglie testo chiaro o scuro per la leggibilità */
@@ -55,14 +56,15 @@ function applyLookSettings(s) {
   if (!s) return;
   const r = document.documentElement.style;
   scPaintAreas(scAreaMap(s));
-  const acc = scHex(s.accent);
+  const acc = scHex(s.accent) || ((typeof THEMES !== "undefined" && THEMES[s.theme] && THEMES[s.theme].acc) || "");
   if (acc) {
     const [R, G, B] = scRgb(acc);
     r.setProperty("--acc", acc); r.setProperty("--red", acc);
     r.setProperty("--acc-soft", "rgba(" + R + "," + G + "," + B + ",.13)");
     r.setProperty("--acc-line", "rgba(" + R + "," + G + "," + B + ",.42)");
+    r.setProperty("--acc-ink", scLum(acc) > 0.36 ? "#1a0e02" : "#ffffff"); // testo leggibile sui pulsanti primari con ogni accento
   } else {
-    ["--acc", "--red", "--acc-soft", "--acc-line"].forEach((k) => r.removeProperty(k));
+    ["--acc", "--red", "--acc-soft", "--acc-line", "--acc-ink"].forEach((k) => r.removeProperty(k));
   }
   const fam = String(s.fontFamily || "").trim();
   r.setProperty("--mono", fam ? '"' + fam + '",' + SC_MONO_DEF : SC_MONO_DEF);
@@ -71,7 +73,7 @@ function applyLookSettings(s) {
   const tfSize = parseFloat(s.termFontSize);
   r.setProperty("--tfs", (tfSize >= 8 && tfSize <= 32 ? tfSize : 14) + "px");
   document.body.dataset.icons = s.icons || "normale";
-  document.body.dataset.density = s.density || "normale";
+  document.body.dataset.density = s.density || (s.mode === "beginner" || s.mode === "education" ? "comoda" : "normale"); // chi impara: più respiro, se non scelto
   document.body.dataset.anim = s.anims === false ? "off" : "on";
   if (typeof measure === "function") measure();
   if (typeof schedulePaint === "function") schedulePaint();
@@ -445,7 +447,7 @@ function settingsDialog(startPage) {
       scRow("Tema", scSel("theme", Object.keys(THEMES).map((n) => [n, n])), "Varianti dello stesso design; i colori delle aree restano quelli scelti"),
       scRow("Colore dell'accento", [accInp, scBtn("Predefinito", () => { setSetting("accent", ""); settingsDialog(); }, "sm")], "Pulsanti principali, schede attive, cursore"),
       scRow("Dimensione delle icone", scSel("icons", [["normale", "Normale"], ["piccole", "Piccole"], ["grandi", "Grandi"]]), "Icone di barra e pulsanti"),
-      scRow("Densità dell'interfaccia", scSel("density", [["normale", "Normale"], ["compatta", "Compatta"], ["comoda", "Comoda"]]), "Spaziature di sidebar, pannelli e strumenti"),
+      scRow("Densità dell'interfaccia", scSel("density", [["normale", "Normale"], ["compatta", "Compatta"], ["comoda", "Ampia"]]), "Spaziature e grandezza del testo dell'interfaccia; se non la scegli, Beginner ed Education usano Ampia"),
       scRow("Animazioni", scSw("anims"), "Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento")
     ]));
     p.appendChild(el("div", {className: "scnote", textContent: "Il testo delle quattro aree diventa chiaro o scuro da solo in base al colore scelto, così resta leggibile. I colori della sintassi si scuriscono quando l'editor ha uno sfondo chiaro."}));

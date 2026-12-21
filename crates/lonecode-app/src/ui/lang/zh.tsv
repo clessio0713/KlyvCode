@@ -394,8 +394,6 @@ Grandi	大
 Icone di barra e pulsanti	工具栏和按钮图标
 Densità dell'interfaccia	界面密度
 Compatta	紧凑
-Comoda	宽松
-Spaziature di sidebar, pannelli e strumenti	侧边栏、面板和工具的间距
 Animazioni	动画
 Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento	动画过渡和打开效果；关闭后界面不变，只是没有动画
 Editor	编辑器
@@ -1610,9 +1608,6 @@ C# (classe con proprietà)	C#（带属性的类）
 Go (struct con tag JSON)	Go（带 JSON 标签的结构体）
 Un campo per riga: nome: tipo — tipi: testo, intero, decimale, booleano	每行一个字段：名称: 类型 — 类型：文本、整数、小数、布尔
 Promemoria brevi. Per ogni linguaggio la Scheda del Catalogo dice anche come eseguirlo e quali strumenti servono	简短提示。每种语言的目录卡片还说明如何运行以及需要哪些工具
-Per chi programma già: tutti gli strumenti (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate). È la modalità di sempre	面向已有编程经验的人：所有工具（终端、调试器、Git、编译、安全、快照、高级设置）。即常规模式
-Per studenti e docenti: tutti gli strumenti, più le spiegazioni degli errori in italiano, gli esempi commentati, i riferimenti rapidi e la guida «Primi passi	面向学生和教师：所有工具，外加错误解释、带注释的示例、快速参考和“入门”指南
-Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test), guida passo passo, esempi, spiegazioni degli errori e un suggerimento su cosa fare dopo	面向初学者：简化界面（隐藏 Git、安全、快照、调试器、测试），分步指南、示例、错误解释以及下一步建议
 Modalità	模式
 clic per cambiare	单击更改
 Puoi cambiarla quando vuoi: i file, le impostazioni e i progetti restano uguali. È salvata nel profilo attivo	可以随时更改：文件、设置和项目都保持不变。保存在当前配置文件中
@@ -1714,7 +1709,6 @@ Il programma è finito senza errori. Prova a cambiarlo e a eseguirlo di nuovo	�
 Calcolatrice, JSON, codifiche	计算器、JSON、编码
 Riferimenti rapidi	快速参考
 Riscrive il programma aperto in un altro linguaggio; l'originale resta com'è	把打开的程序改写成另一种语言；原文件保持不变
-Modalità Beginner: Git, sicurezza, snapshot e strumenti avanzati sono nascosti. Per vederli: clic su «Beginner» in alto e scegli Developer o Education	Beginner 模式：Git、安全、快照和高级工具已隐藏。要显示它们：单击顶部的“Beginner”并选择 Developer 或 Education
 Progressi non salvati	进度未保存
 Scegli prima la cartella di lavoro	请先选择工作文件夹
 Apri raccolta di esercizi	打开练习集
@@ -5567,3 +5561,20 @@ Menu	菜单
 Salva e crea il progetto per il debug (F5)	保存并创建调试项目 (F5)
 Esegui: crea il progetto per il debug (F5)	运行：创建调试项目 (F5)
 Crea il progetto per il debug (F5)	创建调试项目 (F5)
+Guida Primi passi	入门指南
+Apri progetto	打开项目
+Percorso della cartella del progetto	项目文件夹路径
+Chiudi il pannello (si riapre dai menu)	关闭面板（可从菜单重新打开）
+Chiudi il pannello strumenti	关闭工具面板
+Pannello strumenti	工具面板
+Pannello strumenti in basso: mostra/nascondi	底部工具面板：显示/隐藏
+Ampia	宽松
+Spaziature e grandezza del testo dell'interfaccia; se non la scegli, Beginner ed Education usano Ampia	界面间距和文字大小；如果不选择，Beginner 和 Education 使用「宽松」
+✓ Installato	✓ 已安装
+✗ Non installato	✗ 未安装
+Chiaro soft	柔和浅色
+Educazione (pastello)	教育（粉彩）
+Git, sicurezza, snapshot e strumenti avanzati sono in modalità Developer: clic sull'etichetta della modalità in alto per cambiarla.	Git、安全、快照和高级工具在 Developer 模式中：点击顶部的模式标签即可切换。
+Per chi programma già: tutti gli strumenti di sviluppo (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate), senza gli strumenti didattici.	适合已经会编程的人：所有开发工具（终端、调试器、Git、编译、安全、快照、高级设置），不含教学工具。
+Per studenti e docenti: strumenti didattici, spiegazioni degli errori in italiano, esempi commentati, riferimenti rapidi, guida «Primi passi», Laboratorio e Classe.	适合学生和老师：教学工具、意大利语错误说明、带注释的示例、快速参考、「入门」指南、实验室和班级。
+Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test, Laboratorio e Classe), guida passo passo, esempi, spiegazioni degli errori e suggerimenti.	适合初学者：简化界面（隐藏 Git、安全、快照、调试器、测试、实验室和班级）、分步指南、示例、错误说明和提示。

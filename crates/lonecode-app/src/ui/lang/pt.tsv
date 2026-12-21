@@ -394,8 +394,6 @@ Grandi	Grandes
 Icone di barra e pulsanti	Ícones da barra e dos botões
 Densità dell'interfaccia	Densidade da interface
 Compatta	Compacta
-Comoda	Confortável
-Spaziature di sidebar, pannelli e strumenti	Espaçamentos da barra lateral, painéis e ferramentas
 Animazioni	Animações
 Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento	Transições e aberturas animadas; desligadas, a interface fica igual, mas sem movimento
 Editor	Editor
@@ -1610,9 +1608,6 @@ C# (classe con proprietà)	C# (classe com propriedades)
 Go (struct con tag JSON)	Go (struct com tags JSON)
 Un campo per riga: nome: tipo — tipi: testo, intero, decimale, booleano	Um campo por linha: nome: tipo — tipos: texto, inteiro, decimal, booleano
 Promemoria brevi. Per ogni linguaggio la Scheda del Catalogo dice anche come eseguirlo e quali strumenti servono	Lembretes curtos. Para cada linguagem a Ficha do Catálogo também diz como executá-la e quais ferramentas são necessárias
-Per chi programma già: tutti gli strumenti (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate). È la modalità di sempre	Para quem já programa: todas as ferramentas (terminal, depurador, Git, compilação, segurança, snapshots, configurações avançadas). É o modo de sempre
-Per studenti e docenti: tutti gli strumenti, più le spiegazioni degli errori in italiano, gli esempi commentati, i riferimenti rapidi e la guida «Primi passi	Para alunos e professores: todas as ferramentas, mais explicações dos erros, exemplos comentados, referências rápidas e o guia «Primeiros passos
-Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test), guida passo passo, esempi, spiegazioni degli errori e un suggerimento su cosa fare dopo	Para quem está começando: interface simplificada (Git, segurança, snapshots, depurador, testes ficam ocultos), guia passo a passo, exemplos, explicações de erros e uma sugestão do que fazer depois
 Modalità	Modo
 clic per cambiare	clique para mudar
 Puoi cambiarla quando vuoi: i file, le impostazioni e i progetti restano uguali. È salvata nel profilo attivo	Você pode mudá-lo quando quiser: arquivos, configurações e projetos continuam iguais. Fica salvo no perfil ativo
@@ -1714,7 +1709,6 @@ Il programma è finito senza errori. Prova a cambiarlo e a eseguirlo di nuovo	O 
 Calcolatrice, JSON, codifiche	Calculadora, JSON, codificações
 Riferimenti rapidi	Referências rápidas
 Riscrive il programma aperto in un altro linguaggio; l'originale resta com'è	Reescreve o programa aberto em outra linguagem; o original fica como está
-Modalità Beginner: Git, sicurezza, snapshot e strumenti avanzati sono nascosti. Per vederli: clic su «Beginner» in alto e scegli Developer o Education	Modo Beginner: Git, segurança, snapshots e ferramentas avançadas ficam ocultos. Para vê-los: clique em «Beginner» no topo e escolha Developer ou Education
 Progressi non salvati	Progresso não salvo
 Scegli prima la cartella di lavoro	Escolha primeiro a pasta de trabalho
 Apri raccolta di esercizi	Abrir coleção de exercícios
@@ -5567,3 +5561,20 @@ Menu	Menu
 Salva e crea il progetto per il debug (F5)	Salvar e criar o projeto de depuração (F5)
 Esegui: crea il progetto per il debug (F5)	Executar: criar o projeto de depuração (F5)
 Crea il progetto per il debug (F5)	Criar o projeto de depuração (F5)
+Guida Primi passi	Guia Primeiros passos
+Apri progetto	Abrir projeto
+Percorso della cartella del progetto	Caminho da pasta do projeto
+Chiudi il pannello (si riapre dai menu)	Fechar o painel (reabre a partir dos menus)
+Chiudi il pannello strumenti	Fechar o painel de ferramentas
+Pannello strumenti	Painel de ferramentas
+Pannello strumenti in basso: mostra/nascondi	Painel de ferramentas inferior: mostrar/ocultar
+Ampia	Ampla
+Spaziature e grandezza del testo dell'interfaccia; se non la scegli, Beginner ed Education usano Ampia	Espaçamento e tamanho do texto da interface; se não escolher, Beginner e Education usam Ampla
+✓ Installato	✓ Instalado
+✗ Non installato	✗ Não instalado
+Chiaro soft	Claro suave
+Educazione (pastello)	Educação (pastel)
+Git, sicurezza, snapshot e strumenti avanzati sono in modalità Developer: clic sull'etichetta della modalità in alto per cambiarla.	Git, segurança, snapshots e ferramentas avançadas estão no modo Developer: clique na etiqueta do modo no topo para mudá-lo.
+Per chi programma già: tutti gli strumenti di sviluppo (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate), senza gli strumenti didattici.	Para quem já programa: todas as ferramentas de desenvolvimento (terminal, depurador, Git, compilação, segurança, snapshots, definições avançadas), sem as ferramentas didáticas.
+Per studenti e docenti: strumenti didattici, spiegazioni degli errori in italiano, esempi commentati, riferimenti rapidi, guida «Primi passi», Laboratorio e Classe.	Para estudantes e professores: ferramentas didáticas, explicações de erros em italiano, exemplos comentados, referências rápidas, guia «Primeiros passos», Laboratório e Turma.
+Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test, Laboratorio e Classe), guida passo passo, esempi, spiegazioni degli errori e suggerimenti.	Para quem começa: interface simplificada (ocultam-se Git, segurança, snapshots, depurador, testes, Laboratório e Turma), guia passo a passo, exemplos, explicações de erros e sugestões.

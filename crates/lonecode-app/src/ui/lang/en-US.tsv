@@ -394,8 +394,6 @@ Grandi	Large
 Icone di barra e pulsanti	Bar and button icons
 Densità dell'interfaccia	Interface density
 Compatta	Compact
-Comoda	Comfortable
-Spaziature di sidebar, pannelli e strumenti	Spacing of sidebar, panels and tools
 Animazioni	Animations
 Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento	Animated transitions and openings; turning them off keeps the interface identical but without movement
 Editor	Editor
@@ -1610,9 +1608,6 @@ C# (classe con proprietà)	C# (class with properties)
 Go (struct con tag JSON)	Go (struct with JSON tags)
 Un campo per riga: nome: tipo — tipi: testo, intero, decimale, booleano	One field per line: name: type — types: text, integer, decimal, boolean
 Promemoria brevi. Per ogni linguaggio la Scheda del Catalogo dice anche come eseguirlo e quali strumenti servono	Short reminders. For each language the Catalog Card also says how to run it and which tools are needed
-Per chi programma già: tutti gli strumenti (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate). È la modalità di sempre	For those who already program: all the tools (terminal, debugger, Git, compiling, security, snapshots, advanced settings). It is the usual mode
-Per studenti e docenti: tutti gli strumenti, più le spiegazioni degli errori in italiano, gli esempi commentati, i riferimenti rapidi e la guida «Primi passi	For students and teachers: all the tools, plus error explanations, commented examples, quick references and the «First steps» guide
-Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test), guida passo passo, esempi, spiegazioni degli errori e un suggerimento su cosa fare dopo	For beginners: simplified interface (Git, security, snapshots, debugger, tests are hidden), step-by-step guide, examples, error explanations and a hint about what to do next
 Modalità	Mode
 clic per cambiare	click to change
 Puoi cambiarla quando vuoi: i file, le impostazioni e i progetti restano uguali. È salvata nel profilo attivo	You can change it whenever you want: files, settings and projects stay the same. It is saved in the active profile
@@ -1714,7 +1709,6 @@ Il programma è finito senza errori. Prova a cambiarlo e a eseguirlo di nuovo	Th
 Calcolatrice, JSON, codifiche	Calculator, JSON, encodings
 Riferimenti rapidi	Quick references
 Riscrive il programma aperto in un altro linguaggio; l'originale resta com'è	Rewrites the open program in another language; the original stays as it is
-Modalità Beginner: Git, sicurezza, snapshot e strumenti avanzati sono nascosti. Per vederli: clic su «Beginner» in alto e scegli Developer o Education	Beginner mode: Git, security, snapshots and advanced tools are hidden. To see them: click «Beginner» at the top and choose Developer or Education
 Progressi non salvati	Progress not saved
 Scegli prima la cartella di lavoro	First choose the working folder
 Apri raccolta di esercizi	Open a collection of exercises
@@ -5567,3 +5561,20 @@ Menu	Menu
 Salva e crea il progetto per il debug (F5)	Save and create the debug project (F5)
 Esegui: crea il progetto per il debug (F5)	Run: create the debug project (F5)
 Crea il progetto per il debug (F5)	Create the debug project (F5)
+Guida Primi passi	First steps guide
+Apri progetto	Open project
+Percorso della cartella del progetto	Project folder path
+Chiudi il pannello (si riapre dai menu)	Close the panel (reopen it from the menus)
+Chiudi il pannello strumenti	Close the tools panel
+Pannello strumenti	Tools panel
+Pannello strumenti in basso: mostra/nascondi	Bottom tools panel: show/hide
+Ampia	Spacious
+Spaziature e grandezza del testo dell'interfaccia; se non la scegli, Beginner ed Education usano Ampia	Interface spacing and text size; if you don't choose one, Beginner and Education use Spacious
+✓ Installato	✓ Installed
+✗ Non installato	✗ Not installed
+Chiaro soft	Soft light
+Educazione (pastello)	Education (pastel)
+Git, sicurezza, snapshot e strumenti avanzati sono in modalità Developer: clic sull'etichetta della modalità in alto per cambiarla.	Git, security, snapshots and advanced tools are in Developer mode: click the mode label at the top to change it.
+Per chi programma già: tutti gli strumenti di sviluppo (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate), senza gli strumenti didattici.	For people who already program: all development tools (terminal, debugger, Git, build, security, snapshots, advanced settings), without the teaching tools.
+Per studenti e docenti: strumenti didattici, spiegazioni degli errori in italiano, esempi commentati, riferimenti rapidi, guida «Primi passi», Laboratorio e Classe.	For students and teachers: teaching tools, error explanations in Italian, commented examples, quick references, the «First steps» guide, Lab and Class.
+Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test, Laboratorio e Classe), guida passo passo, esempi, spiegazioni degli errori e suggerimenti.	For beginners: a simplified interface (Git, security, snapshots, debugger, tests, Lab and Class are hidden), a step-by-step guide, examples, error explanations and tips.

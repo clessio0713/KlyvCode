@@ -394,8 +394,6 @@ Grandi	大
 Icone di barra e pulsanti	バーとボタンのアイコン
 Densità dell'interfaccia	インターフェースの密度
 Compatta	コンパクト
-Comoda	ゆったり
-Spaziature di sidebar, pannelli e strumenti	サイドバー、パネル、ツールの間隔
 Animazioni	アニメーション
 Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento	アニメーションによる切り替えと表示。オフにしても見た目は同じで、動きだけがなくなります
 Editor	エディター
@@ -1610,9 +1608,6 @@ C# (classe con proprietà)	C#（プロパティ付きクラス）
 Go (struct con tag JSON)	Go（JSON タグ付き構造体）
 Un campo per riga: nome: tipo — tipi: testo, intero, decimale, booleano	1 行に 1 フィールド: 名前: 型 — 型: テキスト、整数、小数、ブール
 Promemoria brevi. Per ogni linguaggio la Scheda del Catalogo dice anche come eseguirlo e quali strumenti servono	短いメモです。各言語のカタログ カードには実行方法と必要なツールも書かれています
-Per chi programma già: tutti gli strumenti (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate). È la modalità di sempre	既にプログラミングをしている人向け: すべてのツール（ターミナル、デバッガー、Git、コンパイル、セキュリティ、スナップショット、詳細設定）。従来どおりのモードです
-Per studenti e docenti: tutti gli strumenti, più le spiegazioni degli errori in italiano, gli esempi commentati, i riferimenti rapidi e la guida «Primi passi	生徒と教員向け: すべてのツールに加え、エラーの説明、コメント付きの例、クイック リファレンス、「はじめの一歩」ガイド
-Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test), guida passo passo, esempi, spiegazioni degli errori e un suggerimento su cosa fare dopo	初心者向け: 簡易インターフェース（Git、セキュリティ、スナップショット、デバッガー、テストは非表示）、手順ガイド、例、エラーの説明、次にすることのヒント
 Modalità	モード
 clic per cambiare	クリックで変更
 Puoi cambiarla quando vuoi: i file, le impostazioni e i progetti restano uguali. È salvata nel profilo attivo	いつでも変更できます。ファイル、設定、プロジェクトは変わりません。現在のプロファイルに保存されます
@@ -1714,7 +1709,6 @@ Il programma è finito senza errori. Prova a cambiarlo e a eseguirlo di nuovo	�
 Calcolatrice, JSON, codifiche	電卓、JSON、エンコード
 Riferimenti rapidi	クイック リファレンス
 Riscrive il programma aperto in un altro linguaggio; l'originale resta com'è	開いているプログラムを別の言語に書き換えます。元はそのままです
-Modalità Beginner: Git, sicurezza, snapshot e strumenti avanzati sono nascosti. Per vederli: clic su «Beginner» in alto e scegli Developer o Education	Beginner モード: Git、セキュリティ、スナップショット、高度なツールは非表示です。表示するには上部の「Beginner」をクリックして Developer か Education を選んでください
 Progressi non salvati	進捗は保存されていません
 Scegli prima la cartella di lavoro	先に作業フォルダーを選んでください
 Apri raccolta di esercizi	演習集を開く
@@ -5567,3 +5561,20 @@ Menu	メニュー
 Salva e crea il progetto per il debug (F5)	保存してデバッグ用プロジェクトを作成 (F5)
 Esegui: crea il progetto per il debug (F5)	実行: デバッグ用プロジェクトを作成 (F5)
 Crea il progetto per il debug (F5)	デバッグ用プロジェクトを作成 (F5)
+Guida Primi passi	はじめの一歩ガイド
+Apri progetto	プロジェクトを開く
+Percorso della cartella del progetto	プロジェクトフォルダーのパス
+Chiudi il pannello (si riapre dai menu)	パネルを閉じる（メニューから再度開けます）
+Chiudi il pannello strumenti	ツールパネルを閉じる
+Pannello strumenti	ツールパネル
+Pannello strumenti in basso: mostra/nascondi	下部ツールパネル：表示/非表示
+Ampia	ゆったり
+Spaziature e grandezza del testo dell'interfaccia; se non la scegli, Beginner ed Education usano Ampia	インターフェースの余白と文字サイズ。選ばない場合、Beginner と Education は「ゆったり」を使います
+✓ Installato	✓ インストール済み
+✗ Non installato	✗ 未インストール
+Chiaro soft	ソフトライト
+Educazione (pastello)	教育（パステル）
+Git, sicurezza, snapshot e strumenti avanzati sono in modalità Developer: clic sull'etichetta della modalità in alto per cambiarla.	Git、セキュリティ、スナップショット、高度なツールは Developer モードにあります。上部のモード表示をクリックして切り替えます。
+Per chi programma già: tutti gli strumenti di sviluppo (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate), senza gli strumenti didattici.	すでにプログラミングする人向け：すべての開発ツール（ターミナル、デバッガー、Git、ビルド、セキュリティ、スナップショット、詳細設定）、学習用ツールなし。
+Per studenti e docenti: strumenti didattici, spiegazioni degli errori in italiano, esempi commentati, riferimenti rapidi, guida «Primi passi», Laboratorio e Classe.	学生と先生向け：学習用ツール、イタリア語のエラー説明、コメント付きの例、クイックリファレンス、「はじめの一歩」ガイド、ラボとクラス。
+Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test, Laboratorio e Classe), guida passo passo, esempi, spiegazioni degli errori e suggerimenti.	初心者向け：シンプルな画面（Git、セキュリティ、スナップショット、デバッガー、テスト、ラボ、クラスは非表示）、ステップごとのガイド、例、エラー説明、ヒント。

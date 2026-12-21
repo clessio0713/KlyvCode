@@ -394,8 +394,6 @@ Grandi	Большие
 Icone di barra e pulsanti	Значки панели и кнопок
 Densità dell'interfaccia	Плотность интерфейса
 Compatta	Компактная
-Comoda	Свободная
-Spaziature di sidebar, pannelli e strumenti	Отступы боковой панели, панелей и инструментов
 Animazioni	Анимации
 Transizioni e aperture animate; spegnendole l'interfaccia resta identica ma senza movimento	Анимированные переходы и открытия; если их выключить, интерфейс остаётся прежним, но без движения
 Editor	Редактор
@@ -1610,9 +1608,6 @@ C# (classe con proprietà)	C# (класс со свойствами)
 Go (struct con tag JSON)	Go (структура с тегами JSON)
 Un campo per riga: nome: tipo — tipi: testo, intero, decimale, booleano	По полю в строке: имя: тип — типы: текст, целое, дробное, логическое
 Promemoria brevi. Per ogni linguaggio la Scheda del Catalogo dice anche come eseguirlo e quali strumenti servono	Краткие памятки. Для каждого языка карточка каталога также говорит, как его запускать и какие инструменты нужны
-Per chi programma già: tutti gli strumenti (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate). È la modalità di sempre	Для тех, кто уже программирует: все инструменты (терминал, отладчик, Git, компиляция, безопасность, снимки, расширенные настройки). Привычный режим
-Per studenti e docenti: tutti gli strumenti, più le spiegazioni degli errori in italiano, gli esempi commentati, i riferimenti rapidi e la guida «Primi passi	Для учеников и учителей: все инструменты, а также объяснения ошибок, примеры с комментариями, краткие справки и руководство «Первые шаги
-Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test), guida passo passo, esempi, spiegazioni degli errori e un suggerimento su cosa fare dopo	Для начинающих: упрощённый интерфейс (скрыты Git, безопасность, снимки, отладчик, тесты), пошаговое руководство, примеры, объяснения ошибок и подсказка, что делать дальше
 Modalità	Режим
 clic per cambiare	щёлкните, чтобы изменить
 Puoi cambiarla quando vuoi: i file, le impostazioni e i progetti restano uguali. È salvata nel profilo attivo	Его можно менять когда угодно: файлы, настройки и проекты не меняются. Сохраняется в активном профиле
@@ -1714,7 +1709,6 @@ Il programma è finito senza errori. Prova a cambiarlo e a eseguirlo di nuovo	П
 Calcolatrice, JSON, codifiche	Калькулятор, JSON, кодировки
 Riferimenti rapidi	Краткие справки
 Riscrive il programma aperto in un altro linguaggio; l'originale resta com'è	Переписывает открытую программу на другой язык; оригинал остаётся как есть
-Modalità Beginner: Git, sicurezza, snapshot e strumenti avanzati sono nascosti. Per vederli: clic su «Beginner» in alto e scegli Developer o Education	Режим Beginner: Git, безопасность, снимки и продвинутые инструменты скрыты. Чтобы их увидеть, щёлкните «Beginner» вверху и выберите Developer или Education
 Progressi non salvati	Прогресс не сохранён
 Scegli prima la cartella di lavoro	Сначала выберите рабочую папку
 Apri raccolta di esercizi	Открыть сборник упражнений
@@ -5567,3 +5561,20 @@ Menu	Меню
 Salva e crea il progetto per il debug (F5)	Сохранить и создать проект для отладки (F5)
 Esegui: crea il progetto per il debug (F5)	Запуск: создать проект для отладки (F5)
 Crea il progetto per il debug (F5)	Создать проект для отладки (F5)
+Guida Primi passi	Руководство «Первые шаги»
+Apri progetto	Открыть проект
+Percorso della cartella del progetto	Путь к папке проекта
+Chiudi il pannello (si riapre dai menu)	Закрыть панель (снова открывается из меню)
+Chiudi il pannello strumenti	Закрыть панель инструментов
+Pannello strumenti	Панель инструментов
+Pannello strumenti in basso: mostra/nascondi	Нижняя панель инструментов: показать/скрыть
+Ampia	Просторная
+Spaziature e grandezza del testo dell'interfaccia; se non la scegli, Beginner ed Education usano Ampia	Отступы и размер текста интерфейса; если не выбрать, Beginner и Education используют «Просторная»
+✓ Installato	✓ Установлен
+✗ Non installato	✗ Не установлен
+Chiaro soft	Мягкая светлая
+Educazione (pastello)	Обучение (пастель)
+Git, sicurezza, snapshot e strumenti avanzati sono in modalità Developer: clic sull'etichetta della modalità in alto per cambiarla.	Git, безопасность, снимки и расширенные инструменты есть в режиме Developer: нажмите на название режима вверху, чтобы сменить его.
+Per chi programma già: tutti gli strumenti di sviluppo (terminale, debugger, Git, compilazione, sicurezza, snapshot, impostazioni avanzate), senza gli strumenti didattici.	Для тех, кто уже программирует: все инструменты разработки (терминал, отладчик, Git, сборка, безопасность, снимки, расширенные настройки), без учебных инструментов.
+Per studenti e docenti: strumenti didattici, spiegazioni degli errori in italiano, esempi commentati, riferimenti rapidi, guida «Primi passi», Laboratorio e Classe.	Для учеников и учителей: учебные инструменты, объяснения ошибок на итальянском, примеры с комментариями, краткие справки, руководство «Первые шаги», Лаборатория и Класс.
+Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test, Laboratorio e Classe), guida passo passo, esempi, spiegazioni degli errori e suggerimenti.	Для начинающих: упрощённый интерфейс (скрыты Git, безопасность, снимки, отладчик, тесты, Лаборатория и Класс), пошаговое руководство, примеры, объяснения ошибок и подсказки.

@@ -37,7 +37,8 @@ function renderPTabs() {
   act.appendChild(el("button", {className: "btn sm", textContent: "Nascondi", onclick: () => showTerm(false)}));
   bar.appendChild(act);
   const run = PR.list.filter((p) => p.running && !p.hidden).length;
-  $("proc").textContent = run ? "▶ " + run + " in esecuzione" : "";
+  $("proc").textContent = run ? "In esecuzione… (" + run + ")" : "";
+  document.body.classList.toggle("running", run > 0);
   $("tin").style.display = sel && sel.running ? "flex" : "none";
 }
 /* output nel terminale: a blocchi (un solo ricalcolo della pagina per volta) e con un tetto ai nodi,
@@ -334,7 +335,20 @@ const TOOLS = [
   {id: "git", label: "CodeFlow"}, {id: "snap", label: "Snapshot"}, {id: "cat", label: "Catalogo"}
 ];
 let tool = TOOLS[0];
-function openTool(id) { const t = TOOLS.find((x) => x.id === id); if (!t) return; tool = t; buildTabs(); buildForm(); }
+function openTool(id) { const t = TOOLS.find((x) => x.id === id); if (!t) return; tool = t; buildTabs(); buildForm(); toolsShow(true); }
+/* pannello strumenti in basso: chiuso all'avvio; lo aprono solo i comandi (menu, palette, scorciatoie),
+   mai i messaggi; si chiude con la X o dopo 60 s senza attività sul pannello */
+const TOOLS_IDLE_MS = 60000; let toolsTimer = 0;
+function toolsKeep() { clearTimeout(toolsTimer); if (!$("tools").classList.contains("off")) toolsTimer = setTimeout(() => toolsShow(false), TOOLS_IDLE_MS); }
+function toolsShow(on) {
+  const p = $("tools"), was = !p.classList.contains("off");
+  p.classList.toggle("off", !on); toolsKeep();
+  if (!on && was && p.contains(document.activeElement)) { const t = curTab(); if (t && t.ta) t.ta.focus(); else document.activeElement.blur(); } // il fuoco non resta in un pannello invisibile
+  if (on !== was && typeof measure === "function") measure();
+}
+["pointerdown", "pointermove", "keydown", "input", "wheel", "focusin"].forEach((ev) => $("tools").addEventListener(ev, toolsKeep, {passive: true}));
+new MutationObserver(toolsKeep).observe($("out"), {childList: true, characterData: true, subtree: true}); // una ricerca lunga che scrive risultati è attività
+$("toolsx").onclick = () => toolsShow(false);
 function buildTabs() {
   const bar = $("ttabs"); bar.textContent = "";
   TOOLS.filter((t) => typeof toolVisible !== "function" || toolVisible(t.id)).forEach((t) => bar.appendChild(el("div", {className: "tt" + (t === tool ? " on" : ""), textContent: t.label, onclick: () => { tool = t; buildTabs(); buildForm(); }})));
@@ -512,7 +526,7 @@ function tabText(t) { return t.ta ? t.ta.value : t.text; }
 /* ---------- CodeFlow (ex Utili): gestione del codice e delle versioni, con Git come motore ---------- */
 const GIT = {state: null};
 async function formGit(f) {
-  if (typeof modeNow === "function" && modeNow() === "beginner") { utiliBeginner(f); return; }
+  if (typeof modeNow === "function" && modeNow() !== "developer") { utiliBeginner(f); return; }
   const dir = cwd; f.textContent = "";
   cfHeader(f); utiliRepoGroup(f);
   if (!dir) { f.appendChild(el("div", {className: "note", textContent: "Imposta una cartella di lavoro per usare CodeFlow."})); return; }
@@ -741,7 +755,7 @@ async function formCat(f) {
       o.appendChild(h);
       ls.forEach((l) => {
         const row = el("div", {className: "row2"});
-        row.appendChild(el("span", {className: "pv", textContent: l.found ? "✓" : l.tool ? "—" : " ", style: "width:14px;color:" + (l.found ? "var(--ok)" : "var(--muted)"), title: l.found ? "Strumento trovato: " + l.tool : l.tool ? "«" + l.tool + "» non trovato nel PATH" : "Nessuno strumento da cercare"}));
+        row.appendChild(el("span", {className: "inst " + (l.found ? "yes" : l.tool ? "no" : "none"), textContent: l.found ? "✓ Installato" : l.tool ? "✗ Non installato" : "—", title: l.found ? "Strumento trovato: " + l.tool : l.tool ? "«" + l.tool + "» non trovato nel PATH" : "Nessuno strumento da cercare"}));
         row.appendChild(el("span", {className: "path", textContent: l.name + "   ." + l.ext + (l.more.length ? " (" + l.more.map((m) => "." + m).join(" ") + ")" : ""), onclick: () => newFileDialog(l.name), title: "Crea un nuovo file " + l.name}));
         row.appendChild(el("button", {className: "btn sm", textContent: "Scheda", title: "Cosa sa fare KlyvCode con " + l.name + ", quali strumenti servono e in che categoria sta", onclick: () => catInfoDialog(l.name)}));
         // a destra: scarica il linguaggio dalla sua fonte ufficiale (si apre nel browser)

@@ -505,13 +505,23 @@ async function tabMenu(i, ev) {
 }
 function moveTab(i, d) { const c = curTab(), t = tabs.splice(i, 1)[0]; tabs.splice(i + d, 0, t); cur = tabs.indexOf(c); renderTabs(); wsSave(); }
 
-/* ---------- tema (sempre scuro: varianti dello stesso design) ---------- */
+/* ---------- tema: variabili CSS («--…»), colori delle quattro aree se l'utente non li ha scelti (areas),
+   accento se l'utente non l'ha scelto (acc), light = tema chiaro (regole body.theme-light in head.html) ---------- */
+const LIGHT_TOKENS = {"--bg-deep": "#e9ecf2", "--panel3": "#e6e9ef", "--line2": "#cfd4dd", "--line3": "#b9c0cb", "--silver": "#2b3240", "--dim": "#687180",
+  "--shadow-1": "0 1px 2px rgba(20,24,33,.08)", "--shadow-2": "0 10px 28px rgba(20,24,33,.12)", "--shadow-3": "0 24px 60px rgba(20,24,33,.18)"};
 const THEMES = {
   "Scuro (predefinito)": {}, "Scuro a contrasto alto": {"--bg": "#000", "--panel": "#0b0b0d", "--panel2": "#141418", "--line": "#3a3a44", "--text": "#fff", "--muted": "#b4b4be"},
-  "Notte (nero OLED)": {"--bg": "#000", "--panel": "#050506", "--panel2": "#0b0b0d", "--line": "#1c1c22"}, "Grafite": {"--bg": "#15161a", "--panel": "#1c1e23", "--panel2": "#23262c", "--line": "#33363e"}
+  "Notte (nero OLED)": {"--bg": "#000", "--panel": "#050506", "--panel2": "#0b0b0d", "--line": "#1c1c22"}, "Grafite": {"--bg": "#15161a", "--panel": "#1c1e23", "--panel2": "#23262c", "--line": "#33363e"},
+  "Chiaro soft": Object.assign({light: true, "--bg": "#f3f5f8", "--panel": "#ffffff", "--panel2": "#f0f2f6", "--line": "#dde1e8", "--text": "#1a1f29", "--muted": "#4f5868",
+    areas: {editor: "#ffffff", bottom: "#f2f4f7", side: "#f7f8fa", right: "#f7f8fa"}}, LIGHT_TOKENS),
+  "Educazione (pastello)": Object.assign({light: true, "--bg": "#f2f0fa", "--panel": "#fcfbff", "--panel2": "#efecf8", "--line": "#e0dcf0", "--text": "#25223a", "--muted": "#55516e",
+    areas: {editor: "#fdfcff", bottom: "#f0edf8", side: "#f6f4fc", right: "#f6f4fc"}, acc: "#6c7ff2"}, LIGHT_TOKENS)
 };
+const THEME_KEYS = ["--bg", "--panel", "--panel2", "--line", "--text", "--muted"].concat(Object.keys(LIGHT_TOKENS));
+const themeNow = () => THEMES[SET().theme] || {};
 function applyTheme() {
-  const name = SET().theme || "Scuro (predefinito)", th = THEMES[name] || {}, r = document.documentElement.style;
-  ["--bg", "--panel", "--panel2", "--line", "--text", "--muted"].forEach((k) => r.removeProperty(k));
-  Object.entries(th).forEach(([k, v]) => r.setProperty(k, v));
+  const th = themeNow(), r = document.documentElement.style;
+  THEME_KEYS.forEach((k) => r.removeProperty(k));
+  Object.entries(th).forEach(([k, v]) => { if (k.startsWith("--")) r.setProperty(k, v); });
+  document.body.classList.toggle("theme-light", !!th.light);
 }
