@@ -27,7 +27,7 @@ Legenda: ✅ funziona ed è verificato da test · 🟡 c'è ma è limitato · �
 | 15 | Git | ✅ | Stato, stage, commit, branch, merge con conflitti, stash, remote, push/pull con anteprima, cronologia file | Mancano blame, cherry-pick, rebase → Fase 3 |
 | 16 | Impostazioni | ✅ | Profili, scorciatoie personalizzabili, temi, modalità Developer/Education/Beginner | — |
 | 17 | Interfaccia | ✅ | Palette comandi, pannelli, stato | — |
-| 18 | Plugin | 🟡 | Manifesto e permessi verificati (crate `lonecode-plugins`) | Nessun runtime che li esegua → Fase 5 |
+| 18 | Plugin | 🟡 | Manifesto e permessi verificati (crate `klyvcode-plugins`) | Nessun runtime che li esegua → Fase 5 |
 | 19 | AI | ❌ | Nessuna funzione AI | Fase 4: richiede un servizio esterno, quindi il consenso esplicito dell'utente e una chiave salvata in modo sicuro |
 | 20 | Test automatici | ✅ | 373 test Rust + prove dell'interfaccia con Playwright | — |
 

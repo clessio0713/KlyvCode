@@ -48,7 +48,7 @@ Nota "Verifica di KlyvCode v.$ver - $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
 Nota "Windows: $([Environment]::OSVersion.VersionString)  -  PowerShell $($PSVersionTable.PSVersion)"
 Nota ''
 
-$prova = Join-Path $env:TEMP ('lonecode-verifica-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+$prova = Join-Path $env:TEMP ('klyvcode-verifica-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
 $inst = Join-Path $prova 'installato'
 $port = Join-Path $prova 'portatile'
 New-Item -ItemType Directory -Force -Path $prova | Out-Null
@@ -133,7 +133,7 @@ try {
         $py = Get-ItemProperty -Path 'HKCU:\Software\Classes\.py\OpenWithProgids' -ErrorAction SilentlyContinue
         Prova '"Apri con" per .py tolto' (-not ($py -and ($py.PSObject.Properties.Name -contains 'KlyvCode.File')))
     }
-    $tmpUninst = @(Get-ChildItem -Force $env:TEMP -Filter 'lonecode-uninstall-*.exe' -ErrorAction SilentlyContinue)
+    $tmpUninst = @(Get-ChildItem -Force $env:TEMP -Filter 'klyvcode-uninstall-*.exe' -ErrorAction SilentlyContinue)
     Prova 'nessuna copia temporanea del disinstallatore rimasta' ($tmpUninst.Count -eq 0) (($tmpUninst | ForEach-Object { $_.Name }) -join ', ')
 
     # ======================================================= modalita' portatile
@@ -144,13 +144,13 @@ try {
     Set-Content -Path (Join-Path $port 'portable.txt') -Value '' -Encoding Ascii
     New-Item -ItemType Directory -Force -Path (Join-Path $port 'compilatori\prova\bin') | Out-Null
     Set-Content -Path (Join-Path $port 'compilatori\percorsi.txt') -Value "prova`tPATH`tprova\bin" -Encoding Ascii
-    $env:LONECODE_NO_BROWSER = '1'
+    $env:KLYVCODE_NO_BROWSER = '1'
     $ide = Start-Process -FilePath (Join-Path $port 'KlyvCode-IDE.exe') -WorkingDirectory $port -PassThru
     $dati = Join-Path $port 'dati'
     $partito = Attendi { Test-Path (Join-Path $dati 'indirizzo.txt') } 20
     Prova 'KlyvCode portatile parte e tiene i dati in "dati" accanto al programma' $partito
     if (-not $ide.HasExited) { Stop-Process -Id $ide.Id -Force -ErrorAction SilentlyContinue }
-    Remove-Item Env:\LONECODE_NO_BROWSER -ErrorAction SilentlyContinue
+    Remove-Item Env:\KLYVCODE_NO_BROWSER -ErrorAction SilentlyContinue
     $c = & (Join-Path $port 'klyvcode.exe') compilatori
     Prova 'portatile: usa la sua cartella "compilatori"' ("$c" -match 'portatile\\compilatori') (("$c" -split "`n")[0])
     Prova 'portatile: nessuna voce nel Pannello di controllo' (-not (Test-Path $chiaveUninst))

@@ -8,7 +8,7 @@
 
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
-use lonecode_app::server;
+use klyvcode_app::server;
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -48,23 +48,23 @@ fn wait_until(flag: &AtomicBool) {
 fn main() {
     // Compilatori portatili di KlyvCode (cartelle «compilatori»): nel PATH di questo
     // processo prima di avviare qualunque thread, così Esegui e il terminale li vedono.
-    lonecode_app::compilers::startup();
+    klyvcode_app::compilers::startup();
     // Se KlyvCode è già aperto, i file vanno a quella finestra e questo processo esce.
-    let Some(files) = lonecode_app::instance::startup() else {
+    let Some(files) = klyvcode_app::instance::startup() else {
         return;
     };
     let Ok((listener, app)) = server::bind() else {
-        lonecode_app::instance::release_lock();
+        klyvcode_app::instance::release_lock();
         return;
     };
-    let _instance = lonecode_app::instance::register(app.port);
-    lonecode_app::updater::boot();
-    lonecode_app::api2::CLEANED_TEMP.store(lonecode_app::runner::cleanup_stale_temp(), std::sync::atomic::Ordering::Relaxed);
-    lonecode_app::api2::set_startup(files);
+    let _instance = klyvcode_app::instance::register(app.port);
+    klyvcode_app::updater::boot();
+    klyvcode_app::api2::CLEANED_TEMP.store(klyvcode_app::runner::cleanup_stale_temp(), std::sync::atomic::Ordering::Relaxed);
+    klyvcode_app::api2::set_startup(files);
     let url = app.url();
-    println!("KlyvCode v.{} pronto su {url}", lonecode_app::VERSION);
+    println!("KlyvCode v.{} pronto su {url}", klyvcode_app::VERSION);
     // indirizzo con il token: solo nella cartella privata delle impostazioni
-    lonecode_app::selfcheck::at_startup(&url);
+    klyvcode_app::selfcheck::at_startup(&url);
 
     // Il server gira in un thread; quando finisce («Esci» o inattività) lo segnala.
     let done = Arc::new(AtomicBool::new(false));
@@ -83,14 +83,14 @@ fn main() {
 
     // Installato (es. in C:\Program Files): i dati della finestra vanno in
     // %LOCALAPPDATA%\KlyvCode\WebView2, perché accanto all'exe non si può scrivere.
-    if let Some(d) = lonecode_app::store::webview_data_dir() {
+    if let Some(d) = klyvcode_app::store::webview_data_dir() {
         let _ = std::fs::create_dir_all(&d);
         std::env::set_var("WEBVIEW2_USER_DATA_FOLDER", &d);
     }
     let event_loop = EventLoop::new();
     let icon = Icon::from_rgba(ICON_RGBA.to_vec(), ICON_SIZE, ICON_SIZE).ok();
     let window = match WindowBuilder::new()
-        .with_title(&lonecode_app::version::title())
+        .with_title(&klyvcode_app::version::title())
         .with_window_icon(icon)
         .with_inner_size(LogicalSize::new(1280.0, 800.0))
         .build(&event_loop)
@@ -116,12 +116,12 @@ fn main() {
         // La finestra e la pagina devono restare vive finché il programma gira.
         let _keep = (&window, &webview);
         if done.load(Ordering::SeqCst) {
-            lonecode_app::instance::unregister();
+            klyvcode_app::instance::unregister();
             *control_flow = ControlFlow::Exit;
             return;
         }
         // un altro avvio ha consegnato dei file: la finestra torna in primo piano
-        if lonecode_app::api2::take_focus_request() {
+        if klyvcode_app::api2::take_focus_request() {
             window.set_minimized(false);
             window.set_focus();
         }
@@ -133,7 +133,7 @@ fn main() {
         } = event
         {
             app.request_quit();
-            lonecode_app::instance::unregister();
+            klyvcode_app::instance::unregister();
             *control_flow = ControlFlow::Exit;
         }
     });

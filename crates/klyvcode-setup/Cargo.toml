@@ -1,0 +1,20 @@
+[package]
+name = "klyvcode-setup"
+description = "Installatore e disinstallatore di KlyvCode per Windows (KlyvCode-Setup.exe / Uninstall.exe)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+build = "build.rs"
+
+[lib]
+name = "klyvcode_setup"
+path = "src/lib.rs"
+
+[[bin]]
+name = "klyvcode-setup"
+path = "src/main.rs"
+
+[dependencies]
+klyvcode-app = { path = "../klyvcode-app" }
+klyvcode-run = { path = "../klyvcode-run" }

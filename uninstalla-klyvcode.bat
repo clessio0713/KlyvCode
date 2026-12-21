@@ -13,8 +13,8 @@ REM Modalita portatile: le impostazioni stanno nella cartella "dati" accanto al 
 if exist "%HERE%\portable.txt" set "CFG=%HERE%\dati"
 set "WV1=%HERE%\KlyvCode-App.exe.WebView2"
 set "WV2=%LOCALAPPDATA%\KlyvCode-App.exe"
-set "TMP1=%TEMP%\lonecode-finestra"
-set "TMP2=%TEMP%\lonecode-url.txt"
+set "TMP1=%TEMP%\klyvcode-finestra"
+set "TMP2=%TEMP%\klyvcode-url.txt"
 set "CP1=%HERE%\compilatori"
 set "CP2=%LOCALAPPDATA%\KlyvCode\compilatori"
 
@@ -37,7 +37,7 @@ echo       %CP1%
 echo       %CP2%
 echo   [0] Esci senza cancellare niente
 echo.
-echo NON viene mai toccato: i tuoi progetti, le cartelle ".lonecode-snapshots" e ".lonecode"
+echo NON viene mai toccato: i tuoi progetti, le cartelle ".klyvcode-snapshots" e ".klyvcode"
 echo dentro i progetti, Rust, Git e i compilatori installati con winget o a mano
 echo (quelli si tolgono da Impostazioni - App).
 echo.
@@ -113,7 +113,7 @@ exit /b 0
 :finestra
 for %%D in ("%WV1%" "%WV2%" "%TMP1%") do if exist "%%~D\" rd /s /q "%%~D" && echo Tolto: %%~D
 if exist "%TMP2%" del /q "%TMP2%" && echo Tolto: %TMP2%
-for /d %%D in ("%TEMP%\lonecode-run-*") do rd /s /q "%%~D" 2>nul
+for /d %%D in ("%TEMP%\klyvcode-run-*") do rd /s /q "%%~D" 2>nul
 exit /b 0
 
 :programma

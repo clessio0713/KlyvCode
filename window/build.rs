@@ -51,7 +51,7 @@ END
         c = n[2],
         d = n[3]
     );
-    let path = std::path::Path::new(&out).join("lonecode-gen.rc");
+    let path = std::path::Path::new(&out).join("klyvcode-gen.rc");
     if std::fs::write(&path, rc).is_ok() {
         let _ = embed_resource::compile(&path, embed_resource::NONE).manifest_optional();
     } else {

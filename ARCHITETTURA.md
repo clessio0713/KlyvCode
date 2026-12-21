@@ -16,9 +16,9 @@ Limiti tecnici dichiarati onestamente:
 
 | Componente | Soluzione in Rust |
 |---|---|
-| Core, eventi, permessi | crate `lonecode-core` |
-| Buffer di testo, undo/redo, multi-cursor | crate `lonecode-text` (rope/gap buffer) |
-| Registro attività a prova di manomissione | crate `lonecode-audit` (hash chain) |
+| Core, eventi, permessi | crate `klyvcode-core` |
+| Buffer di testo, undo/redo, multi-cursor | crate `klyvcode-text` (rope/gap buffer) |
+| Registro attività a prova di manomissione | crate `klyvcode-audit` (hash chain) |
 | UI | `egui`/`iced` o `wgpu` + `winit` (da valutare in FASE 3) |
 | Highlighting | `tree-sitter` |
 | LSP / DAP | client in Rust su processi esterni |
@@ -31,32 +31,32 @@ Limiti tecnici dichiarati onestamente:
 ## 3. Struttura delle cartelle
 
 ```
-lonecode/
+klyvcode/
 ├── Cargo.toml                 # workspace
 ├── ARCHITETTURA.md
 ├── crates/
-│   ├── lonecode-core/        # eventi, permessi, API plugin   (FASE 2) ✔
-│   ├── lonecode-text/        # buffer di testo, undo/redo     (FASE 3) ✔ base
-│   ├── lonecode-audit/       # log con hash chain             (FASE 7) ✔ base
-│   ├── lonecode-search/      # ricerca/sostituzione, globale  (FASE 3) ✔ base
-│   ├── lonecode-security/    # scanner credenziali esposte    (FASE 7) ✔ base
-│   ├── lonecode-run/         # esecuzione processi, toolchain (FASE 4) ✔ base
-│   ├── lonecode-diff/        # confronto file (Myers)         (FASE 3) ✔ base
-│   ├── lonecode-git/         # Git tramite CLI, senza rete    (FASE 5) ✔ base
-│   ├── lonecode-snapshot/    # snapshot e ripristino          (FASE 7) ✔ base
-│   ├── lonecode-sandbox/     # isolamento rete/PID (Linux)    (FASE 7) ✔ parziale
-│   ├── lonecode-plugins/     # manifesto e permessi plugin    (FASE 9) ✔ solo manifesto
-│   ├── lonecode-editor/      # schede, split, sessione        (FASE 3) ✔ solo modello
-│   ├── lonecode-cli/         # comando `klyvcode`            ✔ strumenti testuali
-│   ├── lonecode-editor/      # sessioni, split, tab           (FASE 3)
-│   ├── lonecode-ui/          # interfaccia grafica            (FASE 3)
-│   ├── lonecode-lang/        # toolchain, LSP, esecuzione     (FASE 4)
-│   ├── lonecode-debug/       # DAP, profiling                 (FASE 5)
-│   ├── lonecode-git/         # Git                            (FASE 5)
-│   ├── lonecode-ai/          # provider, agente, NL→code      (FASE 6)
-│   ├── lonecode-sandbox/     # isolamento OS                  (FASE 7)
-│   ├── lonecode-data/        # database e API client          (FASE 8)
-│   └── lonecode-plugins/     # runtime Wasm, marketplace      (FASE 9)
+│   ├── klyvcode-core/        # eventi, permessi, API plugin   (FASE 2) ✔
+│   ├── klyvcode-text/        # buffer di testo, undo/redo     (FASE 3) ✔ base
+│   ├── klyvcode-audit/       # log con hash chain             (FASE 7) ✔ base
+│   ├── klyvcode-search/      # ricerca/sostituzione, globale  (FASE 3) ✔ base
+│   ├── klyvcode-security/    # scanner credenziali esposte    (FASE 7) ✔ base
+│   ├── klyvcode-run/         # esecuzione processi, toolchain (FASE 4) ✔ base
+│   ├── klyvcode-diff/        # confronto file (Myers)         (FASE 3) ✔ base
+│   ├── klyvcode-git/         # Git tramite CLI, senza rete    (FASE 5) ✔ base
+│   ├── klyvcode-snapshot/    # snapshot e ripristino          (FASE 7) ✔ base
+│   ├── klyvcode-sandbox/     # isolamento rete/PID (Linux)    (FASE 7) ✔ parziale
+│   ├── klyvcode-plugins/     # manifesto e permessi plugin    (FASE 9) ✔ solo manifesto
+│   ├── klyvcode-editor/      # schede, split, sessione        (FASE 3) ✔ solo modello
+│   ├── klyvcode-cli/         # comando `klyvcode`            ✔ strumenti testuali
+│   ├── klyvcode-editor/      # sessioni, split, tab           (FASE 3)
+│   ├── klyvcode-ui/          # interfaccia grafica            (FASE 3)
+│   ├── klyvcode-lang/        # toolchain, LSP, esecuzione     (FASE 4)
+│   ├── klyvcode-debug/       # DAP, profiling                 (FASE 5)
+│   ├── klyvcode-git/         # Git                            (FASE 5)
+│   ├── klyvcode-ai/          # provider, agente, NL→code      (FASE 6)
+│   ├── klyvcode-sandbox/     # isolamento OS                  (FASE 7)
+│   ├── klyvcode-data/        # database e API client          (FASE 8)
+│   └── klyvcode-plugins/     # runtime Wasm, marketplace      (FASE 9)
 └── docs/
 ```
 
@@ -101,21 +101,21 @@ Verificato con `cargo test --offline`: 127 test superati, 0 falliti.
 
 ## 8. Limiti noti
 
-- `lonecode-run` NON è una sandbox: applica timeout, limite di output, ambiente ripulito e uccisione del gruppo di processi (solo Unix). L'isolamento reale è lavoro della FASE 7.
-- `lonecode-search`: espressioni regolari essenziali (modulo `regex`, solo std, una riga alla volta, limite di passi contro le espressioni patologiche); niente lookaround, riferimenti all'indietro o ricerche su più righe.
-- `lonecode-security` riconosce solo alcuni formati (chiavi AWS, token GitHub e Slack, chiavi private, assegnazioni letterali): può avere falsi negativi e falsi positivi.
-- `lonecode-audit` rileva le manomissioni ma non le impedisce senza un'ancora esterna.
+- `klyvcode-run` NON è una sandbox: applica timeout, limite di output, ambiente ripulito e uccisione del gruppo di processi (solo Unix). L'isolamento reale è lavoro della FASE 7.
+- `klyvcode-search`: espressioni regolari essenziali (modulo `regex`, solo std, una riga alla volta, limite di passi contro le espressioni patologiche); niente lookaround, riferimenti all'indietro o ricerche su più righe.
+- `klyvcode-security` riconosce solo alcuni formati (chiavi AWS, token GitHub e Slack, chiavi private, assegnazioni letterali): può avere falsi negativi e falsi positivi.
+- `klyvcode-audit` rileva le manomissioni ma non le impedisce senza un'ancora esterna.
 - Bug corretto durante i test: un timeout uccideva solo il processo figlio e non i suoi discendenti, bloccando la lettura dell'output.
-- `lonecode-git` dipende dal programma `git` installato e rifiuta nomi di rami che iniziano con `-`; non gestisce la rete.
-- `lonecode-snapshot` non cifra gli snapshot e non preserva permessi dei file.
-- `lonecode-sandbox`: isola rete, PID, IPC e hostname tramite `unshare`; NON isola il filesystem e non limita CPU/RAM. Se l'isolamento non è disponibile il comando non viene eseguito. Solo Linux.
-- `lonecode-editor`: la sessione salva percorsi e cursori, non le modifiche non salvate.
-- `lonecode-plugins`: solo parsing e validazione del manifesto.
-- `lonecode-cli`: accesso testuale alle funzioni esistenti (scan, search, diff, snapshot, git, sandbox, toolchains). NON è l'IDE e non sostituisce l'interfaccia grafica.
+- `klyvcode-git` dipende dal programma `git` installato e rifiuta nomi di rami che iniziano con `-`; non gestisce la rete.
+- `klyvcode-snapshot` non cifra gli snapshot e non preserva permessi dei file.
+- `klyvcode-sandbox`: isola rete, PID, IPC e hostname tramite `unshare`; NON isola il filesystem e non limita CPU/RAM. Se l'isolamento non è disponibile il comando non viene eseguito. Solo Linux.
+- `klyvcode-editor`: la sessione salva percorsi e cursori, non le modifiche non salvate.
+- `klyvcode-plugins`: solo parsing e validazione del manifesto.
+- `klyvcode-cli`: accesso testuale alle funzioni esistenti (scan, search, diff, snapshot, git, sandbox, toolchains). NON è l'IDE e non sostituisce l'interfaccia grafica.
 - `klyvcode setup`: mostra i linguaggi mancanti; `setup --install` li installa con winget (solo Windows, con piano e conferma). Gli ID winget non sono verificati; Kotlin e Swift vanno installati a mano. I linguaggi NON sono inclusi nel programma.
 - Nessuna «personalità»: niente battute né frasi del personaggio Lone. Gli esiti sono messaggi neutri («Operazione completata.», «Nessun risultato trovato.») e gli errori sono quelli veri del sistema, del compilatore o dell'operazione. Il saluto nella barra superiore è «Ciao {nome}» con il nome dell'account letto da `account.rs` (campo `display`, altrimenti `login`, altrimenti solo «Ciao»).
 - Rilevamento toolchain: scarta i collegamenti WindowsApps che non rispondono a `--version` (tipico stub Python del Microsoft Store).
-- `lonecode-app` (`KlyvCode-IDE.exe`): applicazione che si avvia con doppio clic, senza terminale (windows_subsystem), con un server locale su 127.0.0.1 (porta casuale, token segreto, controllo Host/Origin) e la schermata nel browser predefinito. NON è una finestra nativa: una finestra nativa richiede librerie grafiche esterne. Editor a schede con numeri di riga (testo semplice, senza syntax highlighting), explorer, sicurezza, ricerca, confronto, Git, snapshot e linguaggi collegati ai crate reali. Si chiude da solo se il browser non risponde più.
+- `klyvcode-app` (`KlyvCode-IDE.exe`): applicazione che si avvia con doppio clic, senza terminale (windows_subsystem), con un server locale su 127.0.0.1 (porta casuale, token segreto, controllo Host/Origin) e la schermata nel browser predefinito. NON è una finestra nativa: una finestra nativa richiede librerie grafiche esterne. Editor a schede con numeri di riga (testo semplice, senza syntax highlighting), explorer, sicurezza, ricerca, confronto, Git, snapshot e linguaggi collegati ai crate reali. Si chiude da solo se il browser non risponde più.
 - Finestra propria: `KlyvCode-IDE.exe` apre la schermata in modalità «app» di Edge (incluso in Windows 10/11) o Chrome, senza barra degli indirizzi né schede, con profilo separato; se mancano entrambi usa il browser predefinito. Verificato su Linux con Chrome; su Windows non collaudato. Non è ancora una finestra nativa Win32: serve una libreria grafica o codice Win32 non collaudabile qui.
 - Scheda «Scarica linguaggi»: elenca i linguaggi del catalogo (stato rilevato nel PATH) e, su Windows, li installa con winget solo dopo conferma esplicita (`lang_install`, solo ID del catalogo, nessuna shell, timeout 30 minuti); per gli altri c'è il link di download ufficiale. Gli ID winget NON sono verificati (nessun accesso al registro winget-pkgs da qui): se uno è sbagliato winget lo segnala e non installa nulla. Catalogo fisso di 8 linguaggi: non è un negozio online di estensioni.
 - Esplora risorse: pulsanti «+ Nuovo file» e «+ Cartella» (`create`: nome validato, non sovrascrive mai, solo dentro la cartella aperta).
@@ -129,13 +129,13 @@ Verificato con `cargo test --offline`: 127 test superati, 0 falliti.
 ## 9. Miglioramento e potenziamento (versione corrente)
 
 ### Moduli aggiunti
-- `lonecode-run::session`: processi interattivi (stdin vivo, poll dell'output, Stop con terminazione dell'intero albero di processi, timeout).
-- `lonecode-app`: `procs` (Esegui / terminale / attività / debug), `fileio` (lettura/scrittura con codifica+EOL, salvataggio atomico, cronologia, bozze), `catalog` (95 linguaggi + categorie persistenti), `store` (cartella impostazioni), `api2` (API nuove: open/save, git, snapshot, ricerca, impostazioni).
+- `klyvcode-run::session`: processi interattivi (stdin vivo, poll dell'output, Stop con terminazione dell'intero albero di processi, timeout).
+- `klyvcode-app`: `procs` (Esegui / terminale / attività / debug), `fileio` (lettura/scrittura con codifica+EOL, salvataggio atomico, cronologia, bozze), `catalog` (95 linguaggi + categorie persistenti), `store` (cartella impostazioni), `api2` (API nuove: open/save, git, snapshot, ricerca, impostazioni).
 - Interfaccia: `src/ui/head.html` (HTML+CSS) e `js1.js` (editor/file), `js2.js` (terminale, strumenti), `js3.js` (pannello destro, palette, impostazioni, avvio), concatenati in `server.rs`.
 - Test automatici: oltre 200 nei crate (compresi controlli che ogni id usato dal JS esista e che le schede siano quelle richieste). Verifica manuale in Chromium headless: esecuzione interattiva, nuovo file, Pulisci codice+Annulla, Git, Snapshot, Cerca, palette, debugger.
 
 ### Dati e sicurezza
-Impostazioni in `%APPDATA%\KlyvCode` (o `LONECODE_CONFIG_DIR`): profiles, workspace, recent, catalogo, history/, recovery/, extensions/. Per progetto: `.lonecode/tasks.json`, `.lonecode-snapshots/`. Il server ascolta solo su 127.0.0.1 con token casuale; CSP restrittiva; nessuna richiesta di rete se non l'AI HUB quando lo usi esplicitamente.
+Impostazioni in `%APPDATA%\KlyvCode` (o `KLYVCODE_CONFIG_DIR`): profiles, workspace, recent, catalogo, history/, recovery/, extensions/. Per progetto: `.klyvcode/tasks.json`, `.klyvcode-snapshots/`. Il server ascolta solo su 127.0.0.1 con token casuale; CSP restrittiva; nessuna richiesta di rete se non l'AI HUB quando lo usi esplicitamente.
 
 ### Parti incomplete (per ognuna: cosa manca / perché / cosa serve / soluzione compatibile)
 1. **Terminale senza PTY**: mancano programmi a schermo intero (vim, top) e prompt senza a-capo istantanei. Perché: la libreria standard non offre pseudo-terminali. Serve: crate `portable-pty` (o ConPTY su Windows) e un emulatore (xterm.js). Soluzione: aggiungerli come dipendenze opzionali quando c'è rete, mantenendo l'attuale sessione come ripiego.
@@ -177,19 +177,19 @@ Restano NON eseguibili, con un messaggio che spiega perché (`why_not`): HTML/CS
 
 ### 9.4 Colori del logo per linguaggio
 
-- `logo.rs`: palette ufficiale (8 colori), assegnazione linguaggio → 1-3 categorie per tutti i 95 linguaggi del catalogo (tabella in `COLORI-LOGO.md`), validazione di estensioni e categorie dei linguaggi aggiunti, API `logo_map`, `lang_add` (con `exts`/`cats`) e `lang_logo` (modifica successiva). `userlangs.rs` salva estensioni e categorie in `linguaggi.cfg` (ora nella cartella delle impostazioni di KlyvCode, quindi anche con `LONECODE_CONFIG_DIR`).
+- `logo.rs`: palette ufficiale (8 colori), assegnazione linguaggio → 1-3 categorie per tutti i 95 linguaggi del catalogo (tabella in `COLORI-LOGO.md`), validazione di estensioni e categorie dei linguaggi aggiunti, API `logo_map`, `lang_add` (con `exts`/`cats`) e `lang_logo` (modifica successiva). `userlangs.rs` salva estensioni e categorie in `linguaggi.cfg` (ora nella cartella delle impostazioni di KlyvCode, quindi anche con `KLYVCODE_CONFIG_DIR`).
 - Rendering: UNA sola sagoma, `assets/logo-mask.png`, colorata via CSS `mask` con campiture piatte (punti di arresto uguali = nessuna sfumatura; 2 colori a metà, 3 a terzi, taglio diagonale). Nessuna immagine per linguaggio. `ui/js_logo.js` aggiorna intestazione, schermata iniziale e icona della scheda del browser a ogni apertura/cambio scheda/nuovo file/rinomina/cambio linguaggio (clic sul nome del linguaggio nel piè di pagina o comando «Linguaggio: cambia per questa scheda…»).
 - **Limiti:** (1) il logo originale è un'immagine con sfumature e bagliori: nelle varianti la sagoma è ricavata da quell'immagine (non è un vettore disegnato a mano) e le sfaccettature interne, che erano solo luminosità, diventano un unico colore piatto; il bordo destro conserva l'irregolarità dell'originale. (2) Il cambio manuale del linguaggio vale per la scheda finché è aperta, non viene ricordato al riavvio. (3) La finestra nativa e l'icona dell'eseguibile restano il logo originale (le icone di Windows non cambiano a runtime). (4) Le categorie dei linguaggi del catalogo sono fisse nel codice; solo quelle dei linguaggi aggiunti dall'utente si modificano dall'interfaccia.
 
 ### 9.5 Rimozione di AI HUB e delle battute (versione attuale)
 
 - **AI HUB rimosso del tutto**: `ai.rs`, `js_ai.js`, la scheda, il pulsante nel piè di pagina, il comando nella palette, le API `ai_*`, la preferenza `ai-hub.cfg`, i test e la dipendenza usata solo da lui. Nessuna richiesta di rete resta nel programma.
-- **Battute rimosse del tutto**: `persona.rs` non esiste più (nessun altro modulo lo usava), né `Mood`, né le righe su stderr, né `LONECODE_QUIET`. Il messaggio di chiusura è «KlyvCode è stato chiuso. Puoi chiudere questa scheda.»
+- **Battute rimosse del tutto**: `persona.rs` non esiste più (nessun altro modulo lo usava), né `Mood`, né le righe su stderr, né `KLYVCODE_QUIET`. Il messaggio di chiusura è «KlyvCode è stato chiuso. Puoi chiudere questa scheda.»
 - **Colori dell'interfaccia** dalla palette del logo attuale (rosso #FA160B, arancio #FD8201, giallo #FDD405, verde #38E356, azzurro #15F0F1, magenta #F50276), usata per pulsante principale, bordo e nome in alto. Il cambio colore del logo per linguaggio (§9.4) non è stato toccato.
 
 ### 9.6 Git: clonazione e gestione delle repository
 
-- **Un solo Git**: `lonecode-git` (programma `git` vero) per stato, rami, commit, merge, conflitti, cronologia; `gitnet.rs` prepara le operazioni di rete (clone, fetch, pull, push) e `procs.rs` (`net_start`) le esegue come processi con avanzamento e «Annulla».
+- **Un solo Git**: `klyvcode-git` (programma `git` vero) per stato, rami, commit, merge, conflitti, cronologia; `gitnet.rs` prepara le operazioni di rete (clone, fetch, pull, push) e `procs.rs` (`net_start`) le esegue come processi con avanzamento e «Annulla».
 - **Sicurezza**: ogni operazione di rete mostra prima il comando esatto e parte solo con conferma. Indirizzi con opzioni, `ext::` o password incorporate sono rifiutati. Il token si usa una volta, passa solo nell'ambiente del processo (mai in argomenti, indirizzo o file), con i gestori di credenziali disattivati per quel comando. Senza token vale il gestore delle credenziali di Git o la chiave/agente SSH. Nessun prompt nel terminale.
 - **Clone**: cartella esistente non vuota mai sovrascritta; clone fallito o annullato non lascia cartelle a metà; un clone riuscito non viene mai toccato. Al termine: riepilogo (linguaggi, file di configurazione, dipendenze) e «Apri in KlyvCode».
 - **Push**: anteprima dei commit; si invia solo se HEAD non è cambiato dopo l'anteprima; mai forzato.
@@ -207,9 +207,9 @@ Restano NON eseguibili, con un messaggio che spiega perché (`why_not`): HTML/CS
 
 ### 9.8 Versione 0.1.16: revisione, sicurezza, strumenti, Esegui, Auto-Updater
 
-Versione: unica fonte `[workspace.package] version` in `Cargo.toml` (letta come `lonecode_app::VERSION`); `version.rs` confronta le versioni e applica la regola «dopo 0.x.50 → 0.(x+1).0» (la versione va solo avanti). Titolo della finestra e intestazione: «KlyvCode v.0.2.17». `window/Cargo.toml` va tenuto uguale a mano (è fuori dal workspace).
+Versione: unica fonte `[workspace.package] version` in `Cargo.toml` (letta come `klyvcode_app::VERSION`); `version.rs` confronta le versioni e applica la regola «dopo 0.x.50 → 0.(x+1).0» (la versione va solo avanti). Titolo della finestra e intestazione: «KlyvCode v.0.2.17». `window/Cargo.toml` va tenuto uguale a mano (è fuori dal workspace).
 
-Nuovi moduli: `lonecode-security/{code,deps,files,score}.rs`, `lonecode-audit::file` (registro su file con catena), `lonecode-search::regex` e `search_dir_ex`, `lonecode-diff::{side_by_side,stats}`, `lonecode-snapshot::{meta,set_meta,delete,list_all,size,compare_snapshots}`, `lonecode-app/{security,updater,version,runhist}.rs`, interfaccia `ui/js_sec.js`, `ui/js_update.js`.
+Nuovi moduli: `klyvcode-security/{code,deps,files,score}.rs`, `klyvcode-audit::file` (registro su file con catena), `klyvcode-search::regex` e `search_dir_ex`, `klyvcode-diff::{side_by_side,stats}`, `klyvcode-snapshot::{meta,set_meta,delete,list_all,size,compare_snapshots}`, `klyvcode-app/{security,updater,version,runhist}.rs`, interfaccia `ui/js_sec.js`, `ui/js_update.js`.
 
 | Funzione | Stato |
 |---|---|
@@ -227,7 +227,7 @@ Nuovi moduli: `lonecode-security/{code,deps,files,score}.rs`, `lonecode-audit::f
 | Scorciatoie: ricerca, conflitti, ripristino | COMPLETATO (conflitti già impediti prima; ora anche evidenziati e ripristino totale) |
 | Nuovo progetto, diagnostica interna, pulizia temporanei rimasti | COMPLETATO E VERIFICATO |
 | Auto-Updater (GitHub Releases, SHA-256, backup, journal, rollback, conferma di avvio) | IMPLEMENTATO MA NON COMPLETAMENTE VERIFICATO: provato con pacchetti finti, errori simulati e reali, programmi di prova; NON provato con una release vera su GitHub né su Windows (qui `api.github.com` risponde 403 dal proxy) |
-| Estensioni: installazione, attivazione, aggiornamento | NON IMPLEMENTATO: esiste solo il manifesto con permessi (`lonecode-plugins`). Manca un ambiente isolato per eseguire codice di terzi (es. WebAssembly con wasmtime): senza, attivare estensioni vorrebbe dire eseguire codice non controllato |
+| Estensioni: installazione, attivazione, aggiornamento | NON IMPLEMENTATO: esiste solo il manifesto con permessi (`klyvcode-plugins`). Manca un ambiente isolato per eseguire codice di terzi (es. WebAssembly con wasmtime): senza, attivare estensioni vorrebbe dire eseguire codice non controllato |
 | Firma digitale degli aggiornamenti | NON IMPLEMENTATO: serve una chiave di firma del progetto e la sua verifica (es. minisign/ed25519) senza librerie esterne qui disponibili |
 | Word wrap, famiglia del carattere, salvataggio automatico | NON IMPLEMENTATO: l'editor attuale non va a capo (allineamento righe/colori) e il salvataggio automatico è stato evitato per non sovrascrivere file senza volontà dell'utente |
 
@@ -254,7 +254,7 @@ Limiti dell'analisi statica: regole per linguaggio riga per riga (non flusso dei
 - Conversione fine riga e codifica: esisteva (barra di stato), ora anche nella palette.
 - Non fatto in questa fase: più cursori veri (resta la modifica a colonna), a capo automatico.
 
-### 9.12 Installatore e disinstallatore (`crates/lonecode-setup`)
+### 9.12 Installatore e disinstallatore (`crates/klyvcode-setup`)
 
 - `KlyvCode-Setup.exe` / `Uninstall.exe`: stesso programma (std, FFI Win32: TaskDialogIndirect con pulsanti «SI»/«ANNULLA» se c'è comctl32 v6 — manifesto incorporato con il linker MSVC —, altrimenti MessageBox; SHBrowseForFolderW per la cartella; ShellExecuteW «runas» per l'amministratore). Registro con `reg.exe` (argomenti separati, nessuna shell); collegamenti `.lnk` con PowerShell/WScript.Shell e percorsi passati come variabili d'ambiente.
 - `file_installati.txt` (`FILE=`, `SHORTCUT=`, `REG=`, `REGVAL=`): il disinstallatore cancella solo voci consentite (file del pacchetto nella cartella `DIR=` che deve coincidere con quella del disinstallatore; solo `KlyvCode.lnk`; solo chiavi di KlyvCode in un elenco fisso), le altre righe vengono ignorate. Si autocancella passando da una copia temporanea in `%TEMP%`.
@@ -267,7 +267,7 @@ Limiti dell'analisi statica: regole per linguaggio riga per riga (non flusso dei
 ### 9.13 Crea programma (`package.rs`, `pe.rs`, `ui/js_pkg.js`)
 
 Prepara `dist\Nome` accanto al progetto con il programma in versione Release e i file che servono per avviarlo su altri PC. Il risultato è una cartella e non un unico .exe gigante. Il .zip è facoltativo e viene creato senza compressione (metodo store), con un writer interno.
-- C/C++: gcc/g++ o clang con `-O2` (con gcc su Windows anche `-static-libgcc` / `-static-libstdc++`; `-mwindows` per i programmi senza console). Rust: `cargo build --release` in `target/lonecode-pacchetto`, oppure `rustc -O`; con MSVC il runtime C viene incluso (`+crt-static`). Go: `go build -trimpath -ldflags "-s -w"`.
+- C/C++: gcc/g++ o clang con `-O2` (con gcc su Windows anche `-static-libgcc` / `-static-libstdc++`; `-mwindows` per i programmi senza console). Rust: `cargo build --release` in `target/klyvcode-pacchetto`, oppure `rustc -O`; con MSVC il runtime C viene incluso (`+crt-static`). Go: `go build -trimpath -ldflags "-s -w"`.
 - Per questi .exe nativi `pe.rs` legge le DLL importate, sia normali sia «delay-load». Il controllo continua anche sulle DLL copiate. Si cercano nella cartella del compilatore e nel PATH, e una DLL va bene solo se è per lo stesso processore. Le DLL di Windows non vengono copiate (API set, elenco noto, System32). Il runtime di Visual C++ diventa un requisito scritto nel resoconto. Le DLL non trovate sono elencate come mancanti.
 - Python: PyInstaller `--onedir` (se manca lo dice, con il comando per installarlo; KlyvCode non scarica nulla). JavaScript: copia di node.exe, dello script (o del progetto con package.json) e un avviatore `Nome.cmd`. Java: javac → jar → `jpackage --type app-image` (Java incluso). C#: `dotnet publish --self-contained -r win-x64` senza single-file.
 - Sicurezza: si scrive solo in `dist\Nome` e `dist\Nome.zip`. Una cartella esistente viene sostituita solo se contiene `pacchetto-info.txt` firmato «Creato da KlyvCode». Le cartelle di sistema sono rifiutate. Il lavoro si fa in una cartella temporanea, cancellata anche in caso di errore. Il programma creato non viene mai avviato. Il lavoro gira in sottofondo (`pkg_start` / `pkg_status`), con un solo lavoro alla volta e la conferma esplicita.
@@ -336,7 +336,7 @@ Corretto in questa fase:
 Già presente: stato e modifiche, stage/unstage, commit (con conferma), cronologia e diff dei commit, rami (nuovo, cambio con avviso se ci sono modifiche non salvate), merge con conflitti («nostra»/«loro», completa, annulla: tutto con conferma), remoti (aggiungi/togli), clone, fetch, pull e push con anteprima di cosa parte e conferma (`gitnet.rs`), token mai salvati in chiaro.
 Aggiunto:
 - `Repo::delete_branch`: mai il ramo attuale e `--` prima del nome (che è controllato). Senza force Git rifiuta un ramo con commit non uniti; l'interfaccia chiede una seconda conferma esplicita prima di `-D`. Si eliminano solo i rami locali, mai quelli sul server. API `git_branch_delete` (conferma obbligatoria).
-- `lonecode_git::explain`: ai messaggi di git più comuni (in inglese) viene aggiunta una riga «→» con la spiegazione in italiano e cosa fare (identità mancante, niente da salvare nel commit, cambio di ramo che sovrascriverebbe file, conflitti, autenticazione, host non raggiungibile, push rifiutato, index.lock…). Vale per ogni errore Git mostrato.
+- `klyvcode_git::explain`: ai messaggi di git più comuni (in inglese) viene aggiunta una riga «→» con la spiegazione in italiano e cosa fare (identità mancante, niente da salvare nel commit, cambio di ramo che sovrascriverebbe file, conflitti, autenticazione, host non raggiungibile, push rifiutato, index.lock…). Vale per ogni errore Git mostrato.
 
 ### 9.23 Punto 12 del Prompt Master: scheda Utili e strumenti
 
@@ -360,20 +360,20 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 
 ### 9.25 Punto 14 del Prompt Master: laboratorio didattico
 
-- `lab.rs`: formato `*.lclab.json` (`parse` con limiti: 2 MB, 1–200 esercizi, 1–30 casi), confronto (`matches`: esatto con spazi finali ignorati, contiene, numeri, maiuscole), `check` (prepara una volta con `runner::prepare`, poi un `lonecode_run::run` per caso con l'input del caso e un tempo massimo), `collection_json` (la soluzione esce solo con `teacher=1`). API `lab_load`, `lab_parse`, `lab_check` (`path` dello studente, oppure `solution=1`: la soluzione scritta in una cartella temporanea `lonecode-lab-<pid>-n`, cancellata dopo). Senza `confirm=1` non esegue nulla.
+- `lab.rs`: formato `*.lclab.json` (`parse` con limiti: 2 MB, 1–200 esercizi, 1–30 casi), confronto (`matches`: esatto con spazi finali ignorati, contiene, numeri, maiuscole), `check` (prepara una volta con `runner::prepare`, poi un `klyvcode_run::run` per caso con l'input del caso e un tempo massimo), `collection_json` (la soluzione esce solo con `teacher=1`). API `lab_load`, `lab_parse`, `lab_check` (`path` dello studente, oppure `solution=1`: la soluzione scritta in una cartella temporanea `klyvcode-lab-<pid>-n`, cancellata dopo). Senza `confirm=1` non esegue nulla.
 - `js_p14.js`: pannello destro `lab` (`rLab`), file di lavoro dello studente creati con `create` (mai sovrascritti), progressi con `proj_set/proj_get name=lab` (aggiunto a `PROJ_NAMES`), CSV nuovo con `csvCell`, editor del docente come ciclo di finestre (`labEditor` + `labEditExercise`), perché `dialog` chiude quella aperta.
 - Collaborazione in rete non implementata di proposito (vedi README).
 
 ### 9.26 Punto 15 del Prompt Master: correttore intelligente
 
 - `checker.rs` (solo libreria standard): `mask` riscrive il sorgente con stringhe e commenti sostituiti da spazi (colonne invariate) per famiglia di linguaggio (Python; C-like con regex JS, template `${}`, stringhe grezze C++, separatori 1'000, char/lifetime Rust, verbatim C#; Ruby; Lua). Su questo testo lavorano `brackets` (pila con recupero: una «}» chiude le ( [ rimaste aperte e le segnala), `python`, `clike`, `ruby_lua`, `duplicates`. Ogni `Finding` ha riga, colonna, livello, codice, messaggio, spiegazione e una `Fix` facoltativa fatta di sostituzioni di righe intere con il testo atteso (`old`): se la riga è cambiata la correzione non si applica. `safe` indica le correzioni che non cambiano l'intenzione (usate da «Correggi tutto»).
-- Falsi allarmi: provato con `LC_SCAN=<cartella> cargo test -p lonecode-app checker::scan -- --ignored --nocapture` sulla libreria standard di Python 3.11–3.13 (≈1800 file: restano solo avvisi di stile — except generici, default mutabili, import usati per ri-esportare), sugli header C/C++ di sistema (≈1300 file: 26 «;» dubbi in macro di libstdc++, livello avviso), su ≈400 file JavaScript di node_modules e sull'interfaccia di KlyvCode (0 segnalazioni).
+- Falsi allarmi: provato con `LC_SCAN=<cartella> cargo test -p klyvcode-app checker::scan -- --ignored --nocapture` sulla libreria standard di Python 3.11–3.13 (≈1800 file: restano solo avvisi di stile — except generici, default mutabili, import usati per ri-esportare), sugli header C/C++ di sistema (≈1300 file: 26 «;» dubbi in macro di libstdc++, livello avviso), su ≈400 file JavaScript di node_modules e sull'interfaccia di KlyvCode (0 segnalazioni).
 - API `smart_check {name, text}`; `js_p15.js`: `smartEdited` (chiamato da `onEdited` e da `activate`, pausa 700 ms, risultati scartati se nel frattempo il testo è cambiato), `probSet("Correttore", …)`, `smartApply` (anteprima con `applyEdit`), `smartFixAll`, `smartWhy`, `smartQuickActions` in Ctrl+.; impostazione `smartOff`.
 
 ### 9.27 Punto 16 del Prompt Master: debugger visuale e diagrammi di flusso
 
-- `flow.rs`: usa `checker::code_view` (stringhe e commenti già tolti). Python: istruzioni logiche (righe unite finché le parentesi sono aperte), poi analisi per rientri (if/elif/else, for/while/else, try/except/finally, with, match/case, def, class → funzioni «Classe.metodo», blocchi su una riga). Linguaggi con graffe: token con riga/colonna, analizzatore a discesa ricorsiva (if/else, while, for, do-while, loop, switch/case, try/catch, return/throw, break/continue), riconoscimento di funzioni (anche Go con ricevitore, Rust con generici, frecce JavaScript) e contenitori (class, impl, namespace…), fine istruzione anche a fine riga per JS/Go/Kotlin/Swift; righe del preprocessore escluse. Limite 600 blocchi. Provato senza errori su ≈1600 file reali (`LC_SCAN=… cargo test -p lonecode-app flow::scan -- --ignored`), ≈0,5 s ogni 500 file.
-- `visual.rs`: registratore Python (`sys.settrace`, solo libreria standard) scritto in una cartella temporanea ed eseguito con `lonecode_run::run` (ambiente pulito, stdin dato, tempo massimo): per ogni evento line/return/exception del file salva riga, pila delle funzioni del file con variabili (repr ≤160 caratteri, ≤60 per funzione), lunghezza dell'output; `input()` riscrive il valore letto nell'output. Limite passi → `limit`. API `vis_trace` (serve `confirm=1`) e `vis_flow`.
+- `flow.rs`: usa `checker::code_view` (stringhe e commenti già tolti). Python: istruzioni logiche (righe unite finché le parentesi sono aperte), poi analisi per rientri (if/elif/else, for/while/else, try/except/finally, with, match/case, def, class → funzioni «Classe.metodo», blocchi su una riga). Linguaggi con graffe: token con riga/colonna, analizzatore a discesa ricorsiva (if/else, while, for, do-while, loop, switch/case, try/catch, return/throw, break/continue), riconoscimento di funzioni (anche Go con ricevitore, Rust con generici, frecce JavaScript) e contenitori (class, impl, namespace…), fine istruzione anche a fine riga per JS/Go/Kotlin/Swift; righe del preprocessore escluse. Limite 600 blocchi. Provato senza errori su ≈1600 file reali (`LC_SCAN=… cargo test -p klyvcode-app flow::scan -- --ignored`), ≈0,5 s ogni 500 file.
+- `visual.rs`: registratore Python (`sys.settrace`, solo libreria standard) scritto in una cartella temporanea ed eseguito con `klyvcode_run::run` (ambiente pulito, stdin dato, tempo massimo): per ogni evento line/return/exception del file salva riga, pila delle funzioni del file con variabili (repr ≤160 caratteri, ≤60 per funzione), lunghezza dell'output; `input()` riscrive il valore letto nell'output. Limite passi → `limit`. API `vis_trace` (serve `confirm=1`) e `vis_flow`.
 - `js_p16.js`: impaginazione del diagramma con estensioni sinistra/destra dall'asse (rami Sì/No affiancati, ritorno dei cicli a sinistra, uscita a destra, do-while con ritorno in alto), SVG con colori concreti (così l'esportazione è uguale a quello che vedi); pannello `flow` (`rFlow`, aggiornato da `onEdited` dopo 0,9 s); `visualPlayer` con tasti ← → Home End.
 
 ### 9.28 Punto 17 del Prompt Master: documentazione
@@ -391,7 +391,7 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 
 ### 9.30 Punto 19 del Prompt Master: sicurezza di KlyvCode
 
-- `selfcheck.rs`: `private_temp_dir` (nome `<prefisso>-<pid>-<n>-<12 caratteri casuali>`, `create_dir` esclusivo, 0700 su Unix; usata da `runner::temp_run_dir`, `package::work_dir`, laboratorio, debugger visuale), `harden_dir`, `write_private` (0600), `at_startup` (indirizzo in `indirizzo.txt` nella cartella delle impostazioni, cartella 0700, vecchio `lonecode-url.txt` tolto solo se è di KlyvCode; chiamato da `main.rs` e `window/src/main.rs`), `is_sensitive` (= `lonecode_security::files::sensitive_kind`), `report` (11 controlli; segreti nelle impostazioni con `lonecode_security::scan`, valori mai mostrati), `delete_sensitive_copies` (solo dentro `history/` e `recovery/`, con `confirm=1`, evento nel registro). API `self_report`, `self_clean`.
+- `selfcheck.rs`: `private_temp_dir` (nome `<prefisso>-<pid>-<n>-<12 caratteri casuali>`, `create_dir` esclusivo, 0700 su Unix; usata da `runner::temp_run_dir`, `package::work_dir`, laboratorio, debugger visuale), `harden_dir`, `write_private` (0600), `at_startup` (indirizzo in `indirizzo.txt` nella cartella delle impostazioni, cartella 0700, vecchio `klyvcode-url.txt` tolto solo se è di KlyvCode; chiamato da `main.rs` e `window/src/main.rs`), `is_sensitive` (= `klyvcode_security::files::sensitive_kind`), `report` (11 controlli; segreti nelle impostazioni con `klyvcode_security::scan`, valori mai mostrati), `delete_sensitive_copies` (solo dentro `history/` e `recovery/`, con `confirm=1`, evento nel registro). API `self_report`, `self_clean`.
 - `fileio::save`: niente `hist_push` per i file riservati; `draft_save` (API) li ignora. `procs::task_start`: i `.cmd/.bat` si avviano direttamente (escape di Rust per cmd.exe) e `batch_args_ok` rifiuta & | < > ^ % ! " e a capo. `runPath` (`js2.js`): configurazione mostrata nella conferma, `runEnvRisky`, il «non chiedere più» vale per file + configurazione.
 - Verificati e già a posto: server solo su 127.0.0.1, token con confronto a tempo costante, Host/Origin, anteprima con CSP sandbox e senza «..», nessun innerHTML con testo non filtrato nell'interfaccia, token Git mai salvati e rifiutati negli indirizzi, estrazione degli aggiornamenti con tar/unzip (che rifiutano «..») dopo il controllo SHA-256.
 
@@ -403,7 +403,7 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 
 ## Compilatori portatili (punto 21)
 
-`lonecode-run::bundled`: legge `compilatori/percorsi.txt` (righe `lingua<TAB>PATH<TAB>cartella` e `lingua<TAB>ENV<TAB>VARIABILE<TAB>cartella`, solo percorsi relativi dentro `compilatori`, solo `RUSTUP_HOME`, `CARGO_HOME`, `JAVA_HOME`, `DOTNET_ROOT`) e all'avvio di KlyvCode, della finestra e della riga di comando mette le cartelle all'inizio del PATH del processo. Cartelle guardate: accanto all'exe e `%LOCALAPPDATA%\KlyvCode\compilatori`. `refresh_path_from_registry` rilegge il PATH di Windows dopo winget. `lonecode-app::compilers`: elenco per «Installa compilatori» (`comp_list`), esecuzione di `scarica-compilatori.ps1` (incluso nel programma con `include_str!`, scritto in una cartella temporanea privata e cancellato dopo). `setup.rs`: per ogni linguaggio winget, script portatile o solo link. `crea-pacchetto-completo.ps1` crea le parti di «KlyvCode completo» sotto i 2 GB.
+`klyvcode-run::bundled`: legge `compilatori/percorsi.txt` (righe `lingua<TAB>PATH<TAB>cartella` e `lingua<TAB>ENV<TAB>VARIABILE<TAB>cartella`, solo percorsi relativi dentro `compilatori`, solo `RUSTUP_HOME`, `CARGO_HOME`, `JAVA_HOME`, `DOTNET_ROOT`) e all'avvio di KlyvCode, della finestra e della riga di comando mette le cartelle all'inizio del PATH del processo. Cartelle guardate: accanto all'exe e `%LOCALAPPDATA%\KlyvCode\compilatori`. `refresh_path_from_registry` rilegge il PATH di Windows dopo winget. `klyvcode-app::compilers`: elenco per «Installa compilatori» (`comp_list`), esecuzione di `scarica-compilatori.ps1` (incluso nel programma con `include_str!`, scritto in una cartella temporanea privata e cancellato dopo). `setup.rs`: per ogni linguaggio winget, script portatile o solo link. `crea-pacchetto-completo.ps1` crea le parti di «KlyvCode completo» sotto i 2 GB.
 
 ## Navigazione da IDE, modelli di codice, formatta al salvataggio (v.0.1.44, Fase 1 del piano «livello JetBrains»)
 
@@ -439,7 +439,7 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 
 ## Education (v.0.2.4)
 
-- `edu/crypto.rs`: casuale del sistema (BCryptGenRandom / /dev/urandom), HMAC-SHA-256 e PBKDF2-HMAC-SHA-256 (210.000 iterazioni, sale di 16 byte per account) con lo SHA-256 di `lonecode-audit`; confronto a tempo costante; codici leggibili per password temporanee e recupero.
+- `edu/crypto.rs`: casuale del sistema (BCryptGenRandom / /dev/urandom), HMAC-SHA-256 e PBKDF2-HMAC-SHA-256 (210.000 iterazioni, sale di 16 byte per account) con lo SHA-256 di `klyvcode-audit`; confronto a tempo costante; codici leggibili per password temporanee e recupero.
 - `edu/db.rs`: modello e permessi (tutti nel backend). Utenti (ruolo admin/teacher/student, stato active/pending/disabled, impronta della password e del codice di recupero, blocco dopo 5 errori), sessioni (solo l'impronta SHA-256 del token, scadenza 30 giorni di inattività), classi, compiti (raccolta del Laboratorio completa; allo studente `lab::collection_json(…, false)` senza soluzioni), consegne, correzioni, messaggi, attività (heartbeat), registro delle azioni, identificativi delle richieste già eseguite (le richieste rimandate non si duplicano). File `edu.json` scritto in modo atomico, schema con numero di versione (migrazioni dopo una copia), copie giornaliere (20) e ripristino automatico se il file è danneggiato; dati di uno schema più nuovo non vengono toccati.
 - `edu/net.rs`: server HTTP (`0.0.0.0`, porta 8740; `POST /edu/<azione>`, token in `Authorization: Bearer`, richieste con `Origin` rifiutate) avviato da `klyvcode edu-server`. Client nel server locale di KlyvCode: `edu_info`, `edu_server_set`, `edu_login`, `edu_logout`, `edu_call`, `edu_sync`, `edu_lab_file`, `edu_dropped_clear`; token salvato con DPAPI su Windows (0600 altrove); coda su disco per consegne, messaggi e correzioni; copie delle risposte per la consultazione senza rete.
 - UI: `ui/js_edu.js` (pannello Classe con la schermata di collegamento, area studente, area docente a schede), integrazione con il Laboratorio (`LAB.edu`, «Consegna al docente»).
@@ -502,19 +502,18 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - `dbx.rs` (nuovo): connessioni (`db-connessioni.json`, senza password), password in memoria o DPAPI (`db-password-<id>.bin`); i programmi ufficiali fanno il lavoro (SQLite con Python `sqlite3` o `sqlite3 -csv`, `psql --csv`, `mysql --batch`, `sqlcmd -s US -W`), con la password solo come variabile d'ambiente (PGPASSWORD, MYSQL_PWD, SQLCMDPASSWORD); `is_read_only` classifica il comando e le letture girano in sola lettura imposta dal database (SQLite `mode=ro`, `default_transaction_read_only`, `START TRANSACTION READ ONLY`, SQL Server in transazione annullata); le scritture richiedono `confirm=1`. API `db_list`, `db_save`, `db_delete`, `db_pw_set`, `db_pw_clear`, `db_tables`, `db_columns`, `db_relations`, `db_preview`, `db_query`, `db_export`. Prove: SQLite vero; PostgreSQL vero se `LC_TEST_PG`.
 - `perfx.rs` (nuovo): `measure` esegue il programma preparato da `runner::prepare` e legge tempo reale, CPU e memoria massima dal sistema (Unix `wait4` con WNOHANG; Windows `GetProcessTimes` e `K32GetProcessMemoryInfo`); profiler cProfile (Python) e `--cpu-prof` di V8 (Node.js) con tempo proprio per funzione; copertura con coverage.py o `trace` (Python), `NODE_V8_COVERAGE` (blocco più interno che contiene la riga, offset UTF-16), `go test -coverprofile`. API `perf_bench`, `perf_profile`, `cov_run` (tutte con `confirm=1`).
 - `jdbdrv.rs` (nuovo): debugger Java. Il programma parte con `-agentlib:jdwp=...,suspend=y,address=127.0.0.1:<porta>` come processo normale (terminale e input), `jdb -attach` è comandato da un thread che riconosce prompt ed eventi (Breakpoint hit, Step completed, Exception occurred, The application exited); classi e righe da `javap -l` per «stop at Classe:riga»; condizioni e conteggi calcolati con `print`; espone le stesse API `ndbg_*` di Node.js (instradate a jdbdrv se l'id è una sessione Java). Go usa il percorso gdb con `go build -gcflags=all=-N -l`.
-- `extx.rs` (nuovo) e `lonecode-plugins`: il manifesto accetta `description`, `main` (un file .js nella cartella) e `api` (`editor.read`, `editor.write`, `commands`, `notify`). Installazione da cartella in copia (con scambio atomico), aggiornamento, disinstallazione solo dentro la cartella delle estensioni, attivazione legata all'impronta SHA-256 di manifesto + codice (`ext-stato.json`): se cambia, l'estensione si spegne. `ext_code` consegna solo il codice approvato.
+- `extx.rs` (nuovo) e `klyvcode-plugins`: il manifesto accetta `description`, `main` (un file .js nella cartella) e `api` (`editor.read`, `editor.write`, `commands`, `notify`). Installazione da cartella in copia (con scambio atomico), aggiornamento, disinstallazione solo dentro la cartella delle estensioni, attivazione legata all'impronta SHA-256 di manifesto + codice (`ext-stato.json`): se cambia, l'estensione si spegne. `ext_code` consegna solo il codice approvato.
 - `frames.rs` (nuovo): due pagine isolate servite dal server: `/tool/ws` (CSP `sandbox allow-scripts; connect-src ws: wss:`) per il client WebSocket e `/tool/ext` (CSP `connect-src 'none'`) per il motore delle estensioni; parlano con la pagina principale solo con `postMessage`, e la pagina controlla `event.source` e i permessi approvati a ogni chiamata.
 - UI: `js_hub2.js` (moduli db, ws, perf, cov e motore/gestione delle estensioni); finestre una sopra l'altra in `dialog()` (permessi e conferme chiesti da uno strumento non chiudono più il Hub); debugger: `dbgProto()` per Node.js e Java.
 - Traduzioni: 521 nuove voci per pacchetto, compresi i testi lunghi dei tutorial della guida.
 
-## v.0.2.18: KlyvCode (nuovo nome di LoneCode), barra dei menu, migrazione delle impostazioni
+## v.0.2.18: KlyvCode (nuovo nome), barra dei menu, migrazione delle impostazioni
 
-- Nome: LoneCode diventa KlyvCode in interfaccia, documenti, installatore, eseguibili (`KlyvCode.exe`, `klyvcode` da riga di comando), percorsi dati e indirizzo GitHub (`clessio0713/KlyvCode`).
-- Riferimenti a «lonecode» mantenuti di proposito, per non rompere installazioni, progetti e codice esistenti: i nomi dei crate e delle cartelle `crates/lonecode-*` (identificatori interni, mai visibili); la cartella di progetto `.lonecode/` (impostazioni dei progetti già creati); le variabili d'ambiente `LONECODE_*` (per esempio `LONECODE_CONFIG_DIR`); l'oggetto `window.lonecode` delle estensioni, ora sinonimo di `window.klyvcode`; la cartella `LoneCode` letta una volta per la migrazione e per i compilatori già scaricati; l'intestazione `X-LC-Token` e le chiavi `lc*` del browser interno.
-- `store.rs`: `migrate_from_lonecode` copia `<base>/LoneCode` in `<base>/KlyvCode.migrazione`, confronta percorsi e dimensioni di tutti i file con l'originale, scrive `migrato-da-LoneCode.txt` e rinomina in `KlyvCode`; l'originale resta. Gira una volta per processo e non fa nulla se `KlyvCode` esiste già. Non copia i file della sessione in corso (`instance.txt`, `instance.lock`, `indirizzo.txt`, `finestra/`): con LoneCode ancora aperto i file verrebbero consegnati a lui. Se la copia fallisce, per quell'avvio si usa la cartella `LoneCode` e al prossimo avvio si riprova. Prova: `migration_copies_lonecode_once_and_keeps_the_original`.
-- `lonecode-run::bundled::default_roots`: aggiunge anche `<LOCALAPPDATA>/LoneCode/compilatori` se esiste.
-- `lonecode-setup`: a fine installazione avvisa se nel registro c'è ancora la voce di disinstallazione `LoneCode` (non la tocca).
-- Limite noto: le versioni di LoneCode precedenti alla 0.2.18 hanno `clessio0713/lonecode` scritto nell'aggiornamento automatico e rifiutano gli indirizzi di download con il nuovo nome; per loro serve un download a mano una volta.
+- Nome: il programma si chiama KlyvCode in interfaccia, documenti, installatore, eseguibili (`KlyvCode.exe`, `klyvcode` da riga di comando), percorsi dati e indirizzo GitHub (`clessio0713/KlyvCode`). Dalla v.0.2.21 anche i nomi interni (crate e cartelle `crates/klyvcode-*`, variabili d'ambiente `KLYVCODE_*`, file temporanei, cartelle di progetto `.klyvcode/` e `.klyvcode-snapshots/`).
+- Il nome precedente resta solo nel codice di compatibilità, mai nell'interfaccia: migrazione delle impostazioni (`store.rs`), compilatori già scaricati (`klyvcode-run::bundled::default_roots`), nomi degli eseguibili delle installazioni vecchie (`updater.rs`), voce di disinstallazione vecchia (`klyvcode-setup`), cartelle di progetto vecchie (`klyvcode_snapshot::adopt_old_project_dirs`, che le rinomina alla prima apertura), alias delle estensioni (`frames.rs`), import delle impostazioni esportate (`js_settings.js`) e delle sessioni dell'editor (`klyvcode-editor`).
+- `store.rs`: `migrate_from_old_name` copia la cartella delle impostazioni della versione precedente in `<base>/KlyvCode.migrazione`, confronta percorsi e dimensioni di tutti i file con l'originale, scrive il file di resoconto della migrazione e rinomina in `KlyvCode`; l'originale resta. Gira una volta per processo e non fa nulla se `KlyvCode` esiste già. Non copia i file della sessione in corso (`instance.txt`, `instance.lock`, `indirizzo.txt`, `finestra/`): con la versione precedente ancora aperta i file verrebbero consegnati a lei. Se la copia fallisce, per quell'avvio si usa la cartella vecchia e al prossimo avvio si riprova. Prova: `migration_copies_old_settings_once_and_keeps_the_original`.
+- `klyvcode-setup`: a fine installazione avvisa se nel registro c'è ancora la voce di disinstallazione della versione precedente (non la tocca).
+- Limite noto: le versioni precedenti alla 0.2.18 cercano gli aggiornamenti nella repository col nome precedente, che non esiste più; per loro serve un download a mano una volta.
 - UI: `js_menu.js` (nuovo, ultimo file della pagina) costruisce `#menubar` da `MENU_DEF` (ogni voce è un id di `CMDS`; voci senza comando non compaiono); clic per aprire, Esc/frecce, sottomenu a più livelli; `menuHidden`/`menuCustom` nel profilo; layout salvati (`layouts`, `layoutActive`); barra laterale nascondibile (`sideHidden`) e ridimensionabile (`sideW`, 180-600 px, maniglia `#sidegrip`). `#app` ha una riga in più (`auto`) per la barra dei menu.
 - Colori che a volte non restavano salvati: le impostazioni si scrivono 250 ms dopo l'ultima modifica e l'uscita subito dopo le perdeva. Ora `flushProfiles()` le scrive prima di `quit` e `pagehide` le invia con `fetch(..., {keepalive: true})`.
 - Logo ufficiale vettoriale `assets/logo.svg` (ricostruito da `logo.webp`); pagina di presentazione `docs/index.html` (GitHub Pages dalla cartella `docs`) con `docs/logo.svg` e `docs/presentazione.png` in cima al README.
@@ -543,3 +542,9 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - `idleCloser(el, isOpen, close, busy)` in `js2.js`: chiusura dopo `PANEL_IDLE_MS` (60 s) senza pointerdown/pointermove/keydown/input/wheel/focusin sul pannello; la usano `#tools` (più il MutationObserver su `#out`) e `#rside`.
 - `showRight` (`js3.js`): pulsante `#rsidex`; `rightKeep` con `busy` = scheda Debug aperta con `DBG.id` attivo. All'avvio `loadProfiles` applica il layout salvato con `right: false`.
 - Schede: `BASE_RIGHT` (Funzioni, Cronologia, Problemi, Anteprima, Flusso) per Beginner e Developer, tutte in Education. `RT_CMD` = ultima scheda chiesta da un comando: in Developer compare anche se non è tra quelle fisse (`rightExtraOk`: mai Laboratorio e Classe), così Debug, Test, Attività ed Estensioni restano raggiungibili.
+
+## v.0.2.21: un solo nome, KlyvCode
+
+- Crate e cartelle `crates/klyvcode-*`, eseguibili `klyvcode-ide`, `klyvcode`, `klyvcode-setup`, variabili d'ambiente `KLYVCODE_*` (per esempio `KLYVCODE_CONFIG_DIR`, `KLYVCODE_PAYLOAD_DIR`), file temporanei `klyvcode-*`, cartelle di progetto `.klyvcode/` e `.klyvcode-snapshots/`, file di impostazioni esportate `klyvcode-impostazioni.json`.
+- Progetti creati con la versione precedente: `klyvcode_snapshot::adopt_old_project_dirs` rinomina le loro cartelle alla prima apertura (`ls`, `proj_file`, archivio degli snapshot, riga di comando), mai sopra una cartella nuova che esiste già. Prova: `old_project_dirs_are_renamed_never_over_new_ones`.
+- La migrazione delle impostazioni scrive `migrato-dalla-versione-precedente.txt`; la funzione si chiama `migrate_from_old_name`.

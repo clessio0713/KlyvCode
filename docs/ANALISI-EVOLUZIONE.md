@@ -41,9 +41,9 @@ Legenda dello **stato reale**: ✅ funziona ed è verificato da test o da prove 
 
 | Funzionalità | Stato reale | Problemi | Miglioramento | Diff. | Prior. |
 |---|---|---|---|---|---|
-| Configurazioni di esecuzione per file (argomenti, cartella, variabili) | ✅ | Salvate in `.lonecode/project.json` | Più configurazioni con nome, Debug/Release per progetto, avvio di più configurazioni insieme | M | 2 |
+| Configurazioni di esecuzione per file (argomenti, cartella, variabili) | ✅ | Salvate in `.klyvcode/project.json` | Più configurazioni con nome, Debug/Release per progetto, avvio di più configurazioni insieme | M | 2 |
 | Workspace | 🟡 | C'è il workspace di più cartelle | Configurazioni per progetto nel workspace | M | 3 |
-| Attività personalizzate | ✅ | `.lonecode/tasks.json` | Attività che dipendono da altre | B | 3 |
+| Attività personalizzate | ✅ | `.klyvcode/tasks.json` | Attività che dipendono da altre | B | 3 |
 
 ### 6. Test
 

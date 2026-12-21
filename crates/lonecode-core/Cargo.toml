@@ -1,7 +1,0 @@
-[package]
-name = "lonecode-core"
-description = "Core di KlyvCode: bus di eventi, permessi deny-by-default, piano e conferma"
-version.workspace = true
-edition.workspace = true
-license.workspace = true
-authors.workspace = true

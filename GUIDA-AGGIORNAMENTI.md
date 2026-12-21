@@ -73,7 +73,7 @@ Nessun controllo avviene se non lo chiedi. Il «controllo all'avvio» è spento 
 ## 4. La repository delle release
 
 Dalla v.0.2.5 la repository è fissa e scritta nel programma
-(`OFFICIAL_REPO` in `crates/lonecode-app/src/updater.rs`: `clessio0713/KlyvCode`).
+(`OFFICIAL_REPO` in `crates/klyvcode-app/src/updater.rs`: `clessio0713/KlyvCode`).
 In **Aggiornamenti…** si vede solo in lettura; non si può modificare né cancellare
 (una riga `repo=` nel file `update.cfg` viene ignorata). Per pubblicare da un'altra
 repository bisogna cambiare quella costante e compilare di nuovo KlyvCode.

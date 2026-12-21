@@ -3,104 +3,104 @@
 version = 4
 
 [[package]]
-name = "lonecode-app"
-version = "0.2.20"
+name = "klyvcode-app"
+version = "0.2.21"
 dependencies = [
- "lonecode-audit",
- "lonecode-core",
- "lonecode-diff",
- "lonecode-git",
- "lonecode-plugins",
- "lonecode-run",
- "lonecode-sandbox",
- "lonecode-search",
- "lonecode-security",
- "lonecode-snapshot",
+ "klyvcode-audit",
+ "klyvcode-core",
+ "klyvcode-diff",
+ "klyvcode-git",
+ "klyvcode-plugins",
+ "klyvcode-run",
+ "klyvcode-sandbox",
+ "klyvcode-search",
+ "klyvcode-security",
+ "klyvcode-snapshot",
 ]
 
 [[package]]
-name = "lonecode-audit"
-version = "0.2.20"
+name = "klyvcode-audit"
+version = "0.2.21"
 
 [[package]]
-name = "lonecode-cli"
-version = "0.2.20"
+name = "klyvcode-cli"
+version = "0.2.21"
 dependencies = [
- "lonecode-app",
- "lonecode-core",
- "lonecode-diff",
- "lonecode-git",
- "lonecode-run",
- "lonecode-sandbox",
- "lonecode-search",
- "lonecode-security",
- "lonecode-snapshot",
+ "klyvcode-app",
+ "klyvcode-core",
+ "klyvcode-diff",
+ "klyvcode-git",
+ "klyvcode-run",
+ "klyvcode-sandbox",
+ "klyvcode-search",
+ "klyvcode-security",
+ "klyvcode-snapshot",
 ]
 
 [[package]]
-name = "lonecode-core"
-version = "0.2.20"
+name = "klyvcode-core"
+version = "0.2.21"
 
 [[package]]
-name = "lonecode-diff"
-version = "0.2.20"
+name = "klyvcode-diff"
+version = "0.2.21"
 
 [[package]]
-name = "lonecode-editor"
-version = "0.2.20"
+name = "klyvcode-editor"
+version = "0.2.21"
 dependencies = [
- "lonecode-text",
+ "klyvcode-text",
 ]
 
 [[package]]
-name = "lonecode-git"
-version = "0.2.20"
+name = "klyvcode-git"
+version = "0.2.21"
 dependencies = [
- "lonecode-run",
+ "klyvcode-run",
 ]
 
 [[package]]
-name = "lonecode-plugins"
-version = "0.2.20"
+name = "klyvcode-plugins"
+version = "0.2.21"
 dependencies = [
- "lonecode-core",
+ "klyvcode-core",
 ]
 
 [[package]]
-name = "lonecode-run"
-version = "0.2.20"
+name = "klyvcode-run"
+version = "0.2.21"
 
 [[package]]
-name = "lonecode-sandbox"
-version = "0.2.20"
+name = "klyvcode-sandbox"
+version = "0.2.21"
 dependencies = [
- "lonecode-core",
- "lonecode-run",
+ "klyvcode-core",
+ "klyvcode-run",
 ]
 
 [[package]]
-name = "lonecode-search"
-version = "0.2.20"
+name = "klyvcode-search"
+version = "0.2.21"
 
 [[package]]
-name = "lonecode-security"
-version = "0.2.20"
+name = "klyvcode-security"
+version = "0.2.21"
 
 [[package]]
-name = "lonecode-setup"
-version = "0.2.20"
+name = "klyvcode-setup"
+version = "0.2.21"
 dependencies = [
- "lonecode-app",
- "lonecode-run",
+ "klyvcode-app",
+ "klyvcode-run",
 ]
 
 [[package]]
-name = "lonecode-snapshot"
-version = "0.2.20"
+name = "klyvcode-snapshot"
+version = "0.2.21"
 dependencies = [
- "lonecode-audit",
+ "klyvcode-audit",
 ]
 
 [[package]]
-name = "lonecode-text"
-version = "0.2.20"
+name = "klyvcode-text"
+version = "0.2.21"

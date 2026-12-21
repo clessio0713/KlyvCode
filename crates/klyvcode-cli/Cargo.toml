@@ -1,0 +1,21 @@
+[package]
+name = "klyvcode-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "klyvcode"
+path = "src/main.rs"
+
+[dependencies]
+klyvcode-core = { path = "../klyvcode-core" }
+klyvcode-run = { path = "../klyvcode-run" }
+klyvcode-search = { path = "../klyvcode-search" }
+klyvcode-security = { path = "../klyvcode-security" }
+klyvcode-diff = { path = "../klyvcode-diff" }
+klyvcode-snapshot = { path = "../klyvcode-snapshot" }
+klyvcode-git = { path = "../klyvcode-git" }
+klyvcode-sandbox = { path = "../klyvcode-sandbox" }
+klyvcode-app = { path = "../klyvcode-app" }

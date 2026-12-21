@@ -1,0 +1,27 @@
+[package]
+name = "klyvcode-app"
+description = "Interfaccia di KlyvCode: azioni condivise e server locale per l'applicazione"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+name = "klyvcode_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "klyvcode-ide"
+path = "src/main.rs"
+
+[dependencies]
+klyvcode-core = { path = "../klyvcode-core" }
+klyvcode-run = { path = "../klyvcode-run" }
+klyvcode-search = { path = "../klyvcode-search" }
+klyvcode-security = { path = "../klyvcode-security" }
+klyvcode-diff = { path = "../klyvcode-diff" }
+klyvcode-snapshot = { path = "../klyvcode-snapshot" }
+klyvcode-git = { path = "../klyvcode-git" }
+klyvcode-plugins = { path = "../klyvcode-plugins" }
+klyvcode-audit = { path = "../klyvcode-audit" }
+klyvcode-sandbox = { path = "../klyvcode-sandbox" }

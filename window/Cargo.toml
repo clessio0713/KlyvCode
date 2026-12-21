@@ -3,8 +3,8 @@
 # principale, che resta a sole librerie standard e si compila anche senza rete.
 # Serve internet la prima volta per scaricare tao, wry e embed-resource.
 [package]
-name = "lonecode-window"
-version = "0.2.20"
+name = "klyvcode-window"
+version = "0.2.21"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 authors = ["Clessio Barone"]
@@ -16,7 +16,7 @@ name = "KlyvCode-App"
 path = "src/main.rs"
 
 [dependencies]
-lonecode-app = { path = "../crates/lonecode-app" }
+klyvcode-app = { path = "../crates/klyvcode-app" }
 tao = "0.37"
 wry = "0.57"
 
