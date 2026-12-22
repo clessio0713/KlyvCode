@@ -1,3 +1,4 @@
 target/
 *.klyvcode-tmp
 .klyvcode-snapshots/
+*.whl
