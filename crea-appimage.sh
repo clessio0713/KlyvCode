@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")"
 VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 echo "KlyvCode $VERSION: compilazione..."
-cargo build --release -p klyvcode-app --bin klyvcode-ide -p klyvcode-cli
+cargo build --release -p klyvcode-app -p klyvcode-cli --bin klyvcode-ide --bin klyvcode
 APPDIR=target/KlyvCode.AppDir
 rm -rf "$APPDIR"
 mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/icons/hicolor/256x256/apps" "$APPDIR/usr/share/applications"
