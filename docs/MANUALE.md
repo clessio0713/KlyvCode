@@ -8,6 +8,8 @@ Autore del progetto: Clessio Barone.
 
 ## Primi passi
 
+- **Linux** (dalla v.0.2.27): scarica `KlyvCode-x86_64.AppImage` dalla pagina delle versioni, rendilo eseguibile (`chmod +x`) e avvialo con un doppio clic o dal terminale. Non serve installare niente; servono una distribuzione a 64 bit con glibc 2.34 o successiva e un browser (meglio Chrome o Chromium: KlyvCode si apre in una finestra sua). I compilatori si installano con il gestore di pacchetti della distribuzione. Gli aggiornamenti non sono automatici: si scarica il nuovo AppImage.
+
 1. **Scegli la cartella di lavoro.** In alto a sinistra scrivi il percorso della cartella del tuo progetto e premi **Vai** (o Invio). Puoi anche usare «Progetto: nuovo…» dalla palette, che crea la cartella e, se vuoi, i file di partenza da un modello (Python, Python con test, pagina web, C, C++, Java, Node.js, Rust).
 2. **Crea un file.** Premi **+ Nuovo file**, scegli il linguaggio e il nome: l'estensione giusta (.py, .c, .java…) viene aggiunta da sola.
 3. **Scrivi il codice.** Mentre scrivi compaiono i suggerimenti (Ctrl+Spazio per chiamarli) e, dopo «(», i parametri della funzione. Il **Correttore** sottolinea gli errori più comuni e spiega perché.

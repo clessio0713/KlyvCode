@@ -578,3 +578,9 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 
 - Provato sul PC: il terminale ConPTY funziona (`conpty_session_runs_cmd_interactively_and_ends`), ma i comandi mandati con «\n» (console del debugger, prove) non partivano: la console di Windows prende Invio come «\r». `Session::write` nelle sessioni con pseudo-terminale su Windows trasforma «\r\n» e «\n» in «\r» (`crlf_to_cr`, con prova).
 
+## v.0.2.27: AppImage per Linux
+
+- KlyvCode girava già su Linux (server locale e interfaccia nel browser in modalità app; tutte le prove si fanno su Linux). Nuovi: `crea-appimage.sh` (compila `klyvcode-ide` e `klyvcode`, prepara `target/KlyvCode.AppDir` con `packaging/linux/AppRun`, `klyvcode.desktop` e l'icona, poi usa appimagetool) e `.github/workflows/appimage.yml`, che a ogni release pubblicata crea l'AppImage su Ubuntu 22.04 (glibc 2.35) e la allega alla release.
+- Gli eseguibili dipendono solo da libc (minimo reale glibc 2.34: i simboli 2.39 sono deboli). La finestra nativa (`window/`, WebView2) resta solo per Windows.
+- `updater.rs`: su Linux `update_download` rifiuta i pacchetti per Windows e rimanda al nuovo AppImage.
+

@@ -4,7 +4,7 @@
 # Serve internet la prima volta per scaricare tao, wry e embed-resource.
 [package]
 name = "klyvcode-window"
-version = "0.2.26"
+version = "0.2.27"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 authors = ["Clessio Barone"]

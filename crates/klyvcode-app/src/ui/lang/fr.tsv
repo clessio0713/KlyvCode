@@ -5653,3 +5653,4 @@ Nessuna sincronizzazione nella cronologia	Aucune synchronisation dans l'historiq
 Nessuna attività registrata	Aucune activité enregistrée
 Controlla YAML, JSON, manifest Kubernetes e Docker Compose; cronologia delle configurazioni con Git; stato, differenze, sincronizzazione e rollback delle applicazioni Argo CD	Vérifie YAML, JSON, manifestes Kubernetes et Docker Compose ; historique des configurations avec Git ; état, différences, synchronisation et retour arrière des applications Argo CD
 debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso in Python	debugpy (protocole standard DAP, s'il est installé) ou pdb, le débogueur inclus dans Python
+su Linux l'aggiornamento automatico non c'è: scarica il nuovo KlyvCode-x86_64.AppImage dalla pagina delle versioni su GitHub	sous Linux il n'y a pas de mise à jour automatique : téléchargez le nouveau KlyvCode-x86_64.AppImage depuis la page des versions sur GitHub

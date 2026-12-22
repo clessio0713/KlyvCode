@@ -948,6 +948,10 @@ pub fn api(name: &str, p: &crate::actions::Params) -> Option<Result<String, Stri
         })(),
         "update_download" => (|| {
             confirmed(p)?;
+            // i pacchetti pubblicati sono per Windows: su Linux si scarica il nuovo AppImage dalla pagina delle versioni
+            if !cfg!(windows) {
+                return Err("su Linux l'aggiornamento automatico non c'è: scarica il nuovo KlyvCode-x86_64.AppImage dalla pagina delle versioni su GitHub".into());
+            }
             let (rel, busy) = {
                 let s = STATUS.lock().unwrap();
                 (

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=KlyvCode
+GenericName=IDE universale
+Comment=Apri, esegui, converti e fai il debug di codice in molti linguaggi
+Exec=klyvcode-ide %F
+Icon=klyvcode
+Terminal=false
+Categories=Development;IDE;
+StartupWMClass=KlyvCode

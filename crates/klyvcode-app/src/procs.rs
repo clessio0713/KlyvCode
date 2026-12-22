@@ -68,9 +68,12 @@ pub fn batch_args_ok(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+/// Numeri di sessione unici in tutto il processo: i debugger (jdb, Node.js, DAP) tengono le
+/// sessioni in registri globali per numero, quindi due `Procs` non devono mai usare lo stesso.
+static NEXT_ID: AtomicU32 = AtomicU32::new(0);
+
 #[derive(Default)]
 pub struct Procs {
-    next: AtomicU32,
     map: Mutex<BTreeMap<u32, Arc<Entry>>>,
     /// Esecuzioni di «Esegui» in corso: id → file (per la cronologia).
     runs: Mutex<BTreeMap<u32, String>>,
@@ -383,7 +386,7 @@ impl Procs {
                 None => break,
             }
         }
-        let id = self.next.fetch_add(1, Ordering::SeqCst) + 1;
+        let id = NEXT_ID.fetch_add(1, Ordering::SeqCst) + 1;
         map.insert(
             id,
             Arc::new(Entry {
@@ -1180,7 +1183,8 @@ mod tests {
             let running = j
                 .get("running")
                 .map_or(false, |r| r.as_bool() == Some(true));
-            if until(acc) || !running || t.elapsed() > Duration::from_secs(15) {
+            // 45 s: con tutte le prove in parallelo gdb, jdb e Node.js possono essere molto lenti
+            if until(acc) || !running || t.elapsed() > Duration::from_secs(45) {
                 return j;
             }
             std::thread::sleep(Duration::from_millis(20));
@@ -1738,7 +1742,13 @@ mod tests {
                 &[("id", &id), ("text", "next\ninfo locals\n")],
             )
             .unwrap();
-            collect(&pr, &id, &mut from, &mut out, |o| o.contains("y = 10"));
+            collect(&pr, &id, &mut from, &mut out, |o| o.contains("y = 10") || o.matches("(gdb) ").count() >= 3);
+            // Go: se la pila del goroutine cresce, la funzione riparte e gdb si ferma di nuovo sullo
+            // stesso breakpoint (limite noto di gdb con Go): un altro «next» arriva alla riga dopo
+            if !out.contains("y = 10") && name.ends_with(".go") {
+                call(&pr, "proc_input", &[("id", &id), ("text", "next\ninfo locals\n")]).unwrap();
+                collect(&pr, &id, &mut from, &mut out, |o| o.contains("y = 10"));
+            }
             assert!(out.contains("y = 10"), "{name}: valore reale di y: {out}");
             call(
                 &pr,

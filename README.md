@@ -2,8 +2,8 @@
 
 Pagina di presentazione: https://clessio0713.github.io/KlyvCode/
 
-KlyvCode v.0.2.26
-Ambiente di sviluppo (IDE) per Windows, gratuito e open source, di Clessio Barone.
+KlyvCode v.0.2.27
+Ambiente di sviluppo (IDE) per Windows e Linux, gratuito e open source, di Clessio Barone.
 
 KlyvCode serve per scrivere, eseguire e correggere programmi in molti linguaggi, in un'unica finestra. È pensato sia per chi programma da tempo sia per studenti, docenti e principianti.
 
@@ -12,6 +12,7 @@ Scaricare e installare
 - KlyvCode-Setup.exe: doppio clic e segui le domande. Lo trovi poi nel menu Start.
 - KlyvCode-windows-x64.zip: la versione senza installazione. Estrai lo zip in una cartella e avvia KlyvCode-App.exe.
 - Serve Windows 10 o 11 a 64 bit. Se Windows mostra «Windows ha protetto il PC», clicca Ulteriori informazioni → Esegui comunque (il programma non è ancora firmato digitalmente).
+- Linux (dalla v.0.2.27): KlyvCode-x86_64.AppImage, un solo file che non si installa. Rendilo eseguibile (`chmod +x KlyvCode-x86_64.AppImage`) e avvialo: l'interfaccia si apre in Chrome o Chromium in modalità app, se ci sono, altrimenti nel browser predefinito. Serve una distribuzione a 64 bit con glibc 2.34 o successiva (Ubuntu 22.04, Debian 12, Fedora 36 o più recenti). Su Linux l'aggiornamento automatico non c'è: si scarica il nuovo AppImage. Per crearlo da soli: `./crea-appimage.sh`.
 - I compilatori non sono dentro il download: li installi quando vuoi da CodeFlow → Installa compilatori, una casella per linguaggio.
 
 Cosa sa fare
