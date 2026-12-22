@@ -631,7 +631,6 @@ Ferma e chiudi	Detener y cerrar
 Non riesco a inviare	No puedo enviar
 Aprire un terminale	Abrir un terminal
 Il terminale esegue i comandi che scrivi con i tuoi permessi, come una finestra di terminale normale (non è isolato)	El terminal ejecuta los comandos que escribes con tus permisos, como una ventana de terminal normal (no está aislado)
-Non è un terminale completo: programmi che ridisegnano lo schermo (vim, top…) non funzionano	No es un terminal completo: los programas que redibujan la pantalla (vim, top…) no funcionan
 Imposta una cartella di lavoro per salvare la configurazione nel progetto	Define una carpeta de trabajo para guardar la configuración en el proyecto
 Apri il file da configurare	Abre el archivo que quieres configurar
 cartella del file)	carpeta del archivo)
@@ -4468,7 +4467,6 @@ Apri le dipendenze	Abrir las dependencias
 Eseguire comandi nella cartella del progetto	Ejecutar comandos en la carpeta del proyecto
 Palette → «Terminale: nuovo» (Ctrl+Alt+T)	Paleta → «Terminal: nuevo» (Ctrl+Alt+T)
 Esegui comandi senza uscire da KlyvCode	Ejecutas comandos sin salir de KlyvCode
-Programmi a schermo intero (vim, top)	Programas a pantalla completa (vim, top)
 Compilazione e distribuzione	Compilación y distribución
 Hai il programma compilato	Tienes el programa compilado
 Compilatore mancante	Falta el compilador
@@ -5312,8 +5310,6 @@ I file delle dipendenze non vengono mai modificati da soli	Los archivos de depen
 Sai quali librerie usa il progetto e come aggiornarle	Sabes qué bibliotecas usa el proyecto y cómo actualizarlas
 Le installazioni richiedono la rete: KlyvCode lo dice prima	Las instalaciones necesitan la red: KlyvCode lo avisa antes
 Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro	Abre un terminal con Ctrl+Alt+T: pide confirmación y arranca en la carpeta de trabajo
-Scrivi i comandi nel campo in basso del terminale	Escribe los comandos en el campo inferior del terminal
-Non funzionano in questo terminale: usa un terminale del sistema	No funcionan en este terminal: usa un terminal del sistema
 Compilare e preparare un programma da distribuire	Compilar y preparar un programa para distribuir
 Palette → «Esegui: compila» e «crea programma da distribuire	Paleta → «Ejecutar: compilar» y «crear programa para distribuir
 Ctrl+Maiusc+B compila in modalità Debug (C, C++, Rust, Go); «compila (Release)» per la versione ottimizzata	Ctrl+Mayús+B compila en modo Debug (C, C++, Rust, Go); «compilar (Release)» para la versión optimizada
@@ -5580,3 +5576,7 @@ Per studenti e docenti: strumenti didattici, spiegazioni degli errori in italian
 Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test, Laboratorio e Classe), guida passo passo, esempi, spiegazioni degli errori e suggerimenti.	Para quien empieza: interfaz simplificada (se ocultan Git, seguridad, snapshots, depurador, pruebas, Laboratorio y Clase), guía paso a paso, ejemplos, explicaciones de errores y sugerencias.
 Chiudi il pannello (si riapre con «Pannello»)	Cerrar el panel (se vuelve a abrir con «Panel»)
 Chiudi il pannello laterale	Cerrar el panel lateral
+Collegamento copiato negli appunti	Enlace copiado al portapapeles
+Scrivi i comandi direttamente nel terminale: funzionano anche colori, frecce, Tab e programmi a schermo intero come vim, top o python	Escribe los comandos directamente en el terminal: también funcionan colores, flechas, Tab y programas a pantalla completa como vim, top o python
+Copia e incolla	Copiar y pegar
+Ctrl+Maiusc+C copia il testo selezionato, Ctrl+V incolla; Ctrl+C ferma il comando in corso	Ctrl+Mayús+C copia el texto seleccionado, Ctrl+V pega; Ctrl+C detiene el comando en curso

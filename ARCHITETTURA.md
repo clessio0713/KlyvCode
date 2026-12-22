@@ -138,11 +138,11 @@ Verificato con `cargo test --offline`: 127 test superati, 0 falliti.
 Impostazioni in `%APPDATA%\KlyvCode` (o `KLYVCODE_CONFIG_DIR`): profiles, workspace, recent, catalogo, history/, recovery/, extensions/. Per progetto: `.klyvcode/tasks.json`, `.klyvcode-snapshots/`. Il server ascolta solo su 127.0.0.1 con token casuale; CSP restrittiva; nessuna richiesta di rete se non l'AI HUB quando lo usi esplicitamente.
 
 ### Parti incomplete (per ognuna: cosa manca / perché / cosa serve / soluzione compatibile)
-1. **Terminale senza PTY**: mancano programmi a schermo intero (vim, top) e prompt senza a-capo istantanei. Perché: la libreria standard non offre pseudo-terminali. Serve: crate `portable-pty` (o ConPTY su Windows) e un emulatore (xterm.js). Soluzione: aggiungerli come dipendenze opzionali quando c'è rete, mantenendo l'attuale sessione come ripiego.
+1. ~~**Terminale senza PTY**~~ risolto nella v.0.2.23 (vedi sotto). Resta: il pannello «Esegui» usa ancora le pipe (output separato tra normale ed errori).
 2. **Debugger solo Python (pdb)**. Perché: C/C++/Rust richiedono gdb/lldb con protocollo MI/DAP. Serve: gdb/lldb installato + client DAP. Soluzione: un adattatore che avvii `gdb --interpreter=mi` dietro la stessa sessione.
 3. **Estensioni solo elencate**. Perché: manca il motore isolato. Serve: runtime WebAssembly (`wasmtime`) con permessi dichiarati nel manifesto. Soluzione: eseguire i moduli .wasm con host-function limitate.
 4. **Finestra nativa (`window/`, tao+wry) non verificata**: richiede crate scaricati; si usa Edge/Chrome in modalità app (`KlyvCode-IDE.exe`). Soluzione: compilare sul tuo PC con `build-windows.bat` e riferire eventuali errori.
-5. **Terminale/attività su Windows non provati qui** (il sandbox è Linux): `cmd.exe /Q /D` e `taskkill` sono implementati ma non testati. Soluzione: provarli sul tuo PC.
+5. **Attività su Windows non provate qui** (il sandbox è Linux): `cmd.exe /Q /D` e `taskkill` sono implementati ma non testati. Soluzione: provarli sul tuo PC.
 6. **Evidenziazione sintattica e Funzioni a espressioni regolari**, non parser: possibili errori su codice insolito. Soluzione: tree-sitter (crate) per i linguaggi principali.
 7. **Selezione a colonna**: funziona (Alt+Maiusc+frecce, Alt+trascina) come rettangolo di testo con modifica su più righe; NON sono veri cursori multipli e le righe più corte non si «vedono» riempite. Perché: la textarea del browser non supporta più cursori. Serve: un editor come CodeMirror 6 (libreria JS locale). Soluzione: sostituire il livello di editing mantenendo tema e design.
 8. **Installazione automatica dei compilatori**: solo via winget dopo tua conferma, o link ufficiali; mai di nascosto.
@@ -552,3 +552,11 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 ## v.0.2.22: repository senza versioni pubblicate
 
 - `updater::check`: il 404 di GitHub su `releases/latest` (repository senza release) diventa `NO_RELEASE`; `update_check` lo mostra come «aggiornato» con il messaggio «Nessuna versione pubblicata su github.com/… per ora», non come errore, e non lo scrive in `update.log`.
+
+## v.0.2.23: terminale con pseudo-terminale reale
+
+- `klyvcode-run/src/pty.rs` (solo libreria standard e chiamate di sistema, nessun crate nuovo): ConPTY su Windows (`CreatePseudoConsole` + `CreateProcessW` con `PROC_THREAD_ATTRIBUTE_PSEUDOCONSOLE`, collegamento `raw-dylib` a kernel32, Windows 10 1809+), `posix_openpt`/`TIOCSCTTY`/`TIOCSWINSZ` su Linux; altrove errore e ripiego sulle pipe.
+- `Session::spawn_pty(programma, argomenti, cfg, colonne, righe)`, `resize`, `is_pty`. Su Windows la console virtuale si chiude quando il processo esce (altrimenti l'output resterebbe aperto). Su Linux `setsid` mette tutto in un gruppo nuovo: «Stop» ferma anche i figli.
+- `procs.rs`: `term_start` usa il pseudo-terminale (`TERM=xterm-256color`, `cols`/`rows` facoltativi); se il sistema non lo offre usa le pipe con `TERM=dumb` e lo dice (`pty_note`). Nuova chiamata `proc_resize`.
+- Interfaccia: xterm.js 5.5.0 + addon-fit 0.10.0 (MIT, `ui/vendor/`, licenza in `LICENSE-xterm.txt`), nello stesso `<script>` della pagina. I tasti vanno al processo così come sono (frecce, Tab, Ctrl+C, Ctrl+D); Ctrl+Maiusc+C copia, Ctrl+V incolla; il pannello ridimensionato manda righe e colonne al processo. Il terminale non viene tradotto (`#txt` in `SKIP` di `js_i18n.js`). I collegamenti nel terminale vengono copiati negli appunti (`linkHandler`), mai aperti.
+- Prove: `pty_session_is_a_real_terminal_with_size_input_and_resize`, `stopping_a_pty_session_ends_the_whole_process_group`, `terminal_is_a_real_pseudo_terminal_and_follows_the_panel_size` (Linux), `conpty_session_runs_cmd_interactively_and_ends` (solo Windows), più una prova nel browser: colori ANSI, `stty size` uguale a xterm prima e dopo il ridimensionamento, python interattivo, Ctrl+C e Ctrl+D.

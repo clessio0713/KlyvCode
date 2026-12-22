@@ -236,7 +236,8 @@ function buildKeymap() { KEYMAP = {}; CMDS.forEach((c) => { const k = keyOf(c); 
 document.addEventListener("keydown", (e) => {
   if (!$("modal").hidden) return;
   const c = KEYMAP[keyStr(e)]; if (!c) return;
-  if (e.target && (e.target.id === "tinp" || e.target.id === "cwd") && !/^(F\d+|Ctrl\+Shift\+P|Ctrl\+,|Ctrl\+`)$/.test(keyStr(e))) return;
+  // nel terminale (xterm) i tasti vanno al programma: restano solo F1–F12, palette, impostazioni e Ctrl+`
+  if (e.target && (e.target.id === "tinp" || e.target.id === "cwd" || (e.target.closest && e.target.closest("#txt"))) && !/^(F\d+|Ctrl\+Shift\+P|Ctrl\+,|Ctrl\+`)$/.test(keyStr(e))) return;
   e.preventDefault(); e.stopPropagation(); c[3]();
 }, true);
 

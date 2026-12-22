@@ -427,6 +427,11 @@ kbd{
   white-space:pre-wrap;word-break:break-all;min-height:0;
   background:radial-gradient(520px 140px at 0 0,rgba(253,130,1,.045),transparent 72%),#060608;
 }
+#txt{flex:1;min-height:0;padding:6px 4px 4px 12px;background:#060608;overflow:hidden}
+#txt[hidden]{display:none}
+#txt>div{height:100%}
+#txt .xterm-viewport{background:transparent!important}
+body.theme-light #txt{background:#fbfcfd}
 #tout .err{color:var(--err2)}
 #tout .loc{color:var(--acc)}
 #tout .sys{color:#9a9da8;font-style:italic}
@@ -902,6 +907,7 @@ body.theme-light #tform input[type=text],body.theme-light #tform input[type=pass
       <section id="term" hidden>
         <div id="tbar"></div>
         <pre id="tout"></pre>
+        <div id="txt" hidden></div>
         <div id="tin"><input id="tinp" type="text" spellcheck="false" autocomplete="off" placeholder="Scrivi qui e premi Invio: il testo va al programma in esecuzione" aria-label="Input del programma"><button class="btn" id="tsend">Invia</button></div>
       </section>
     </section>

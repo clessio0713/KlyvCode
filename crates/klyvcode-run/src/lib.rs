@@ -5,6 +5,7 @@
 //! (namespaces, seccomp, Landlock, Seatbelt, AppContainer) è previsto in FASE 7.
 
 pub mod bundled;
+mod pty;
 pub mod session;
 pub use session::{Chunk, Poll, Session, SessionConfig};
 
@@ -81,7 +82,6 @@ fn is_executable(p: &Path) -> bool {
         .map(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
         .unwrap_or(false)
 }
-
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Toolchain {

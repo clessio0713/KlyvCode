@@ -307,7 +307,7 @@ impl Procs {
         cfg: &SessionConfig,
         cleanup: Option<PathBuf>,
     ) -> Res {
-        self.start_with(label, kind, program, args, cfg, cleanup, None)
+        self.start_with(label, kind, program, args, cfg, cleanup, None, None)
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -320,6 +320,7 @@ impl Procs {
         cfg: &SessionConfig,
         cleanup: Option<PathBuf>,
         partial: Option<PathBuf>,
+        pty: Option<(u16, u16)>,
     ) -> Res {
         {
             let map = self.map.lock().unwrap();
@@ -333,7 +334,24 @@ impl Procs {
                 ));
             }
         }
-        let session = match Session::spawn(program, args, cfg) {
+        // pseudo-terminale se chiesto; dove il sistema non lo offre si usano le pipe e si dice perché
+        let mut pty_note = String::new();
+        let spawned = match pty {
+            Some((c, r)) => match Session::spawn_pty(program, args, cfg, c, r) {
+                Ok(s) => Ok(s),
+                Err(e) => {
+                    pty_note = e;
+                    // con le pipe il programma non vede un terminale: niente colori né sequenze di controllo
+                    let mut plain = cfg.clone();
+                    plain.env.retain(|(k, _)| k != "TERM");
+                    plain.env.push(("TERM".into(), "dumb".into()));
+                    plain.env.push(("NO_COLOR".into(), "1".into()));
+                    Session::spawn(program, args, &plain)
+                }
+            },
+            None => Session::spawn(program, args, cfg),
+        };
+        let session = match spawned {
             Ok(s) => s,
             Err(e) => {
                 if let Some(d) = &cleanup {
@@ -348,6 +366,7 @@ impl Procs {
             }
         };
         let pid = session.pid();
+        let is_pty = session.is_pty();
         let mut map = self.map.lock().unwrap();
         // si scartano i processi finiti più vecchi se la lista è piena
         while map.len() >= MAX_TOTAL {
@@ -376,8 +395,9 @@ impl Procs {
             }),
         );
         reply(format!(
-            r#"{{"id":{id},"label":{},"kind":"{kind}","pid":{pid}}}"#,
-            json_str(&label)
+            r#"{{"id":{id},"label":{},"kind":"{kind}","pid":{pid},"pty":{is_pty},"pty_note":{}}}"#,
+            json_str(&label),
+            json_str(&pty_note)
         ))
     }
 
@@ -424,6 +444,13 @@ impl Procs {
                     return Err("niente da inviare".into());
                 }
                 e.session.write(t.as_bytes())?;
+                reply(String::new())
+            })(),
+            "proc_resize" => (|| {
+                let n = |k: &str| -> Result<u16, String> {
+                    arg(p, k)?.parse().map_err(|_| format!("{k} non valido"))
+                };
+                self.get(p)?.session.resize(n("cols")?, n("rows")?)?;
                 reply(String::new())
             })(),
             "proc_eof" => (|| {
@@ -653,12 +680,11 @@ impl Procs {
             ("sh", &[])
         };
         // il terminale eredita l'ambiente dell'utente (è la sua shell), a differenza di «Esegui»
+        let size = |k: &str, d: u16| p.get(k).and_then(|v| v.parse().ok()).unwrap_or(d);
+        let (cols, rows) = (size("cols", 100), size("rows", 24));
         let cfg = SessionConfig {
             cwd: Some(cwd.to_path_buf()),
-            env: vec![
-                ("TERM".into(), "dumb".into()),
-                ("NO_COLOR".into(), "1".into()),
-            ],
+            env: vec![("TERM".into(), "xterm-256color".into())],
             clear_env: false,
             timeout: None,
         };
@@ -670,7 +696,16 @@ impl Procs {
             .filter(|e| e.kind == "term")
             .count()
             + 1;
-        self.start(format!("Terminale {n}"), "term", prog, args, &cfg, None)
+        self.start_with(
+            format!("Terminale {n}"),
+            "term",
+            prog,
+            args,
+            &cfg,
+            None,
+            None,
+            Some((cols, rows)),
+        )
     }
 
     /// Attività: una riga di comando senza shell. L'interfaccia mostra il comando prima.
@@ -867,6 +902,7 @@ impl Procs {
             &cfg,
             None,
             partial,
+            None,
         )
     }
 
@@ -1310,6 +1346,31 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
+    fn terminal_is_a_real_pseudo_terminal_and_follows_the_panel_size() {
+        let pr = Procs::new();
+        let d = temp("termpty");
+        let j = call(
+            &pr,
+            "term_start",
+            &[("cwd", d.to_str().unwrap()), ("confirm", "1"), ("cols", "90"), ("rows", "20")],
+        )
+        .unwrap();
+        assert_eq!(j.get("pty").and_then(|v| v.as_bool()), Some(true));
+        let id = num(&j, "id").to_string();
+        call(&pr, "proc_input", &[("id", &id), ("text", "test -t 1 && echo TERM_$TERM; stty size\n")]).unwrap();
+        let (mut f, mut o) = (0, String::new());
+        collect(&pr, &id, &mut f, &mut o, |o| o.contains("20 90"));
+        assert!(o.contains("TERM_xterm-256color") && o.contains("20 90"), "{o}");
+        call(&pr, "proc_resize", &[("id", &id), ("cols", "70"), ("rows", "15")]).unwrap();
+        call(&pr, "proc_input", &[("id", &id), ("text", "stty size\n")]).unwrap();
+        collect(&pr, &id, &mut f, &mut o, |o| o.contains("15 70"));
+        assert!(o.contains("15 70"), "{o}");
+        assert!(call(&pr, "proc_resize", &[("id", &id), ("cols", "x"), ("rows", "1")]).is_err());
+        pr.kill_all();
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
     fn terminal_runs_system_commands_in_the_chosen_folder_and_several_sessions_coexist() {
         let pr = Procs::new();
         let d = temp("term");
@@ -1347,7 +1408,8 @@ mod tests {
         )
         .unwrap();
         let (mut fa, mut oa) = (0, String::new());
-        collect(&pr, &a, &mut fa, &mut oa, |o| o.contains("uno"));
+        // con il pseudo-terminale anche la riga scritta torna indietro (eco): si aspetta il risultato
+        collect(&pr, &a, &mut fa, &mut oa, |o| o.matches("uno").count() >= 2);
         assert!(
             oa.contains(d.file_name().unwrap().to_str().unwrap()) && oa.contains("uno"),
             "{oa}"

@@ -318,7 +318,7 @@ Pannello **Classe** a destra (anche dalla palette: «Education: classe, compiti 
 
 ## Limiti noti
 
-- Il terminale non è un vero terminale (PTY): programmi a schermo intero come vim o top non funzionano.
+- Il terminale (dalla v.0.2.23) è un terminale vero: colori, frecce, Tab e programmi a schermo intero (vim, top, python) funzionano; su Windows serve la versione 10 1809 o successiva, altrimenti KlyvCode apre un terminale semplice e lo dice. Il pannello «Esegui» invece mostra l'output come testo: un programma che usa `Console.ReadKey()` va avviato dal terminale.
 - Il debugger visuale funziona con Python; per JavaScript (Node.js), Java, C, C++, Rust e Go c'è il debugger normale, senza passo indietro. TypeScript, C#, Visual Basic e PHP non hanno ancora un debugger integrato. In Java le variabili si possono cambiare solo con valori compatibili con il tipo; condizioni e conteggi dei breakpoint li calcola KlyvCode chiedendo a jdb il valore della condizione.
 - Il Correttore e i diagrammi di flusso guardano un file alla volta: non vedono gli errori che dipendono da altri file (per quelli usa «Controlla il file aperto»).
 - Estensioni: girano solo estensioni JavaScript, in un riquadro isolato senza rete, file e processi (i permessi «network», «spawn», «read», «write» del manifesto non vengono concessi). Non c'è un catalogo online: si installano da una cartella.

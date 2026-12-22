@@ -8,12 +8,54 @@ function procOf(id) { return PR.list.find((p) => p.id === id); }
 function addProc(info, o) {
   const p = {id: info.id, label: info.label, kind: info.kind, from: 0, chunks: [], size: 0, running: true, exit: null, note: "", loc: "", hidden: !!(o && o.hidden)};
   PR.list.push(p);
+  if (info.pty) xtCreate(p);
   if (p.hidden) { startPolling(); return p; }
-  PR.sel = p.id; renderPTabs(); renderOut(); showTerm(true);
-  startPolling(); $("tinp").focus();
+  PR.sel = p.id; showTerm(true); renderPTabs(); renderOut();
+  if (info.pty_note) sys(p, "[" + info.pty_note + ": terminale semplice, senza colori né programmi a schermo intero]\n");
+  startPolling(); if (!p.xt) $("tinp").focus();
   return p;
 }
-function sys(p, text) { p.chunks.push([2, text]); p.size += text.length; if (p.id === PR.sel) appendChunk([2, text]); }
+function sys(p, text) {
+  if (p.xt) { p.xt.write("\x1b[2;3m" + text.replace(/\r?\n/g, "\r\n") + "\x1b[0m"); return; }
+  p.chunks.push([2, text]); p.size += text.length; if (p.id === PR.sel) appendChunk([2, text]);
+}
+/* terminale con pseudo-terminale reale (ConPTY / Linux): xterm.js disegna, i tasti vanno al processo così come sono */
+function xtTheme() {
+  const light = document.body.classList.contains("theme-light"), acc = getComputedStyle(document.body).getPropertyValue("--acc").trim() || "#fd8201";
+  return light ? {background: "#fbfcfd", foreground: "#1d232c", cursor: "#1d232c", cursorAccent: "#fbfcfd", selectionBackground: "rgba(60,110,210,.28)"}
+    : {background: "#060608", foreground: "#e6e8ee", cursor: acc, cursorAccent: "#060608", selectionBackground: "rgba(253,130,1,.30)"};
+}
+function xtCreate(p) {
+  const cs = getComputedStyle(document.documentElement);
+  const t = new Terminal({fontFamily: cs.getPropertyValue("--termfont").trim() || "monospace", fontSize: parseInt(cs.getPropertyValue("--tfs"), 10) || 14,
+    cursorBlink: true, scrollback: 5000, theme: xtTheme(), cols: 100, rows: 24,
+    // i collegamenti nel terminale non aprono il browser: l'indirizzo va negli appunti
+    linkHandler: {activate: (e, uri) => { if (navigator.clipboard) navigator.clipboard.writeText(uri).catch(() => {}); toast("Collegamento copiato negli appunti"); }}});
+  const fit = new FitAddon.FitAddon(); t.loadAddon(fit);
+  t.attachCustomKeyEventHandler((e) => {
+    if (e.type !== "keydown" || !e.ctrlKey) return true;
+    if (e.shiftKey && e.code === "KeyC") { const sel = t.getSelection(); if (sel && navigator.clipboard) navigator.clipboard.writeText(sel).catch(() => {}); return false; }
+    return e.code !== "KeyV";   // Ctrl+V / Ctrl+Maiusc+V: incolla il browser (evento «paste»), non ^V
+  });
+  t.onData((d) => xtSend(p, d));
+  t.onResize(({cols, rows}) => { if (p.running) api("proc_resize", {id: p.id, cols, rows}); });
+  Object.assign(p, {xt: t, xtFit: fit, xtDiv: el("div"), xtq: "", xtChain: Promise.resolve()});
+}
+function xtSend(p, d) {
+  if (!p.running) return;
+  p.xtq += d; if (p.xtBusy) return;
+  p.xtBusy = true;   // i tasti arrivati nel frattempo partono insieme, sempre nell'ordine giusto
+  p.xtChain = p.xtChain.then(async () => { while (p.xtq) { const s = p.xtq; p.xtq = ""; try { await call("proc_input", {id: p.id, text: s}); } catch (e) { /* processo finito */ } } p.xtBusy = false; });
+}
+function xtShow(p) {
+  const box = $("txt");
+  [...box.children].forEach((c) => { c.hidden = c !== p.xtDiv; });
+  if (!p.xtDiv.parentNode) { box.appendChild(p.xtDiv); p.xt.open(p.xtDiv); }   // aperto solo quando è visibile (misura i caratteri)
+  p.xt.options.theme = xtTheme();
+  requestAnimationFrame(() => { try { p.xtFit.fit(); } catch (e) { /* pannello nascosto */ } p.xt.focus(); });
+}
+// pannello ridimensionato, mostrato o nascosto: il terminale ricalcola righe e colonne (e le manda al processo)
+new ResizeObserver(() => { const p = procOf(PR.sel); if (p && p.xt && p.xtDiv.parentNode && !$("txt").hidden) try { p.xtFit.fit(); } catch (e) { /* nascosto */ } }).observe($("txt"));
 function renderPTabs() {
   const bar = $("tbar"); bar.textContent = "";
   PR.list.filter((p) => !p.hidden).forEach((p) => {
@@ -31,15 +73,15 @@ function renderPTabs() {
   if (sel && sel.kind === "run" && sel.file && !sel.running) act.appendChild(el("button", {className: "btn sm", textContent: "↻ Riesegui", title: "Esegui di nuovo lo stesso file", onclick: () => runPath(sel.file)}));
   act.appendChild(el("button", {className: "btn sm", textContent: "Cronologia", title: "Cronologia delle esecuzioni", onclick: runHistoryDialog}));
   act.appendChild(el("button", {className: "btn sm danger", textContent: "■ Stop", disabled: !(sel && sel.running), title: "Ferma il programma (e tutti i suoi processi figli)", onclick: () => stopProc(sel)}));
-  act.appendChild(el("button", {className: "btn sm", textContent: "Fine input (Ctrl+D)", disabled: !(sel && sel.running), title: "Chiude lo standard input: il programma riceve «fine file»", onclick: () => { api("proc_eof", {id: sel.id}); }}));
-  act.appendChild(el("button", {className: "btn sm", textContent: "Pulisci output", onclick: () => { if (sel) { sel.chunks = []; sel.size = 0; renderOut(); } }}));
+  if (!(sel && sel.xt)) act.appendChild(el("button", {className: "btn sm", textContent: "Fine input (Ctrl+D)", disabled: !(sel && sel.running), title: "Chiude lo standard input: il programma riceve «fine file»", onclick: () => { api("proc_eof", {id: sel.id}); }}));
+  act.appendChild(el("button", {className: "btn sm", textContent: "Pulisci output", onclick: () => { if (sel && sel.xt) sel.xt.clear(); else if (sel) { sel.chunks = []; sel.size = 0; renderOut(); } }}));
   act.appendChild(el("button", {className: "btn sm", textContent: "+ Terminale", onclick: newTerminal}));
   act.appendChild(el("button", {className: "btn sm", textContent: "Nascondi", onclick: () => showTerm(false)}));
   bar.appendChild(act);
   const run = PR.list.filter((p) => p.running && !p.hidden).length;
   $("proc").textContent = run ? "In esecuzione… (" + run + ")" : "";
   document.body.classList.toggle("running", run > 0);
-  $("tin").style.display = sel && sel.running ? "flex" : "none";
+  $("tin").style.display = sel && sel.running && !sel.xt ? "flex" : "none";
 }
 /* output nel terminale: a blocchi (un solo ricalcolo della pagina per volta) e con un tetto ai nodi,
    così anche un programma che stampa centinaia di migliaia di righe non blocca KlyvCode */
@@ -89,11 +131,18 @@ async function openLoc(f, ln) {
 function renderOut() {
   const o = $("tout"); o.textContent = "";
   const p = procOf(PR.sel);
+  o.hidden = !!(p && p.xt); $("txt").hidden = !(p && p.xt);
+  if (p && p.xt) { xtShow(p); $("tin").style.display = "none"; return; }
   if (!p) { o.appendChild(el("span", {className: "sys", textContent: "Nessun processo. Premi «Esegui» (F5) oppure «+ Terminale».\n"})); renderPTabs(); return; }
   appendChunks(p.chunks); o.scrollTop = o.scrollHeight;
   $("tin").style.display = p.running ? "flex" : "none";
 }
-function startPolling() { if (!PR.timer) PR.timer = setInterval(pollAll, 120); }
+// con un terminale vivo si controlla più spesso: l'eco dei tasti deve sembrare immediata
+function startPolling() {
+  const ms = PR.list.some((p) => p.running && p.xt) ? 40 : 120;
+  if (PR.timer && PR.ms === ms) return;
+  clearInterval(PR.timer); PR.ms = ms; PR.timer = setInterval(pollAll, ms);
+}
 async function pollAll() {
   // il controllo si ferma solo quando nessun processo è più in esecuzione
   // (prima si fermava anche quando l'unico processo stava ancora ricevendo una risposta lunga)
@@ -105,6 +154,8 @@ async function pollAll() {
     try {
       const r = await callJ("proc_poll", {id: p.id, from: p.from});
       p.from = r.next;
+      if (p.xt) { r.chunks.forEach((c) => p.xt.write(c[1])); }
+      else {
       // i pezzi consecutivi dello stesso tipo diventano uno solo (un programma può mandare una riga per pezzo)
       const got = [];
       for (const c of r.chunks) { const l = got[got.length - 1]; if (l && l[0] === c[0] && l[1].length < 16384) l[1] += c[1]; else got.push([c[0], c[1]]); }
@@ -114,12 +165,14 @@ async function pollAll() {
       const lim = p.hidden ? MAXOUT * 2 : MAXOUT;
       if (p.size > lim) { let k = 0, cut = 0; while (p.size - cut > lim && k < p.chunks.length - 1) cut += p.chunks[k++][1].length; p.chunks.splice(0, k); p.size -= cut; }
       if (r.truncated) sys(p, "\n[Output molto lungo: la parte iniziale è stata scartata]\n");
+      }
       if (!r.running) {
         p.running = false; p.exit = r.exit; p.stopped = r.stopped; p.timedOut = r.timed_out;
         sys(p, "\n" + (r.timed_out ? "[Fermato: superato il tempo massimo]" : r.stopped ? "[Fermato da te]" : "[Terminato con codice " + (r.exit == null ? "?" : r.exit) + " in " + (r.ms / 1000).toFixed(1) + " s]") + "\n");
         renderPTabs(); if (p.kind === "debug" && p.id === DBG.id) dbgEnd();
         if (p.kind === "run" && p.file && !r.stopped && !r.timed_out) probFromRun(p.file, p.chunks.filter((c) => c[0] === 1).map((c) => c[1]).join(""), r.exit === 0);
         if (p.onDone) { try { p.onDone(r); } catch (e) { /* callback */ } }
+        startPolling();
         setMsg(r.exit === 0 ? "Esecuzione finita senza errori." : r.stopped ? "Programma fermato." : "Il programma è finito con un errore: guarda il terminale.");
       }
     } catch (e) { p.running = false; sys(p, "\n[Connessione persa con il processo: " + e.message + "]\n"); renderPTabs(); }
@@ -130,6 +183,7 @@ async function stopProc(p) { if (!p) return; try { await call("proc_stop", {id: 
 async function closeProc(p) {
   if (p.running && !(await confirmBox("Chiudere?", "«" + p.label + "» è ancora in esecuzione: la scheda chiusa lo ferma.", "Ferma e chiudi", true))) return;
   try { await call("proc_close", {id: p.id}); } catch (e) { /* già chiuso */ }
+  if (p.xt) { p.xt.dispose(); p.xtDiv.remove(); }
   PR.list = PR.list.filter((x) => x !== p);
   if (PR.sel === p.id) PR.sel = PR.list.length ? PR.list[PR.list.length - 1].id : 0;
   if (!PR.list.length) showTerm(false);
@@ -146,7 +200,7 @@ function appendLocal(t) { const o = $("tout"); o.appendChild(el("span", {textCon
 async function newTerminal() {
   const dir = cwd || (curTab() ? dirOf(curTab().path) : "");
   if (!dir) { toast("Imposta prima una cartella di lavoro."); return; }
-  const ok = await confirmBox("Aprire un terminale?", "Il terminale esegue i comandi che scrivi con i tuoi permessi, come una finestra di terminale normale (non è isolato).\n\nCartella: " + dir + "\n\nNon è un terminale completo: programmi che ridisegnano lo schermo (vim, top…) non funzionano.", "Apri terminale");
+  const ok = await confirmBox("Aprire un terminale?", "Il terminale esegue i comandi che scrivi con i tuoi permessi, come una finestra di terminale normale (non è isolato).\n\nCartella: " + dir, "Apri terminale");
   if (!ok) return;
   try { addProc(await callJ("term_start", {cwd: dir, confirm: "1"})); } catch (e) { showMsg(e.message); }
 }

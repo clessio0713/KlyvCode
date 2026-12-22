@@ -631,7 +631,6 @@ Ferma e chiudi	Stop and close
 Non riesco a inviare	I can't send
 Aprire un terminale	Open a terminal
 Il terminale esegue i comandi che scrivi con i tuoi permessi, come una finestra di terminale normale (non è isolato)	The terminal runs the commands you type with your permissions, like a normal terminal window (it is not isolated)
-Non è un terminale completo: programmi che ridisegnano lo schermo (vim, top…) non funzionano	It is not a full terminal: programs that redraw the screen (vim, top…) do not work
 Imposta una cartella di lavoro per salvare la configurazione nel progetto	Set a working folder to save the configuration in the project
 Apri il file da configurare	Open the file to configure
 cartella del file)	folder of the file)
@@ -4468,7 +4467,6 @@ Apri le dipendenze	Open the dependencies
 Eseguire comandi nella cartella del progetto	Run commands in the project folder
 Palette → «Terminale: nuovo» (Ctrl+Alt+T)	Palette → «Terminal: new» (Ctrl+Alt+T)
 Esegui comandi senza uscire da KlyvCode	You run commands without leaving KlyvCode
-Programmi a schermo intero (vim, top)	Full-screen programs (vim, top)
 Compilazione e distribuzione	Building and distribution
 Hai il programma compilato	You have the compiled program
 Compilatore mancante	Missing compiler
@@ -5312,8 +5310,6 @@ I file delle dipendenze non vengono mai modificati da soli	Dependency files are 
 Sai quali librerie usa il progetto e come aggiornarle	You know which libraries the project uses and how to update them
 Le installazioni richiedono la rete: KlyvCode lo dice prima	Installations need the network: KlyvCode tells you first
 Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro	Open a terminal with Ctrl+Alt+T: it asks for confirmation and starts in the working folder
-Scrivi i comandi nel campo in basso del terminale	Type the commands in the field at the bottom of the terminal
-Non funzionano in questo terminale: usa un terminale del sistema	They don't work in this terminal: use a system terminal
 Compilare e preparare un programma da distribuire	Compile and prepare a program for distribution
 Palette → «Esegui: compila» e «crea programma da distribuire	Palette → «Run: compile» and «create distributable program
 Ctrl+Maiusc+B compila in modalità Debug (C, C++, Rust, Go); «compila (Release)» per la versione ottimizzata	Ctrl+Shift+B compiles in Debug mode (C, C++, Rust, Go); «compile (Release)» for the optimized version
@@ -5580,3 +5576,7 @@ Per studenti e docenti: strumenti didattici, spiegazioni degli errori in italian
 Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test, Laboratorio e Classe), guida passo passo, esempi, spiegazioni degli errori e suggerimenti.	For beginners: a simplified interface (Git, security, snapshots, debugger, tests, Lab and Class are hidden), a step-by-step guide, examples, error explanations and tips.
 Chiudi il pannello (si riapre con «Pannello»)	Close the panel (reopen it with «Panel»)
 Chiudi il pannello laterale	Close the side panel
+Collegamento copiato negli appunti	Link copied to the clipboard
+Scrivi i comandi direttamente nel terminale: funzionano anche colori, frecce, Tab e programmi a schermo intero come vim, top o python	Type commands directly in the terminal: colors, arrow keys, Tab and full-screen programs like vim, top or python also work
+Copia e incolla	Copy and paste
+Ctrl+Maiusc+C copia il testo selezionato, Ctrl+V incolla; Ctrl+C ferma il comando in corso	Ctrl+Shift+C copies the selected text, Ctrl+V pastes; Ctrl+C stops the running command

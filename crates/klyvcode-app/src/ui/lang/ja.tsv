@@ -631,7 +631,6 @@ Ferma e chiudi	停止して閉じる
 Non riesco a inviare	送信できません
 Aprire un terminale	ターミナルを開く
 Il terminale esegue i comandi che scrivi con i tuoi permessi, come una finestra di terminale normale (non è isolato)	ターミナルは入力したコマンドをあなたの権限で実行します。通常のターミナルと同じで、隔離されていません
-Non è un terminale completo: programmi che ridisegnano lo schermo (vim, top…) non funzionano	完全なターミナルではありません。画面を描き直すプログラム（vim、top…）は動きません
 Imposta una cartella di lavoro per salvare la configurazione nel progetto	構成をプロジェクトに保存するには作業フォルダーを設定してください
 Apri il file da configurare	構成するファイルを開いてください
 cartella del file)	ファイルのフォルダー）
@@ -4468,7 +4467,6 @@ Apri le dipendenze	依存関係を開く
 Eseguire comandi nella cartella del progetto	プロジェクトフォルダーでコマンドを実行
 Palette → «Terminale: nuovo» (Ctrl+Alt+T)	パレット → 「ターミナル: 新規」（Ctrl+Alt+T）
 Esegui comandi senza uscire da KlyvCode	KlyvCode を離れずにコマンドを実行できます
-Programmi a schermo intero (vim, top)	全画面プログラム（vim、top）
 Compilazione e distribuzione	ビルドと配布
 Hai il programma compilato	コンパイル済みのプログラムができました
 Compilatore mancante	コンパイラーがない
@@ -5312,8 +5310,6 @@ I file delle dipendenze non vengono mai modificati da soli	依存関係のファ
 Sai quali librerie usa il progetto e come aggiornarle	プロジェクトが使うライブラリと更新方法がわかります
 Le installazioni richiedono la rete: KlyvCode lo dice prima	インストールにはネットワークが必要です。KlyvCode が先に知らせます
 Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro	Ctrl+Alt+T でターミナルを開きます。確認後、作業フォルダーで起動します
-Scrivi i comandi nel campo in basso del terminale	ターミナル下部の欄にコマンドを入力します
-Non funzionano in questo terminale: usa un terminale del sistema	このターミナルでは動きません。システムのターミナルを使ってください
 Compilare e preparare un programma da distribuire	コンパイルして配布用のプログラムを用意する
 Palette → «Esegui: compila» e «crea programma da distribuire	パレット →「実行: コンパイル」と「配布用プログラムを作成
 Ctrl+Maiusc+B compila in modalità Debug (C, C++, Rust, Go); «compila (Release)» per la versione ottimizzata	Ctrl+Shift+B で Debug モードのコンパイル（C、C++、Rust、Go）。最適化版は「コンパイル（Release）」
@@ -5580,3 +5576,7 @@ Per studenti e docenti: strumenti didattici, spiegazioni degli errori in italian
 Per chi inizia: interfaccia semplificata (si nascondono Git, sicurezza, snapshot, debugger, test, Laboratorio e Classe), guida passo passo, esempi, spiegazioni degli errori e suggerimenti.	初心者向け：シンプルな画面（Git、セキュリティ、スナップショット、デバッガー、テスト、ラボ、クラスは非表示）、ステップごとのガイド、例、エラー説明、ヒント。
 Chiudi il pannello (si riapre con «Pannello»)	パネルを閉じる（「パネル」で再度開けます）
 Chiudi il pannello laterale	サイドパネルを閉じる
+Collegamento copiato negli appunti	リンクをクリップボードにコピーしました
+Scrivi i comandi direttamente nel terminale: funzionano anche colori, frecce, Tab e programmi a schermo intero come vim, top o python	ターミナルに直接コマンドを入力します。色、矢印キー、Tab、vim・top・python などの全画面プログラムも動作します
+Copia e incolla	コピーと貼り付け
+Ctrl+Maiusc+C copia il testo selezionato, Ctrl+V incolla; Ctrl+C ferma il comando in corso	Ctrl+Shift+C で選択したテキストをコピー、Ctrl+V で貼り付け、Ctrl+C で実行中のコマンドを停止します

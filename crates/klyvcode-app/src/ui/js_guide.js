@@ -209,8 +209,8 @@ G("d-deps", "developer", "Dipendenze del progetto", "Vedere, installare e aggior
 ], "", "Sai quali librerie usa il progetto e come aggiornarle.", [["Installare senza internet", "Le installazioni richiedono la rete: KlyvCode lo dice prima."]], {action: ["Apri le dipendenze", () => depsDialog()], tags: "dipendenze librerie pacchetti npm pip cargo"});
 G("d-term", "developer", "Terminale", "Eseguire comandi nella cartella del progetto.", "Palette → «Terminale: nuovo» (Ctrl+Alt+T).", [
   ["Apri un terminale con Ctrl+Alt+T: chiede conferma e parte nella cartella di lavoro.", "#pal"],
-  ["Scrivi i comandi nel campo in basso del terminale.", "#term", () => { if ($("term").hidden) showTerm(true); }]
-], "", "Esegui comandi senza uscire da KlyvCode.", [["Programmi a schermo intero (vim, top)", "Non funzionano in questo terminale: usa un terminale del sistema."]], {tags: "terminale console comandi shell"});
+  ["Scrivi i comandi direttamente nel terminale: funzionano anche colori, frecce, Tab e programmi a schermo intero come vim, top o python.", "#term", () => { if ($("term").hidden) showTerm(true); }]
+], "", "Esegui comandi senza uscire da KlyvCode.", [["Copia e incolla", "Ctrl+Maiusc+C copia il testo selezionato, Ctrl+V incolla; Ctrl+C ferma il comando in corso."]], {tags: "terminale console comandi shell"});
 G("d-build", "developer", "Compilazione e distribuzione", "Compilare e preparare un programma da distribuire.", "Palette → «Esegui: compila» e «crea programma da distribuire».", [
   ["Ctrl+Maiusc+B compila in modalità Debug (C, C++, Rust, Go); «compila (Release)» per la versione ottimizzata.", "#pal"],
   ["«Esegui: crea programma da distribuire (Release)…» prepara il pacchetto; niente viene pubblicato senza autorizzazione.", "#pal"]

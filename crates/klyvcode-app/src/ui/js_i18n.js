@@ -27,7 +27,7 @@
   /* dove si traduce: la cornice e le finestre; mai l'editor, il terminale, l'output, i simboli del codice */
   /* tutta la finestra; restano fuori solo il codice, il terminale, l'output dei programmi e i testi dei file
      (classe «nt» = non tradurre, per i contenuti dell'utente) */
-  const SKIP = "pre:not(.lcmsg),code,textarea,script,style,.mono,#code,#tout,#out,.diffv,.crd,.nt,[contenteditable]";
+  const SKIP = "pre:not(.lcmsg),code,textarea,script,style,.mono,#code,#tout,#txt,#out,.diffv,.crd,.nt,[contenteditable]";
   const EL = (id) => document.getElementById(id);
   const packs = {};   // codice → {exact: Map, pre: [[it, tr]]}
   function pack(code) {

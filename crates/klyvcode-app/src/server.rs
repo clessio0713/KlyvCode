@@ -49,6 +49,9 @@ const PAGE: &str = concat!(
     "<script type=\"text/plain\" id=\"lcpack-ja\">",
     include_str!("ui/lang/ja.tsv"),
     "</script>\n",
+    "<style>",
+    include_str!("ui/vendor/xterm.css"),
+    "</style>\n",
     "<script>\n",
     include_str!("ui/js1.js"),
     include_str!("ui/js2.js"),
@@ -88,6 +91,13 @@ const PAGE: &str = concat!(
     include_str!("ui/js_i18n.js"),
     include_str!("ui/js_settings.js"),
     include_str!("ui/js3.js"),
+    // xterm.js (MIT, ui/vendor/LICENSE-xterm.txt): terminale con pseudo-terminale reale. Nello stesso
+    // <script> (la pagina ne ha uno solo, e «use strict» deve restare la prima riga); si usa solo dopo il caricamento.
+    ";\n",
+    include_str!("ui/vendor/xterm.js"),
+    ";\n",
+    include_str!("ui/vendor/xterm-addon-fit.js"),
+    ";\n",
     include_str!("ui/js_menu.js")
 );
 const LOGO: &[u8] = include_bytes!("../assets/logo.png");
@@ -1108,9 +1118,12 @@ mod page_tests {
                 || PAGE.contains("v.{{VERSION}}")
         );
         assert!(PAGE.contains("Pulisci codice") && PAGE.contains("id=\"run\""));
+        // xterm.js ha un confirm() per i collegamenti OSC 8: KlyvCode lo sostituisce con `linkHandler`
+        let ours = PAGE.replace(include_str!("ui/vendor/xterm.js"), "");
         assert!(
-            !PAGE.contains("confirm(") && !PAGE.contains("prompt("),
+            !ours.contains("confirm(") && !ours.contains("prompt("),
             "niente confirm/prompt del browser"
         );
+        assert!(PAGE.contains("linkHandler:"));
     }
 }

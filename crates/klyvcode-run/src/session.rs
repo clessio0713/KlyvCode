@@ -2,16 +2,17 @@
 //! arriva a pezzi (si legge con `poll`) e l'input dell'utente viene scritto
 //! nello stdin del processo VERO mentre gira.
 //!
-//! LIMITE NOTO: non c'è uno pseudo-terminale (PTY). I programmi che controllano
-//! se stdout è un terminale (curses, editor a schermo intero, `less`) non
-//! funzionano, e i programmi C/C++ con stdout a buffer non mostrano un prompt
-//! senza «a capo» finché non fanno `fflush`.
+//! `spawn` usa le pipe: i programmi che controllano se stdout è un terminale
+//! (curses, editor a schermo intero, `less`) non funzionano. `spawn_pty` usa uno
+//! pseudo-terminale reale (ConPTY su Windows, posix_openpt su Linux): l'output
+//! contiene le sequenze di controllo del terminale e stdout/stderr arrivano insieme.
 
+use crate::pty::{self, Proc};
 use crate::{kill_tree, RunError};
 use std::collections::VecDeque;
 use std::io::{Read, Write};
 use std::path::PathBuf;
-use std::process::{Child, ChildStdin, Command, Stdio};
+use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread;
@@ -67,12 +68,13 @@ pub struct Session {
     pid: u32,
     started: Instant,
     shared: Arc<Mutex<Shared>>,
-    stdin: Mutex<Option<ChildStdin>>,
+    stdin: Mutex<Option<Box<dyn Write + Send>>>,
     exit: Arc<Mutex<Option<(Option<i32>, Instant)>>>,
     readers_left: Arc<AtomicUsize>,
     stopped: Arc<AtomicBool>,
     timed_out: Arc<AtomicBool>,
-    child: Arc<Mutex<Child>>,
+    child: Arc<Mutex<Proc>>,
+    pty: Option<Arc<Mutex<pty::Master>>>,
 }
 
 /// Parte di `buf` che è UTF-8 completo; i byte finali di un carattere spezzato
@@ -176,36 +178,82 @@ impl Session {
         }
         let mut child = cmd.spawn().map_err(RunError::Spawn)?;
         let pid = child.id();
-        let stdin = child.stdin.take();
+        let stdin = child
+            .stdin
+            .take()
+            .map(|w| Box::new(w) as Box<dyn Write + Send>);
         let out = child.stdout.take().expect("stdout piped");
         let err = child.stderr.take().expect("stderr piped");
+        Ok(Self::assemble(
+            pid,
+            Proc::Std(child),
+            stdin,
+            vec![(Box::new(out), false), (Box::new(err), true)],
+            None,
+            cfg.timeout,
+        ))
+    }
+
+    /// Come `spawn`, ma con uno pseudo-terminale reale di `cols`×`rows` caratteri.
+    /// Errore (con il motivo) dove il sistema non lo offre: chi chiama può usare `spawn`.
+    pub fn spawn_pty(
+        program: &str,
+        args: &[&str],
+        cfg: &SessionConfig,
+        cols: u16,
+        rows: u16,
+    ) -> Result<Session, String> {
+        let o = pty::open(program, args, cfg, cols, rows)?;
+        Ok(Self::assemble(
+            o.pid,
+            o.proc,
+            Some(Box::new(o.writer)),
+            vec![(Box::new(o.reader), false)],
+            Some(Arc::new(Mutex::new(o.master))),
+            cfg.timeout,
+        ))
+    }
+
+    fn assemble(
+        pid: u32,
+        proc: Proc,
+        stdin: Option<Box<dyn Write + Send>>,
+        readers: Vec<(Box<dyn Read + Send>, bool)>,
+        pty: Option<Arc<Mutex<pty::Master>>>,
+        timeout: Option<Duration>,
+    ) -> Session {
         let shared = Arc::new(Mutex::new(Shared {
             chunks: VecDeque::new(),
             base: 0,
             kept: 0,
             truncated: false,
         }));
-        let left = Arc::new(AtomicUsize::new(2));
-        reader(out, false, Arc::clone(&shared), Arc::clone(&left));
-        reader(err, true, Arc::clone(&shared), Arc::clone(&left));
+        let left = Arc::new(AtomicUsize::new(readers.len()));
+        for (r, err) in readers {
+            reader(r, err, Arc::clone(&shared), Arc::clone(&left));
+        }
 
-        let child = Arc::new(Mutex::new(child));
+        let child = Arc::new(Mutex::new(proc));
         let exit: Arc<Mutex<Option<(Option<i32>, Instant)>>> = Arc::new(Mutex::new(None));
         let stopped = Arc::new(AtomicBool::new(false));
         let timed_out = Arc::new(AtomicBool::new(false));
         let started = Instant::now();
         {
-            let (child, exit, timed_out) = (
+            let (child, exit, timed_out, pty) = (
                 Arc::clone(&child),
                 Arc::clone(&exit),
                 Arc::clone(&timed_out),
+                pty.clone(),
             );
-            let timeout = cfg.timeout;
             thread::spawn(move || loop {
                 let st = child.lock().unwrap().try_wait();
                 match st {
-                    Ok(Some(s)) => {
-                        *exit.lock().unwrap() = Some((s.code(), Instant::now()));
+                    Ok(Some(code)) => {
+                        *exit.lock().unwrap() = Some((code, Instant::now()));
+                        // ConPTY tiene aperto l'output finché la console virtuale non si chiude
+                        if let Some(m) = &pty {
+                            m.lock().unwrap().close();
+                        }
                         break;
                     }
                     Ok(None) => {
@@ -213,7 +261,7 @@ impl Session {
                             && !timed_out.swap(true, Ordering::SeqCst)
                         {
                             kill_tree(pid);
-                            let _ = child.lock().unwrap().kill();
+                            child.lock().unwrap().kill();
                         }
                     }
                     Err(_) => {
@@ -224,7 +272,7 @@ impl Session {
                 thread::sleep(Duration::from_millis(20));
             });
         }
-        Ok(Session {
+        Session {
             pid,
             started,
             shared,
@@ -234,7 +282,21 @@ impl Session {
             stopped,
             timed_out,
             child,
-        })
+            pty,
+        }
+    }
+
+    /// `true` se la sessione usa uno pseudo-terminale.
+    pub fn is_pty(&self) -> bool {
+        self.pty.is_some()
+    }
+
+    /// Nuove dimensioni del terminale (solo sessioni con pseudo-terminale).
+    pub fn resize(&self, cols: u16, rows: u16) -> Result<(), String> {
+        match &self.pty {
+            Some(m) => m.lock().unwrap().resize(cols, rows),
+            None => Err("questa sessione non ha un terminale da ridimensionare".into()),
+        }
     }
 
     pub fn pid(&self) -> u32 {
@@ -303,7 +365,7 @@ impl Session {
             self.stopped.store(true, Ordering::SeqCst);
         }
         kill_tree(self.pid);
-        let _ = self.child.lock().unwrap().kill();
+        self.child.lock().unwrap().kill();
         self.close_stdin();
     }
 }
@@ -312,7 +374,7 @@ impl Drop for Session {
     fn drop(&mut self) {
         if self.exit.lock().unwrap().is_none() {
             kill_tree(self.pid);
-            let _ = self.child.lock().unwrap().kill();
+            self.child.lock().unwrap().kill();
         }
     }
 }
@@ -334,6 +396,61 @@ mod tests {
 
     fn text(p: &Poll) -> String {
         p.chunks.iter().map(|c| c.text.as_str()).collect()
+    }
+
+    #[test]
+    fn pty_session_is_a_real_terminal_with_size_input_and_resize() {
+        let s = Session::spawn_pty(
+            "sh",
+            &["-c", "test -t 0 && test -t 1 && echo SI_TERMINALE; stty size; read r; stty size; echo \"letto $r\""],
+            &SessionConfig::default(),
+            100,
+            30,
+        )
+        .unwrap();
+        assert!(s.is_pty());
+        let wait = |what: &str| {
+            let t = Instant::now();
+            while !text(&s.poll(0)).contains(what) && t.elapsed() < Duration::from_secs(5) {
+                thread::sleep(Duration::from_millis(10));
+            }
+            text(&s.poll(0))
+        };
+        let out = wait("30 100");
+        assert!(
+            out.contains("SI_TERMINALE") && out.contains("30 100"),
+            "{out:?}"
+        );
+        s.resize(120, 40).unwrap();
+        s.write(b"ok\r").unwrap();
+        let out = wait("letto ok");
+        assert!(
+            out.contains("40 120"),
+            "dimensioni dopo il ridimensionamento: {out:?}"
+        );
+        let p = wait_done(&s);
+        assert!(!p.running);
+        assert_eq!(p.exit_code, Some(0));
+        assert!(Session::spawn("true", &[], &SessionConfig::default())
+            .unwrap()
+            .resize(1, 1)
+            .is_err());
+    }
+
+    #[test]
+    fn stopping_a_pty_session_ends_the_whole_process_group() {
+        let s = Session::spawn_pty(
+            "sh",
+            &["-c", "sleep 30 & sleep 30"],
+            &SessionConfig::default(),
+            80,
+            24,
+        )
+        .unwrap();
+        thread::sleep(Duration::from_millis(200));
+        s.stop();
+        let p = wait_done(&s);
+        assert!(!p.running && p.stopped);
     }
 
     #[test]
@@ -463,5 +580,47 @@ mod tests {
         };
         let s = Session::spawn("sh", &["-c", "echo ${LC_SESS_SECRET:-vuoto}"], &cfg).unwrap();
         assert_eq!(text(&wait_done(&s)).trim(), "vuoto");
+    }
+}
+
+#[cfg(all(test, windows))]
+mod windows_tests {
+    use super::*;
+
+    fn text(s: &Session) -> String {
+        s.poll(0).chunks.iter().map(|c| c.text.as_str()).collect()
+    }
+
+    /// ConPTY reale: cmd.exe vede una console, risponde all'input, si ridimensiona ed esce.
+    #[test]
+    fn conpty_session_runs_cmd_interactively_and_ends() {
+        let s = Session::spawn_pty("cmd.exe", &["/Q", "/D"], &SessionConfig::default(), 100, 30)
+            .expect("ConPTY richiede Windows 10 1809 o successivo");
+        assert!(s.is_pty());
+        s.write(b"echo X%OS%Y\r").unwrap();
+        s.write(b"mode con\r").unwrap();
+        let t = Instant::now();
+        while !(text(&s).contains("XWindows_NTY") && text(&s).contains("100"))
+            && t.elapsed() < Duration::from_secs(10)
+        {
+            thread::sleep(Duration::from_millis(20));
+        }
+        let out = text(&s);
+        assert!(
+            out.contains("XWindows_NTY") && out.contains("100"),
+            "{out:?}"
+        );
+        s.resize(80, 25).unwrap();
+        s.write(b"exit 4\r").unwrap();
+        let t = Instant::now();
+        while s.poll(0).running && t.elapsed() < Duration::from_secs(10) {
+            thread::sleep(Duration::from_millis(20));
+        }
+        let p = s.poll(0);
+        assert!(
+            !p.running,
+            "la sessione finisce (la console virtuale si chiude)"
+        );
+        assert_eq!(p.exit_code, Some(4));
     }
 }
