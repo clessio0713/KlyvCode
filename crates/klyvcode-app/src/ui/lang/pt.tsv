@@ -5580,3 +5580,76 @@ Collegamento copiato negli appunti	Link copiado para a área de transferência
 Scrivi i comandi direttamente nel terminale: funzionano anche colori, frecce, Tab e programmi a schermo intero come vim, top o python	Digite os comandos diretamente no terminal: cores, setas, Tab e programas em tela cheia como vim, top ou python também funcionam
 Copia e incolla	Copiar e colar
 Ctrl+Maiusc+C copia il testo selezionato, Ctrl+V incolla; Ctrl+C ferma il comando in corso	Ctrl+Shift+C copia o texto selecionado, Ctrl+V cola; Ctrl+C interrompe o comando em execução
+Aggiorna l'elenco	Atualizar a lista
+Installa OpenCV…	Instalar OpenCV…
+Immagini	Imagens
+Video	Vídeo
+Esempi	Exemplos
+Elaborazione di immagini e video con OpenCV. Ogni risultato è un file nuovo nella cartella di lavoro: l'originale non cambia mai	Processamento de imagens e vídeos com OpenCV. Cada resultado é um arquivo novo na pasta de trabalho: o original nunca muda
+Installare OpenCV?	Instalar o OpenCV?
+Installa OpenCV	Instalar OpenCV
+Fotogrammi al secondo	Quadros por segundo
+Fotogrammi	Quadros
+Durata (s)	Duração (s)
+Canali	Canais
+Elaborazione con OpenCV…	Processando com OpenCV…
+Scegli un'immagine nella cartella di lavoro	Escolha uma imagem na pasta de trabalho
+Grigi	Tons de cinza
+Nitidezza	Nitidez
+Soglia (Otsu)	Limiar (Otsu)
+Istogramma	Histograma
+Specchio	Espelhar
+Scala	Escala
+Ridimensiona	Redimensionar
+Gradi	Graus
+Ruota	Girar
+Luminosità	Brilho
+Contrasto	Contraste
+Sfocatura	Desfoque
+Sfoca	Desfocar
+Soglie	Limiares
+Bordi (Canny)	Bordas (Canny)
+Contorni	Contornos
+Forme geometriche	Formas geométricas
+Marker AR	Marcadores RA
+Ritaglia	Recortar
+Converti	Converter
+Scegli la seconda immagine	Escolha a segunda imagem
+Scegli un video nella cartella di lavoro	Escolha um vídeo na pasta de trabalho
+Rileva il movimento	Detectar movimento
+Filtro	Filtro
+Esporta video filtrato (MP4)	Exportar vídeo filtrado (MP4)
+Per la webcam usa l'esempio «Webcam in tempo reale» (scheda Esempi): apre una finestra con l'immagine dal vivo	Para a webcam use o exemplo «Webcam in tempo reale» (aba Exemplos): abre uma janela com a imagem ao vivo
+Crea nella cartella di lavoro e apri	Criar na pasta de trabalho e abrir
+Immagini e video con OpenCV: filtri, bordi, contorni e forme, istogrammi, confronto, movimento; esempi di realtà aumentata con marker e visione 3D	Imagens e vídeos com OpenCV: filtros, bordas, contornos e formas, histogramas, comparação, movimento; exemplos de realidade aumentada com marcadores e visão 3D
+Configurazioni	Configurações
+Configurazioni del progetto, cronologia con Git e collegamento ad Argo CD. Ogni operazione che cambia qualcosa chiede conferma	Configurações do projeto, histórico com Git e conexão ao Argo CD. Toda operação que altera algo pede confirmação
+Scegli prima una cartella di lavoro (il progetto con i file di configurazione)	Escolha primeiro uma pasta de trabalho (o projeto com os arquivos de configuração)
+Controlla le configurazioni del progetto	Verificar as configurações do projeto
+Controllo…	Verificando…
+Cronologia (Git)	Histórico (Git)
+Controlla anche con Docker	Verificar também com Docker
+docker compose config (solo lettura)	docker compose config (somente leitura)
+Ripristina questa revisione…	Restaurar esta revisão…
+Ripristinare?	Restaurar?
+Nessuna revisione in Git per questo file	Nenhuma revisão no Git para este arquivo
+Certificato non verificato (solo per server interni con certificato autofirmato)	Certificado não verificado (só para servidores internos com certificado autoassinado)
+KlyvCode si collega a un Argo CD che hai già (non lo installa) con le API ufficiali. Il token non viene mai mostrato né scritto in chiaro	O KlyvCode se conecta a um Argo CD que você já tem (não o instala) pela API oficial. O token nunca é mostrado nem gravado em texto puro
+Salva e collega	Salvar e conectar
+Certificato non verificato?	Certificado não verificado?
+Dimentica il token	Esquecer o token
+Token dimenticato	Token esquecido
+Lettura delle applicazioni da Argo CD…	Lendo aplicações do Argo CD…
+Questa applicazione ha la sincronizzazione automatica accesa in Argo CD: KlyvCode non la cambia	Esta aplicação tem a sincronização automática ativada no Argo CD: o KlyvCode não a altera
+Differenze (stato desiderato ↔ reale)	Diferenças (estado desejado ↔ real)
+Confronto…	Comparando…
+Prova la sincronizzazione (a secco)	Testar a sincronização (simulação)
+Prova a secco avviata in Argo CD: nessuna modifica al cluster. L'esito compare nello stato dell'applicazione	Simulação iniciada no Argo CD: nenhuma alteração no cluster. O resultado aparece no estado da aplicação
+Sincronizza…	Sincronizar…
+Sincronizzazione avviata	Sincronização iniciada
+Cronologia e rollback	Histórico e rollback
+Rollback?	Rollback?
+Rollback avviato	Rollback iniciado
+Nessuna sincronizzazione nella cronologia	Nenhuma sincronização no histórico
+Nessuna attività registrata	Nenhuma atividade registrada
+Controlla YAML, JSON, manifest Kubernetes e Docker Compose; cronologia delle configurazioni con Git; stato, differenze, sincronizzazione e rollback delle applicazioni Argo CD	Verifica YAML, JSON, manifestos Kubernetes e Docker Compose; histórico das configurações com Git; estado, diferenças, sincronização e rollback das aplicações Argo CD

@@ -75,6 +75,8 @@ const PAGE: &str = concat!(
     include_str!("ui/js_tools2.js"),
     include_str!("ui/js_hub.js"),
     include_str!("ui/js_hub2.js"),
+    include_str!("ui/js_cv.js"),
+    include_str!("ui/js_devops.js"),
     include_str!("ui/js_p13.js"),
     include_str!("ui/js_p14.js"),
     include_str!("ui/js_edu.js"),
@@ -522,6 +524,10 @@ fn api(name: &str, r: &Req, app: &App, own: &[String; 2]) -> Resp {
             } else if let Some(res) = crate::dbx::api(name, &params) {
                 res
             } else if let Some(res) = crate::perfx::api(name, &params) {
+                res
+            } else if let Some(res) = crate::cvstudio::api(name, &params) {
+                res
+            } else if let Some(res) = crate::devops::api(name, &params) {
                 res
             } else if name == "perf_info" {
                 Ok(actions::Reply {

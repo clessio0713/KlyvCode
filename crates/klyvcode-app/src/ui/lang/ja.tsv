@@ -5580,3 +5580,76 @@ Collegamento copiato negli appunti	リンクをクリップボードにコピー
 Scrivi i comandi direttamente nel terminale: funzionano anche colori, frecce, Tab e programmi a schermo intero come vim, top o python	ターミナルに直接コマンドを入力します。色、矢印キー、Tab、vim・top・python などの全画面プログラムも動作します
 Copia e incolla	コピーと貼り付け
 Ctrl+Maiusc+C copia il testo selezionato, Ctrl+V incolla; Ctrl+C ferma il comando in corso	Ctrl+Shift+C で選択したテキストをコピー、Ctrl+V で貼り付け、Ctrl+C で実行中のコマンドを停止します
+Aggiorna l'elenco	一覧を更新
+Installa OpenCV…	OpenCV をインストール…
+Immagini	画像
+Video	動画
+Esempi	サンプル
+Elaborazione di immagini e video con OpenCV. Ogni risultato è un file nuovo nella cartella di lavoro: l'originale non cambia mai	OpenCV による画像と動画の処理。結果はすべて作業フォルダーの新しいファイルになり、元のファイルは変わりません
+Installare OpenCV?	OpenCV をインストールしますか？
+Installa OpenCV	OpenCV をインストール
+Fotogrammi al secondo	フレーム/秒
+Fotogrammi	フレーム数
+Durata (s)	長さ（秒）
+Canali	チャンネル
+Elaborazione con OpenCV…	OpenCV で処理中…
+Scegli un'immagine nella cartella di lavoro	作業フォルダーの画像を選んでください
+Grigi	グレースケール
+Nitidezza	シャープ
+Soglia (Otsu)	しきい値（大津）
+Istogramma	ヒストグラム
+Specchio	反転
+Scala	倍率
+Ridimensiona	サイズ変更
+Gradi	角度
+Ruota	回転
+Luminosità	明るさ
+Contrasto	コントラスト
+Sfocatura	ぼかし
+Sfoca	ぼかす
+Soglie	しきい値
+Bordi (Canny)	エッジ（Canny）
+Contorni	輪郭
+Forme geometriche	図形
+Marker AR	AR マーカー
+Ritaglia	切り抜き
+Converti	変換
+Scegli la seconda immagine	2 枚目の画像を選んでください
+Scegli un video nella cartella di lavoro	作業フォルダーの動画を選んでください
+Rileva il movimento	動きを検出
+Filtro	フィルター
+Esporta video filtrato (MP4)	フィルター済み動画を書き出し（MP4）
+Per la webcam usa l'esempio «Webcam in tempo reale» (scheda Esempi): apre una finestra con l'immagine dal vivo	Web カメラはサンプル「Webcam in tempo reale」（サンプルタブ）を使ってください。ライブ映像のウィンドウが開きます
+Crea nella cartella di lavoro e apri	作業フォルダーに作成して開く
+Immagini e video con OpenCV: filtri, bordi, contorni e forme, istogrammi, confronto, movimento; esempi di realtà aumentata con marker e visione 3D	OpenCV で画像と動画：フィルター、エッジ、輪郭と図形、ヒストグラム、比較、動き。マーカーを使った AR と 3D ビジョンのサンプル
+Configurazioni	構成
+Configurazioni del progetto, cronologia con Git e collegamento ad Argo CD. Ogni operazione che cambia qualcosa chiede conferma	プロジェクトの構成、Git の履歴、Argo CD との接続。何かを変更する操作はすべて確認を求めます
+Scegli prima una cartella di lavoro (il progetto con i file di configurazione)	まず作業フォルダー（構成ファイルのあるプロジェクト）を選んでください
+Controlla le configurazioni del progetto	プロジェクトの構成をチェック
+Controllo…	チェック中…
+Cronologia (Git)	履歴（Git）
+Controlla anche con Docker	Docker でもチェック
+docker compose config (solo lettura)	docker compose config（読み取り専用）
+Ripristina questa revisione…	このリビジョンに戻す…
+Ripristinare?	戻しますか？
+Nessuna revisione in Git per questo file	このファイルの Git リビジョンはありません
+Certificato non verificato (solo per server interni con certificato autofirmato)	証明書を検証しない（自己署名証明書の社内サーバーのみ）
+KlyvCode si collega a un Argo CD che hai già (non lo installa) con le API ufficiali. Il token non viene mai mostrato né scritto in chiaro	KlyvCode は公式 API で既存の Argo CD に接続します（インストールはしません）。トークンは表示も平文保存もされません
+Salva e collega	保存して接続
+Certificato non verificato?	証明書を検証しませんか？
+Dimentica il token	トークンを削除
+Token dimenticato	トークンを削除しました
+Lettura delle applicazioni da Argo CD…	Argo CD からアプリケーションを読み込み中…
+Questa applicazione ha la sincronizzazione automatica accesa in Argo CD: KlyvCode non la cambia	このアプリケーションは Argo CD で自動同期がオンです。KlyvCode は変更しません
+Differenze (stato desiderato ↔ reale)	差分（期待 ↔ 実際の状態）
+Confronto…	比較中…
+Prova la sincronizzazione (a secco)	同期を試す（ドライラン）
+Prova a secco avviata in Argo CD: nessuna modifica al cluster. L'esito compare nello stato dell'applicazione	Argo CD でドライランを開始しました。クラスターは変更されません。結果はアプリケーションの状態に表示されます
+Sincronizza…	同期…
+Sincronizzazione avviata	同期を開始しました
+Cronologia e rollback	履歴とロールバック
+Rollback?	ロールバックしますか？
+Rollback avviato	ロールバックを開始しました
+Nessuna sincronizzazione nella cronologia	履歴に同期はありません
+Nessuna attività registrata	記録されたアクティビティはありません
+Controlla YAML, JSON, manifest Kubernetes e Docker Compose; cronologia delle configurazioni con Git; stato, differenze, sincronizzazione e rollback delle applicazioni Argo CD	YAML、JSON、Kubernetes マニフェスト、Docker Compose をチェック。Git による構成の履歴。Argo CD アプリケーションの状態・差分・同期・ロールバック

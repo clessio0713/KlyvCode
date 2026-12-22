@@ -5580,3 +5580,76 @@ Collegamento copiato negli appunti	链接已复制到剪贴板
 Scrivi i comandi direttamente nel terminale: funzionano anche colori, frecce, Tab e programmi a schermo intero come vim, top o python	直接在终端中输入命令：颜色、方向键、Tab 以及 vim、top、python 等全屏程序也能使用
 Copia e incolla	复制和粘贴
 Ctrl+Maiusc+C copia il testo selezionato, Ctrl+V incolla; Ctrl+C ferma il comando in corso	Ctrl+Shift+C 复制所选文本，Ctrl+V 粘贴；Ctrl+C 停止正在运行的命令
+Aggiorna l'elenco	刷新列表
+Installa OpenCV…	安装 OpenCV…
+Immagini	图像
+Video	视频
+Esempi	示例
+Elaborazione di immagini e video con OpenCV. Ogni risultato è un file nuovo nella cartella di lavoro: l'originale non cambia mai	使用 OpenCV 处理图像和视频。每个结果都是工作文件夹中的新文件：原文件永不改变
+Installare OpenCV?	安装 OpenCV？
+Installa OpenCV	安装 OpenCV
+Fotogrammi al secondo	每秒帧数
+Fotogrammi	帧数
+Durata (s)	时长（秒）
+Canali	通道
+Elaborazione con OpenCV…	正在用 OpenCV 处理…
+Scegli un'immagine nella cartella di lavoro	在工作文件夹中选择一张图像
+Grigi	灰度
+Nitidezza	锐化
+Soglia (Otsu)	阈值（Otsu）
+Istogramma	直方图
+Specchio	镜像
+Scala	比例
+Ridimensiona	调整大小
+Gradi	角度
+Ruota	旋转
+Luminosità	亮度
+Contrasto	对比度
+Sfocatura	模糊
+Sfoca	模糊处理
+Soglie	阈值
+Bordi (Canny)	边缘（Canny）
+Contorni	轮廓
+Forme geometriche	几何形状
+Marker AR	AR 标记
+Ritaglia	裁剪
+Converti	转换
+Scegli la seconda immagine	选择第二张图像
+Scegli un video nella cartella di lavoro	在工作文件夹中选择一个视频
+Rileva il movimento	检测运动
+Filtro	滤镜
+Esporta video filtrato (MP4)	导出滤镜后的视频（MP4）
+Per la webcam usa l'esempio «Webcam in tempo reale» (scheda Esempi): apre una finestra con l'immagine dal vivo	摄像头请使用示例「Webcam in tempo reale」（示例选项卡）：会打开一个实时画面窗口
+Crea nella cartella di lavoro e apri	在工作文件夹中创建并打开
+Immagini e video con OpenCV: filtri, bordi, contorni e forme, istogrammi, confronto, movimento; esempi di realtà aumentata con marker e visione 3D	使用 OpenCV 处理图像和视频：滤镜、边缘、轮廓和形状、直方图、比较、运动；带标记的增强现实示例和 3D 视觉
+Configurazioni	配置
+Configurazioni del progetto, cronologia con Git e collegamento ad Argo CD. Ogni operazione che cambia qualcosa chiede conferma	项目配置、Git 历史以及与 Argo CD 的连接。任何会更改内容的操作都要求确认
+Scegli prima una cartella di lavoro (il progetto con i file di configurazione)	请先选择工作文件夹（包含配置文件的项目）
+Controlla le configurazioni del progetto	检查项目配置
+Controllo…	正在检查…
+Cronologia (Git)	历史（Git）
+Controlla anche con Docker	同时用 Docker 检查
+docker compose config (solo lettura)	docker compose config（只读）
+Ripristina questa revisione…	恢复此修订…
+Ripristinare?	恢复？
+Nessuna revisione in Git per questo file	此文件没有 Git 修订
+Certificato non verificato (solo per server interni con certificato autofirmato)	不验证证书（仅限使用自签名证书的内部服务器）
+KlyvCode si collega a un Argo CD che hai già (non lo installa) con le API ufficiali. Il token non viene mai mostrato né scritto in chiaro	KlyvCode 通过官方 API 连接你已有的 Argo CD（不会安装它）。令牌从不显示，也不会以明文保存
+Salva e collega	保存并连接
+Certificato non verificato?	不验证证书？
+Dimentica il token	忘记令牌
+Token dimenticato	已忘记令牌
+Lettura delle applicazioni da Argo CD…	正在从 Argo CD 读取应用…
+Questa applicazione ha la sincronizzazione automatica accesa in Argo CD: KlyvCode non la cambia	此应用在 Argo CD 中开启了自动同步：KlyvCode 不会更改它
+Differenze (stato desiderato ↔ reale)	差异（期望 ↔ 实际状态）
+Confronto…	正在比较…
+Prova la sincronizzazione (a secco)	试运行同步
+Prova a secco avviata in Argo CD: nessuna modifica al cluster. L'esito compare nello stato dell'applicazione	已在 Argo CD 中开始试运行：集群不会改变。结果会显示在应用状态中
+Sincronizza…	同步…
+Sincronizzazione avviata	已开始同步
+Cronologia e rollback	历史与回滚
+Rollback?	回滚？
+Rollback avviato	已开始回滚
+Nessuna sincronizzazione nella cronologia	历史中没有同步
+Nessuna attività registrata	没有记录的活动
+Controlla YAML, JSON, manifest Kubernetes e Docker Compose; cronologia delle configurazioni con Git; stato, differenze, sincronizzazione e rollback delle applicazioni Argo CD	检查 YAML、JSON、Kubernetes 清单和 Docker Compose；用 Git 查看配置历史；Argo CD 应用的状态、差异、同步与回滚

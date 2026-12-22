@@ -5580,3 +5580,76 @@ Collegamento copiato negli appunti	Lien copié dans le presse-papiers
 Scrivi i comandi direttamente nel terminale: funzionano anche colori, frecce, Tab e programmi a schermo intero come vim, top o python	Tapez les commandes directement dans le terminal : les couleurs, les flèches, Tab et les programmes plein écran comme vim, top ou python fonctionnent aussi
 Copia e incolla	Copier et coller
 Ctrl+Maiusc+C copia il testo selezionato, Ctrl+V incolla; Ctrl+C ferma il comando in corso	Ctrl+Maj+C copie le texte sélectionné, Ctrl+V colle ; Ctrl+C arrête la commande en cours
+Aggiorna l'elenco	Actualiser la liste
+Installa OpenCV…	Installer OpenCV…
+Immagini	Images
+Video	Vidéo
+Esempi	Exemples
+Elaborazione di immagini e video con OpenCV. Ogni risultato è un file nuovo nella cartella di lavoro: l'originale non cambia mai	Traitement d'images et de vidéos avec OpenCV. Chaque résultat est un nouveau fichier dans le dossier de travail : l'original ne change jamais
+Installare OpenCV?	Installer OpenCV ?
+Installa OpenCV	Installer OpenCV
+Fotogrammi al secondo	Images par seconde
+Fotogrammi	Images
+Durata (s)	Durée (s)
+Canali	Canaux
+Elaborazione con OpenCV…	Traitement avec OpenCV…
+Scegli un'immagine nella cartella di lavoro	Choisissez une image dans le dossier de travail
+Grigi	Niveaux de gris
+Nitidezza	Netteté
+Soglia (Otsu)	Seuil (Otsu)
+Istogramma	Histogramme
+Specchio	Miroir
+Scala	Échelle
+Ridimensiona	Redimensionner
+Gradi	Degrés
+Ruota	Pivoter
+Luminosità	Luminosité
+Contrasto	Contraste
+Sfocatura	Flou
+Sfoca	Flouter
+Soglie	Seuils
+Bordi (Canny)	Contours (Canny)
+Contorni	Contours
+Forme geometriche	Formes géométriques
+Marker AR	Marqueurs RA
+Ritaglia	Recadrer
+Converti	Convertir
+Scegli la seconda immagine	Choisissez la deuxième image
+Scegli un video nella cartella di lavoro	Choisissez une vidéo dans le dossier de travail
+Rileva il movimento	Détecter le mouvement
+Filtro	Filtre
+Esporta video filtrato (MP4)	Exporter la vidéo filtrée (MP4)
+Per la webcam usa l'esempio «Webcam in tempo reale» (scheda Esempi): apre una finestra con l'immagine dal vivo	Pour la webcam, utilisez l'exemple « Webcam in tempo reale » (onglet Exemples) : il ouvre une fenêtre avec l'image en direct
+Crea nella cartella di lavoro e apri	Créer dans le dossier de travail et ouvrir
+Immagini e video con OpenCV: filtri, bordi, contorni e forme, istogrammi, confronto, movimento; esempi di realtà aumentata con marker e visione 3D	Images et vidéos avec OpenCV : filtres, contours et formes, histogrammes, comparaison, mouvement ; exemples de réalité augmentée avec marqueurs et vision 3D
+Configurazioni	Configurations
+Configurazioni del progetto, cronologia con Git e collegamento ad Argo CD. Ogni operazione che cambia qualcosa chiede conferma	Configurations du projet, historique avec Git et connexion à Argo CD. Toute opération qui modifie quelque chose demande une confirmation
+Scegli prima una cartella di lavoro (il progetto con i file di configurazione)	Choisissez d'abord un dossier de travail (le projet avec les fichiers de configuration)
+Controlla le configurazioni del progetto	Vérifier les configurations du projet
+Controllo…	Vérification…
+Cronologia (Git)	Historique (Git)
+Controlla anche con Docker	Vérifier aussi avec Docker
+docker compose config (solo lettura)	docker compose config (lecture seule)
+Ripristina questa revisione…	Restaurer cette révision…
+Ripristinare?	Restaurer ?
+Nessuna revisione in Git per questo file	Aucune révision Git pour ce fichier
+Certificato non verificato (solo per server interni con certificato autofirmato)	Certificat non vérifié (seulement pour les serveurs internes avec certificat auto-signé)
+KlyvCode si collega a un Argo CD che hai già (non lo installa) con le API ufficiali. Il token non viene mai mostrato né scritto in chiaro	KlyvCode se connecte à un Argo CD que vous avez déjà (il ne l'installe pas) via l'API officielle. Le jeton n'est jamais affiché ni écrit en clair
+Salva e collega	Enregistrer et connecter
+Certificato non verificato?	Certificat non vérifié ?
+Dimentica il token	Oublier le jeton
+Token dimenticato	Jeton oublié
+Lettura delle applicazioni da Argo CD…	Lecture des applications depuis Argo CD…
+Questa applicazione ha la sincronizzazione automatica accesa in Argo CD: KlyvCode non la cambia	Cette application a la synchronisation automatique activée dans Argo CD : KlyvCode ne la modifie pas
+Differenze (stato desiderato ↔ reale)	Différences (état souhaité ↔ réel)
+Confronto…	Comparaison…
+Prova la sincronizzazione (a secco)	Tester la synchronisation (à blanc)
+Prova a secco avviata in Argo CD: nessuna modifica al cluster. L'esito compare nello stato dell'applicazione	Test à blanc lancé dans Argo CD : aucune modification du cluster. Le résultat apparaît dans l'état de l'application
+Sincronizza…	Synchroniser…
+Sincronizzazione avviata	Synchronisation lancée
+Cronologia e rollback	Historique et retour arrière
+Rollback?	Retour arrière ?
+Rollback avviato	Retour arrière lancé
+Nessuna sincronizzazione nella cronologia	Aucune synchronisation dans l'historique
+Nessuna attività registrata	Aucune activité enregistrée
+Controlla YAML, JSON, manifest Kubernetes e Docker Compose; cronologia delle configurazioni con Git; stato, differenze, sincronizzazione e rollback delle applicazioni Argo CD	Vérifie YAML, JSON, manifestes Kubernetes et Docker Compose ; historique des configurations avec Git ; état, différences, synchronisation et retour arrière des applications Argo CD

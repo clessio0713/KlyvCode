@@ -241,6 +241,25 @@ Ogni risultato ha **Copia**, **Inserisci nell'editor** (il file diventa da salva
 - **Copertura del codice**: righe eseguite e mai eseguite, con salto alla riga. Python con coverage.py se installato, altrimenti con il modulo `trace` incluso in Python; JavaScript con la copertura integrata di V8; Go con `go test -cover` sul modulo della cartella di lavoro.
 - **Client WebSocket** (categoria «Web e API»): `ws://` e `wss://`, sottoprotocolli, invio di testo e registro dei messaggi. La connessione parte da un riquadro isolato che può solo aprire WebSocket; chiede il permesso per ogni server.
 
+## Computer Vision Studio (dalla v.0.2.24)
+
+Hub (Ctrl+Alt+U) → **Computer Vision Studio**, oppure palette → «Strumento: Computer Vision Studio». È un modulo facoltativo: si spegne da Hub → Moduli.
+
+- Serve Python con OpenCV. Il modulo controlla da solo cosa c'è (versioni di Python, OpenCV e NumPy, modulo per la realtà aumentata) e, se manca, propone **Installa OpenCV…**: parte il comando ufficiale `python -m pip install --user opencv-contrib-python` nel terminale, solo dopo la tua conferma (serve internet).
+- **Immagini** (dalla cartella di lavoro): informazioni, grigi, nitidezza, soglia automatica, istogramma, specchio, ridimensiona, ruota, luminosità e contrasto, sfocatura, bordi, contorni, forme geometriche, marker per la realtà aumentata, ritaglio, conversione di formato e confronto tra due immagini. Ogni risultato è un **file nuovo** (con l'anteprima); l'originale non cambia mai.
+- **Video**: informazioni (durata, fotogrammi), rilevamento del movimento (gli intervalli di tempo) ed esportazione di un video filtrato in MP4.
+- **Esempi** pronti da eseguire con F5, organizzati per immagini, video, computer vision, rilevamento di oggetti generici, realtà aumentata (marker ArUco, cubo 3D sul marker), visione 3D (ricostruzione da due foto con esportazione della nuvola di punti, profondità da una coppia stereo) e webcam; uno anche in C++. Ognuno dice linguaggio, dipendenze e risultato atteso, e senza argomenti funziona con dati di prova generati sul momento.
+- Il modulo non fa riconoscimento di persone, volti o targhe.
+
+## DevOps: configurazioni e Argo CD (dalla v.0.2.24)
+
+Hub → **DevOps (Argo CD, Kubernetes, Compose)**. Modulo facoltativo, si spegne da Hub → Moduli.
+
+- **Configurazioni**: controlla i file YAML e JSON del progetto. Riconosce manifest Kubernetes (per esempio selettore che non corrisponde alle etichette, immagini senza versione fissa, contenitori senza limiti di risorse, campi obbligatori mancanti), Docker Compose (servizi senza immagine, porte scritte male, dipendenze verso servizi che non esistono) e le Application di Argo CD. Ogni messaggio ha la riga: un clic apre il file lì. Per Compose c'è anche il controllo con `docker compose config`, se Docker è installato.
+- **Cronologia (Git)** di un file di configurazione: le revisioni, il confronto con la versione attuale e il ripristino. Il ripristino chiede conferma, controlla prima che la versione scelta non abbia errori e lascia una copia della versione attuale accanto al file (`.prima-del-ripristino`).
+- **Argo CD**: indirizzo del server (solo https) e token (Argo CD → Settings → Accounts → Generate token). Su Windows il token si può ricordare cifrato con il tuo account (DPAPI); altrimenti resta solo per la sessione. Mostra le applicazioni con stato di sincronizzazione e salute, le **differenze** tra lo stato desiderato (Git) e quello reale del cluster, la **prova a secco**, la **sincronizzazione** e il **rollback** (sempre dopo conferma, senza mai cancellare risorse dal cluster). KlyvCode non installa Argo CD e non accende la sincronizzazione automatica.
+- **Attività**: l'elenco di connessioni, sincronizzazioni, rollback e ripristini fatti da KlyvCode.
+
 ## Intelligenza artificiale (facoltativa, dalla v.0.2.16)
 
 L'intelligenza artificiale è **spenta** finché non la accendi in **Impostazioni → Intelligenza artificiale**. Da spenta non parte nessuna richiesta e nessuna finestra la propone: tutto il resto di KlyvCode funziona uguale.
