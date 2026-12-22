@@ -72,6 +72,7 @@ function foldToggleAt(t, ln) {
 }
 function foldCurrent(fold) {
   const t = curTab(); if (!t) return; const a = t.ta;
+  if (a.cm) { (fold ? CM.foldCode : CM.unfoldCode)(a.cm); return; }
   let ln = t.vmap ? t.vmap[Math.min(lineOf(a.value, a.selectionStart) - 1, t.vmap.length - 1)] : lineOf(a.value, a.selectionStart);
   const regs = foldRegions(t);
   /* risale al blocco più vicino che contiene la riga */
@@ -84,6 +85,7 @@ function foldCurrent(fold) {
 }
 function foldAll(fold) {
   const t = curTab(); if (!t) return;
+  if (t.ta.cm) { (fold ? CM.foldAll : CM.unfoldAll)(t.ta.cm); return; }
   if (fold) { const regs = foldRegions(t); if (!regs.size) { toast("Non trovo blocchi da ripiegare in questo file."); return; } t.folds = new Set([...regs.keys()].map((k) => k + 1)); } else t.folds = new Set();
   foldApply(t);
 }

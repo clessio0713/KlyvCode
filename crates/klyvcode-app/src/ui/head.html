@@ -297,6 +297,19 @@ main:has(> #side[hidden]){grid-template-columns:minmax(0,1fr) auto}
 #code textarea{resize:none;outline:0;background:transparent;color:transparent;caret-color:var(--acc);overflow:auto;display:none}
 #code textarea.on{display:block}
 #code textarea::selection{background:rgba(253,130,1,.3)}
+#code .cmwrap{position:absolute;inset:0;display:none}
+#code .cmwrap.on{display:block}
+#code .cmwrap .cm-editor{height:100%;background:transparent;color:var(--text)}
+#code .cmwrap .cm-scroller{font:var(--fs)/1.55 var(--mono)}
+#code .cmwrap .cm-gutters{background:var(--area-editor);border-right:1px solid var(--line);color:#6f7785}
+#code .cmwrap .cm-cursor{border-left-color:var(--acc)}
+#code .cmwrap .cm-selectionBackground{background:rgba(253,130,1,.3)!important}
+#code .cmwrap .cm-activeLine{background:rgba(253,130,1,.055)}
+#code .cmwrap .cm-activeLineGutter{background:transparent;color:var(--text)}
+#code .cmwrap .cmbpg{width:14px;cursor:pointer}
+#code .cmwrap .cmbp{color:#ff4d5e}
+#code .cmwrap .cmdbg{background:rgba(255,210,74,.13)}
+#code.cm #hl,#code.cm #ov,#code.cm #curline,#code.cm #dbgline{display:none!important}
 #hl .ws,#hl .wt,#hl .wn{position:relative}
 #hl .ws::before{content:"\00B7";position:absolute;left:0;width:100%;text-align:center;color:var(--dim);opacity:.6}
 #hl .wt::before{content:"\2192";position:absolute;left:0;color:var(--dim);opacity:.6}

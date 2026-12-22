@@ -87,7 +87,7 @@ function splitApply(t, from, to, text) {
   SPLIT.busy = true;
   try {
     a.focus({preventScroll: true}); a.setSelectionRange(from, to);
-    if (!document.execCommand("insertText", false, text)) { a.setRangeText(text, from, to, "end"); a.dispatchEvent(new Event("input", {bubbles: true})); }
+    if (a.cm || !document.execCommand("insertText", false, text)) { a.setRangeText(text, from, to, "end"); a.dispatchEvent(new Event("input", {bubbles: true})); }
     const d = text.length - (to - from);
     if (as >= to) a.setSelectionRange(as + d, ae + d); else if (ae <= from) a.setSelectionRange(as, ae);
     a.scrollTop = at;
@@ -101,7 +101,7 @@ function splitUndo(redo) {
   const t = splitTab(), s = $("splitta"); if (!t || !t.ta) return;
   const sp = s.selectionStart, top = s.scrollTop;
   SPLIT.busy = true;
-  try { t.ta.focus({preventScroll: true}); document.execCommand(redo ? "redo" : "undo"); }
+  try { edUndo(t.ta, redo); }
   finally { s.focus({preventScroll: true}); s.value = t.ta.value; s.setSelectionRange(Math.min(sp, s.value.length), Math.min(sp, s.value.length)); s.scrollTop = top; SPLIT.busy = false; }
   acClose(); splitPaint(t);
 }

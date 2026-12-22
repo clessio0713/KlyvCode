@@ -100,6 +100,10 @@ const PAGE: &str = concat!(
     ";\n",
     include_str!("ui/vendor/xterm-addon-fit.js"),
     ";\n",
+    // CodeMirror 6 (MIT, ui/vendor/LICENSE-codemirror.txt): editor nuovo facoltativo (js_cm.js), prima di js_cm.js
+    include_str!("ui/vendor/codemirror.js"),
+    ";\n",
+    include_str!("ui/js_cm.js"),
     include_str!("ui/js_menu.js")
 );
 const LOGO: &[u8] = include_bytes!("../assets/logo.png");

@@ -154,7 +154,7 @@ function diffNode(text) {
 }
 
 /* ---------- impostazioni e profili (salvati sul disco, per profilo) ---------- */
-const DEF = {breadcrumbs: true, fmtOnSave: false, fmtOnSaveExts: "", liveTemplatesOn: true, fontSize: 15, tab: 4, autoIndent: true, autoClose: true, suggest: true, occ: true, bracket: true, lineNums: true, runSecs: 0, gitName: "", gitEmail: "", lastLang: "Python", reopenLast: true, restoreTabs: true, defaultDir: "", showWs: false, autoSave: "off", autoSaveSecs: 30, minimap: true,
+const DEF = {breadcrumbs: true, fmtOnSave: false, fmtOnSaveExts: "", liveTemplatesOn: true, fontSize: 15, tab: 4, autoIndent: true, autoClose: true, suggest: true, occ: true, bracket: true, lineNums: true, runSecs: 0, gitName: "", gitEmail: "", lastLang: "Python", reopenLast: true, restoreTabs: true, defaultDir: "", showWs: false, cmEditor: false, autoSave: "off", autoSaveSecs: 30, minimap: true,
   /* Centro Impostazioni */
   welcome: true, confirmClose: true, autoBackup: true, curLine: true, syntaxOn: true, fontFamily: "",
   icons: "normale", density: "normale", anims: true, accent: "", areas: null,
@@ -353,6 +353,7 @@ function activate(i) {
 function showTab() {
   tabs.forEach((t, i) => t.ta.classList.toggle("on", i === cur));
   const t = curTab();
+  $("code").classList.toggle("cm", !!(t && t.ta.cm));
   $("welcome").hidden = !!t || SET().welcome === false;
   if (t) {
     t.ta.scrollTop = t.sy; t.ta.scrollLeft = t.sx;
@@ -363,7 +364,7 @@ function showTab() {
   document.title = (t ? (isDirty(t) ? "● " : "") + baseName(t.path) + " — " : "") + APP_TITLE;
   if (typeof onTabShown === "function") onTabShown();
 }
-function refreshView() { $("gut").hidden = !(SET().lineNums && cur >= 0); gutN = -1; schedulePaint(); }
+function refreshView() { $("gut").hidden = !(SET().lineNums && cur >= 0) || !!curTab().ta.cm; gutN = -1; schedulePaint(); }
 function renderTabs() {
   const bar = $("tabs"); bar.textContent = "";
   tabs.forEach((t, i) => {
@@ -602,9 +603,9 @@ async function clearCode() {
   t.clearHold = true;
   api("draft_save", {path: t.path, content: backup}).catch(() => {});
   a.focus(); a.setSelectionRange(0, a.value.length);
-  if (!document.execCommand("delete")) { a.value = ""; a.dispatchEvent(new Event("input", {bubbles: true})); }
+  if (a.cm || !document.execCommand("delete")) { a.value = ""; a.dispatchEvent(new Event("input", {bubbles: true})); }
   toast("Contenuto cancellato dall'editor (il file non è stato toccato).", "Annulla", () => {
-    a.focus(); document.execCommand("undo");
+    edUndo(a);
     if (a.value !== backup) { a.value = backup; a.dispatchEvent(new Event("input", {bubbles: true})); }
   }, 12000);
 }
@@ -620,6 +621,7 @@ function paint() {
 function paintInner() {
   const t = curTab(), h = $("hl");
   if (!t) { h.textContent = ""; $("ov").textContent = ""; $("curline").style.display = "none"; return; }
+  if (t.ta.cm) { cmRefresh(t); splitRefresh(); return; }   // CodeMirror disegna da sé testo, numeri e segni
   const text = t.ta.value, w = viewWin(t); t._win = w;
   let r0 = w.r0;
   if (!w.all) {   // se la finestra comincia dentro un commento o una stringa su più righe, parto dal suo inizio
@@ -793,12 +795,13 @@ function goLine(n) {
 function ins(a, text) {
   if (foldGuard()) return;
   a.focus();
-  if (!document.execCommand("insertText", false, text)) { const s = a.selectionStart; a.setRangeText(text, s, a.selectionEnd, "end"); a.dispatchEvent(new Event("input", {bubbles: true})); }
+  if (a.cm || !document.execCommand("insertText", false, text)) { const s = a.selectionStart; a.setRangeText(text, s, a.selectionEnd, "end"); a.dispatchEvent(new Event("input", {bubbles: true})); }
 }
 function replaceRange(a, s, e, text) { a.focus(); a.setSelectionRange(s, e); ins(a, text); }
 
 /* ---------- editor: un campo di testo per ogni scheda (annulla/ripeti separati) ---------- */
 function makeTa(t) {
+  if (cmOn()) return cmMakeTa(t);
   const a = el("textarea", {spellcheck: false, value: t.text});
   a.setAttribute("autocapitalize", "off"); a.setAttribute("autocomplete", "off"); a.setAttribute("wrap", "off"); a.setAttribute("aria-label", "Editor: " + baseName(t.path));
   a.addEventListener("input", () => onInput(t));
@@ -953,6 +956,12 @@ function acRender() {
 function acPlace() {
   if (!AC.open) return;
   const a = edTa(); if (!a) return;
+  if (a.cm) {   // CodeMirror sa dov'è il cursore sullo schermo
+    const c = a.cm.coordsAtPos(a.selectionStart - AC.prefix.length), r = $("code").getBoundingClientRect(), box = $("ac"); if (!c) return;
+    box.style.left = Math.max(4, Math.min(c.left - r.left, r.width - 220)) + "px";
+    box.style.top = (c.bottom - r.top + 200 > r.height ? Math.max(0, c.top - r.top - Math.min(200, box.offsetHeight)) : c.bottom - r.top) + "px";
+    return;
+  }
   const text = a.value, s = a.selectionStart, ls = text.lastIndexOf("\n", s - 1) + 1, tab = SET().tab;
   let col = 0; for (let i = ls; i < s - AC.prefix.length; i++) col += text[i] === "\t" ? tab - (col % tab) : 1;
   const ln = lineOf(text, s);

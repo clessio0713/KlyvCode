@@ -465,6 +465,7 @@ function settingsDialog(startPage) {
       scRow("Evidenzia la riga corrente", scSw("curLine")),
       scRow("Minimappa", scSw("minimap"), "La forma del file a destra dell'editor"),
       scRow("Mostra spazi, tabulazioni e a capo", scSw("showWs"), "Spazi (·), tabulazioni (→), a capo (↵)"),
+      scRow("Editor nuovo (CodeMirror, in prova)", scSw("cmEditor"), "Vale per i file aperti da ora: cursori multipli con Alt+clic, ripiegamento e colori più precisi"),
       scRow("Evidenziazione della sintassi", scSw("syntaxOn"), "Colori per parole chiave, stringhe, numeri, funzioni"),
       scRow("Percorso nel codice", scSw("breadcrumbs"), "Progetto › file › classe › metodo sopra l'editor")
     ]));

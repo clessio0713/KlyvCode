@@ -5654,3 +5654,5 @@ Nessuna attività registrata	記録されたアクティビティはありませ
 Controlla YAML, JSON, manifest Kubernetes e Docker Compose; cronologia delle configurazioni con Git; stato, differenze, sincronizzazione e rollback delle applicazioni Argo CD	YAML、JSON、Kubernetes マニフェスト、Docker Compose をチェック。Git による構成の履歴。Argo CD アプリケーションの状態・差分・同期・ロールバック
 debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso in Python	debugpy（標準 DAP プロトコル、インストール済みの場合）または Python 付属のデバッガー pdb
 su Linux l'aggiornamento automatico non c'è: scarica il nuovo KlyvCode-x86_64.AppImage dalla pagina delle versioni su GitHub	Linux には自動更新はありません。GitHub のリリースページから新しい KlyvCode-x86_64.AppImage をダウンロードしてください
+Editor nuovo (CodeMirror, in prova)	新しいエディター（CodeMirror、試用版）
+Vale per i file aperti da ora: cursori multipli con Alt+clic, ripiegamento e colori più precisi	今後開くファイルに適用されます：Alt+クリックで複数カーソル、折りたたみ、より正確な配色
