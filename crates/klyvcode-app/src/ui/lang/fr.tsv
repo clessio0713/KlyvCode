@@ -671,7 +671,6 @@ Per gli altri linguaggi non c'è ancora un debugger integrato	Pour les autres la
 Il programma verrà eseguito con i tuoi permessi sotto	Le programme sera exécuté avec vos droits sous
 gdb (compilato prima con le informazioni di debug)	gdb (compilé d'abord avec les informations de débogage)
 il debugger di Node.js (l'ispettore ascolta solo su questo computer, 127.0.0.1)	le débogueur de Node.js (l'inspecteur écoute uniquement sur cet ordinateur, 127.0.0.1)
-pdb (il debugger standard di Python)	pdb (le débogueur standard de Python)
 Si ferma ai breakpoint che hai messo cliccando sui numeri di riga (quelli vuoti hanno una condizione)	Il s'arrête aux points d'arrêt placés en cliquant sur les numéros de ligne (ceux qui sont vides ont une condition)
 va in panic	panique (panic)
 lancia un'eccezione (throw)	lance une exception (throw)
@@ -5653,3 +5652,4 @@ Rollback avviato	Retour arrière lancé
 Nessuna sincronizzazione nella cronologia	Aucune synchronisation dans l'historique
 Nessuna attività registrata	Aucune activité enregistrée
 Controlla YAML, JSON, manifest Kubernetes e Docker Compose; cronologia delle configurazioni con Git; stato, differenze, sincronizzazione e rollback delle applicazioni Argo CD	Vérifie YAML, JSON, manifestes Kubernetes et Docker Compose ; historique des configurations avec Git ; état, différences, synchronisation et retour arrière des applications Argo CD
+debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso in Python	debugpy (protocole standard DAP, s'il est installé) ou pdb, le débogueur inclus dans Python

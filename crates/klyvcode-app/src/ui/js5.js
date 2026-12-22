@@ -298,7 +298,8 @@ function dbgInline(t) {
 }
 const dbgGdb = () => DBG.kind === "gdb";
 /* debugger con stato dal server (Node.js con l'ispettore, Java con jdb) */
-const dbgProto = () => DBG.kind === "node" || DBG.kind === "java";
+// debugger strutturati: Node.js, Java (jdb) e Python con il protocollo standard DAP (debugpy)
+const dbgProto = () => DBG.kind === "node" || DBG.kind === "java" || DBG.kind === "dap";
 const dbgPrompt = () => (dbgGdb() ? "(gdb) " : "(Pdb) ");
 function dbgFeed(text) {
   DQ.buf += text;

@@ -671,7 +671,6 @@ Per gli altri linguaggi non c'è ancora un debugger integrato	他の言語には
 Il programma verrà eseguito con i tuoi permessi sotto	プログラムはあなたの権限で次の下で実行されます:
 gdb (compilato prima con le informazioni di debug)	gdb（先にデバッグ情報付きでコンパイル）
 il debugger di Node.js (l'ispettore ascolta solo su questo computer, 127.0.0.1)	Node.js のデバッガー（インスペクターはこのコンピューター 127.0.0.1 でのみ待ち受け）
-pdb (il debugger standard di Python)	pdb（Python 標準のデバッガー）
 Si ferma ai breakpoint che hai messo cliccando sui numeri di riga (quelli vuoti hanno una condizione)	行番号をクリックして設定したブレークポイントで止まります（白抜きは条件付き）
 va in panic	パニックする
 lancia un'eccezione (throw)	例外を投げる (throw)
@@ -5653,3 +5652,4 @@ Rollback avviato	ロールバックを開始しました
 Nessuna sincronizzazione nella cronologia	履歴に同期はありません
 Nessuna attività registrata	記録されたアクティビティはありません
 Controlla YAML, JSON, manifest Kubernetes e Docker Compose; cronologia delle configurazioni con Git; stato, differenze, sincronizzazione e rollback delle applicazioni Argo CD	YAML、JSON、Kubernetes マニフェスト、Docker Compose をチェック。Git による構成の履歴。Argo CD アプリケーションの状態・差分・同期・ロールバック
+debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso in Python	debugpy（標準 DAP プロトコル、インストール済みの場合）または Python 付属のデバッガー pdb

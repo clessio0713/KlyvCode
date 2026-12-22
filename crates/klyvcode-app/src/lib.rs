@@ -12,6 +12,7 @@ pub mod convert;
 pub mod cross;
 pub mod cvstudio;
 pub mod deplist;
+pub mod dap;
 pub mod dbx;
 pub mod devops;
 pub mod devtools;

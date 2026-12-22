@@ -79,7 +79,7 @@ pub struct Procs {
 /// Breakpoint del debugger: riga, condizione (facoltativa) e «fermati alla N-esima volta».
 /// Arrivano come `bpx` (JSON: [{"line":5,"cond":"i == 2","hits":3}]) oppure, come prima,
 /// come `lines` (numeri separati da virgola).
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Clone)]
 pub struct Bp {
     pub line: u32,
     pub cond: String,
@@ -436,6 +436,7 @@ impl Procs {
             "net_start" => self.net_start(p),
             "proc_poll" => self.poll(p),
             n if n.starts_with("ndbg_") && crate::jdbdrv::has(p.get("id").map(String::as_str).unwrap_or("")) => return crate::jdbdrv::handle(n, p),
+            n if n.starts_with("ndbg_") && crate::dap::has(p.get("id").map(String::as_str).unwrap_or("")) => return crate::dap::handle(n, p),
             n if n.starts_with("ndbg_") => return crate::nodedbg::handle(n, p),
             "proc_input" => (|| {
                 let e = self.get(p)?;
@@ -767,6 +768,11 @@ impl Procs {
         if ext == "java" {
             return self.java_start(path, p);
         }
+        if ext == "py" && !flag(p, "pdb") {
+            if let Some(r) = self.dap_python_start(path, p)? {
+                return Ok(r);
+            }
+        }
         if ext != "py" {
             return Err("il debugger funziona con Python (pdb), JavaScript (Node.js), Java (jdb) e con C, C++, Rust e Go (gdb). Per gli altri linguaggi non c'è ancora un debugger integrato".into());
         }
@@ -837,6 +843,55 @@ impl Procs {
             return Err(e);
         }
         Ok(r)
+    }
+
+    /// Debugger Python con il protocollo standard DAP (debugpy), se installato: `None` = debugpy
+    /// assente, si usa pdb. Il programma ascolta solo su 127.0.0.1 e aspetta KlyvCode prima di partire.
+    fn dap_python_start(&self, path: &Path, p: &Params) -> Result<Option<Reply>, String> {
+        let Some(py) = ["python3", "python"].iter().find_map(|n| klyvcode_run::find_working(n)) else {
+            return Ok(None);
+        };
+        let probe = klyvcode_run::RunConfig {
+            timeout: Duration::from_secs(20),
+            env: std::env::vars().collect(),
+            ..Default::default()
+        };
+        let has_debugpy = klyvcode_run::run(&py.to_string_lossy(), &["-c", "import debugpy"], &probe)
+            .is_ok_and(|o| o.exit_code == Some(0));
+        if !has_debugpy {
+            return Ok(None);
+        }
+        let bps = breakpoints(p)?;
+        let abs = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+        let abs_s = abs.display().to_string().trim_start_matches(r"\\?\").to_string();
+        let port = crate::nodedbg::free_port()?;
+        let listen = format!("127.0.0.1:{port}");
+        let cwd = abs.parent().map(Path::to_path_buf).unwrap_or_else(|| PathBuf::from("."));
+        let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("file");
+        let r = self.start(
+            format!("Debug python {name}"),
+            "debug",
+            &py.to_string_lossy(),
+            &["-m", "debugpy", "--listen", &listen, "--wait-for-client", &abs_s],
+            &Self::cfg_run(&cwd, 0),
+            None,
+        )?;
+        let id = crate::json::parse(&r.text)
+            .ok()
+            .and_then(|j| j.get("id").and_then(crate::json::Json::as_f64))
+            .map(|n| (n as u64).to_string())
+            .ok_or("avvio del debug non riuscito")?;
+        if let Err(e) = crate::dap::attach(&id, port, &abs_s, &bps) {
+            if let Ok(n) = id.parse::<u32>() {
+                if let Some(en) = self.map.lock().unwrap().get(&n) {
+                    en.session.stop();
+                }
+            }
+            return Err(e);
+        }
+        // l'interfaccia usa il debugger strutturato (come Node.js e Java)
+        let text = format!("{},\"proto\":\"dap\"}}", r.text.trim_end().trim_end_matches('}'));
+        Ok(Some(Reply { text }))
     }
 
     /// Debugger Java (jdb del JDK): il programma parte con l'agente JDWP fermo all'avvio,
@@ -1780,6 +1835,7 @@ mod tests {
                 &[
                     ("path", fp),
                     ("confirm", "1"),
+                    ("pdb", "1"),
                     ("bpx", r#"[{"line":5,"cond":"i < 3","hits":2}]"#),
                 ],
             )
@@ -1936,6 +1992,67 @@ mod tests {
         let (mut from, mut out) = (0, String::new());
         collect(&pr, &id, &mut from, &mut out, |o| o.contains("totale"));
         assert!(out.contains("totale 114"), "6 → 100, poi +6+8: {out}");
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    /// Python con il protocollo standard DAP (debugpy): breakpoint con condizione e conteggio,
+    /// variabili, espressione, modifica di una variabile, passo dentro una funzione, eccezione non gestita.
+    #[test]
+    fn real_dap_python_debugger_with_debugpy() {
+        let has = ["python3", "python"].iter().find_map(|n| klyvcode_run::find_working(n)).is_some_and(|py| {
+            std::process::Command::new(py).args(["-c", "import debugpy"]).output().is_ok_and(|o| o.status.success())
+        });
+        if !has {
+            eprintln!("debugpy assente: test saltato");
+            return;
+        }
+        let pr = Procs::new();
+        let d = temp("dap dir è");
+        let f = d.join("prova.py");
+        fs::write(&f, "def doppio(n):\n    r = n * 2\n    return r\n\ntot = 0\nnomi = ['a', 'b']\nfor i in range(5):\n    tot += doppio(i)\nprint('totale', tot)\nNone.x\n").unwrap();
+        let s = call(&pr, "debug_start", &[("path", f.to_str().unwrap()), ("confirm", "1"), ("bpx", r#"[{"line":8,"cond":"i >= 2","hits":2}]"#)]).unwrap();
+        assert_eq!(s.get("proto").and_then(|v| v.as_str()), Some("dap"), "{s:?}");
+        let id = num(&s, "id").to_string();
+        let paused = |mut since: u64| loop {
+            let st = call(&pr, "ndbg_wait", &[("id", &id), ("since", &since.to_string())]).unwrap();
+            if st.get("paused").unwrap().as_bool() == Some(true) || st.get("ended").unwrap().as_bool() == Some(true) {
+                return st;
+            }
+            since = num(&st, "version");
+        };
+        // condizione vera con i = 2, 3, 4: alla seconda volta i = 3
+        let st = paused(0);
+        assert_eq!(num(&st, "line"), 8, "{st:?}");
+        assert!(st.get("file").unwrap().as_str().unwrap().ends_with("prova.py"));
+        let vars = st.get("vars").unwrap().dump();
+        assert!(vars.contains(r#"["i","3"]"#) && vars.contains(r#"["tot","6"]"#) && vars.contains(r#"["nomi","['a', 'b']"]"#), "{vars}");
+        let ev = pr.handle("ndbg_eval", &params(&[("id", &id), ("expr", "tot * 10 + i")])).unwrap().unwrap().text;
+        assert_eq!(ev, "63");
+        let sv = pr.handle("ndbg_setvar", &params(&[("id", &id), ("name", "tot"), ("value", "100")])).unwrap().unwrap().text;
+        assert_eq!(sv, "100");
+        // passo dentro doppio(): il call stack ha due livelli
+        let v = num(&st, "version");
+        call(&pr, "ndbg_cmd", &[("id", &id), ("cmd", "s")]).unwrap();
+        let st = paused(v);
+        assert_eq!(num(&st, "line"), 2, "{st:?}");
+        assert_eq!(st.get("frames").unwrap().as_array().unwrap().len(), 2);
+        assert!(st.get("vars").unwrap().dump().contains(r#"["n","3"]"#));
+        // via i breakpoint, poi l'eccezione non gestita ferma il programma sulla riga 10
+        call(&pr, "ndbg_break", &[("id", &id), ("line", "8"), ("remove", "1")]).unwrap();
+        let v = num(&st, "version");
+        call(&pr, "ndbg_cmd", &[("id", &id), ("cmd", "c")]).unwrap();
+        let st = paused(v);
+        assert_eq!(num(&st, "line"), 10, "{st:?}");
+        assert!(st.get("exc").unwrap().as_str().unwrap().contains("AttributeError"), "{st:?}");
+        let v = num(&st, "version");
+        call(&pr, "ndbg_cmd", &[("id", &id), ("cmd", "c")]).unwrap();
+        let st = paused(v);
+        assert_eq!(st.get("ended").unwrap().as_bool(), Some(true));
+        // l'output del programma resta nel terminale: 100 + doppio(3) + doppio(4)
+        let (mut from, mut out) = (0, String::new());
+        collect(&pr, &id, &mut from, &mut out, |o| o.contains("totale"));
+        assert!(out.contains("totale 114"), "{out}");
+        pr.kill_all();
         let _ = fs::remove_dir_all(&d);
     }
 
@@ -2142,7 +2259,7 @@ mod tests {
         let s = call(
             &pr,
             "debug_start",
-            &[("path", fp), ("confirm", "1"), ("lines", "3")],
+            &[("path", fp), ("confirm", "1"), ("lines", "3"), ("pdb", "1")],
         )
         .unwrap();
         let id = num(&s, "id").to_string();

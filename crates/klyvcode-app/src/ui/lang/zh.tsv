@@ -671,7 +671,6 @@ Per gli altri linguaggi non c'è ancora un debugger integrato	其他语言暂时
 Il programma verrà eseguito con i tuoi permessi sotto	程序将以你的权限运行于
 gdb (compilato prima con le informazioni di debug)	gdb（先带调试信息编译）
 il debugger di Node.js (l'ispettore ascolta solo su questo computer, 127.0.0.1)	Node.js 调试器（检查器只在本机 127.0.0.1 上监听）
-pdb (il debugger standard di Python)	pdb（Python 标准调试器）
 Si ferma ai breakpoint che hai messo cliccando sui numeri di riga (quelli vuoti hanno una condizione)	会在你点击行号设置的断点处停止（空心的带有条件）
 va in panic	发生 panic
 lancia un'eccezione (throw)	抛出异常 (throw)
@@ -5653,3 +5652,4 @@ Rollback avviato	已开始回滚
 Nessuna sincronizzazione nella cronologia	历史中没有同步
 Nessuna attività registrata	没有记录的活动
 Controlla YAML, JSON, manifest Kubernetes e Docker Compose; cronologia delle configurazioni con Git; stato, differenze, sincronizzazione e rollback delle applicazioni Argo CD	检查 YAML、JSON、Kubernetes 清单和 Docker Compose；用 Git 查看配置历史；Argo CD 应用的状态、差异、同步与回滚
+debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso in Python	debugpy（标准 DAP 协议，如已安装）或 Python 自带的调试器 pdb

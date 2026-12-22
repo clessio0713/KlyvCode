@@ -329,7 +329,7 @@ async function debugStart() {
   const kind = t.ext === "py" ? "pdb" : (["c", "cpp", "cc", "cxx", "rs", "go"].includes(t.ext) ? "gdb" : (["js", "mjs", "cjs"].includes(t.ext) ? "node" : t.ext === "java" ? "java" : ""));
   if (!kind) { showMsg("Il debugger integrato funziona con Python (pdb), JavaScript (Node.js), Java (jdb del JDK) e con C, C++, Rust e Go (gdb).\nPer gli altri linguaggi non c'è ancora un debugger integrato."); return; }
   if (isDirty(t) && !(await saveTab(t))) return;
-  const kids = [el("p", {textContent: "Il programma verrà eseguito con i tuoi permessi sotto " + (kind === "gdb" ? "gdb (compilato prima con le informazioni di debug)" : kind === "java" ? "jdb, il debugger del JDK (compilato prima con javac -g; il programma ascolta solo su questo computer, 127.0.0.1)" : kind === "node" ? "il debugger di Node.js (l'ispettore ascolta solo su questo computer, 127.0.0.1)" : "pdb (il debugger standard di Python)") + ". Si ferma ai breakpoint che hai messo cliccando sui numeri di riga (quelli vuoti hanno una condizione)."})];
+  const kids = [el("p", {textContent: "Il programma verrà eseguito con i tuoi permessi sotto " + (kind === "gdb" ? "gdb (compilato prima con le informazioni di debug)" : kind === "java" ? "jdb, il debugger del JDK (compilato prima con javac -g; il programma ascolta solo su questo computer, 127.0.0.1)" : kind === "node" ? "il debugger di Node.js (l'ispettore ascolta solo su questo computer, 127.0.0.1)" : "debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso in Python") + ". Si ferma ai breakpoint che hai messo cliccando sui numeri di riga (quelli vuoti hanno una condizione)."})];
   const exKind = t.ext === "rs" ? "va in panic" : (["cpp", "cc", "cxx"].includes(t.ext) ? "lancia un'eccezione (throw)" : kind === "node" || kind === "java" ? "lancia un'eccezione non gestita" : "");
   const [exc, excL] = chk("Fermati quando il programma " + exKind); exc.checked = DBG.exc !== false;
   if (exKind) kids.push(excL);
@@ -338,8 +338,8 @@ async function debugStart() {
   if (exKind) DBG.exc = exc.checked;
   try {
     const info = await callJ("debug_start", {path: t.path, confirm: "1", exceptions: exKind && exc.checked ? "1" : "", bpx: JSON.stringify([...t.bps].sort((a, b) => a - b).map((l) => Object.assign({line: l}, t.bpc[l] || {})))});
-    DBG.id = info.id; DBG.kind = kind; DBG.path = t.path; DBG.start = t.path; DBG.line = 0; dbgReset(); DQ.q = [{cb: (seg) => dbgStopped(seg)}]; addProc(info); renderRight();
-    if (kind === "node" || kind === "java") ndbgLoop(info.id);
+    DBG.id = info.id; DBG.kind = info.proto === "dap" ? "dap" : kind; DBG.path = t.path; DBG.start = t.path; DBG.line = 0; dbgReset(); DQ.q = [{cb: (seg) => dbgStopped(seg)}]; addProc(info); renderRight();
+    if (dbgProto()) ndbgLoop(info.id);
   } catch (e) { showMsg(e.message); }
 }
 function dbgCmd(c) { dbgStep(c); }

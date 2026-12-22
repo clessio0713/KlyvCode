@@ -671,7 +671,6 @@ Per gli altri linguaggi non c'è ancora un debugger integrato	For the other lang
 Il programma verrà eseguito con i tuoi permessi sotto	The program will run with your permissions under
 gdb (compilato prima con le informazioni di debug)	gdb (compiled first with debug information)
 il debugger di Node.js (l'ispettore ascolta solo su questo computer, 127.0.0.1)	the Node.js debugger (the inspector listens only on this computer, 127.0.0.1)
-pdb (il debugger standard di Python)	pdb (the standard Python debugger)
 Si ferma ai breakpoint che hai messo cliccando sui numeri di riga (quelli vuoti hanno una condizione)	It stops at the breakpoints you set by clicking the line numbers (empty ones have a condition)
 va in panic	panics
 lancia un'eccezione (throw)	throws an exception (throw)
@@ -5653,3 +5652,4 @@ Rollback avviato	Rollback started
 Nessuna sincronizzazione nella cronologia	No syncs in the history
 Nessuna attività registrata	No activity recorded
 Controlla YAML, JSON, manifest Kubernetes e Docker Compose; cronologia delle configurazioni con Git; stato, differenze, sincronizzazione e rollback delle applicazioni Argo CD	Checks YAML, JSON, Kubernetes manifests and Docker Compose; configuration history with Git; status, differences, sync and rollback of Argo CD applications
+debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso in Python	debugpy (standard DAP protocol, if installed) or pdb, the debugger included with Python
