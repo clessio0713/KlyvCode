@@ -574,3 +574,7 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - `procs.rs::debug_start`: per `.py` usa DAP se `import debugpy` funziona, altrimenti pdb (o pdb se si passa `pdb=1`). La risposta ha `"proto":"dap"` e l'interfaccia usa il debugger strutturato (`DBG.kind = "dap"`).
 - Il conteggio «fermati alla N-esima volta» lo fa KlyvCode (debugpy, con condizione e conteggio insieme, ignora la condizione). Prova: `real_dap_python_debugger_with_debugpy` (condizione + conteggio, variabili, espressione, modifica di una variabile, passo dentro, eccezione non gestita, output nel terminale).
 
+## v.0.2.26: Invio nel terminale di Windows
+
+- Provato sul PC: il terminale ConPTY funziona (`conpty_session_runs_cmd_interactively_and_ends`), ma i comandi mandati con «\n» (console del debugger, prove) non partivano: la console di Windows prende Invio come «\r». `Session::write` nelle sessioni con pseudo-terminale su Windows trasforma «\r\n» e «\n» in «\r» (`crlf_to_cr`, con prova).
+

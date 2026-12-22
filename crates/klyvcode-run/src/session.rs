@@ -122,6 +122,24 @@ fn push(shared: &Mutex<Shared>, err: bool, text: String) {
     }
 }
 
+/// «\r\n» e «\n» diventano «\r» (Invio della console di Windows).
+fn crlf_to_cr(data: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(data.len());
+    for (i, &b) in data.iter().enumerate() {
+        match b {
+            b'\n' if i > 0 && data[i - 1] == b'\r' => {}
+            b'\n' => out.push(b'\r'),
+            _ => out.push(b),
+        }
+    }
+    out
+}
+
+#[test]
+fn newlines_become_the_windows_console_enter_key() {
+    assert_eq!(crlf_to_cr(b"echo a\nexit 7\r\nx\r"), b"echo a\rexit 7\rx\r");
+}
+
 fn reader<R: Read + Send + 'static>(
     mut r: R,
     err: bool,
@@ -349,7 +367,13 @@ impl Session {
         if self.exit.lock().unwrap().is_some() {
             return Err("il programma è terminato".into());
         }
-        w.write_all(data)
+        // la console di Windows (ConPTY) prende Invio come «\r»: un «\n» da solo non esegue il comando
+        let data = if cfg!(windows) && self.pty.is_some() {
+            std::borrow::Cow::Owned(crlf_to_cr(data))
+        } else {
+            std::borrow::Cow::Borrowed(data)
+        };
+        w.write_all(&data)
             .and_then(|_| w.flush())
             .map_err(|e| format!("il programma non accetta più input ({e})"))
     }
