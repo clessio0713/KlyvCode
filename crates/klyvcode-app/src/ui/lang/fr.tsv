@@ -5656,3 +5656,75 @@ debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso
 su Linux l'aggiornamento automatico non c'è: scarica il nuovo KlyvCode-x86_64.AppImage dalla pagina delle versioni su GitHub	sous Linux il n'y a pas de mise à jour automatique : téléchargez le nouveau KlyvCode-x86_64.AppImage depuis la page des versions sur GitHub
 Editor nuovo (CodeMirror, in prova)	Nouvel éditeur (CodeMirror, en test)
 Vale per i file aperti da ora: cursori multipli con Alt+clic, ripiegamento e colori più precisi	S'applique aux fichiers ouverts à partir de maintenant : curseurs multiples avec Alt+clic, repliage et couleurs plus précises
+API Tester	Testeur d'API
+API personalizzate	API personnalisées
+API salvate	API enregistrées
+Aggiorna il catalogo	Mettre à jour le catalogue
+Aggiornamento annullato	Mise à jour annulée
+Altro	Autre
+Categoria (es. Lavoro, Meteo)	Catégorie (ex. Travail, Météo)
+Categorie	Catégories
+Chiavi	Clés
+Controlla il collegamento	Vérifier le lien
+Controlla tutti i collegamenti salvati	Vérifier tous les liens enregistrés
+Controllo finito	Vérification terminée
+Cultura e tempo libero	Culture et loisirs
+Dati e statistiche	Données et statistiques
+Documentazione (indirizzo)	Documentation (adresse)
+Documentazione ↗	Documentation ↗
+Endpoint	Point de terminaison
+Endpoint (dalla documentazione)	Point de terminaison (selon la documentation)
+Esempi di codice	Exemples de code
+Esplora API	Explorer les API
+Esporta / importa: JSON delle tue API	Exporter / importer : JSON de vos API
+Esporta e importa	Exporter et importer
+Finanza e commercio	Finance et commerce
+Giochi	Jeux
+Il catalogo resta in cache e si consulta anche senza rete. L'elenco viene da public-apis (licenza MIT, testo in apicat/LICENSE-public-apis.txt nei sorgenti): ogni servizio elencato ha le proprie condizioni d'uso e licenze, che vanno rispettate. Prezzi, limiti e disponibilità non sono nell'elenco: controllali sul sito del servizio	Le catalogue reste en cache et se consulte aussi hors ligne. La liste vient de public-apis (licence MIT, texte dans apicat/LICENSE-public-apis.txt dans les sources) : chaque service listé a ses propres conditions d'utilisation et licences, à respecter. Prix, limites et disponibilité ne figurent pas dans la liste : vérifiez-les sur le site du service
+Immagini e video	Images et vidéo
+In uso la copia inclusa in KlyvCode	Copie incluse dans KlyvCode utilisée
+Indirizzo base, es. https://api.esempio.it/v1	Adresse de base, ex. https://api.exemple.fr/v1
+Indirizzo non cifrato (HTTP): non inviare chiavi o dati personali	Adresse non chiffrée (HTTP) : n'envoyez ni clés ni données personnelles
+L'esportazione non contiene chiavi: quelle restano solo in «Chiavi»	L'exportation ne contient aucune clé : elles restent uniquement dans «Clés»
+L'indirizzo dell'elenco di solito è la pagina del servizio o della documentazione: per l'esempio scrivi l'endpoint vero indicato lì. Il codice si modifica liberamente dopo l'inserimento	L'adresse de la liste est généralement la page du service ou de la documentation : pour l'exemple, saisissez le vrai point de terminaison indiqué. Le code se modifie librement après l'insertion
+L'indirizzo della documentazione non è valido	L'adresse de la documentation n'est pas valide
+L'indirizzo deve iniziare con https:// (o http://)	L'adresse doit commencer par https:// (ou http://)
+Le richieste si salvano senza credenziali. Clic per riaprirne una nell'API Tester	Les requêtes sont enregistrées sans identifiants. Cliquez pour en rouvrir une dans le testeur d'API
+Le sottocategorie sono quelle dell'elenco public-apis. Nell'elenco non ci sono API di database o di automazione: le API che aggiungi tu possono avere qualsiasi categoria	Les sous-catégories sont celles de la liste public-apis. La liste ne contient pas d'API de bases de données ni d'automatisation : les API que vous ajoutez peuvent avoir n'importe quelle catégorie
+Mappe e geolocalizzazione	Cartes et géolocalisation
+Meteo e ambiente	Météo et environnement
+Metodo	Méthode
+Mostra altre 60	Afficher 60 de plus
+Musica	Musique
+Nell'API Tester scrivi {{chiave:NOME}} dove serve la chiave (intestazione): viene inserita solo quando la richiesta parte, non compare nel codice generato, nella cronologia o nei log. Negli esempi di codice la chiave si legge da una variabile d'ambiente	Dans le testeur d'API, écrivez {{chiave:NOM}} là où la clé est nécessaire (en-tête) : elle n'est insérée qu'à l'envoi de la requête et n'apparaît ni dans le code généré, ni dans l'historique, ni dans les journaux. Dans les exemples de code, la clé est lue depuis une variable d'environnement
+Nessuna API personalizzata. Restano separate dal catalogo predefinito	Aucune API personnalisée. Elles restent séparées du catalogue par défaut
+Nessuna API salvata: usa «☆ Salva» su una scheda	Aucune API enregistrée : utilisez «☆ Enregistrer» sur une fiche
+Nessuna chiave	Aucune clé
+Nessuna richiesta inviata dall'API Tester	Aucune requête envoyée depuis le testeur d'API
+Nome, es. OPENWEATHERMAP_KEY	Nom, ex. OPENWEATHERMAP_KEY
+Notizie	Actualités
+Nuova	Nouvelle
+Nuovo file con l'esportazione	Nouveau fichier avec l'exportation
+OAuth	OAuth
+OAuth / Bearer	OAuth / Bearer
+Percorso di esempio, es. /utenti?pagina=1	Chemin d'exemple, ex. /utilisateurs?page=1
+Prova nell'API Tester	Essayer dans le testeur d'API
+Qualsiasi autenticazione	Toute authentification
+Richieste recenti	Requêtes récentes
+Salvata	Enregistrée
+Scarico	Téléchargement
+Scienza e salute	Science et santé
+Serve un nome	Un nom est nécessaire
+Sito / documentazione ↗	Site / documentation ↗
+Social network	Réseaux sociaux
+Sorgente	Source
+Sorgente del catalogo	Source du catalogue
+Sport	Sport
+Sviluppo e programmazione	Développement et programmation
+Togli la chiave dall'indirizzo: salvala in «Chiavi» e usala come {{chiave:NOME}}	Retirez la clé de l'adresse : enregistrez-la dans «Clés» et utilisez-la sous la forme {{chiave:NOM}}
+Torna alla copia inclusa	Revenir à la copie incluse
+Tutte le categorie	Toutes les catégories
+solo HTTPS	HTTPS uniquement
+solo con CORS (utilizzabili dal browser)	CORS uniquement (utilisables depuis le navigateur)
+Catalogo API	Catalogue d'API
+Cerca, prova e integra API pubbliche (elenco public-apis) e le tue: categorie, filtri, esempi di codice, chiavi cifrate, API Tester	Cherchez, essayez et intégrez des API publiques (liste public-apis) et les vôtres : catégories, filtres, exemples de code, clés chiffrées, testeur d'API

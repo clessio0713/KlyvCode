@@ -5656,3 +5656,75 @@ debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso
 su Linux l'aggiornamento automatico non c'è: scarica il nuovo KlyvCode-x86_64.AppImage dalla pagina delle versioni su GitHub	在 Linux 上没有自动更新：请从 GitHub 的版本页面下载新的 KlyvCode-x86_64.AppImage
 Editor nuovo (CodeMirror, in prova)	新编辑器（CodeMirror，试用）
 Vale per i file aperti da ora: cursori multipli con Alt+clic, ripiegamento e colori più precisi	适用于从现在起打开的文件：Alt+单击添加多个光标、代码折叠和更精确的配色
+API Tester	API 测试器
+API personalizzate	自定义 API
+API salvate	已保存的 API
+Aggiorna il catalogo	更新目录
+Aggiornamento annullato	已取消更新
+Altro	其他
+Categoria (es. Lavoro, Meteo)	类别（例如：工作、天气）
+Categorie	类别
+Chiavi	密钥
+Controlla il collegamento	检查链接
+Controlla tutti i collegamenti salvati	检查所有已保存的链接
+Controllo finito	检查完成
+Cultura e tempo libero	文化与休闲
+Dati e statistiche	数据与统计
+Documentazione (indirizzo)	文档（地址）
+Documentazione ↗	文档 ↗
+Endpoint	端点
+Endpoint (dalla documentazione)	端点（来自文档）
+Esempi di codice	代码示例
+Esplora API	浏览 API
+Esporta / importa: JSON delle tue API	导出 / 导入：你的 API 的 JSON
+Esporta e importa	导出和导入
+Finanza e commercio	金融与商业
+Giochi	游戏
+Il catalogo resta in cache e si consulta anche senza rete. L'elenco viene da public-apis (licenza MIT, testo in apicat/LICENSE-public-apis.txt nei sorgenti): ogni servizio elencato ha le proprie condizioni d'uso e licenze, che vanno rispettate. Prezzi, limiti e disponibilità non sono nell'elenco: controllali sul sito del servizio	目录会缓存在本地，离线也能浏览。列表来自 public-apis（MIT 许可证，源代码中的 apicat/LICENSE-public-apis.txt）：列出的每个服务都有自己的使用条款和许可证，必须遵守。列表中没有价格、限制和可用性：请在服务网站上查看
+Immagini e video	图片与视频
+In uso la copia inclusa in KlyvCode	正在使用 KlyvCode 自带的副本
+Indirizzo base, es. https://api.esempio.it/v1	基础地址，例如 https://api.example.com/v1
+Indirizzo non cifrato (HTTP): non inviare chiavi o dati personali	未加密的地址（HTTP）：不要发送密钥或个人数据
+L'esportazione non contiene chiavi: quelle restano solo in «Chiavi»	导出不包含密钥：密钥只保存在「密钥」中
+L'indirizzo dell'elenco di solito è la pagina del servizio o della documentazione: per l'esempio scrivi l'endpoint vero indicato lì. Il codice si modifica liberamente dopo l'inserimento	列表中的地址通常是服务或文档页面：示例请填写文档中给出的真实端点。插入后可以自由修改代码
+L'indirizzo della documentazione non è valido	文档地址无效
+L'indirizzo deve iniziare con https:// (o http://)	地址必须以 https://（或 http://）开头
+Le richieste si salvano senza credenziali. Clic per riaprirne una nell'API Tester	请求保存时不含凭据。点击可在 API 测试器中重新打开
+Le sottocategorie sono quelle dell'elenco public-apis. Nell'elenco non ci sono API di database o di automazione: le API che aggiungi tu possono avere qualsiasi categoria	子类别来自 public-apis 列表。列表中没有数据库或自动化 API：你添加的 API 可以使用任何类别
+Mappe e geolocalizzazione	地图与地理定位
+Meteo e ambiente	天气与环境
+Metodo	方法
+Mostra altre 60	再显示 60 个
+Musica	音乐
+Nell'API Tester scrivi {{chiave:NOME}} dove serve la chiave (intestazione): viene inserita solo quando la richiesta parte, non compare nel codice generato, nella cronologia o nei log. Negli esempi di codice la chiave si legge da una variabile d'ambiente	在 API 测试器中，在需要密钥的地方（请求头）写 {{chiave:名称}}：只有在请求发出时才会插入，不会出现在生成的代码、历史记录或日志中。代码示例中的密钥从环境变量读取
+Nessuna API personalizzata. Restano separate dal catalogo predefinito	没有自定义 API。它们与默认目录分开保存
+Nessuna API salvata: usa «☆ Salva» su una scheda	没有已保存的 API：在卡片上使用「☆ 保存」
+Nessuna chiave	无需密钥
+Nessuna richiesta inviata dall'API Tester	尚未从 API 测试器发送请求
+Nome, es. OPENWEATHERMAP_KEY	名称，例如 OPENWEATHERMAP_KEY
+Notizie	新闻
+Nuova	新建
+Nuovo file con l'esportazione	用导出内容新建文件
+OAuth	OAuth
+OAuth / Bearer	OAuth / Bearer
+Percorso di esempio, es. /utenti?pagina=1	示例路径，例如 /users?page=1
+Prova nell'API Tester	在 API 测试器中试用
+Qualsiasi autenticazione	任意认证方式
+Richieste recenti	最近的请求
+Salvata	已保存
+Scarico	正在下载
+Scienza e salute	科学与健康
+Serve un nome	需要名称
+Sito / documentazione ↗	网站 / 文档 ↗
+Social network	社交网络
+Sorgente	来源
+Sorgente del catalogo	目录来源
+Sport	体育
+Sviluppo e programmazione	开发与编程
+Togli la chiave dall'indirizzo: salvala in «Chiavi» e usala come {{chiave:NOME}}	从地址中删除密钥：将其保存到「密钥」并以 {{chiave:名称}} 使用
+Torna alla copia inclusa	恢复为自带副本
+Tutte le categorie	所有类别
+solo HTTPS	仅 HTTPS
+solo con CORS (utilizzabili dal browser)	仅支持 CORS 的（可在浏览器中使用）
+Catalogo API	API 目录
+Cerca, prova e integra API pubbliche (elenco public-apis) e le tue: categorie, filtri, esempi di codice, chiavi cifrate, API Tester	搜索、试用并集成公共 API（public-apis 列表）和你自己的 API：类别、筛选、代码示例、加密密钥、API 测试器

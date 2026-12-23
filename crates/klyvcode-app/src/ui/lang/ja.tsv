@@ -5656,3 +5656,75 @@ debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso
 su Linux l'aggiornamento automatico non c'è: scarica il nuovo KlyvCode-x86_64.AppImage dalla pagina delle versioni su GitHub	Linux には自動更新はありません。GitHub のリリースページから新しい KlyvCode-x86_64.AppImage をダウンロードしてください
 Editor nuovo (CodeMirror, in prova)	新しいエディター（CodeMirror、試用版）
 Vale per i file aperti da ora: cursori multipli con Alt+clic, ripiegamento e colori più precisi	今後開くファイルに適用されます：Alt+クリックで複数カーソル、折りたたみ、より正確な配色
+API Tester	API テスター
+API personalizzate	カスタム API
+API salvate	保存した API
+Aggiorna il catalogo	カタログを更新
+Aggiornamento annullato	更新をキャンセルしました
+Altro	その他
+Categoria (es. Lavoro, Meteo)	カテゴリ（例：仕事、天気）
+Categorie	カテゴリ
+Chiavi	キー
+Controlla il collegamento	リンクを確認
+Controlla tutti i collegamenti salvati	保存したリンクをすべて確認
+Controllo finito	確認が完了しました
+Cultura e tempo libero	文化・レジャー
+Dati e statistiche	データと統計
+Documentazione (indirizzo)	ドキュメント（アドレス）
+Documentazione ↗	ドキュメント ↗
+Endpoint	エンドポイント
+Endpoint (dalla documentazione)	エンドポイント（ドキュメントから）
+Esempi di codice	コード例
+Esplora API	API を探す
+Esporta / importa: JSON delle tue API	エクスポート / インポート：あなたの API の JSON
+Esporta e importa	エクスポートとインポート
+Finanza e commercio	金融・商取引
+Giochi	ゲーム
+Il catalogo resta in cache e si consulta anche senza rete. L'elenco viene da public-apis (licenza MIT, testo in apicat/LICENSE-public-apis.txt nei sorgenti): ogni servizio elencato ha le proprie condizioni d'uso e licenze, che vanno rispettate. Prezzi, limiti e disponibilità non sono nell'elenco: controllali sul sito del servizio	カタログはキャッシュされ、オフラインでも閲覧できます。一覧は public-apis（MIT ライセンス、ソースの apicat/LICENSE-public-apis.txt）から取得しています：掲載された各サービスには独自の利用規約とライセンスがあり、それに従う必要があります。料金、制限、利用可否は一覧にありません：サービスのサイトで確認してください
+Immagini e video	画像と動画
+In uso la copia inclusa in KlyvCode	KlyvCode に含まれるコピーを使用中
+Indirizzo base, es. https://api.esempio.it/v1	ベースアドレス（例：https://api.example.com/v1）
+Indirizzo non cifrato (HTTP): non inviare chiavi o dati personali	暗号化されていないアドレス（HTTP）：キーや個人データを送信しないでください
+L'esportazione non contiene chiavi: quelle restano solo in «Chiavi»	エクスポートにキーは含まれません：キーは「キー」にのみ残ります
+L'indirizzo dell'elenco di solito è la pagina del servizio o della documentazione: per l'esempio scrivi l'endpoint vero indicato lì. Il codice si modifica liberamente dopo l'inserimento	一覧のアドレスは通常サービスやドキュメントのページです：例には、そこに記載された実際のエンドポイントを入力してください。挿入後はコードを自由に編集できます
+L'indirizzo della documentazione non è valido	ドキュメントのアドレスが無効です
+L'indirizzo deve iniziare con https:// (o http://)	アドレスは https://（または http://）で始まる必要があります
+Le richieste si salvano senza credenziali. Clic per riaprirne una nell'API Tester	リクエストは認証情報なしで保存されます。クリックすると API テスターで再度開きます
+Le sottocategorie sono quelle dell'elenco public-apis. Nell'elenco non ci sono API di database o di automazione: le API che aggiungi tu possono avere qualsiasi categoria	サブカテゴリは public-apis の一覧のものです。一覧にはデータベースや自動化の API はありません：追加する API には任意のカテゴリを付けられます
+Mappe e geolocalizzazione	地図と位置情報
+Meteo e ambiente	天気と環境
+Metodo	メソッド
+Mostra altre 60	さらに 60 件表示
+Musica	音楽
+Nell'API Tester scrivi {{chiave:NOME}} dove serve la chiave (intestazione): viene inserita solo quando la richiesta parte, non compare nel codice generato, nella cronologia o nei log. Negli esempi di codice la chiave si legge da una variabile d'ambiente	API テスターでは、キーが必要な場所（ヘッダー）に {{chiave:名前}} と書きます：リクエスト送信時にのみ挿入され、生成コード、履歴、ログには表示されません。コード例ではキーを環境変数から読み取ります
+Nessuna API personalizzata. Restano separate dal catalogo predefinito	カスタム API はありません。既定のカタログとは別に保存されます
+Nessuna API salvata: usa «☆ Salva» su una scheda	保存した API はありません：カードの「☆ 保存」を使ってください
+Nessuna chiave	キーなし
+Nessuna richiesta inviata dall'API Tester	API テスターから送信したリクエストはありません
+Nome, es. OPENWEATHERMAP_KEY	名前（例：OPENWEATHERMAP_KEY）
+Notizie	ニュース
+Nuova	新規
+Nuovo file con l'esportazione	エクスポートで新しいファイル
+OAuth	OAuth
+OAuth / Bearer	OAuth / Bearer
+Percorso di esempio, es. /utenti?pagina=1	パスの例（例：/users?page=1）
+Prova nell'API Tester	API テスターで試す
+Qualsiasi autenticazione	すべての認証方式
+Richieste recenti	最近のリクエスト
+Salvata	保存しました
+Scarico	ダウンロード中
+Scienza e salute	科学と健康
+Serve un nome	名前が必要です
+Sito / documentazione ↗	サイト / ドキュメント ↗
+Social network	ソーシャルネットワーク
+Sorgente	ソース
+Sorgente del catalogo	カタログのソース
+Sport	スポーツ
+Sviluppo e programmazione	開発とプログラミング
+Togli la chiave dall'indirizzo: salvala in «Chiavi» e usala come {{chiave:NOME}}	アドレスからキーを外してください：「キー」に保存し、{{chiave:名前}} として使います
+Torna alla copia inclusa	含まれているコピーに戻す
+Tutte le categorie	すべてのカテゴリ
+solo HTTPS	HTTPS のみ
+solo con CORS (utilizzabili dal browser)	CORS 対応のみ（ブラウザから使用可能）
+Catalogo API	API カタログ
+Cerca, prova e integra API pubbliche (elenco public-apis) e le tue: categorie, filtri, esempi di codice, chiavi cifrate, API Tester	公開 API（public-apis の一覧）と自分の API を検索・試用・統合：カテゴリ、フィルター、コード例、暗号化されたキー、API テスター

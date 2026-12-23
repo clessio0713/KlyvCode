@@ -382,7 +382,8 @@ function httpUI(b) {
   const send = async () => {
     let r; try { r = build(); } catch (e) { status.textContent = e.message; status.style.color = "var(--err2)"; return; }
     if (!(await netPermit(r.url))) { status.textContent = "Richiesta annullata: nessun dato è uscito dal computer."; status.style.color = ""; return; }
-    status.textContent = "Invio in corso…"; status.style.color = ""; resHead.textContent = ""; resBody.value = "";
+    const plain = /^http:\/\/(?!(127\.0\.0\.1|localhost|\[::1\])[:/])/i.test(r.url);
+    status.textContent = plain ? "Invio in corso… Attenzione: indirizzo non cifrato (HTTP), chiavi e dati viaggiano in chiaro." : "Invio in corso…"; status.style.color = ""; resHead.textContent = ""; resBody.value = "";
     try {
       const x = await callJ("http_request", {method: r.method, url: r.url, headers: r.headers.map(([k, v]) => k + ": " + v).join("\n"), body: r.body, follow: follow.checked ? "1" : "0", timeout: "60", confirm: "1"});
       HTTPST.last = x; status.textContent = "HTTP " + x.status + " · " + x.ms + " ms · " + fmtSize(x.size) + (x.truncated ? " · TRONCATA a 5 MB" : ""); status.style.color = x.status >= 400 ? "var(--err2)" : "var(--ok, #4ade80)";

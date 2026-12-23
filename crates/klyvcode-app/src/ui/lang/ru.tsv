@@ -5656,3 +5656,75 @@ debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso
 su Linux l'aggiornamento automatico non c'è: scarica il nuovo KlyvCode-x86_64.AppImage dalla pagina delle versioni su GitHub	в Linux автоматического обновления нет: скачайте новый KlyvCode-x86_64.AppImage со страницы релизов на GitHub
 Editor nuovo (CodeMirror, in prova)	Новый редактор (CodeMirror, тестовый)
 Vale per i file aperti da ora: cursori multipli con Alt+clic, ripiegamento e colori più precisi	Действует для файлов, открытых с этого момента: несколько курсоров по Alt+клик, сворачивание и более точные цвета
+API Tester	Тестер API
+API personalizzate	Свои API
+API salvate	Сохранённые API
+Aggiorna il catalogo	Обновить каталог
+Aggiornamento annullato	Обновление отменено
+Altro	Другое
+Categoria (es. Lavoro, Meteo)	Категория (напр. Работа, Погода)
+Categorie	Категории
+Chiavi	Ключи
+Controlla il collegamento	Проверить ссылку
+Controlla tutti i collegamenti salvati	Проверить все сохранённые ссылки
+Controllo finito	Проверка завершена
+Cultura e tempo libero	Культура и досуг
+Dati e statistiche	Данные и статистика
+Documentazione (indirizzo)	Документация (адрес)
+Documentazione ↗	Документация ↗
+Endpoint	Конечная точка
+Endpoint (dalla documentazione)	Конечная точка (из документации)
+Esempi di codice	Примеры кода
+Esplora API	Обзор API
+Esporta / importa: JSON delle tue API	Экспорт / импорт: JSON ваших API
+Esporta e importa	Экспорт и импорт
+Finanza e commercio	Финансы и торговля
+Giochi	Игры
+Il catalogo resta in cache e si consulta anche senza rete. L'elenco viene da public-apis (licenza MIT, testo in apicat/LICENSE-public-apis.txt nei sorgenti): ogni servizio elencato ha le proprie condizioni d'uso e licenze, che vanno rispettate. Prezzi, limiti e disponibilità non sono nell'elenco: controllali sul sito del servizio	Каталог кэшируется и доступен без сети. Список взят из public-apis (лицензия MIT, текст в apicat/LICENSE-public-apis.txt в исходниках): у каждого сервиса свои условия использования и лицензии, их нужно соблюдать. Цен, лимитов и доступности в списке нет: проверяйте их на сайте сервиса
+Immagini e video	Изображения и видео
+In uso la copia inclusa in KlyvCode	Используется копия, входящая в KlyvCode
+Indirizzo base, es. https://api.esempio.it/v1	Базовый адрес, напр. https://api.example.com/v1
+Indirizzo non cifrato (HTTP): non inviare chiavi o dati personali	Незашифрованный адрес (HTTP): не отправляйте ключи и личные данные
+L'esportazione non contiene chiavi: quelle restano solo in «Chiavi»	Экспорт не содержит ключей: они остаются только в разделе «Ключи»
+L'indirizzo dell'elenco di solito è la pagina del servizio o della documentazione: per l'esempio scrivi l'endpoint vero indicato lì. Il codice si modifica liberamente dopo l'inserimento	Адрес в списке обычно ведёт на страницу сервиса или документации: для примера укажите настоящую конечную точку оттуда. После вставки код можно свободно менять
+L'indirizzo della documentazione non è valido	Адрес документации недействителен
+L'indirizzo deve iniziare con https:// (o http://)	Адрес должен начинаться с https:// (или http://)
+Le richieste si salvano senza credenziali. Clic per riaprirne una nell'API Tester	Запросы сохраняются без учётных данных. Нажмите, чтобы снова открыть запрос в тестере API
+Le sottocategorie sono quelle dell'elenco public-apis. Nell'elenco non ci sono API di database o di automazione: le API che aggiungi tu possono avere qualsiasi categoria	Подкатегории взяты из списка public-apis. В списке нет API баз данных и автоматизации: добавленные вами API могут иметь любую категорию
+Mappe e geolocalizzazione	Карты и геолокация
+Meteo e ambiente	Погода и окружающая среда
+Metodo	Метод
+Mostra altre 60	Показать ещё 60
+Musica	Музыка
+Nell'API Tester scrivi {{chiave:NOME}} dove serve la chiave (intestazione): viene inserita solo quando la richiesta parte, non compare nel codice generato, nella cronologia o nei log. Negli esempi di codice la chiave si legge da una variabile d'ambiente	В тестере API пишите {{chiave:ИМЯ}} там, где нужен ключ (заголовок): он подставляется только при отправке запроса и не появляется ни в сгенерированном коде, ни в истории, ни в журналах. В примерах кода ключ читается из переменной окружения
+Nessuna API personalizzata. Restano separate dal catalogo predefinito	Нет своих API. Они хранятся отдельно от стандартного каталога
+Nessuna API salvata: usa «☆ Salva» su una scheda	Нет сохранённых API: нажмите «☆ Сохранить» на карточке
+Nessuna chiave	Без ключа
+Nessuna richiesta inviata dall'API Tester	Из тестера API не отправлено ни одного запроса
+Nome, es. OPENWEATHERMAP_KEY	Имя, напр. OPENWEATHERMAP_KEY
+Notizie	Новости
+Nuova	Новая
+Nuovo file con l'esportazione	Новый файл с экспортом
+OAuth	OAuth
+OAuth / Bearer	OAuth / Bearer
+Percorso di esempio, es. /utenti?pagina=1	Пример пути, напр. /users?page=1
+Prova nell'API Tester	Попробовать в тестере API
+Qualsiasi autenticazione	Любая аутентификация
+Richieste recenti	Недавние запросы
+Salvata	Сохранено
+Scarico	Загрузка
+Scienza e salute	Наука и здоровье
+Serve un nome	Нужно имя
+Sito / documentazione ↗	Сайт / документация ↗
+Social network	Социальные сети
+Sorgente	Источник
+Sorgente del catalogo	Источник каталога
+Sport	Спорт
+Sviluppo e programmazione	Разработка и программирование
+Togli la chiave dall'indirizzo: salvala in «Chiavi» e usala come {{chiave:NOME}}	Уберите ключ из адреса: сохраните его в «Ключи» и используйте как {{chiave:ИМЯ}}
+Torna alla copia inclusa	Вернуться к встроенной копии
+Tutte le categorie	Все категории
+solo HTTPS	только HTTPS
+solo con CORS (utilizzabili dal browser)	только с CORS (можно вызывать из браузера)
+Catalogo API	Каталог API
+Cerca, prova e integra API pubbliche (elenco public-apis) e le tue: categorie, filtri, esempi di codice, chiavi cifrate, API Tester	Ищите, пробуйте и подключайте публичные API (список public-apis) и свои: категории, фильтры, примеры кода, зашифрованные ключи, тестер API

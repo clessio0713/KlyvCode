@@ -5656,3 +5656,75 @@ debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso
 su Linux l'aggiornamento automatico non c'è: scarica il nuovo KlyvCode-x86_64.AppImage dalla pagina delle versioni su GitHub	no Linux não há atualização automática: baixe o novo KlyvCode-x86_64.AppImage na página de versões no GitHub
 Editor nuovo (CodeMirror, in prova)	Editor novo (CodeMirror, em teste)
 Vale per i file aperti da ora: cursori multipli con Alt+clic, ripiegamento e colori più precisi	Vale para os arquivos abertos a partir de agora: vários cursores com Alt+clique, recolhimento e cores mais precisas
+API Tester	Testador de API
+API personalizzate	APIs personalizadas
+API salvate	APIs salvas
+Aggiorna il catalogo	Atualizar o catálogo
+Aggiornamento annullato	Atualização cancelada
+Altro	Outros
+Categoria (es. Lavoro, Meteo)	Categoria (ex. Trabalho, Clima)
+Categorie	Categorias
+Chiavi	Chaves
+Controlla il collegamento	Verificar o link
+Controlla tutti i collegamenti salvati	Verificar todos os links salvos
+Controllo finito	Verificação concluída
+Cultura e tempo libero	Cultura e lazer
+Dati e statistiche	Dados e estatísticas
+Documentazione (indirizzo)	Documentação (endereço)
+Documentazione ↗	Documentação ↗
+Endpoint	Endpoint
+Endpoint (dalla documentazione)	Endpoint (da documentação)
+Esempi di codice	Exemplos de código
+Esplora API	Explorar APIs
+Esporta / importa: JSON delle tue API	Exportar / importar: JSON das suas APIs
+Esporta e importa	Exportar e importar
+Finanza e commercio	Finanças e comércio
+Giochi	Jogos
+Il catalogo resta in cache e si consulta anche senza rete. L'elenco viene da public-apis (licenza MIT, testo in apicat/LICENSE-public-apis.txt nei sorgenti): ogni servizio elencato ha le proprie condizioni d'uso e licenze, che vanno rispettate. Prezzi, limiti e disponibilità non sono nell'elenco: controllali sul sito del servizio	O catálogo fica em cache e pode ser consultado também sem rede. A lista vem do public-apis (licença MIT, texto em apicat/LICENSE-public-apis.txt nas fontes): cada serviço listado tem suas próprias condições de uso e licenças, que devem ser respeitadas. Preços, limites e disponibilidade não estão na lista: verifique-os no site do serviço
+Immagini e video	Imagens e vídeo
+In uso la copia inclusa in KlyvCode	Usando a cópia incluída no KlyvCode
+Indirizzo base, es. https://api.esempio.it/v1	Endereço base, ex. https://api.exemplo.com/v1
+Indirizzo non cifrato (HTTP): non inviare chiavi o dati personali	Endereço não criptografado (HTTP): não envie chaves nem dados pessoais
+L'esportazione non contiene chiavi: quelle restano solo in «Chiavi»	A exportação não contém chaves: elas ficam só em «Chaves»
+L'indirizzo dell'elenco di solito è la pagina del servizio o della documentazione: per l'esempio scrivi l'endpoint vero indicato lì. Il codice si modifica liberamente dopo l'inserimento	O endereço da lista geralmente é a página do serviço ou da documentação: para o exemplo, escreva o endpoint real indicado lá. O código pode ser modificado livremente após a inserção
+L'indirizzo della documentazione non è valido	O endereço da documentação não é válido
+L'indirizzo deve iniziare con https:// (o http://)	O endereço deve começar com https:// (ou http://)
+Le richieste si salvano senza credenziali. Clic per riaprirne una nell'API Tester	As requisições são salvas sem credenciais. Clique para reabrir uma no testador de API
+Le sottocategorie sono quelle dell'elenco public-apis. Nell'elenco non ci sono API di database o di automazione: le API che aggiungi tu possono avere qualsiasi categoria	As subcategorias são as da lista public-apis. A lista não tem APIs de banco de dados nem de automação: as APIs que você adicionar podem ter qualquer categoria
+Mappe e geolocalizzazione	Mapas e geolocalização
+Meteo e ambiente	Clima e meio ambiente
+Metodo	Método
+Mostra altre 60	Mostrar mais 60
+Musica	Música
+Nell'API Tester scrivi {{chiave:NOME}} dove serve la chiave (intestazione): viene inserita solo quando la richiesta parte, non compare nel codice generato, nella cronologia o nei log. Negli esempi di codice la chiave si legge da una variabile d'ambiente	No testador de API, escreva {{chiave:NOME}} onde a chave for necessária (cabeçalho): ela é inserida só quando a requisição é enviada e não aparece no código gerado, no histórico nem nos logs. Nos exemplos de código, a chave é lida de uma variável de ambiente
+Nessuna API personalizzata. Restano separate dal catalogo predefinito	Nenhuma API personalizada. Elas ficam separadas do catálogo padrão
+Nessuna API salvata: usa «☆ Salva» su una scheda	Nenhuma API salva: use «☆ Salvar» em uma ficha
+Nessuna chiave	Nenhuma chave
+Nessuna richiesta inviata dall'API Tester	Nenhuma requisição enviada pelo testador de API
+Nome, es. OPENWEATHERMAP_KEY	Nome, ex. OPENWEATHERMAP_KEY
+Notizie	Notícias
+Nuova	Nova
+Nuovo file con l'esportazione	Novo arquivo com a exportação
+OAuth	OAuth
+OAuth / Bearer	OAuth / Bearer
+Percorso di esempio, es. /utenti?pagina=1	Caminho de exemplo, ex. /usuarios?pagina=1
+Prova nell'API Tester	Testar no testador de API
+Qualsiasi autenticazione	Qualquer autenticação
+Richieste recenti	Requisições recentes
+Salvata	Salva
+Scarico	Baixando
+Scienza e salute	Ciência e saúde
+Serve un nome	É necessário um nome
+Sito / documentazione ↗	Site / documentação ↗
+Social network	Redes sociais
+Sorgente	Fonte
+Sorgente del catalogo	Fonte do catálogo
+Sport	Esporte
+Sviluppo e programmazione	Desenvolvimento e programação
+Togli la chiave dall'indirizzo: salvala in «Chiavi» e usala come {{chiave:NOME}}	Tire a chave do endereço: salve-a em «Chaves» e use-a como {{chiave:NOME}}
+Torna alla copia inclusa	Voltar à cópia incluída
+Tutte le categorie	Todas as categorias
+solo HTTPS	apenas HTTPS
+solo con CORS (utilizzabili dal browser)	apenas com CORS (utilizáveis no navegador)
+Catalogo API	Catálogo de APIs
+Cerca, prova e integra API pubbliche (elenco public-apis) e le tue: categorie, filtri, esempi di codice, chiavi cifrate, API Tester	Pesquise, teste e integre APIs públicas (lista public-apis) e as suas: categorias, filtros, exemplos de código, chaves criptografadas, testador de API

@@ -544,7 +544,9 @@ pub fn api(name: &str, p: &Params) -> Option<Res> {
             if arg(p, "confirm") != "1" {
                 return Err("serve il permesso dell'utente per questa richiesta di rete".into());
             }
-            let r = http_request(arg(p, "method"), need(p, "url")?, arg(p, "headers"), arg(p, "body"), arg(p, "follow") == "1", arg(p, "timeout").parse().unwrap_or(30))?;
+            // {{chiave:NOME}} → chiave salvata nel Catalogo API, solo qui, mai nell'interfaccia
+            let headers = crate::apicat::fill_keys(arg(p, "headers"))?;
+            let r = http_request(arg(p, "method"), need(p, "url")?, &headers, arg(p, "body"), arg(p, "follow") == "1", arg(p, "timeout").parse().unwrap_or(30))?;
             ok(http_json(&r))
         })(),
         "hex_dump" => (|| {

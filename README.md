@@ -2,7 +2,7 @@
 
 Pagina di presentazione: https://clessio0713.github.io/KlyvCode/
 
-KlyvCode v.0.2.27
+KlyvCode v.0.2.28
 Ambiente di sviluppo (IDE) per Windows e Linux, gratuito e open source, di Clessio Barone.
 
 KlyvCode serve per scrivere, eseguire e correggere programmi in molti linguaggi, in un'unica finestra. È pensato sia per chi programma da tempo sia per studenti, docenti e principianti.
@@ -33,6 +33,7 @@ Cosa sa fare
 - Palette dei comandi (Ctrl+Maiusc+P), terminale, confronto tra file, attività e test.
 - CodeFlow (Altri strumenti): calcolatrice, convertitori, strumenti per JSON, XML e SQL, crea programma (un .exe o una cartella pronta da distribuire), aggiornamenti.
 - Universal Developer Hub (dalla v.0.2.16, pulsante Strumenti): 41 strumenti con ricerca, preferiti e cronologia: formattatori e validatori (JSON, XML, YAML, SQL, CSS, HTML, JS), regex, confronto testi, JSON Schema/diff/JSONPath, CSV/JSON → SQL, API Studio (HTTP, GraphQL, raccolte, OpenAPI, generazione di codice), cURL, URL, Playground HTML/CSS/JS, SVG, JWT, hash e HMAC, chiavi SSH, UUID, dati di prova, timestamp, cron, MIME, colori e contrasto, codice in immagine, visualizzatore esadecimale, Auto-Detect del progetto e, dalla v.0.2.17, Database Explorer (SQLite, PostgreSQL, MySQL, MariaDB, SQL Server), Performance Analyzer (tempo, CPU, memoria, profiler per funzione), copertura del codice (Python, JavaScript, Go) e client WebSocket.
+- Catalogo API (dalla v.0.2.28, nel Hub): circa 2800 API pubbliche dall'elenco public-apis, consultabili anche senza rete, con categorie, filtri, controllo dei collegamenti, esempi di codice in 9 linguaggi (chiave da variabile d'ambiente), prova nell'API Studio, API personalizzate con esportazione e importazione, chiavi cifrate (Windows) inserite solo quando la richiesta parte.
 - Intelligenza artificiale facoltativa (spenta finché non la accendi): Claude, ChatGPT/Codex, Gemini, Mistral, DeepSeek, servizi compatibili OpenAI e Ollama in locale; agenti Claude Code, Codex, Gemini CLI e Copilot CLI aperti nel terminale. Anteprima di ogni invio, chiavi cifrate, codice ricevuto mai eseguito da solo.
 - Estensioni JavaScript (dalla v.0.2.17): installazione da cartella, attivazione con approvazione delle funzioni, esecuzione in un riquadro isolato senza rete né file.
 - KlyvCode Guide (pulsante ?): 52 tutorial per Beginner, Education, Developer e IA con evidenziazione dell'interfaccia vera, ricerca per domande, progressi e ripresa.

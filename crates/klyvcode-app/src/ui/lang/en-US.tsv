@@ -5656,3 +5656,75 @@ debugpy (protocollo standard DAP, se installato) oppure pdb, il debugger incluso
 su Linux l'aggiornamento automatico non c'è: scarica il nuovo KlyvCode-x86_64.AppImage dalla pagina delle versioni su GitHub	on Linux there is no automatic update: download the new KlyvCode-x86_64.AppImage from the releases page on GitHub
 Editor nuovo (CodeMirror, in prova)	New editor (CodeMirror, preview)
 Vale per i file aperti da ora: cursori multipli con Alt+clic, ripiegamento e colori più precisi	Applies to files opened from now on: multiple cursors with Alt+click, folding and more precise colors
+API Tester	API Tester
+API personalizzate	Custom APIs
+API salvate	Saved APIs
+Aggiorna il catalogo	Update the catalog
+Aggiornamento annullato	Update canceled
+Altro	Other
+Categoria (es. Lavoro, Meteo)	Category (e.g. Work, Weather)
+Categorie	Categories
+Chiavi	Keys
+Controlla il collegamento	Check the link
+Controlla tutti i collegamenti salvati	Check all saved links
+Controllo finito	Check finished
+Cultura e tempo libero	Culture and leisure
+Dati e statistiche	Data and statistics
+Documentazione (indirizzo)	Documentation (address)
+Documentazione ↗	Documentation ↗
+Endpoint	Endpoint
+Endpoint (dalla documentazione)	Endpoint (from the documentation)
+Esempi di codice	Code examples
+Esplora API	Explore APIs
+Esporta / importa: JSON delle tue API	Export / import: JSON of your APIs
+Esporta e importa	Export and import
+Finanza e commercio	Finance and commerce
+Giochi	Games
+Il catalogo resta in cache e si consulta anche senza rete. L'elenco viene da public-apis (licenza MIT, testo in apicat/LICENSE-public-apis.txt nei sorgenti): ogni servizio elencato ha le proprie condizioni d'uso e licenze, che vanno rispettate. Prezzi, limiti e disponibilità non sono nell'elenco: controllali sul sito del servizio	The catalog is cached and can be browsed offline too. The list comes from public-apis (MIT license, text in apicat/LICENSE-public-apis.txt in the sources): each listed service has its own terms of use and licenses, which must be respected. Prices, limits and availability are not in the list: check them on the service's website
+Immagini e video	Images and video
+In uso la copia inclusa in KlyvCode	Using the copy included in KlyvCode
+Indirizzo base, es. https://api.esempio.it/v1	Base address, e.g. https://api.example.com/v1
+Indirizzo non cifrato (HTTP): non inviare chiavi o dati personali	Unencrypted address (HTTP): do not send keys or personal data
+L'esportazione non contiene chiavi: quelle restano solo in «Chiavi»	The export contains no keys: they stay only in «Keys»
+L'indirizzo dell'elenco di solito è la pagina del servizio o della documentazione: per l'esempio scrivi l'endpoint vero indicato lì. Il codice si modifica liberamente dopo l'inserimento	The address in the list is usually the service or documentation page: for the example, enter the real endpoint given there. The code can be freely edited after inserting it
+L'indirizzo della documentazione non è valido	The documentation address is not valid
+L'indirizzo deve iniziare con https:// (o http://)	The address must start with https:// (or http://)
+Le richieste si salvano senza credenziali. Clic per riaprirne una nell'API Tester	Requests are saved without credentials. Click to reopen one in the API Tester
+Le sottocategorie sono quelle dell'elenco public-apis. Nell'elenco non ci sono API di database o di automazione: le API che aggiungi tu possono avere qualsiasi categoria	The subcategories are those of the public-apis list. The list has no database or automation APIs: the APIs you add can have any category
+Mappe e geolocalizzazione	Maps and geolocation
+Meteo e ambiente	Weather and environment
+Metodo	Method
+Mostra altre 60	Show 60 more
+Musica	Music
+Nell'API Tester scrivi {{chiave:NOME}} dove serve la chiave (intestazione): viene inserita solo quando la richiesta parte, non compare nel codice generato, nella cronologia o nei log. Negli esempi di codice la chiave si legge da una variabile d'ambiente	In the API Tester write {{chiave:NAME}} where the key is needed (header): it is inserted only when the request is sent and does not appear in generated code, history or logs. In the code examples the key is read from an environment variable
+Nessuna API personalizzata. Restano separate dal catalogo predefinito	No custom APIs. They are kept separate from the default catalog
+Nessuna API salvata: usa «☆ Salva» su una scheda	No saved APIs: use «☆ Save» on a card
+Nessuna chiave	No key
+Nessuna richiesta inviata dall'API Tester	No requests sent from the API Tester
+Nome, es. OPENWEATHERMAP_KEY	Name, e.g. OPENWEATHERMAP_KEY
+Notizie	News
+Nuova	New
+Nuovo file con l'esportazione	New file with the export
+OAuth	OAuth
+OAuth / Bearer	OAuth / Bearer
+Percorso di esempio, es. /utenti?pagina=1	Example path, e.g. /users?page=1
+Prova nell'API Tester	Try in the API Tester
+Qualsiasi autenticazione	Any authentication
+Richieste recenti	Recent requests
+Salvata	Saved
+Scarico	Downloading
+Scienza e salute	Science and health
+Serve un nome	A name is required
+Sito / documentazione ↗	Website / documentation ↗
+Social network	Social networks
+Sorgente	Source
+Sorgente del catalogo	Catalog source
+Sport	Sport
+Sviluppo e programmazione	Development and programming
+Togli la chiave dall'indirizzo: salvala in «Chiavi» e usala come {{chiave:NOME}}	Remove the key from the address: save it in «Keys» and use it as {{chiave:NAME}}
+Torna alla copia inclusa	Go back to the included copy
+Tutte le categorie	All categories
+solo HTTPS	HTTPS only
+solo con CORS (utilizzabili dal browser)	CORS only (usable from the browser)
+Catalogo API	API catalog
+Cerca, prova e integra API pubbliche (elenco public-apis) e le tue: categorie, filtri, esempi di codice, chiavi cifrate, API Tester	Search, try and integrate public APIs (public-apis list) and your own: categories, filters, code examples, encrypted keys, API Tester

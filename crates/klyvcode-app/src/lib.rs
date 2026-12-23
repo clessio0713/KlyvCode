@@ -4,6 +4,7 @@ pub mod account;
 pub mod ai;
 pub mod actions;
 pub mod api2;
+pub mod apicat;
 pub mod catalog;
 pub mod catinfo;
 pub mod checker;
