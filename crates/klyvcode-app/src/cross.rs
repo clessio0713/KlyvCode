@@ -1042,6 +1042,8 @@ mod tests {
         assert!(done.report.contains(t.label()), "{}", done.report);
         assert!(done.report.contains("chmod +x"));
         if let (Some(unzip), true) = (find_working("unzip"), cfg!(unix)) {
+            #[cfg(not(unix))]
+            let _ = unzip;
             #[cfg(unix)]
             {
                 use std::os::unix::fs::PermissionsExt;
