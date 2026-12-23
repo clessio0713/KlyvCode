@@ -516,7 +516,7 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - Limite noto: le versioni precedenti alla 0.2.18 cercano gli aggiornamenti nella repository col nome precedente, che non esiste più; per loro serve un download a mano una volta.
 - UI: `js_menu.js` (nuovo, ultimo file della pagina) costruisce `#menubar` da `MENU_DEF` (ogni voce è un id di `CMDS`; voci senza comando non compaiono); clic per aprire, Esc/frecce, sottomenu a più livelli; `menuHidden`/`menuCustom` nel profilo; layout salvati (`layouts`, `layoutActive`); barra laterale nascondibile (`sideHidden`) e ridimensionabile (`sideW`, 180-600 px, maniglia `#sidegrip`). `#app` ha una riga in più (`auto`) per la barra dei menu.
 - Colori che a volte non restavano salvati: le impostazioni si scrivono 250 ms dopo l'ultima modifica e l'uscita subito dopo le perdeva. Ora `flushProfiles()` le scrive prima di `quit` e `pagehide` le invia con `fetch(..., {keepalive: true})`.
-- Logo ufficiale vettoriale `assets/logo.svg` (ricostruito da `logo.webp`); pagina di presentazione `docs/index.html` (GitHub Pages dalla cartella `docs`) con `docs/logo.svg` e `docs/presentazione.png` in cima al README.
+- Logo ufficiale vettoriale `assets/logo.svg` (ricostruito da `logo.webp`); pagina di presentazione `docs/index.html` (GitHub Pages dalla cartella `docs`) con `docs/logo.svg` e `docs/presentazione-0.2.27.png` in cima al README.
 - Traduzioni: 155 nuove voci nei 9 pacchetti (menu, personalizzazione, layout).
 
 ## v.0.2.19: progetto per il debug (F5) del codice convertito, in tutti i linguaggi

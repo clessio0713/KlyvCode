@@ -1,4 +1,4 @@
-<p align="center"><a href="https://clessio0713.github.io/KlyvCode/"><img src="docs/presentazione.png" alt="KlyvCode: apri qualsiasi codice, con un solo programma"></a></p>
+<p align="center"><a href="https://clessio0713.github.io/KlyvCode/"><img src="docs/presentazione-0.2.27.png" alt="KlyvCode: apri qualsiasi codice, con un solo programma"></a></p>
 
 Pagina di presentazione: https://clessio0713.github.io/KlyvCode/
 
