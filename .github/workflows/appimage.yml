@@ -5,6 +5,10 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release a cui allegare l'AppImage (es. v.0.2.27); vuoto = solo file nella pagina Actions"
+        required: false
 permissions:
   contents: write
 jobs:
@@ -12,6 +16,8 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
       - uses: dtolnay/rust-toolchain@stable
       - name: appimagetool
         run: |
@@ -23,10 +29,10 @@ jobs:
       - name: Crea l'AppImage
         run: ./crea-appimage.sh
       - name: Allega alla release
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || inputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" KlyvCode-x86_64.AppImage KlyvCode-x86_64.AppImage.sha256 --clobber
+        run: gh release upload "${{ github.event.release.tag_name || inputs.tag }}" KlyvCode-x86_64.AppImage KlyvCode-x86_64.AppImage.sha256 --clobber
       - uses: actions/upload-artifact@v4
         with:
           name: KlyvCode-x86_64.AppImage
