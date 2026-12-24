@@ -638,7 +638,7 @@ mod tests {
     #[test]
     fn recent_repositories_are_listed_removed_and_missing_ones_flagged() {
         let d = tmp("rec");
-        std::env::set_var("KLYVCODE_CONFIG_DIR", d.join("cfg"));
+        let _g = crate::store::test_dir(&d.join("cfg"));
         let r1 = d.join("uno");
         fs::create_dir_all(r1.join(".git")).unwrap();
         recent_add(r1.to_str().unwrap()).unwrap();

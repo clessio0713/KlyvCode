@@ -1,0 +1,41 @@
+# Compila KlyvCode ed esegue tutti i test su Windows e Linux a ogni modifica.
+# Non pubblica niente: legge soltanto il codice, senza segreti.
+name: Prove Windows e Linux
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prove-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  prove:
+    strategy:
+      # un errore su un sistema non deve nascondere il risultato dell'altro
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      # i file incorporati nel programma devono restare come nella repo (fine riga compresi)
+      - name: Scarica i file senza convertire i fine riga
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      # nei test vale la configurazione normale di Git: su Windows converte i fine riga
+      - name: Ripristina la configurazione di Git
+        run: git config --global --unset core.autocrlf
+      - name: Rust stabile
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+      - name: Test
+        run: cargo test --release --locked --workspace --no-fail-fast
+      - name: Finestra di KlyvCode (solo Windows)
+        if: runner.os == 'Windows'
+        run: cargo build --release --locked --manifest-path window/Cargo.toml

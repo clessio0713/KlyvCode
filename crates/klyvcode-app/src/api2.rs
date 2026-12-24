@@ -1297,19 +1297,13 @@ fn ext_list() -> Res {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::{Mutex, Once};
-
-    static LOCK: Mutex<()> = Mutex::new(());
-    static INIT: Once = Once::new();
 
     /// Cartella delle impostazioni di prova, pulita a ogni test; i test sono seriali.
     fn sandbox(tag: &str) -> (std::sync::MutexGuard<'static, ()>, PathBuf) {
-        let g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        INIT.call_once(|| {});
         let d = std::env::temp_dir().join(format!("lc_api2_{tag}_{}", std::process::id()));
+        let g = crate::store::test_dir(&d.join("cfg"));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
-        std::env::set_var("KLYVCODE_CONFIG_DIR", d.join("cfg"));
         (g, d)
     }
 

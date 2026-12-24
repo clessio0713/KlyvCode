@@ -45,9 +45,23 @@ fn dir_base() -> Option<PathBuf> {
     std::env::var_os("APPDATA").map(PathBuf::from)
 }
 
+/// Cartella delle impostazioni per un test. È una variabile di tutto il processo: chi la cambia
+/// tiene il blocco fino alla fine, altrimenti un altro test la sposterebbe a metà.
+#[cfg(test)]
+pub(crate) fn test_dir(d: &std::path::Path) -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    std::env::set_var("KLYVCODE_CONFIG_DIR", d);
+    g
+}
+
 pub fn dir() -> Option<PathBuf> {
     if let Some(d) = std::env::var_os("KLYVCODE_CONFIG_DIR").filter(|d| !d.is_empty()) {
         return Some(PathBuf::from(d));
+    }
+    // i test non leggono né scrivono mai le impostazioni vere dell'utente
+    if cfg!(test) {
+        return Some(std::env::temp_dir().join(format!("lc_test_cfg_{}", std::process::id())));
     }
     if let Some(d) = portable_dir() {
         return Some(d);

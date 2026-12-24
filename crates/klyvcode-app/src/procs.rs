@@ -1251,6 +1251,7 @@ mod tests {
     fn a_running_script_receives_typed_input_and_can_be_stopped() {
         let pr = Procs::new();
         let d = temp("run");
+        let _g = crate::store::test_dir(&d.join("cfg"));
         let script = |name: &str, sh: &str, bat: &str| {
             let (ext, body) = if cfg!(windows) { ("bat", bat) } else { ("sh", sh) };
             let f = d.join(format!("{name}.{ext}"));
@@ -1332,6 +1333,7 @@ mod tests {
         }
         let pr = Procs::new();
         let d = temp("runcfg");
+        let _g = crate::store::test_dir(&d.join("cfg"));
         fs::create_dir_all(d.join("lavoro")).unwrap();
         let f = d.join("cfg_prova.py");
         fs::write(&f, "import os, sys\nprint('ARGS', sys.argv[1:])\nprint('CWD', os.path.basename(os.getcwd()))\nprint('ENV', os.environ.get('MIA_VAR'))\nprint('TOKEN', os.environ.get('GITHUB_TOKEN'))\n").unwrap();
@@ -1582,7 +1584,7 @@ mod tests {
         }
         let pr = Procs::new();
         let d = temp("net");
-        std::env::set_var("KLYVCODE_CONFIG_DIR", d.join("cfg"));
+        let _g = crate::store::test_dir(&d.join("cfg"));
         let srv = d.join("server.git");
         fs::create_dir_all(&srv).unwrap();
         git_ok(&srv, &["init", "--bare", "-b", "main"]);
