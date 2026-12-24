@@ -1708,7 +1708,7 @@ mod tests {
             ],
         )
         .unwrap();
-        assert_eq!(fs::read_to_string(d.join("a.txt")).unwrap(), "altro\n");
+        assert_eq!(fs::read_to_string(d.join("a.txt")).unwrap().replace("\r\n", "\n"), "altro\n");
         t(
             "git_merge_continue",
             &[("dir", pd), ("author", "T"), ("email", "t@e.com")],
@@ -1738,7 +1738,7 @@ mod tests {
         );
         assert!(t("git_merge_abort", &[("dir", pd)]).is_err());
         t("git_merge_abort", &[("dir", pd), ("confirm", "1")]).unwrap();
-        assert_eq!(fs::read_to_string(d.join("a.txt")).unwrap(), "terzo\n");
+        assert_eq!(fs::read_to_string(d.join("a.txt")).unwrap().replace("\r\n", "\n"), "terzo\n");
         let _ = fs::remove_dir_all(&d);
     }
 
@@ -2187,7 +2187,7 @@ mod tests {
             &[("dir", pds), ("paths", "a.txt"), ("confirm", "1")],
         )
         .unwrap();
-        assert_eq!(fs::read_to_string(pd.join("a.txt")).unwrap(), "uno\n");
+        assert_eq!(fs::read_to_string(pd.join("a.txt")).unwrap().replace("\r\n", "\n"), "uno\n");
         assert!(t(
             "git_discard",
             &[("dir", pds), ("paths", "a.txt"), ("confirm", "1")]
@@ -2206,7 +2206,7 @@ mod tests {
             ],
         )
         .unwrap();
-        assert_eq!(fs::read_to_string(pd.join("a.txt")).unwrap(), "uno\n");
+        assert_eq!(fs::read_to_string(pd.join("a.txt")).unwrap().replace("\r\n", "\n"), "uno\n");
         assert!(!pd.join("nuovo.txt").exists());
         let l = call("git_stash_list", &[("dir", pds)]).unwrap();
         assert_eq!(l.as_array().unwrap().len(), 1);
@@ -2219,10 +2219,10 @@ mod tests {
         .contains("non ci sono"));
         t("git_stash_apply", &[("dir", pds), ("index", "0")]).unwrap();
         assert_eq!(
-            fs::read_to_string(pd.join("a.txt")).unwrap(),
+            fs::read_to_string(pd.join("a.txt")).unwrap().replace("\r\n", "\n"),
             "lavoro a metà\n"
         );
-        assert_eq!(fs::read_to_string(pd.join("nuovo.txt")).unwrap(), "mio\n");
+        assert_eq!(fs::read_to_string(pd.join("nuovo.txt")).unwrap().replace("\r\n", "\n"), "mio\n");
         assert_eq!(
             call("git_stash_list", &[("dir", pds)])
                 .unwrap()
@@ -2265,7 +2265,7 @@ mod tests {
             .unwrap()
             .is_empty());
         assert_eq!(
-            fs::read_to_string(pd.join("a.txt")).unwrap(),
+            fs::read_to_string(pd.join("a.txt")).unwrap().replace("\r\n", "\n"),
             "lavoro a metà\n"
         );
         // gli snapshot dentro il repository vengono ignorati (solo .git/info/exclude)

@@ -119,9 +119,9 @@ impl Repo {
         let cfg = RunConfig {
             timeout: Duration::from_secs(60),
             cwd: Some(self.path.clone()),
+            // la configurazione di sistema resta attiva: deve essere la stessa del clone (core.autocrlf)
             env: vec![
                 ("GIT_TERMINAL_PROMPT".into(), "0".into()),
-                ("GIT_CONFIG_NOSYSTEM".into(), "1".into()),
                 ("LC_ALL".into(), "C".into()),
             ],
             ..RunConfig::default()
@@ -748,7 +748,7 @@ pub fn clone_args(url: &str, dest: &str) -> Vec<String> {
     .collect()
 }
 
-#[cfg(all(test, unix))]
+#[cfg(test)]
 mod tests {
     use super::*;
     use std::fs;
@@ -1004,13 +1004,13 @@ mod tests {
         r.merge_abort().unwrap();
         assert!(!r.merge_in_progress());
         assert_eq!(
-            fs::read_to_string(r.path().join("c.txt")).unwrap(),
+            fs::read_to_string(r.path().join("c.txt")).unwrap().replace("\r\n", "\n"),
             "versione main\n"
         );
         assert!(r.merge("altro", "T", "t@e.com").is_err());
         r.resolve_with("c.txt", false).unwrap();
         assert_eq!(
-            fs::read_to_string(r.path().join("c.txt")).unwrap(),
+            fs::read_to_string(r.path().join("c.txt")).unwrap().replace("\r\n", "\n"),
             "versione altro\n"
         );
         let c = r.merge_continue("T", "t@e.com").unwrap();

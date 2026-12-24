@@ -1556,7 +1556,6 @@ mod tests {
         (num(&j, "exit"), out)
     }
 
-    #[cfg(unix)]
     #[test]
     fn real_git_clone_commit_push_fetch_pull_and_failed_clone_leaves_nothing() {
         if klyvcode_run::find_working("git").is_none() {
@@ -1618,7 +1617,11 @@ mod tests {
         );
         assert_eq!(code, 0, "{out}");
         let copia = d.join("copia");
-        assert_eq!(fs::read_to_string(copia.join("a.txt")).unwrap(), "uno\n");
+        let testo = fs::read_to_string(copia.join("a.txt")).unwrap();
+        assert_eq!(testo.replace("\r\n", "\n"), "uno\n");
+        // riscritto identico: non deve risultare modificato (stessi fine riga del clone)
+        fs::write(copia.join("a.txt"), &testo).unwrap();
+        assert!(klyvcode_git::Repo::open(&copia).status().unwrap().is_empty());
         // nuovo commit locale, anteprima e push (head deve coincidere)
         fs::write(copia.join("b.txt"), "due\n").unwrap();
         git_ok(&copia, &["add", "."]);
@@ -1678,7 +1681,7 @@ mod tests {
             ],
         );
         assert_eq!(code, 0, "{out}");
-        assert_eq!(fs::read_to_string(seed.join("b.txt")).unwrap(), "due\n");
+        assert_eq!(fs::read_to_string(seed.join("b.txt")).unwrap().replace("\r\n", "\n"), "due\n");
         // la cartella esistente non si sovrascrive
         assert!(pr
             .handle(

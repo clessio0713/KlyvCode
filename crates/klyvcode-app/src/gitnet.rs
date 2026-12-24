@@ -538,7 +538,7 @@ pub fn repo_info(dir: &str) -> Result<String, String> {
     ))
 }
 
-#[cfg(all(test, unix))]
+#[cfg(test)]
 mod tests {
     use super::*;
 
