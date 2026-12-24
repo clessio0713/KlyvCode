@@ -596,7 +596,7 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - `klyvcode-git` non imposta più `GIT_CONFIG_NOSYSTEM`: stato, differenze, rami e merge usano la stessa configurazione di `gitnet` (clone, pull). Prima, con `core.autocrlf=true` nella configurazione di sistema (Git per Windows), un file clonato e non toccato poteva risultare modificato e il cambio di ramo bloccarsi.
 - I test di `klyvcode-git`, `gitnet` e il test reale di clone, push e pull girano anche su Windows (prima solo su Unix).
 
-## Dopo la v.0.2.29: avvio dei programmi su Windows
+## v.0.2.30: Git, programmi e debugger su Windows
 
 - `klyvcode-run::find_working` su Windows preferisce `NOME.exe`, `NOME.cmd`, `NOME.bat` al file senza estensione: gli strumenti di npm hanno accanto uno script per Linux che Windows non sa avviare (errore 193).
 - `find_working` sceglie prima un `.exe`, anche se viene dopo nel PATH; `find_binary` accetta solo programmi veri (Crea programma, PHP per il web, Python con script su più righe).
