@@ -498,12 +498,13 @@ pub fn prepare(file: &str, confirm: bool) -> Result<Prepared, String> {
             // un file batch si avvia direttamente (Rust applica le regole di cmd.exe): con «cmd /c file»
             // un nome come «a&b.bat» verrebbe spezzato e «b.bat» eseguito come altro comando
             let (program, args) = if short == "cmd" {
-                // «%NOME%» nel percorso verrebbe sostituito da cmd.exe e non si può proteggere
-                if file.matches('%').count() > 1 {
-                    crate::procs::batch_args_ok(&[file.to_string()])?;
-                }
                 let abs = std::path::absolute(path).map_err(|e| e.to_string())?;
-                (abs.to_string_lossy().into_owned(), vec![])
+                let abs = abs.to_string_lossy().into_owned();
+                // «%NOME%» nel percorso verrebbe sostituito da cmd.exe e non si può proteggere
+                if abs.matches('%').count() > 1 {
+                    crate::procs::batch_args_ok(std::slice::from_ref(&abs))?;
+                }
+                (abs, vec![])
             } else {
                 let mut args: Vec<String> = pre.iter().map(|a| a.to_string()).collect();
                 args.push(file.to_string());
@@ -729,6 +730,9 @@ pub fn compile_for_debug(file: &str) -> Result<(PathBuf, PathBuf), String> {
             tools[0]
         )
     })?;
+    if ext == "rs" && !rust_debuggable() {
+        return Err("gdb non può leggere i programmi creati da Rust per Visual C++ (MSVC): per il debug serve la versione GNU di Rust (rustup default stable-x86_64-pc-windows-gnu)".into());
+    }
     let out_dir = temp_run_dir()?;
     let out = out_dir.join(if cfg!(windows) {
         "programma.exe"
@@ -760,6 +764,16 @@ pub fn compile_for_debug(file: &str) -> Result<(PathBuf, PathBuf), String> {
         }
         Ok(_) => Ok((out, out_dir)),
     }
+}
+
+/// `true` se rustc c'è e crea informazioni di debug che gdb sa leggere: su Windows non quelle MSVC (PDB).
+pub fn rust_debuggable() -> bool {
+    let Some(rustc) = find_working("rustc") else {
+        return false;
+    };
+    !cfg!(windows)
+        || run(&rustc.to_string_lossy(), &["-vV"], &cfg(Path::new("."), 30, None))
+            .is_ok_and(|o| !o.stdout.contains("-msvc"))
 }
 
 /// File di progetto minimo per compilare un singolo .cs con l'SDK .NET.
@@ -1470,7 +1484,8 @@ mod tests {
                 "rs" => if let Some(c) = tool("cargo") { ok(&dir, &c, &["build", "--offline", "-q"]) },
                 "go" => if let Some(g) = tool("go") { ok(&dir, &g, &["build", "-o", "prog", "."]) },
                 "c" => if let Some(c) = tool("cmake") { ok(&dir, &c, &["-S", ".", "-B", "build"]); ok(&dir, &c, &["--build", "build"]) },
-                "java" => if let Some(j) = tool("javac") { ok(&dir, &j, &["-encoding", "UTF-8", "-d", "out", &file]) },
+                // javac 8 non crea da solo la cartella di «-d»
+                "java" => if let Some(j) = tool("javac") { fs::create_dir_all(dir.join("out")).unwrap(); ok(&dir, &j, &["-encoding", "UTF-8", "-d", "out", &file]) },
                 "js" => if let Some(n) = tool("node") { ok(&dir, &n, &["--check", &file]) },
                 "php" => if let Some(ph) = tool("php") { ok(&dir, &ph, &["-l", &file]) },
                 _ => {}

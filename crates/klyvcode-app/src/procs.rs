@@ -569,11 +569,13 @@ impl Procs {
             return Err("serve la tua conferma: il server esegue il codice del progetto con i tuoi permessi".into());
         }
         let path = arg(p, "path")?;
-        let file = std::fs::canonicalize(path).map_err(|e| format!("{path}: {e}"))?;
+        std::fs::metadata(path).map_err(|e| format!("{path}: {e}"))?;
+        // «php -t» e npm non accettano i percorsi \\?\\ di canonicalize
+        let file = crate::guard::real_path(Path::new(path));
         let work = p
             .get("cwd")
             .filter(|v| !v.is_empty())
-            .and_then(|w| std::fs::canonicalize(w).ok());
+            .map(|w| crate::guard::real_path(Path::new(w)));
         let d = crate::webrun::detect(&file, work.as_deref());
         let mode = p.get("mode").map(String::as_str).unwrap_or("");
         let port = crate::webrun::free_port()?;
@@ -753,10 +755,13 @@ impl Procs {
                 "serve la tua conferma: il debugger esegue il programma con i tuoi permessi".into(),
             );
         }
-        let path = Path::new(file);
-        if !path.is_file() {
+        if !Path::new(file).is_file() {
             return Err(format!("{file}: file non trovato (salvalo prima)"));
         }
+        // i debugger riportano il percorso vero: con un nome abbreviato i breakpoint non scatterebbero
+        let real = crate::guard::real_path(Path::new(file));
+        let path = real.as_path();
+        let file = &*path.to_string_lossy();
         let ext = path
             .extension()
             .and_then(|e| e.to_str())
@@ -814,11 +819,9 @@ impl Procs {
         let node = klyvcode_run::find_working("node")
             .ok_or("Node.js non è installato: installalo da «Installa compilatori» (CodeFlow)")?;
         let bps = breakpoints(p)?;
-        let abs = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
-        let abs_s = abs.display().to_string();
-        let abs_s = abs_s.strip_prefix(r"\\?\").unwrap_or(&abs_s).to_string();
+        let abs_s = path.display().to_string();
         let port = crate::nodedbg::free_port()?;
-        let cwd = abs
+        let cwd = path
             .parent()
             .map(Path::to_path_buf)
             .unwrap_or_else(|| PathBuf::from("."));
@@ -865,11 +868,10 @@ impl Procs {
             return Ok(None);
         }
         let bps = breakpoints(p)?;
-        let abs = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
-        let abs_s = abs.display().to_string().trim_start_matches(r"\\?\").to_string();
+        let abs_s = path.display().to_string();
         let port = crate::nodedbg::free_port()?;
         let listen = format!("127.0.0.1:{port}");
-        let cwd = abs.parent().map(Path::to_path_buf).unwrap_or_else(|| PathBuf::from("."));
+        let cwd = path.parent().map(Path::to_path_buf).unwrap_or_else(|| PathBuf::from("."));
         let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("file");
         let r = self.start(
             format!("Debug python {name}"),
@@ -903,13 +905,11 @@ impl Procs {
         let java = klyvcode_run::find_working("java")
             .ok_or("Java non è installato: serve il JDK (installalo da «Compilatori e interpreti»)")?;
         let bps = breakpoints(p)?;
-        let abs = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
-        let abs = PathBuf::from(abs.display().to_string().trim_start_matches(r"\\?\"));
-        let (classes, main, root) = crate::jdbdrv::compile(&abs)?;
+        let (classes, main, root) = crate::jdbdrv::compile(path)?;
         let port = crate::nodedbg::free_port()?;
         let agent = format!("-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=127.0.0.1:{port}");
         let cp = classes.display().to_string();
-        let cwd = abs.parent().map(Path::to_path_buf).unwrap_or_else(|| PathBuf::from("."));
+        let cwd = path.parent().map(Path::to_path_buf).unwrap_or_else(|| PathBuf::from("."));
         let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("file");
         let r = self.start(
             format!("Debug java {name}"),
@@ -970,19 +970,11 @@ impl Procs {
         let gdb = klyvcode_run::find_working("gdb").ok_or("gdb non è installato: per il debug di C, C++ e Rust serve gdb (Windows: MSYS2/MinGW «mingw-w64-gdb»). Puoi cercarlo in «Compilatori e interpreti» (Ctrl+Shift+P)")?;
         let file = path.to_string_lossy().into_owned();
         let (exe, out_dir) = runner::compile_for_debug(&file)?;
-        let abs = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
-        let mut args: Vec<String> = [
-            "-q",
-            "-nx",
-            "-ex",
+        let mut cmds: Vec<String> = [
             "set pagination off",
-            "-ex",
             "set confirm off",
-            "-ex",
             "set width 0",
-            "-ex",
             "set height 0",
-            "-ex",
             "set filename-display absolute",
         ]
         .iter()
@@ -995,11 +987,8 @@ impl Procs {
                 return Err(e);
             }
         };
-        args.extend(["-ex".to_string(), "set breakpoint pending on".to_string()]);
-        for c in bp_commands(&bps, &abs.display().to_string(), true) {
-            args.push("-ex".into());
-            args.push(c);
-        }
+        cmds.push("set breakpoint pending on".to_string());
+        cmds.extend(bp_commands(&bps, &file, true));
         // fermarsi quando il programma lancia un'eccezione (C++) o va in panic (Rust)
         if flag(p, "exceptions") {
             let ext = path
@@ -1007,7 +996,7 @@ impl Procs {
                 .and_then(|e| e.to_str())
                 .unwrap_or("")
                 .to_ascii_lowercase();
-            let cmds: &[&str] = match ext.as_str() {
+            let stops: &[&str] = match ext.as_str() {
                 "rs" => &[
                     "break __rustc::rust_begin_unwind",
                     "break rust_begin_unwind",
@@ -1015,23 +1004,37 @@ impl Procs {
                 "cpp" | "cc" | "cxx" => &["catch throw"],
                 _ => &[],
             };
-            for c in cmds {
-                args.push("-ex".into());
-                args.push(c.to_string());
-            }
+            cmds.extend(stops.iter().map(|c| c.to_string()));
         }
-        args.extend([
-            "-ex".to_string(),
-            "run".to_string(),
-            "--args".to_string(),
-            exe.to_string_lossy().into_owned(),
-        ]);
-        let args_r: Vec<&str> = args.iter().map(String::as_str).collect();
-        let cwd = path
+        cmds.push("run".into());
+        let mut cwd = path
             .parent()
             .filter(|d| !d.as_os_str().is_empty())
             .unwrap_or(Path::new("."))
             .to_path_buf();
+        let mut args: Vec<String> = vec!["-q".into(), "-nx".into()];
+        if cfg!(windows) {
+            // il gdb.exe di alcune distribuzioni MinGW è un avviatore che perde le virgolette degli
+            // argomenti: ogni comando sta in un file dal nome semplice (un errore non ferma gli altri)
+            let slashes = |p: &Path| p.to_string_lossy().replace('\\', "/");
+            cmds.insert(0, format!("cd {}", slashes(&cwd)));
+            cmds.insert(0, format!("file \"{}\"", slashes(&crate::guard::real_path(&exe))));
+            for (i, c) in cmds.iter().enumerate() {
+                let name = format!("comando{i}.gdb");
+                if let Err(e) = std::fs::write(out_dir.join(&name), format!("{c}\n")) {
+                    let _ = std::fs::remove_dir_all(&out_dir);
+                    return Err(e.to_string());
+                }
+                args.extend(["-x".to_string(), name]);
+            }
+            cwd = out_dir.clone();
+        } else {
+            for c in cmds {
+                args.extend(["-ex".to_string(), c]);
+            }
+            args.extend(["--args".to_string(), exe.to_string_lossy().into_owned()]);
+        }
+        let args_r: Vec<&str> = args.iter().map(String::as_str).collect();
         let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("file");
         let cfg = SessionConfig {
             cwd: Some(cwd),
@@ -1737,7 +1740,7 @@ mod tests {
         if klyvcode_run::find_working("gcc").is_some() {
             cases.push(("d.c", "#include <stdio.h>\nint main(void){\n  int x = 5;\n  int y = x * 2;\n  printf(\"risultato %d\\n\", y);\n  return 0;\n}\n", "4"));
         }
-        if klyvcode_run::find_working("rustc").is_some() {
+        if runner::rust_debuggable() {
             cases.push(("d.rs", "fn main() {\n    let x = 5;\n    let y = x * 2;\n    println!(\"risultato {}\", y);\n}\n", "3"));
         }
         if klyvcode_run::find_working("go").is_some() {
@@ -1940,9 +1943,7 @@ mod tests {
             let _ = fs::remove_dir_all(&d);
         }
         // gdb: Rust si ferma quando va in panic
-        if klyvcode_run::find_working("gdb").is_some()
-            && klyvcode_run::find_working("rustc").is_some()
-        {
+        if klyvcode_run::find_working("gdb").is_some() && runner::rust_debuggable() {
             let pr = Procs::new();
             let d = temp("dbgr");
             let f = d.join("p.rs");

@@ -24,6 +24,17 @@ pub enum Risk {
     System,
 }
 
+/// Percorso completo e vero, come lo vedono debugger e server: senza nomi abbreviati di Windows
+/// (`RUNNER~1`) e senza il prefisso `\\?\`, che molti programmi (gdb, PHP, cmd) non accettano.
+pub fn real_path(p: &Path) -> PathBuf {
+    let c = std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
+    let s = c.to_string_lossy();
+    if let Some(unc) = s.strip_prefix(r"\\?\UNC\") {
+        return PathBuf::from(format!(r"\\{unc}"));
+    }
+    s.strip_prefix(r"\\?\").map(PathBuf::from).unwrap_or(c.clone())
+}
+
 fn norm(p: &Path) -> PathBuf {
     let c = std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
     // su Windows canonicalize restituisce \\?\C:\...
@@ -164,6 +175,16 @@ pub fn human(bytes: u64) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn real_path_has_no_verbatim_prefix_and_keeps_missing_files() {
+        let d = std::env::temp_dir();
+        let r = real_path(&d);
+        assert!(r.is_dir() && !r.to_string_lossy().starts_with(r"\\?"), "{r:?}");
+        assert_eq!(std::fs::canonicalize(&r).unwrap(), std::fs::canonicalize(&d).unwrap());
+        let no = d.join("non-esiste-lc");
+        assert_eq!(real_path(&no), no);
+    }
 
     #[test]
     fn classifies_home_roots_system_and_projects() {

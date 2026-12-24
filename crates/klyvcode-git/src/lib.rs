@@ -97,6 +97,33 @@ fn safe_name(s: &str) -> Result<&str, GitError> {
     }
 }
 
+/// Variabili con cui Git trova la configurazione di sistema e dell'utente.
+const CONFIG_VARS: [&str; 8] = [
+    "HOME",
+    "USERPROFILE",
+    "HOMEDRIVE",
+    "HOMEPATH",
+    "XDG_CONFIG_HOME",
+    "GIT_CONFIG_GLOBAL",
+    "GIT_CONFIG_SYSTEM",
+    "GIT_CONFIG_NOSYSTEM",
+];
+
+/// Preferenze dell'utente che cambierebbero l'output che KlyvCode legge, o che chiederebbero la
+/// password della firma dove non si può scrivere (i commit di KlyvCode non sono firmati).
+const PLAIN_OUTPUT: [&str; 10] = [
+    "-c",
+    "color.ui=false",
+    "-c",
+    "log.showSignature=false",
+    "-c",
+    "diff.noprefix=false",
+    "-c",
+    "diff.mnemonicPrefix=false",
+    "-c",
+    "commit.gpgSign=false",
+];
+
 impl Repo {
     /// Apre un repository esistente (non verifica che lo sia: lo fanno i comandi).
     pub fn open(path: impl Into<PathBuf>) -> Self {
@@ -116,17 +143,29 @@ impl Repo {
     }
 
     fn git(&self, args: &[&str]) -> Result<Output, GitError> {
+        let mut env = vec![
+            ("GIT_TERMINAL_PROMPT".to_string(), "0".to_string()),
+            ("LC_ALL".into(), "C".into()),
+        ];
+        // configurazione di sistema e dell'utente: devono essere le stesse del clone (core.autocrlf,
+        // filtri come LFS, file ignorati). `run` parte da un ambiente vuoto, quindi si passano qui.
+        for k in CONFIG_VARS {
+            if let Ok(v) = std::env::var(k) {
+                env.push((k.into(), v));
+            }
+        }
         let cfg = RunConfig {
             timeout: Duration::from_secs(60),
             cwd: Some(self.path.clone()),
-            // la configurazione di sistema resta attiva: deve essere la stessa del clone (core.autocrlf)
-            env: vec![
-                ("GIT_TERMINAL_PROMPT".into(), "0".into()),
-                ("LC_ALL".into(), "C".into()),
-            ],
+            env,
             ..RunConfig::default()
         };
-        let out = run("git", args, &cfg).map_err(GitError::Run)?;
+        let mut full = PLAIN_OUTPUT.to_vec();
+        full.extend_from_slice(args);
+        if matches!(args.first(), Some(&"diff" | &"show")) {
+            full.insert(PLAIN_OUTPUT.len() + 1, "--no-ext-diff");
+        }
+        let out = run("git", &full, &cfg).map_err(GitError::Run)?;
         if out.timed_out || out.exit_code != Some(0) {
             return Err(GitError::Failed {
                 code: out.exit_code,

@@ -134,6 +134,10 @@ fn python_to_javascript_programs_behave_the_same() {
 
 #[test]
 fn python_to_java_programs_behave_the_same() {
+    if super::verify::javac_major().is_none_or(|v| v < 11) {
+        eprintln!("JDK 11 o più recente assente: test saltato");
+        return;
+    }
     let (Some(py), Some(javac), Some(java)) = (
         klyvcode_run::find_working("python3"),
         klyvcode_run::find_working("javac"),
@@ -316,7 +320,9 @@ fn api_lists_targets_from_the_catalog_and_converts_verifies_and_compares() {
     let src = "n = int(input())\nprint(n * 2, n / 4)\n";
     for to in ["js", "java"] {
         let tool = if to == "js" { "node" } else { "javac" };
-        if klyvcode_run::find_working(tool).is_none() {
+        if klyvcode_run::find_working(tool).is_none()
+            || (to == "java" && super::verify::javac_major().is_none_or(|v| v < 11))
+        {
             continue;
         }
         let r = api_run(&params(&[

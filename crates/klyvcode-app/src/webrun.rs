@@ -565,7 +565,7 @@ pub fn detect(file: &Path, work: Option<&Path>) -> Detect {
         }
         "php" => {
             d.tool = "php".into();
-            d.tool_ok = tool("php");
+            d.tool_ok = klyvcode_run::find_binary("php").is_some();
             if !is_web_php(&text) {
                 d.kind = "program";
                 d.lang = "PHP (riga di comando)".into();

@@ -905,7 +905,9 @@ fn handle_text(name: &str, p: &crate::actions::Params) -> Option<Result<String, 
         })(),
         "ndbg_break" => (|| {
             let s = get(p)?;
-            let path = p.get("path").ok_or("manca il file")?.clone();
+            let path = p.get("path").ok_or("manca il file")?;
+            // come all'avvio del debug: lo stesso file può arrivare con un nome abbreviato
+            let path = crate::guard::real_path(std::path::Path::new(path)).display().to_string();
             let b = crate::procs::breakpoints(p)?;
             let line: u32 = p
                 .get("line")

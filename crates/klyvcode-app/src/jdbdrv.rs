@@ -443,7 +443,8 @@ pub fn attach(id: &str, port: u16, classes_dir: &Path, src_root: &Path, bps: &[B
     let deadline = Instant::now() + Duration::from_secs(20);
     loop {
         let mut cmd = Command::new(&jdb);
-        cmd.args(["-attach", &format!("127.0.0.1:{port}"), "-sourcepath", &src_root.display().to_string()])
+        // non «-attach»: su Windows jdb lo intende come memoria condivisa, non come porta
+        cmd.args(["-connect", &format!("com.sun.jdi.SocketAttach:hostname=127.0.0.1,port={port}"), "-sourcepath", &src_root.display().to_string()])
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());

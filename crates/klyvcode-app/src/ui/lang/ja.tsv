@@ -5728,3 +5728,5 @@ solo HTTPS	HTTPS のみ
 solo con CORS (utilizzabili dal browser)	CORS 対応のみ（ブラウザから使用可能）
 Catalogo API	API カタログ
 Cerca, prova e integra API pubbliche (elenco public-apis) e le tue: categorie, filtri, esempi di codice, chiavi cifrate, API Tester	公開 API（public-apis の一覧）と自分の API を検索・試用・統合：カテゴリ、フィルター、コード例、暗号化されたキー、API テスター
+serve un JDK 11 o più recente per controllare e provare il codice Java convertito	変換した Java コードの確認と実行には JDK 11 以降が必要です
+gdb non può leggere i programmi creati da Rust per Visual C++ (MSVC): per il debug serve la versione GNU di Rust (rustup default stable-x86_64-pc-windows-gnu)	gdb は Rust が Visual C++ (MSVC) 向けに作成したプログラムを読み取れません。デバッグには GNU 版の Rust が必要です (rustup default stable-x86_64-pc-windows-gnu)

@@ -11,7 +11,7 @@
 use crate::actions::Params;
 use crate::pe;
 use crate::server::json_str;
-use klyvcode_run::{find_working, run, RunConfig};
+use klyvcode_run::{find_binary, find_working, run, RunConfig};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
@@ -500,7 +500,7 @@ pub fn check(file: &Path) -> Result<Check, String> {
         Lang::Js => {
             tools.push(t(
                 "node",
-                find_working("node"),
+                find_binary("node"),
                 &format!("serve Node.js: {HINT_INSTALL}"),
             ));
             if dir.join("package.json").is_file() {
@@ -563,7 +563,7 @@ pub fn check(file: &Path) -> Result<Check, String> {
         Lang::Lua => {
             tools.push(t(
                 "lua",
-                first(&["lua", "lua54", "luajit"]),
+                ["lua", "lua54", "luajit"].iter().find_map(|n| find_binary(n)),
                 &format!("serve Lua: {HINT_INSTALL}"),
             ));
             notes.push("L'interprete Lua e le sue DLL vengono copiati nella cartella; il programma si avvia con Nome.cmd. I moduli usati con require vanno copiati nella cartella app.".into());
@@ -571,7 +571,7 @@ pub fn check(file: &Path) -> Result<Check, String> {
         Lang::Php => {
             tools.push(t(
                 "php",
-                find_working("php"),
+                find_binary("php"),
                 &format!("serve PHP: {HINT_INSTALL}"),
             ));
             notes.push("Viene copiata la cartella di PHP (con le estensioni) e il programma si avvia con Nome.cmd.".into());

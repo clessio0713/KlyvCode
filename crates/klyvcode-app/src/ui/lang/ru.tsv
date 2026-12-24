@@ -5728,3 +5728,5 @@ solo HTTPS	только HTTPS
 solo con CORS (utilizzabili dal browser)	только с CORS (можно вызывать из браузера)
 Catalogo API	Каталог API
 Cerca, prova e integra API pubbliche (elenco public-apis) e le tue: categorie, filtri, esempi di codice, chiavi cifrate, API Tester	Ищите, пробуйте и подключайте публичные API (список public-apis) и свои: категории, фильтры, примеры кода, зашифрованные ключи, тестер API
+serve un JDK 11 o più recente per controllare e provare il codice Java convertito	для проверки и запуска преобразованного кода Java нужен JDK 11 или новее
+gdb non può leggere i programmi creati da Rust per Visual C++ (MSVC): per il debug serve la versione GNU di Rust (rustup default stable-x86_64-pc-windows-gnu)	gdb не может читать программы, созданные Rust для Visual C++ (MSVC): для отладки нужна GNU-версия Rust (rustup default stable-x86_64-pc-windows-gnu)

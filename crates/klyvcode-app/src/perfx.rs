@@ -255,7 +255,7 @@ pub struct ProfRow {
 }
 
 fn python() -> Option<PathBuf> {
-    ["python3", "python", "py"].iter().find_map(|n| klyvcode_run::find_working(n))
+    ["python3", "python", "py"].iter().find_map(|n| klyvcode_run::find_binary(n))
 }
 
 fn run_cfg(cwd: &Path, input: &str, env: Vec<(String, String)>) -> klyvcode_run::RunConfig {
@@ -483,8 +483,9 @@ pub fn v8_line_cov(src: &str, functions: &[Json]) -> Cov {
 pub fn cov_node(file: &Path, input: &str) -> Result<(String, Vec<Cov>, String), String> {
     let node = klyvcode_run::find_working("node").ok_or("serve Node.js")?;
     let tmp = crate::selfcheck::private_temp_dir("klyvcode-cov")?;
-    let dir = file.parent().unwrap_or(Path::new("."));
-    let r = klyvcode_run::run(&node.to_string_lossy(), &[&file.to_string_lossy()], &run_cfg(dir, input, vec![("NODE_V8_COVERAGE".into(), tmp.display().to_string())]));
+    let abs = crate::guard::real_path(file);
+    let dir = abs.parent().unwrap_or(Path::new("."));
+    let r = klyvcode_run::run(&node.to_string_lossy(), &[&abs.to_string_lossy()], &run_cfg(dir, input, vec![("NODE_V8_COVERAGE".into(), tmp.display().to_string())]));
     let mut found: Vec<Json> = Vec::new();
     for e in std::fs::read_dir(&tmp).into_iter().flatten().flatten() {
         if let Some(j) = std::fs::read_to_string(e.path()).ok().and_then(|t| json::parse(&t).ok()) {
@@ -495,9 +496,7 @@ pub fn cov_node(file: &Path, input: &str) -> Result<(String, Vec<Cov>, String), 
     }
     let _ = std::fs::remove_dir_all(&tmp);
     let o = r.map_err(|e| format!("node: {e:?}"))?;
-    let abs = std::fs::canonicalize(file).unwrap_or_else(|_| file.to_path_buf());
     let want = abs.display().to_string().replace('\\', "/");
-    let want = want.trim_start_matches("//?/");
     let mut v = Vec::new();
     for s in &found {
         let url = s.get("url").and_then(Json::as_str).unwrap_or("");

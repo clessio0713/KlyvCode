@@ -142,12 +142,32 @@ pub fn detect_toolchains() -> Vec<Toolchain> {
         .collect()
 }
 
+/// Su Windows: un programma vero, non un avviatore `.cmd`/`.bat` (altrove sempre `true`).
+fn is_binary(p: &Path) -> bool {
+    !cfg!(windows)
+        || p.extension()
+            .is_some_and(|e| e.eq_ignore_ascii_case("exe") || e.eq_ignore_ascii_case("com"))
+}
+
 /// Primo `program` nel PATH che funziona davvero (scarta i falsi collegamenti
-/// WindowsApps del Microsoft Store).
+/// WindowsApps del Microsoft Store). Su Windows un `.exe` vince su un avviatore
+/// `.cmd`/`.bat`, anche se viene dopo nel PATH.
 pub fn find_working(program: &str) -> Option<PathBuf> {
-    find_all_in_path(program)
+    binaries_first(find_all_in_path(program))
         .into_iter()
         .find(|p| !is_windows_apps_alias(p) || alias_works(p))
+}
+
+fn binaries_first(all: Vec<PathBuf>) -> Vec<PathBuf> {
+    let (mut bin, rest): (Vec<_>, Vec<_>) = all.into_iter().partition(|p| is_binary(p));
+    bin.extend(rest);
+    bin
+}
+
+/// Come `find_working`, ma solo programmi veri: per chi copia l'eseguibile altrove o gli passa
+/// testo su più righe, cose che con un avviatore `.cmd`/`.bat` non funzionano.
+pub fn find_binary(program: &str) -> Option<PathBuf> {
+    find_working(program).filter(|p| is_binary(p))
 }
 
 #[derive(Debug, Clone)]
@@ -334,6 +354,10 @@ mod alias_tests {
         assert_eq!(real_executable(&d.join("finto.cmd")), Some(p.clone()));
         let o = run(&p.to_string_lossy(), &["ok"], &RunConfig::default()).unwrap();
         assert_eq!(o.stdout.trim(), "partito ok");
+        // un .exe più avanti nel PATH vince; senza, l'avviatore non passa per programma vero
+        let exe = d.join("altra").join("finto.exe");
+        assert_eq!(binaries_first(vec![p.clone(), exe.clone()]), [exe, p.clone()]);
+        assert!(!is_binary(&p) && is_binary(Path::new("X.EXE")));
         std::fs::write(d.join("finto.exe"), "x").unwrap();
         assert_eq!(real_executable(&d.join("finto")), Some(d.join("finto.exe")));
         let _ = std::fs::remove_dir_all(&d);

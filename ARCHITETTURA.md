@@ -599,5 +599,10 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 ## Dopo la v.0.2.29: avvio dei programmi su Windows
 
 - `klyvcode-run::find_working` su Windows preferisce `NOME.exe`, `NOME.cmd`, `NOME.bat` al file senza estensione: gli strumenti di npm hanno accanto uno script per Linux che Windows non sa avviare (errore 193).
+- `find_working` sceglie prima un `.exe`, anche se viene dopo nel PATH; `find_binary` accetta solo programmi veri (Crea programma, PHP per il web, Python con script su più righe).
+- `klyvcode-git` legge anche la configurazione personale di Git (`CONFIG_VARS`), come il clone; `PLAIN_OUTPUT` e `--no-ext-diff` tolgono le preferenze che cambierebbero l'output letto. I commit di KlyvCode restano non firmati.
 - «Esegui» avvia i file `.bat` e `.cmd` direttamente, non con `cmd /c file`: un nome con `&` non diventa un secondo comando. I percorsi con `%NOME%` vengono rifiutati.
 - I test di processi, sessioni, terminale, attività, server dei linguaggi (server finto), C#, compilazione generica e riavvio dopo l'aggiornamento girano anche su Windows (`test_shell`: `sh` o `cmd`).
+- `guard::real_path`: percorso completo senza nomi abbreviati (`RUNNER~1`) né prefisso `\\?\`; lo usano i debugger, la copertura di Node.js e l'avvio di PHP e npm. Con il percorso abbreviato i breakpoint non scattavano, con `\\?\` «php -S» rispondeva 500.
+- Debug su Windows: jdb si collega con `SocketAttach` (`-attach` lì significa memoria condivisa); i comandi di gdb stanno in file `-x` (alcuni gdb.exe MinGW perdono le virgolette); Rust per MSVC viene rifiutato con una spiegazione, perché gdb non legge i PDB.
+- Convertitore Java: la verifica chiede un JDK 11 o più recente (`verify::javac_major`).

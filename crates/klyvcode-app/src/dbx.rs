@@ -391,7 +391,7 @@ except Exception as e:
 "#;
 
 fn python() -> Option<PathBuf> {
-    ["python3", "python", "py"].iter().find_map(|n| klyvcode_run::find_working(n))
+    ["python3", "python", "py"].iter().find_map(|n| klyvcode_run::find_binary(n))
 }
 
 /// Il programma con cui si parla con questo tipo di database (se c'è sul computer).

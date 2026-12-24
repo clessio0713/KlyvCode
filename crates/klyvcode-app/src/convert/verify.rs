@@ -40,6 +40,31 @@ pub const TSC_ARGS: &[&str] = &[
     "false",
 ];
 
+/// Versione principale di javac (8, 11, 17…), se è installato.
+pub fn javac_major() -> Option<u32> {
+    let javac = klyvcode_run::find_working("javac")?;
+    let o = klyvcode_run::run(&javac.to_string_lossy(), &["-version"], &crate::runner::cfg(Path::new("."), 60, None)).ok()?;
+    parse_javac(&format!("{}{}", o.stdout, o.stderr))
+}
+
+/// «javac 17.0.2» → 17; fino a Java 8 il numero è il secondo: «javac 1.8.0_402» → 8.
+fn parse_javac(s: &str) -> Option<u32> {
+    let v = &s[s.find("javac ")? + 6..];
+    let mut n = v.split(|c: char| !c.is_ascii_digit()).filter_map(|x| x.parse().ok());
+    match n.next()? {
+        1 => n.next(),
+        m => Some(m),
+    }
+}
+
+#[test]
+fn javac_versions_old_and_new_are_read() {
+    assert_eq!(parse_javac("javac 1.8.0_402\r\n"), Some(8));
+    assert_eq!(parse_javac("Picked up _JAVA_OPTIONS: -Xmx1g\njavac 17.0.2\n"), Some(17));
+    assert_eq!(parse_javac("javac 21\n"), Some(21));
+    assert_eq!(parse_javac("errore"), None);
+}
+
 /// Controlla il codice: sintassi per JavaScript (node --check), compilazione vera per Java (javac).
 pub fn compile(code: &str, to: &str, file_name: &str, dir: &Path) -> Check {
     // la pagina: si controlla la sintassi del suo programma JavaScript
@@ -98,6 +123,10 @@ pub fn compile(code: &str, to: &str, file_name: &str, dir: &Path) -> Check {
     let Some(exe) = klyvcode_run::find_working(prog) else {
         return Check { done: false, ok: false, tool: prog.into(), output: format!("{prog} non è installato: il codice non è stato controllato (installalo da CodeFlow → Installa compilatori)") };
     };
+    // il codice convertito usa funzioni di Java 11 (List.of, var, strip)
+    if to == "java" && javac_major().is_some_and(|v| v < 11) {
+        return Check { done: false, ok: false, tool: prog.into(), output: "serve un JDK 11 o più recente per controllare e provare il codice Java convertito".into() };
+    }
     let a: Vec<&str> = args.iter().map(String::as_str).collect();
     match klyvcode_run::run(
         &exe.to_string_lossy(),
