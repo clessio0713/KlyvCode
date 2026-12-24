@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Scadenze</title>
+<meta name="description" content="Abbonamenti e rate in un calendario. I dati restano sul dispositivo.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1a17;--mute:#625e54;--line:#dedbd2;--soft:#f5f3ec;--sun:#ffd23f;--sub:#c2185b;--inst:#1f4fd8;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#171612;--ink:#f4f1e8;--mute:#b3ad9e;--line:#3b382f;--soft:#23211b;--sub:#ff7fae;--inst:#8fb0ff;--on:#171612}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:88px;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:20px}h2{font-size:24px;line-height:1.2;margin:28px 0 12px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.link{border:0;background:none;text-decoration:underline;padding:8px}
+:focus-visible{outline:3px solid var(--inst);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+.sun{background:var(--sun);color:#1b1a17;padding:16px 0 24px}
+.sun :focus-visible{outline-color:#1b1a17}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.top button{background:#1b1a17;color:#fff;border:0}
+.hero{display:grid;gap:20px}
+.tot{font-size:clamp(40px,11vw,68px);font-weight:750;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mon{display:flex;align-items:center;gap:4px}.mon b{font-size:18px;flex:1}.mon button{background:none;border:0;color:inherit;font-size:22px;width:44px;padding:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal span{text-align:center;font-size:13px;font-weight:600}
+.day{min-height:52px;border:0;border-radius:8px;background:#fff7;color:#1b1a17;padding:4px 2px;font-size:14px;font-weight:500;display:flex;flex-direction:column;align-items:center;cursor:default}
+.day.pay{background:#fff;cursor:pointer;font-weight:700}.day.today{box-shadow:inset 0 0 0 2px #1b1a17}.day[aria-pressed=true]{background:#1b1a17;color:#fff}
+.dots{display:flex;gap:3px;margin-top:auto;margin-bottom:4px}.dots i{width:9px;height:9px;border-radius:50%;background:#c2185b}.dots i.inst{background:#1f4fd8;border-radius:2px}
+.day[aria-pressed=true] i{background:#ff7fae}.day[aria-pressed=true] i.inst{background:#8fb0ff}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav button{flex:1;max-width:180px;border:0;border-radius:0;min-height:60px;padding:4px;font-size:14px;color:var(--mute)}
+nav button[aria-current]{color:var(--ink);box-shadow:inset 0 4px var(--sun)}
+ul{list-style:none;margin:0;padding:0}
+.row{display:flex;gap:12px;align-items:center;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:start;font-weight:400}
+.mark{width:42px;height:42px;border-radius:50%;background:var(--sub);color:var(--on);display:grid;place-items:center;font-weight:700;flex:none}
+.mark.inst{background:var(--inst);border-radius:10px}
+.grow{flex:1}.grow b{display:block;overflow-wrap:anywhere}small,.mute{color:var(--mute);font-size:14px}
+.amt{text-align:end;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}.amt small{display:block;font-weight:400}
+.off{opacity:.65}.off b{text-decoration:line-through}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--inst)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}.tools input{flex:1 1 200px}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--mute);border-radius:10px;background:var(--bg)}
+.tools select{width:auto}
+label{display:block;font-weight:600;font-size:15px}label>*{margin-top:4px;font-weight:400}.check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:22px;height:22px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form{display:grid;gap:14px}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:92dvh;padding:20px}dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 14px}.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.err{color:var(--sub);font-weight:600}.err:empty{display:none}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:190px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px}.months i{display:block;background:var(--sun);border-radius:5px 5px 0 0;min-height:2px}
+.key{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:20px}.key b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.cat{padding:8px 0}.cat div:first-child{display:flex;justify-content:space-between;gap:12px}.cat .bar i{background:var(--ink)}
+.tip{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:8px}
+.empty{padding:28px 0;max-width:46ch}.empty .tools{margin-bottom:0}
+.sec{max-width:640px}.sec p{margin-bottom:12px}
+#toast{position:fixed;left:16px;right:16px;bottom:80px;margin:auto;width:fit-content;max-width:92vw;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 16px;display:flex;align-items:center;gap:12px;z-index:3}#toast button{color:inherit;border:0;background:none;text-decoration:underline}
+[hidden]{display:none!important}#report{display:none}
+@media(min-width:820px){.hero{grid-template-columns:4fr 5fr;align-items:center;gap:48px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}}
+@media print{body>*{display:none!important}body #report{display:block!important;color:#000;background:#fff;padding:0}#report table{width:100%;border-collapse:collapse}#report td,#report th{border-bottom:1px solid #999;padding:6px;text-align:start;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="sun"><div class="wrap"><div class="top"><h1>Scadenze</h1><button id="add"></button></div><div id="hero" class="hero"></div></div></header>
+<main class="wrap" id="view"></main>
+<nav id="nav"></nav>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<div id="toast" role="status" hidden></div>
+<section id="report"></section>
+
+<script id="logica">
+"use strict";
+// Date come testo "AAAA-MM-GG", calcoli in UTC: niente sorprese con l'ora legale.
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${String(d.getUTCFullYear()).padStart(4, "0")}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+const date = s => new Date(s + "T00:00:00Z");
+const validDate = s => /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(date(s)) && iso(date(s)) === s;
+function shift(s, n, unit) {
+  const d = date(s);
+  if (unit === "w") { d.setUTCDate(d.getUTCDate() + 7 * n); return iso(d); }
+  const y = d.getUTCFullYear(), m = d.getUTCMonth() + n;
+  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return iso(new Date(Date.UTC(y, m, Math.min(d.getUTCDate(), last))));
+}
+const days = (a, b) => Math.round((date(b) - date(a)) / 864e5);
+const addDays = (s, n) => iso(new Date(+date(s) + n * 864e5));
+
+// Ogni scadenza si calcola dalla prima data: il 31 torna 31 dopo febbraio.
+function payments(it, from, to) {
+  const out = [];
+  for (let n = 0; it.type === "sub" || n < it.count; n++) {
+    const d = shift(it.start, n * it.every, it.unit);
+    if (d > to || (it.end && d >= it.end)) break;
+    if (d >= from) out.push({ d, n, it });
+  }
+  return out;
+}
+const all = (items, from, to) => items.flatMap(i => payments(i, from, to)).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+const sum = ps => ps.reduce((t, p) => t + p.it.amount, 0);
+const next = (it, today) => payments(it, today, shift(today, Math.max(it.every * 2, it.start > today ? 1200 : 0), "m"))[0];
+// Quella di oggi conta ancora come da pagare.
+const paid = (it, today) => payments(it, it.start, addDays(today, -1)).length;
+const active = (it, today) => !(it.end && it.end <= today) && !(it.type === "inst" && paid(it, today) >= it.count);
+
+// Testo -> centesimi. Accetta 1.234,56 / 1,234.56 / 12,99 / 12; null se non è un importo.
+function cents(s) {
+  s = String(s).replace(/[\s\u00a0'’]/g, "");
+  if (!/^\d[\d.,]*$/.test(s)) return null;
+  const m = s.match(/^(.*?)[.,](\d{1,2})$/);
+  const whole = (m ? m[1] : s);
+  if (!/^(\d+|\d{1,3}([.,]\d{3})+)$/.test(whole)) return null;
+  const v = Number(whole.replace(/[.,]/g, "")) * 100 + (m ? Number(m[2].padEnd(2, "0")) : 0);
+  return v > 0 && v <= 1e10 ? v : null;
+}
+
+const CATS = ["video", "music", "software", "cloud", "games", "news", "fitness", "home", "phone", "insurance", "shopping", "other"];
+const CURS = ["EUR", "USD", "GBP", "CHF"];
+// Confine di fiducia: tutto ciò che arriva da file o memoria passa da qui.
+function clean(x) {
+  if (!x || typeof x !== "object") return null;
+  const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+  const name = typeof x.name === "string" ? x.name.trim().slice(0, 60) : "";
+  if (!name || !["sub", "inst"].includes(x.type) || !int(x.amount, 1, 1e10) || !int(x.every, 1, 60) || !["w", "m"].includes(x.unit)
+    || !validDate(x.start) || x.start < "2000" || x.start >= "2100" || (x.type === "inst" && !int(x.count, 2, 600))) return null;
+  const url = typeof x.url === "string" && /^https?:\/\/\S+$/i.test(x.url) ? x.url.slice(0, 500) : "";
+  return { id: typeof x.id === "string" && /^[\w-]{1,60}$/.test(x.id) ? x.id : crypto.randomUUID(), type: x.type, name, amount: x.amount,
+    every: x.every, unit: x.unit, start: x.start, count: x.type === "inst" ? x.count : null, cat: CATS.includes(x.cat) ? x.cat : "other",
+    url, low: x.low === true, end: validDate(x.end) ? x.end : null, sample: x.sample === true };
+}
+
+function csv(items, today) {
+  // L'apostrofo impedisce ai fogli di calcolo di eseguire un nome che inizia come una formula.
+  const q = v => `"${String(v ?? "").replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
+  const rows = [["name", "type", "amount", "every", "unit", "first_payment", "payments", "paid", "category", "cancelled_on"]];
+  for (const i of items) rows.push([i.name, i.type, (i.amount / 100).toFixed(2), i.every, i.unit === "w" ? "week" : "month", i.start, i.count, paid(i, today), i.cat, i.end]);
+  return "\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n");
+}
+function ics(items, today, before, money) {
+  const fold = s => s.replace(/(.{18})(?=.)/gu, "$1\r\n ");
+  const esc = s => s.replace(/[\\;,]/g, "\\$&").replace(/\s+/g, " ");
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+  const out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Scadenze//IT", "CALSCALE:GREGORIAN"];
+  for (const p of all(items, today, shift(today, 12, "m"))) {
+    const s = esc(p.it.name + " " + money(p.it.amount) + (p.it.count ? ` (${p.n + 1}/${p.it.count})` : ""));
+    out.push("BEGIN:VEVENT", `UID:${p.it.id}-${p.d}@scadenze`, "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + p.d.replace(/-/g, ""), fold("SUMMARY:" + s),
+      "BEGIN:VALARM", "ACTION:DISPLAY", fold("DESCRIPTION:" + s), `TRIGGER:-P${before}D`, "END:VALARM", "END:VEVENT");
+  }
+  return out.concat("END:VCALENDAR", "").join("\r\n");
+}
+
+// ---- Lettura delle email di pagamento, tutta sul dispositivo ----
+const bytes = s => Uint8Array.from(s, c => c.charCodeAt(0) & 255);
+function decode(b, charset) { try { return new TextDecoder(charset || "utf-8").decode(b); } catch { return new TextDecoder().decode(b); } }
+const qp = s => s.replace(/=\r?\n/g, "").replace(/=([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+const b64 = s => { try { return atob(s.replace(/[^A-Za-z0-9+/]/g, "")); } catch { return ""; } };
+const words = s => s.replace(/\?=\s+=\?/g, "?==?").replace(/=\?([^?]+)\?([bq])\?([^?]*)\?=/gi, (_, c, e, t) => decode(bytes(/b/i.test(e) ? b64(t) : qp(t.replace(/_/g, " "))), c));
+function untag(h) {
+  const ent = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', euro: "€", pound: "£", agrave: "à", egrave: "è", igrave: "ì", ograve: "ò", ugrave: "ù" };
+  return h.replace(/<(style|script|head)\b[\s\S]*?<\/\1>/gi, " ").replace(/<\/?(td|span|b|strong|a|i|em|font)\b[^>]*>/gi, " ").replace(/<[^>]+>/g, "\n")
+    .replace(/&#(x?)([0-9a-f]+);/gi, (_, x, n) => { const c = parseInt(n, x ? 16 : 10); return c <= 0x10ffff ? String.fromCodePoint(c) : ""; })
+    .replace(/&(\w+);/g, (a, n) => ent[n.toLowerCase()] ?? a);
+}
+// raw: testo in cui ogni carattere è un byte (letto come latin1).
+function mime(raw, depth = 0) {
+  const cut = raw.search(/\r?\n\r?\n/);
+  const head = (cut < 0 ? raw : raw.slice(0, cut)).replace(/\r?\n[ \t]+/g, " ");
+  const body = cut < 0 ? "" : raw.slice(cut).replace(/^\r?\n\r?\n/, "");
+  const h = n => (head.match(new RegExp("^" + n + ":\\s*(.*)$", "im")) || [])[1]?.trim() || "";
+  const type = h("Content-Type"), bound = type.match(/boundary="?([^";]+)"?/i);
+  let text = "";
+  if (bound && depth < 6) {
+    const parts = body.split("--" + bound[1]).slice(1).filter(p => !p.startsWith("--")).map(p => mime(p.replace(/^\r?\n/, ""), depth + 1));
+    text = parts.filter(p => p.plain).map(p => p.text).join("\n").trim() || parts.map(p => p.text).join("\n");
+  } else if (!type || /^(text|message)\//i.test(type)) {
+    const enc = h("Content-Transfer-Encoding");
+    text = decode(bytes(/base64/i.test(enc) ? b64(body) : /quoted/i.test(enc) ? qp(body) : body), (type.match(/charset="?([^";\s]+)/i) || [])[1]);
+    if (/html/i.test(type) || /<html|<body|<table/i.test(text)) text = untag(text);
+  }
+  const hdr = n => words(decode(bytes(h(n))));
+  return { text, plain: !/html/i.test(type), from: hdr("From"), subject: hdr("Subject"), date: h("Date") };
+}
+const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+function findDate(t) {
+  const ok = (y, m, d) => { const s = `${y}-${pad(m)}-${pad(d)}`; return validDate(s) ? s : null; };
+  let m = t.match(/\b(20\d\d)-(\d\d)-(\d\d)\b/); if (m) return ok(m[1], +m[2], +m[3]);
+  m = t.match(/\b(\d{1,2})[/.](\d{1,2})[/.](20\d\d)\b/); if (m) return ok(m[3], +m[2], +m[1]);
+  const mon = w => { const k = w.slice(0, 3).toLowerCase(); return Math.max(MESI.indexOf(k), MONTHS.indexOf(k)) + 1; };
+  for (m of t.matchAll(/\b(\d{1,2})\s+([a-z]{3,9})\.?,?\s+(20\d\d)\b/gi)) if (mon(m[2])) return ok(m[3], mon(m[2]), +m[1]);
+  for (m of t.matchAll(/\b([a-z]{3,9})\.?\s+(\d{1,2}),?\s+(20\d\d)\b/gi)) if (mon(m[1])) return ok(m[3], mon(m[1]), +m[2]);
+  return null;
+}
+function readEmail(raw, today) {
+  const mail = /^[\w-]+:.*\r?\n/.test(raw) && /^(from|subject|mime-version|content-type):/im.test(raw.slice(0, 20000)) ? mime(raw) : { text: decode(bytes(raw)), from: "", subject: "", date: "" };
+  const lines = (mail.subject + "\n" + mail.text).replace(/[ \t\u00a0]+/g, " ").split(/\r?\n/).map(l => l.trim()).filter(Boolean), t = lines.join("\n");
+  const num = "(\\d[\\d.,]*\\d|\\d)", cur = "(€|\\$|£|\\b(?:EUR|USD|GBP|CHF)\\b)";
+  let best = null;
+  lines.forEach((l, i) => {
+    for (const m of l.matchAll(new RegExp(`${cur}\\s?${num}|${num}\\s?${cur}`, "gi"))) {
+      const amount = cents(m[2] || m[3]); if (!amount) continue;
+      // La parola "totale" sta spesso nella riga prima dell'importo.
+      const near = l + " " + (lines[i - 1] || ""), sub = /subtotal|subtotale|iva\b|\bvat\b|\btax\b|sconto|discount|spedizione|shipping/i;
+      const score = (/total|importo|amount|hai pagato|you paid|you sent|hai inviato|addebit|charged/i.test(near) ? 2 : 0) + (sub.test(l) ? -4 : 0);
+      if (!best || score > best.score) best = { amount, score, cur: { "€": "EUR", "$": "USD", "£": "GBP" }[m[1] || m[4]] || (m[1] || m[4]).toUpperCase() };
+    }
+  });
+  if (!best) return null;
+  const r = t.match(/(?:rata|pagamento|payment|instal?lment)\s*(?:n\.?\s*)?(\d{1,2})\s*(?:di|of|\/|su)\s*(\d{1,2})/i), many = t.match(/\b(?:in\s+)?(\d{1,2})\s+(?:rate|instal?lments)\b/i);
+  const count = r ? +r[2] : many ? +many[1] : 0, k = r ? +r[1] : 1, inst = count >= 2 && k >= 1 && k <= count;
+  const unit = /settimanal|weekly|per week|\/week/i.test(t) ? "w" : "m";
+  const every = unit === "w" ? 1 : /\bannual|\byearly|all'anno|per year|\/(anno|year)|\b1 anno/i.test(t) ? 12 : /semestral|6 mesi|6 months/i.test(t) ? 6 : /trimestral|quarterly|3 mesi|3 months/i.test(t) ? 3 : 1;
+  const who = t.match(/(?:abbonamento|subscription|iscrizione)\s+(?:a|to)\s+([^\n.,;:!()]{2,40})/i)
+    || t.match(/(?:hai (?:pagato|inviato)|you (?:paid|sent)|pagamento|payment)\b[^\n]{0,40}?\s(?:a|to)\s+([^\n.,;:!()]{2,40})/i)
+    || t.match(/^(?:commerciante|venditore|merchant|seller)\s*:?\s*([^\n]{2,40})/im);
+  const sender = mail.from.replace(/<.*/, "").replace(/"/g, "").trim();
+  const sent = mail.date && !isNaN(new Date(mail.date)) ? new Date(mail.date).toISOString().slice(0, 10) : findDate(t) || today;
+  return { type: inst ? "inst" : "sub", name: (who ? who[1].trim() : sender || mail.subject).slice(0, 60), amount: best.amount, currency: best.cur, every: inst && unit === "m" ? 1 : every, unit,
+    start: inst ? shift(sent, -(k - 1), unit) : sent, count: inst ? count : null, cat: "other" };
+}
+</script>
+
+<script>
+"use strict";
+{
+const L = {
+  add:["Aggiungi","Add"],cal:["Calendario","Calendar"],list:["Elenco","List"],stats:["Analisi","Insights"],data:["Dati","Data"],
+  due:["Da pagare nel mese","Due this month"],left:["Restano","Still to pay"],prev:["Mese precedente","Previous month"],nextm:["Mese successivo","Next month"],
+  up:["Prossimi 30 giorni","Next 30 days"],none:["Nessun pagamento in arrivo.","No upcoming payments."],inst:["Rate","Instalments"],sub:["Abbonamento","Subscription"],subs:["Abbonamenti","Subscriptions"],
+  today:["oggi","today"],tomorrow:["domani","tomorrow"],inD:["tra {} giorni","in {} days"],
+  empty:["Aggiungi il primo abbonamento o piano a rate: il calendario mostrerà ogni pagamento nel suo giorno.","Add your first subscription or instalment plan and the calendar will show every payment on its day."],
+  demo:["Prova con dati di esempio","Try sample data"],demoOn:["Stai guardando dati di esempio.","You are viewing sample data."],demoOff:["Togli gli esempi","Remove samples"],
+  search:["Cerca","Search"],allT:["Tutti","All"],ended:["Terminati e disdetti","Finished and cancelled"],nores:["Nessun risultato.","No results."],
+  sName:["Ordina per nome","Sort by name"],sNext:["Ordina per scadenza","Sort by due date"],sAmt:["Ordina per costo annuo","Sort by yearly cost"],
+  paidN:["{} di {} pagate","{} of {} paid"],toPay:["restano {}","{} left"],canc:["Disdetto dal {}","Cancelled from {}"],done:["Pagato tutto","Fully paid"],
+  p12:["Prossimi 12 mesi","Next 12 months"],avg:["Media al mese","Monthly average"],debt:["Rate ancora da pagare","Instalments left"],bycat:["Per categoria, prossimi 12 mesi","By category, next 12 months"],
+  bym:["Mese per mese","Month by month"],
+  tips:["Dove puoi risparmiare","Where you can save"],tLow:["{} lo usi poco. Disdirlo libera {} nei prossimi 12 mesi.","You rarely use {}. Cancelling frees {} over the next 12 months."],
+  tDup:["Hai {} abbonamenti nella categoria {}: {}. Insieme costano {} nei prossimi 12 mesi.","You have {} subscriptions in {}: {}. Together they cost {} over the next 12 months."],
+  tNo:["Niente da segnalare. Segna «Lo uso poco» su un abbonamento per vedere quanto risparmieresti.","Nothing to flag. Mark a subscription “I rarely use it” to see what you would save."],
+  tSaved:["Hai disdetto {}: {} in meno ogni 12 mesi.","You cancelled {}: {} less every 12 months."],
+  name:["Nome","Name"],kind:["Tipo","Type"],amount:["Importo di ogni pagamento","Amount of each payment"],freq:["Frequenza","Frequency"],start:["Primo pagamento","First payment"],count:["Numero di rate","Number of instalments"],cat:["Categoria","Category"],
+  url:["Pagina per disdire (facoltativa)","Cancellation page (optional)"],low:["Lo uso poco","I rarely use it"],save:["Salva","Save"],close:["Chiudi","Close"],edit:["Modifica","Edit"],del:["Elimina","Delete"],undo:["Annulla","Undo"],deleted:["Eliminato","Deleted"],
+  stop:["Segna come disdetto","Mark as cancelled"],resume:["Riattiva","Reactivate"],go:["Vai alla pagina per disdire","Open cancellation page"],
+  stopHint:["Qui registri la disdetta: quella vera va fatta dal fornitore.","This only records it: you still need to cancel with the provider."],
+  f1w:["Ogni settimana","Weekly"],f2w:["Ogni 2 settimane","Every 2 weeks"],f4w:["Ogni 4 settimane","Every 4 weeks"],f1m:["Ogni mese","Monthly"],f2m:["Ogni 2 mesi","Every 2 months"],f3m:["Ogni 3 mesi","Every 3 months"],f6m:["Ogni 6 mesi","Every 6 months"],f12m:["Ogni anno","Yearly"],
+  bad:["Controlla i campi: importo come 12,99, data tra 2000 e 2099, rate da 2 a 600, indirizzo che inizia con http.","Check the fields: amount like 12.99, date from 2000 to 2099, 2 to 600 instalments, address starting with http."],
+  mail:["Aggiungi da un'email","Add from an email"],mailP:["Incolla la conferma di pagamento o scegli i file .eml. Il testo viene letto qui, sul dispositivo, e controlli tutto prima di salvare.","Paste the payment confirmation or choose .eml files. The text is read here on your device, and you check everything before saving."],
+  mailT:["Testo dell'email","Email text"],mailF:["File .eml o .txt",".eml or .txt files"],read:["Leggi","Read"],mailNo:["Nessun importo trovato in: {}","No amount found in: {}"],found:["Trovati","Found"],pasted:["testo incollato","pasted text"],
+  curW:["L'email è in {}, ma l'app usa {}: converti l'importo prima di salvare.","The email is in {}, but the app uses {}: convert the amount before saving."],dupW:["Esiste già una voce con questo nome.","An entry with this name already exists."],
+  rem:["Promemoria nel calendario","Calendar reminders"],remP:["Scarica i pagamenti dei prossimi 12 mesi e aprili nel calendario del telefono, che ti avviserà. Dopo una modifica, scaricali di nuovo.","Download the next 12 months of payments and open them in your phone's calendar, which will alert you. Download again after changes."],
+  before:["Avvisami prima di (giorni)","Alert me ahead by (days)"],dl:["Scarica promemoria (.ics)","Download reminders (.ics)"],
+  exp:["Esporta e ripristina","Export and restore"],expP:["I dati stanno solo su questo dispositivo. Se cancelli i dati del browser si perdono: scarica ogni tanto una copia JSON.","Your data lives only on this device. Clearing browser data deletes it, so download a JSON copy now and then."],
+  pdf:["Stampa o salva PDF","Print or save PDF"],imp:["Ripristina da una copia JSON","Restore from a JSON copy"],impOk:["Copia ripristinata: {} voci","Copy restored: {} entries"],impBad:["Il file non è una copia valida. Non ho cambiato niente.","This file is not a valid copy. Nothing was changed."],
+  set:["Impostazioni","Settings"],lang:["Lingua","Language"],curr:["Valuta","Currency"],noSave:["Salvataggio non riuscito: scarica subito una copia JSON da Dati.","Saving failed: download a JSON copy from Data now."],corrupt:["Alcuni dati salvati non erano leggibili. L'originale è conservato nel browser.","Some saved data could not be read. The original is kept in the browser."]
+};
+const CN = {video:["Video","Video"],music:["Musica","Music"],software:["Software","Software"],cloud:["Cloud","Cloud"],games:["Giochi","Games"],news:["Notizie","News"],fitness:["Sport","Fitness"],home:["Casa","Home"],phone:["Telefono e internet","Phone and internet"],insurance:["Assicurazioni","Insurance"],shopping:["Acquisti","Shopping"],other:["Altro","Other"]};
+const FREQ = ["1w","2w","4w","1m","2m","3m","6m","12m"], KEY = "scadenze.v1";
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const now = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+let S = { items: [], lang: /^it/i.test(navigator.language) ? "it" : "en", cur: "EUR", before: 3 }, tab = "cal", month = now().slice(0, 7), day = null, query = "", kind = "", sort = "next", found = [], warn = "";
+
+function adopt(o, strict) {
+  if (!o || !Array.isArray(o.items)) return false;
+  const items = o.items.map(clean), bad = items.includes(null) || new Set(items.map(i => i?.id)).size !== items.length;
+  if (strict && bad) return false;
+  const ids = new Set();
+  S = { items: items.filter(i => i && !ids.has(i.id) && ids.add(i.id)), lang: ["it", "en"].includes(o.lang) ? o.lang : S.lang, cur: CURS.includes(o.cur) ? o.cur : S.cur, before: Number.isInteger(o.before) && o.before >= 0 && o.before <= 30 ? o.before : 3 };
+  return !bad;
+}
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch { return; }
+  if (!raw) return;
+  let ok = false;
+  try { ok = adopt(JSON.parse(raw)); } catch {}
+  if (!ok) { warn = "corrupt"; try { localStorage.setItem(KEY + ".rotto", raw); } catch {} }
+}
+const t = (k, ...a) => { let i = 0; return L[k][S.lang === "it" ? 0 : 1].replace(/\{\}/g, () => a[i++]); };
+const cat = c => CN[c][S.lang === "it" ? 0 : 1], loc = () => S.lang === "it" ? "it-IT" : "en-GB";
+const money = c => new Intl.NumberFormat(loc(), { style: "currency", currency: S.cur }).format(c / 100);
+const fmt = (s, o = { day: "numeric", month: "short", year: "numeric" }) => new Intl.DateTimeFormat(loc(), { ...o, timeZone: "UTC" }).format(date(s));
+const freq = i => FREQ.includes(i.every + i.unit) ? t("f" + i.every + i.unit) : `${i.every} × ${t("f1" + i.unit)}`;
+const year = i => sum(payments(i, now(), addDays(shift(now(), 12, "m"), -1)));
+const when = d => { const n = days(now(), d); return n === 0 ? t("today") : n === 1 ? t("tomorrow") : t("inD", n); };
+function toast(msg, undo) {
+  const b = $("#toast"); b.textContent = msg; b.hidden = false;
+  if (undo) { const u = document.createElement("button"); u.textContent = t("undo"); u.onclick = () => { b.hidden = true; undo(); }; b.append(u); }
+  clearTimeout(toast.t); toast.t = setTimeout(() => b.hidden = true, 7000);
+}
+function save() { let ok = true; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { ok = false; } draw(); if (!ok) toast(t("noSave")); }
+
+const row = (i, d, label, n) => `<li><button class="row ${active(i, now()) || d < now() ? "" : "off"}" data-open="${i.id}"><span class="mark ${i.type}" aria-hidden="true">${esc([...i.name][0].toUpperCase())}</span><span class="grow"><b>${esc(i.name)}</b><small>${label}${i.count && n != null ? ` · ${n + 1}/${i.count}` : ""}</small></span><span class="amt">${money(i.amount)}</span></button></li>`;
+
+function hero() {
+  const from = month + "-01", to = addDays(shift(from, 1, "m"), -1), ps = all(S.items, from, to), today = now();
+  const lead = (date(from).getUTCDay() + 6) % 7, wd = [...Array(7)].map((_, i) => fmt(addDays("2024-01-01", i), { weekday: "short" }));
+  let cells = "<span></span>".repeat(lead);
+  for (let d = from; d <= to; d = addDays(d, 1)) {
+    const p = ps.filter(x => x.d === d), dots = p.slice(0, 3).map(x => `<i class="${x.it.type}"></i>`).join(""), cls = "day" + (d === today ? " today" : "");
+    cells += p.length ? `<button class="${cls} pay" id="d${d}" data-day="${d}" aria-pressed="${day === d}" aria-label="${fmt(d)}: ${esc(p.map(x => x.it.name).join(", "))}, ${money(sum(p))}">${+d.slice(8)}<span class="dots">${dots}</span></button>` : `<div class="${cls}">${+d.slice(8)}</div>`;
+  }
+  const left = ps.filter(p => p.d >= today);
+  $("#hero").innerHTML = `<div><p>${t("due")}</p><div class="tot">${money(sum(ps))}</div>${month === today.slice(0, 7) ? `<p>${t("left")} <b>${money(sum(left))}</b></p>` : ""}
+    <div class="key">${["sub", "inst"].map(k => `<div><span class="dots"><i class="${k}"></i></span>${t(k === "sub" ? "subs" : k)}<b>${money(sum(ps.filter(p => p.it.type === k)))}</b></div>`).join("")}</div></div>
+    <div><div class="mon"><b>${fmt(from, { month: "long", year: "numeric" })}</b><button id="mPrev" data-move="-1" aria-label="${t("prev")}">‹</button><button id="mNext" data-move="1" aria-label="${t("nextm")}">›</button></div><div class="cal">${wd.map(w => `<span>${w}</span>`).join("")}${cells}</div></div>`;
+}
+const V = {
+  cal() {
+    const today = now(), ps = day ? all(S.items, day, day) : all(S.items, today, addDays(today, 30));
+    if (!S.items.length) return `<div class="empty"><p>${t("empty")}</p><div class="tools"><button class="main" data-act="new">${t("add")}</button><button data-act="demo">${t("demo")}</button></div></div>`;
+    return `<h2>${day ? fmt(day, { weekday: "long", day: "numeric", month: "long" }) : t("up")}</h2>${ps.length ? `<ul>${ps.map(p => row(p.it, p.d, day ? freq(p.it) : `${fmt(p.d, { day: "numeric", month: "short" })}, ${when(p.d)}`, p.n)).join("")}</ul>` : `<p>${t("none")}</p>`}`;
+  },
+  list: () => `<div class="tools"><input id="q" type="search" value="${esc(query)}" placeholder="${t("search")}" aria-label="${t("search")}"><select id="kind" aria-label="${t("kind")}">${[["", "allT"], ["sub", "subs"], ["inst", "inst"]].map(([v, k]) => `<option value="${v}" ${kind === v ? "selected" : ""}>${t(k)}</option>`).join("")}</select><select id="sort" aria-label="${t("sNext")}">${[["next", "sNext"], ["name", "sName"], ["amt", "sAmt"]].map(([v, k]) => `<option value="${v}" ${sort === v ? "selected" : ""}>${t(k)}</option>`).join("")}</select></div><div id="rows">${rows()}</div>`,
+  stats() {
+    const today = now(), first = today.slice(0, 7) + "-01", live = S.items.filter(i => active(i, today));
+    const ms = [...Array(12)].map((_, n) => { const a = shift(first, n, "m"); return [a, sum(all(S.items, n ? a : today, addDays(shift(a, 1, "m"), -1)))]; }), top = Math.max(1, ...ms.map(m => m[1]));
+    const tot = live.reduce((s, i) => s + year(i), 0), debt = live.filter(i => i.type === "inst").reduce((s, i) => s + (i.count - paid(i, today)) * i.amount, 0);
+    const cats = CATS.map(c => [c, live.filter(i => i.cat === c).reduce((s, i) => s + year(i), 0)]).filter(c => c[1]).sort((a, b) => b[1] - a[1]);
+    const subs = live.filter(i => i.type === "sub"), tips = [];
+    for (const i of subs) if (i.low) tips.push(t("tLow", i.name, money(year(i))));
+    for (const c of ["video", "music", "cloud", "news", "fitness"]) { const g = subs.filter(i => i.cat === c); if (g.length > 1) tips.push(t("tDup", g.length, cat(c), g.map(i => i.name).join(", "), money(g.reduce((s, i) => s + year(i), 0)))); }
+    for (const i of S.items) if (i.type === "sub" && i.end && i.end <= today) tips.push(t("tSaved", i.name, money(year({ ...i, end: null }))));
+    return `<div class="key"><div>${t("p12")}<b>${money(tot)}</b></div><div>${t("avg")}<b>${money(Math.round(tot / 12))}</b></div><div>${t("debt")}<b>${money(debt)}</b></div></div>
+      <h2>${t("bym")}</h2><div class="months">${ms.map(([a, v]) => `<div role="img" aria-label="${fmt(a, { month: "long", year: "numeric" })}: ${money(v)}" title="${money(v)}"><span aria-hidden="true">${v ? Math.round(v / 100) : ""}</span><i style="height:${v / top * 75}%"></i>${fmt(a, { month: "narrow" })}</div>`).join("")}</div>
+      <div class="pair"><section><h2>${t("bycat")}</h2>${cats.map(([c, v]) => `<div class="cat"><div><span>${cat(c)}</span><b>${money(v)}</b></div><div class="bar"><i style="width:${v / cats[0][1] * 100}%"></i></div></div>`).join("") || t("none")}</section>
+      <section><h2>${t("tips")}</h2>${(tips.length ? tips : [t("tNo")]).map(x => `<p class="tip">${esc(x)}</p>`).join("")}</section></div>`;
+  },
+  data: () => `<div class="pair"><section class="sec"><h2>${t("mail")}</h2><p>${t("mailP")}</p><form id="fMail"><label>${t("mailT")}<textarea id="mail" rows="5"></textarea></label><label>${t("mailF")}<br><input id="files" type="file" accept=".eml,.txt,message/rfc822,text/plain" multiple></label><div><button class="main">${t("read")}</button></div></form><p class="err" id="mailErr" role="alert"></p><div id="found">${foundList()}</div>
+    <h2>${t("rem")}</h2><p>${t("remP")}</p><label>${t("before")}<input id="before" type="number" min="0" max="30" value="${S.before}"></label><div class="tools"><button data-act="ics">${t("dl")}</button></div></section>
+    <section class="sec"><h2>${t("exp")}</h2><p>${t("expP")}</p><div class="tools"><button data-act="json">JSON</button><button data-act="csv">CSV</button><button data-act="pdf">${t("pdf")}</button></div><label>${t("imp")}<br><input id="restore" type="file" accept=".json,application/json"></label>
+    <h2>${t("set")}</h2><div class="two"><label>${t("lang")}<select id="lang"><option value="it" ${S.lang === "it" ? "selected" : ""}>Italiano</option><option value="en" ${S.lang === "en" ? "selected" : ""}>English</option></select></label><label>${t("curr")}<select id="cur">${CURS.map(c => `<option ${c === S.cur ? "selected" : ""}>${c}</option>`).join("")}</select></label></div></section></div>`
+};
+const foundList = () => found.length ? `<h3>${t("found")}</h3><ul>${found.map((f, n) => `<li class="row"><span class="grow"><b>${esc(f.name || "?")}</b><small>${t(f.type)} · ${fmt(f.start)}</small></span><span class="amt">${(f.amount / 100).toFixed(2)} ${f.currency}</span><button data-found="${n}">${t("add")}</button></li>`).join("")}</ul>` : "";
+function rows() {
+  const today = now(), key = i => next(i, today)?.d || "9999";
+  const its = S.items.filter(i => (!kind || i.type === kind) && i.name.toLowerCase().includes(query.toLowerCase())).sort((a, b) => sort === "amt" ? year(b) - year(a) : sort === "next" && key(a) !== key(b) ? (key(a) < key(b) ? -1 : 1) : a.name.localeCompare(b.name));
+  const li = i => {
+    const n = next(i, today);
+    if (i.end && i.end <= today) return row(i, today, t("canc", fmt(i.end)));
+    if (!n) return row(i, today, t("done"));
+    return row(i, n.d, `${freq(i)} · ${fmt(n.d, { day: "numeric", month: "short" })}, ${when(n.d)}${i.count ? ` · ${t("paidN", paid(i, today), i.count)}, ${t("toPay", money((i.count - paid(i, today)) * i.amount))}` : ""}`);
+  };
+  const on = its.filter(i => active(i, today)), off = its.filter(i => !active(i, today));
+  return (on.length ? `<ul>${on.map(li).join("")}</ul>` : "") + (off.length ? `<h2>${t("ended")}</h2><ul>${off.map(li).join("")}</ul>` : "") || `<p>${t(S.items.length ? "nores" : "empty")}</p>`;
+}
+function draw() {
+  const focus = document.activeElement?.id;
+  document.documentElement.lang = S.lang;
+  $("#add").textContent = t("add"); $("#hero").hidden = tab !== "cal";
+  if (tab === "cal") hero();
+  $("#nav").innerHTML = ["cal", "list", "stats", "data"].map(k => `<button id="n-${k}" data-tab="${k}" ${tab === k ? 'aria-current="page"' : ""}>${t(k)}</button>`).join("");
+  $("#view").innerHTML = (S.items.some(i => i.sample) ? `<p class="tip" style="margin-top:16px">${t("demoOn")} <button class="link" data-act="undemo">${t("demoOff")}</button></p>` : "") + V[tab]();
+  if (focus) document.getElementById(focus)?.focus();
+}
+
+function form(x, isNew, note = "") {
+  const f = x.every + x.unit, opts = FREQ.includes(f) ? FREQ : [f, ...FREQ];
+  $("#dlg").innerHTML = `<h2 id="dlgT">${t(isNew ? "add" : "edit")}</h2><form id="fItem" novalidate>
+    <label>${t("kind")}<select id="i-type"><option value="sub">${t("sub")}</option><option value="inst" ${x.type === "inst" ? "selected" : ""}>${t("inst")}</option></select></label>
+    <label>${t("name")}<input id="i-name" maxlength="60" value="${esc(x.name)}" autocomplete="off"></label>
+    <div class="two"><label>${t("amount")} (${S.cur})<input id="i-amount" inputmode="decimal" value="${x.amount ? (x.amount / 100).toFixed(2).replace(".", S.lang === "it" ? "," : ".") : ""}"></label><label>${t("freq")}<select id="i-freq">${opts.map(o => `<option value="${o}" ${o === f ? "selected" : ""}>${FREQ.includes(o) ? t("f" + o) : esc(freq(x))}</option>`).join("")}</select></label></div>
+    <div class="two"><label>${t("start")}<input id="i-start" type="date" min="2000-01-01" max="2099-12-31" value="${x.start}"></label><label id="l-count">${t("count")}<input id="i-count" type="number" min="2" max="600" value="${x.count || 3}"></label></div>
+    <label>${t("cat")}<select id="i-cat">${CATS.map(c => `<option value="${c}" ${c === x.cat ? "selected" : ""}>${cat(c)}</option>`).join("")}</select></label>
+    <div id="l-sub"><label>${t("url")}<input id="i-url" type="url" value="${esc(x.url || "")}"></label><label class="check"><input id="i-low" type="checkbox" ${x.low ? "checked" : ""}>${t("low")}</label></div>
+    <p class="err" id="i-err" role="alert">${esc(note)}</p><div class="acts"><button type="button" data-act="close">${t("close")}</button><button class="main">${t("save")}</button></div></form>`;
+  const flip = () => { const s = $("#i-type").value === "sub"; $("#l-count").hidden = s; $("#l-sub").hidden = !s; };
+  $("#i-type").onchange = flip; flip();
+  $("#fItem").onsubmit = e => {
+    e.preventDefault();
+    const v = k => $("#i-" + k).value.trim(), type = v("type"), fr = v("freq"), url = type === "sub" ? v("url") : "";
+    const it = clean({ ...x, sample: false, type, name: v("name"), amount: cents(v("amount")), every: parseInt(fr), unit: fr.slice(-1), start: v("start"), count: +v("count"), cat: v("cat"), url, low: type === "sub" && $("#i-low").checked, end: type === "sub" ? x.end : null });
+    if (!it || (url && !it.url)) { $("#i-err").textContent = t("bad"); return; }
+    const n = S.items.findIndex(i => i.id === it.id);
+    n < 0 ? S.items.push(it) : S.items[n] = it;
+    if (x.from != null) found.splice(x.from, 1);
+    $("#dlg").close(); save();
+  };
+  if (!$("#dlg").open) $("#dlg").showModal();
+  $("#i-name").focus();
+}
+function open(id) {
+  const i = S.items.find(x => x.id === id), today = now(); if (!i) return;
+  const n = next(i, today), p = paid(i, today), stopped = !!i.end;
+  $("#dlg").innerHTML = `<h2 id="dlgT">${esc(i.name)}</h2><p class="tot" style="font-size:40px">${money(i.amount)}</p><p>${freq(i)} · ${cat(i.cat)}</p>
+    ${n ? `<p>${fmt(n.d, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}, ${when(n.d)}</p>` : `<p>${stopped ? t("canc", fmt(i.end)) : t("done")}</p>`}
+    ${i.count ? `<p>${t("paidN", p, i.count)}, ${t("toPay", money((i.count - p) * i.amount))}</p><div class="bar"><i style="width:${p / i.count * 100}%"></i></div>` : `<p>${t("p12")}: <b>${money(year(i))}</b></p>`}
+    ${i.url ? `<p><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${t("go")}</a></p>` : ""}
+    ${i.type === "sub" && !stopped ? `<p class="mute">${t("stopHint")}</p>` : ""}
+    <div class="acts" style="margin-top:20px"><button data-act="close">${t("close")}</button><button data-del="${i.id}">${t("del")}</button>${i.type === "sub" ? `<button data-stop="${i.id}">${t(stopped ? "resume" : "stop")}</button>` : ""}<button class="main" data-edit="${i.id}">${t("edit")}</button></div>`;
+  $("#dlg").showModal();
+}
+function download(name, type, text) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+function demo() {
+  const d = now(), a = (type, name, amount, every, off, cat, x) => clean({ type, name, amount, every, unit: "m", start: shift(addDays(d, off), -every * (x?.past ?? 4), "m"), cat, sample: true, ...x });
+  S.items.push(a("sub", "Cineteca Plus", 1299, 1, 3, "video"), a("sub", "SerieBox", 899, 1, 9, "video", { low: true }), a("sub", "Ondaradio", 1099, 1, 5, "music"), a("sub", "Nuvola 200 GB", 2999, 12, 21, "cloud", { past: 1 }), a("sub", "Palestra Centro", 3900, 1, 12, "fitness"),
+    a("inst", "Lavatrice", 6650, 1, 9, "home", { count: 6, past: 2 }), a("inst", "Telefono", 3325, 1, 16, "shopping", { count: 12, past: 7 }));
+}
+const act = {
+  new: () => form({ id: crypto.randomUUID(), type: "sub", name: "", every: 1, unit: "m", start: now(), cat: "other", end: null }, true),
+  close: () => $("#dlg").close(), demo: () => { demo(); save(); }, undemo: () => { S.items = S.items.filter(i => !i.sample); day = null; save(); },
+  json: () => download(`scadenze-${now()}.json`, "application/json", JSON.stringify(S, null, 2)), csv: () => download(`scadenze-${now()}.csv`, "text/csv", csv(S.items, now())),
+  ics: () => download("scadenze.ics", "text/calendar", ics(S.items, now(), S.before, money)),
+  pdf() {
+    const y = now(), live = S.items.filter(i => active(i, y));
+    $("#report").innerHTML = `<h1>Scadenze, ${fmt(y)}</h1><p>${t("p12")}: ${money(live.reduce((s, i) => s + year(i), 0))}</p><table><tr>${["name", "kind", "amount", "freq", "p12"].map(k => `<th>${t(k)}</th>`).join("")}</tr>${live.map(i => `<tr><td>${esc(i.name)}</td><td>${t(i.type)}</td><td>${money(i.amount)}</td><td>${freq(i)}</td><td>${money(year(i))}</td></tr>`).join("")}</table>`;
+    window.print();
+  }
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (b.id === "add") act.new();
+  else if (d.act) act[d.act]();
+  else if (d.tab) { tab = d.tab; day = null; draw(); scrollTo(0, 0); }
+  else if (d.move) { month = shift(month + "-01", +d.move, "m").slice(0, 7); day = null; draw(); }
+  else if (d.day) { day = day === d.day ? null : d.day; draw(); }
+  else if (d.open) open(d.open);
+  else if (d.edit) form(S.items.find(i => i.id === d.edit));
+  else if (d.stop) { const i = S.items.find(x => x.id === d.stop); i.end = i.end ? null : now(); $("#dlg").close(); save(); }
+  else if (d.del) { const n = S.items.findIndex(i => i.id === d.del), [i] = S.items.splice(n, 1); $("#dlg").close(); save(); toast(t("deleted"), () => { S.items.splice(n, 0, i); save(); }); }
+  else if (d.found) {
+    const f = found[d.found], n = [];
+    if (f.currency !== S.cur) n.push(t("curW", f.currency, S.cur));
+    if (S.items.some(i => i.name.toLowerCase() === f.name.toLowerCase())) n.push(t("dupW"));
+    form({ ...f, id: crypto.randomUUID(), end: null, from: +d.found }, true, n.join(" "));
+  }
+});
+document.addEventListener("input", e => { if (e.target.id === "q") { query = e.target.value; $("#rows").innerHTML = rows(); } });
+document.addEventListener("change", async e => {
+  const { id, value } = e.target;
+  if (id === "kind" || id === "sort") { id === "kind" ? kind = value : sort = value; $("#rows").innerHTML = rows(); }
+  if (id === "lang" || id === "cur") { S[id] = value; save(); }
+  if (id === "before") { S.before = Math.min(30, Math.max(0, Math.round(+value) || 0)); save(); }
+  if (id === "restore" && e.target.files[0]) {
+    const old = S; let ok = false;
+    try { ok = adopt(JSON.parse(await e.target.files[0].text()), true); } catch {}
+    if (ok) { save(); toast(t("impOk", S.items.length), () => { S = old; save(); }); } else { e.target.value = ""; toast(t("impBad")); }
+  }
+});
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "fMail") return; e.preventDefault();
+  const bin = b => { let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return s; };
+  const src = [], bad = [], txt = $("#mail").value;
+  if (txt.trim()) src.push([t("pasted"), bin(new TextEncoder().encode(txt))]);
+  for (const f of $("#files").files) src.push([f.name, bin(new Uint8Array(await f.arrayBuffer()))]);
+  for (const [n, raw] of src) { const r = readEmail(raw, now()); r ? found.push(r) : bad.push(n); }
+  $("#found").innerHTML = foundList(); $("#mailErr").textContent = bad.length ? t("mailNo", bad.join(", ")) : "";
+  if (!bad.length) e.target.reset();
+});
+addEventListener("storage", e => { if (e.key === KEY) { load(); draw(); } });
+load(); draw(); if (warn) toast(t(warn));
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
