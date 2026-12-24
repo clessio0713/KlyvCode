@@ -500,8 +500,9 @@ pub fn prepare(file: &str, confirm: bool) -> Result<Prepared, String> {
             let (program, args) = if short == "cmd" {
                 let abs = std::path::absolute(path).map_err(|e| e.to_string())?;
                 let abs = abs.to_string_lossy().into_owned();
-                // «%NOME%» nel percorso verrebbe sostituito da cmd.exe e non si può proteggere
-                if abs.matches('%').count() > 1 {
+                // «%» e «^» nel percorso non si possono proteggere da cmd.exe (le versioni recenti di
+                // Rust rifiutano comunque di avviarlo)
+                if abs.contains(['%', '^']) {
                     crate::procs::batch_args_ok(std::slice::from_ref(&abs))?;
                 }
                 (abs, vec![])
@@ -1285,15 +1286,17 @@ mod tests {
     #[test]
     fn batch_files_with_special_names_run_only_themselves() {
         let d = temp("bat & nomi");
-        for name in ["normale.bat", "a&b.bat", "con spazi & e.cmd", "50% fatto.bat", "x^(1)!.bat"] {
+        for name in ["normale.bat", "a&b.bat", "con spazi & e.cmd", "x(1)!.bat"] {
             let f = d.join(name);
             fs::write(&f, "@echo partito-giusto\r\n").unwrap();
             let out = run_file(f.to_str().unwrap(), true, "", 30).unwrap();
             assert!(out.contains("partito-giusto"), "{name}: {out}");
         }
-        let f = d.join("100%PATH%.bat");
-        fs::write(&f, "@echo x\r\n").unwrap();
-        assert!(run_file(f.to_str().unwrap(), true, "", 30).unwrap_err().contains("Rinomina il file"));
+        for name in ["100%PATH%.bat", "50% fatto.bat", "x^1.cmd"] {
+            let f = d.join(name);
+            fs::write(&f, "@echo x\r\n").unwrap();
+            assert!(run_file(f.to_str().unwrap(), true, "", 30).unwrap_err().contains("Rinomina il file"), "{name}");
+        }
         fs::write(d.join("spia.bat"), "@echo x> eseguito.txt\r\n").unwrap();
         let f = d.join("a&spia.bat");
         fs::write(&f, "@echo partito-giusto\r\n").unwrap();

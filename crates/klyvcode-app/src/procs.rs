@@ -1017,7 +1017,8 @@ impl Procs {
             // il gdb.exe di alcune distribuzioni MinGW è un avviatore che perde le virgolette degli
             // argomenti: ogni comando sta in un file dal nome semplice (un errore non ferma gli altri)
             let slashes = |p: &Path| p.to_string_lossy().replace('\\', "/");
-            cmds.insert(0, format!("cd {}", slashes(&cwd)));
+            // «cd» subito prima di «run»: i file dei comandi si cercano nella cartella di partenza
+            cmds.insert(cmds.len() - 1, format!("cd {}", slashes(&cwd)));
             cmds.insert(0, format!("file \"{}\"", slashes(&crate::guard::real_path(&exe))));
             for (i, c) in cmds.iter().enumerate() {
                 let name = format!("comando{i}.gdb");
