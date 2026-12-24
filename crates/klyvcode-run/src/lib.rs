@@ -26,7 +26,8 @@ pub fn find_all_in_path(name: &str) -> Vec<PathBuf> {
         .collect()
 }
 
-/// Il file vero dell'eseguibile: su Windows `...\\node` diventa `...\\node.exe`
+/// Il file vero dell'eseguibile: su Windows `...\\node` diventa `...\\node.exe` e `npm` diventa
+/// `npm.cmd` (accanto c'è lo script `npm` per Linux, che Windows non sa avviare)
 /// (serve a chi copia il programma, per esempio Crea programma).
 #[cfg(unix)]
 fn real_executable(p: &Path) -> Option<PathBuf> {
@@ -35,14 +36,23 @@ fn real_executable(p: &Path) -> Option<PathBuf> {
 
 #[cfg(not(unix))]
 fn real_executable(p: &Path) -> Option<PathBuf> {
-    if p.is_file() {
-        Some(p.to_path_buf())
-    } else {
+    let with = |ext: &str| {
         let mut s = p.as_os_str().to_os_string();
-        s.push(".exe");
-        let e = PathBuf::from(s);
-        e.is_file().then_some(e)
-    }
+        s.push(ext);
+        PathBuf::from(s)
+    };
+    // il nome esatto viene prima solo se ha già un'estensione avviabile («prettier.cmd»)
+    let ready = p.extension().is_some_and(|e| {
+        ["exe", "cmd", "bat", "com"].iter().any(|x| e.eq_ignore_ascii_case(x))
+    });
+    let named = [with(".exe"), with(".cmd"), with(".bat")];
+    let exact = p.to_path_buf();
+    let order: Vec<PathBuf> = if ready {
+        std::iter::once(exact).chain(named).collect()
+    } else {
+        named.into_iter().chain([exact]).collect()
+    };
+    order.into_iter().find(|c| c.is_file())
 }
 
 /// Cerca un eseguibile nel PATH.
@@ -310,25 +320,49 @@ pub fn run(program: &str, args: &[&str], cfg: &RunConfig) -> Result<Output, RunE
 mod alias_tests {
     use super::*;
 
-    #[cfg(unix)]
+    /// Su Windows «npm» è lo script per Linux: va avviato «npm.cmd».
+    #[cfg(windows)]
+    #[test]
+    fn npm_style_launchers_are_preferred_to_the_linux_script() {
+        let d = std::env::temp_dir().join(format!("lc_launcher_{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("finto"), "#!/bin/sh\necho no\n").unwrap();
+        assert_eq!(real_executable(&d.join("finto")), Some(d.join("finto")));
+        std::fs::write(d.join("finto.cmd"), "@echo partito %~1\r\n").unwrap();
+        let p = real_executable(&d.join("finto")).unwrap();
+        assert_eq!(p, d.join("finto.cmd"));
+        assert_eq!(real_executable(&d.join("finto.cmd")), Some(p.clone()));
+        let o = run(&p.to_string_lossy(), &["ok"], &RunConfig::default()).unwrap();
+        assert_eq!(o.stdout.trim(), "partito ok");
+        std::fs::write(d.join("finto.exe"), "x").unwrap();
+        assert_eq!(real_executable(&d.join("finto")), Some(d.join("finto.exe")));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     #[test]
     fn stdin_text_reaches_the_program_and_then_closes() {
+        // «cat» e «true» di Windows
+        let (cat, cat_args, nop, nop_args): (&str, &[&str], &str, &[&str]) = if cfg!(windows) {
+            ("findstr", &["^"], "cmd", &["/D", "/C", "exit 0"])
+        } else {
+            ("cat", &[], "true", &[])
+        };
         let cfg = RunConfig {
             stdin: Some(b"uno\ndue\n".to_vec()),
             ..RunConfig::default()
         };
-        let o = run("cat", &[], &cfg).unwrap();
-        assert_eq!(o.stdout, "uno\ndue\n");
+        let o = run(cat, cat_args, &cfg).unwrap();
+        assert_eq!(o.stdout.replace("\r\n", "\n"), "uno\ndue\n");
         assert_eq!(o.exit_code, Some(0));
         // senza input il programma vede subito la fine del file
-        assert_eq!(run("cat", &[], &RunConfig::default()).unwrap().stdout, "");
+        assert_eq!(run(cat, cat_args, &RunConfig::default()).unwrap().stdout, "");
         // un programma che non legge l'input non blocca
         let big = RunConfig {
             stdin: Some(vec![b'x'; 5_000_000]),
             timeout: Duration::from_secs(5),
             ..RunConfig::default()
         };
-        assert_eq!(run("true", &[], &big).unwrap().exit_code, Some(0));
+        assert_eq!(run(nop, nop_args, &big).unwrap().exit_code, Some(0));
     }
 
     #[test]
@@ -352,13 +386,28 @@ mod alias_tests {
     }
 }
 
-#[cfg(all(test, unix))]
+/// Lo stesso comando per la shell del sistema: `sh` o `cmd` (solo per i test).
+#[cfg(test)]
+pub(crate) fn test_shell<'a>(unix: &'a str, win: &'a str) -> (&'static str, Vec<&'a str>) {
+    if cfg!(windows) {
+        ("cmd", vec!["/D", "/V:ON", "/C", win])
+    } else {
+        ("sh", vec!["-c", unix])
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
+    fn sh(unix: &str, win: &str, cfg: &RunConfig) -> Output {
+        let (p, a) = test_shell(unix, win);
+        run(p, &a, cfg).unwrap()
+    }
+
     #[test]
     fn captures_stdout_and_exit_code() {
-        let o = run("sh", &["-c", "echo ciao; exit 3"], &RunConfig::default()).unwrap();
+        let o = sh("echo ciao; exit 3", "echo ciao& exit 3", &RunConfig::default());
         assert_eq!(o.stdout.trim(), "ciao");
         assert_eq!(o.exit_code, Some(3));
         assert!(!o.timed_out);
@@ -366,7 +415,7 @@ mod tests {
 
     #[test]
     fn captures_stderr() {
-        let o = run("sh", &["-c", "echo errore >&2"], &RunConfig::default()).unwrap();
+        let o = sh("echo errore >&2", "echo errore>&2", &RunConfig::default());
         assert_eq!(o.stderr.trim(), "errore");
     }
 
@@ -377,7 +426,7 @@ mod tests {
             ..RunConfig::default()
         };
         let t = Instant::now();
-        let o = run("sh", &["-c", "sleep 10"], &cfg).unwrap();
+        let o = sh("sleep 10", "ping -n 10 127.0.0.1", &cfg);
         assert!(o.timed_out);
         assert!(t.elapsed() < Duration::from_secs(5));
     }
@@ -388,25 +437,24 @@ mod tests {
             max_output: 100,
             ..RunConfig::default()
         };
-        let o = run("sh", &["-c", "yes x | head -c 100000"], &cfg).unwrap();
+        let o = sh("yes x | head -c 100000", "for /L %i in (1,1,2000) do @echo xxxxxxxx", &cfg);
         assert_eq!(o.stdout.len(), 100);
     }
 
     #[test]
     fn environment_is_cleared() {
         std::env::set_var("LC_SECRET_TEST", "leak");
-        let o = run(
-            "sh",
-            &["-c", "echo ${LC_SECRET_TEST:-vuoto}"],
+        let o = sh(
+            "echo ${LC_SECRET_TEST:-vuoto}",
+            "if defined LC_SECRET_TEST (echo leak) else (echo vuoto)",
             &RunConfig::default(),
-        )
-        .unwrap();
+        );
         assert_eq!(o.stdout.trim(), "vuoto");
         let cfg = RunConfig {
             env: vec![("LC_SECRET_TEST".into(), "ok".into())],
             ..RunConfig::default()
         };
-        let o = run("sh", &["-c", "echo $LC_SECRET_TEST"], &cfg).unwrap();
+        let o = sh("echo $LC_SECRET_TEST", "echo %LC_SECRET_TEST%", &cfg);
         assert_eq!(o.stdout.trim(), "ok");
     }
 
@@ -419,8 +467,8 @@ mod tests {
     }
 
     #[test]
-    fn finds_sh_in_path() {
-        assert!(find_in_path("sh").is_some());
+    fn finds_the_system_shell_in_path() {
+        assert!(find_in_path(if cfg!(windows) { "cmd" } else { "sh" }).is_some());
         assert!(find_in_path("klyvcode-no-such-bin").is_none());
     }
 }

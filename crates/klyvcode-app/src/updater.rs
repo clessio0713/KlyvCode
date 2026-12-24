@@ -1614,12 +1614,18 @@ mod tests {
             .contains(crate::VERSION));
     }
 
-    #[cfg(unix)]
     #[test]
     fn restart_is_confirmed_only_when_the_new_version_really_starts() {
-        use std::os::unix::fs::PermissionsExt;
         let d = tmp("boot");
-        let mk = |name: &str, body: &str| {
+        #[cfg(windows)]
+        let mk = |name: &str, _: &str, body: &str| {
+            let p = d.join(format!("{name}.cmd"));
+            fs::write(&p, format!("@echo off\r\n{body}\r\n")).unwrap();
+            p
+        };
+        #[cfg(not(windows))]
+        let mk = |name: &str, body: &str, _: &str| {
+            use std::os::unix::fs::PermissionsExt;
             let p = d.join(name);
             fs::write(&p, format!("#!/bin/sh\n{body}\n")).unwrap();
             fs::set_permissions(&p, fs::Permissions::from_mode(0o755)).unwrap();
@@ -1628,9 +1634,10 @@ mod tests {
         let good = mk(
             "good",
             "printf 0.1.17 > \"$KLYVCODE_UPDATE_CONFIRM\"; sleep 1",
+            "echo 0.1.17> \"%KLYVCODE_UPDATE_CONFIRM%\"\r\nping -n 2 127.0.0.1 >nul",
         );
-        let crash = mk("crash", "exit 3");
-        let hang = mk("hang", "sleep 30");
+        let crash = mk("crash", "exit 3", "exit /b 3");
+        let hang = mk("hang", "sleep 30", "ping -n 30 127.0.0.1 >nul");
         let c = d.join("confirm.txt");
         assert!(launch_and_confirm(&good, &c, 10));
         assert!(

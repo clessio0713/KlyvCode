@@ -1247,13 +1247,21 @@ mod tests {
         let _ = fs::remove_dir_all(&d);
     }
 
-    #[cfg(unix)]
     #[test]
     fn a_running_script_receives_typed_input_and_can_be_stopped() {
         let pr = Procs::new();
         let d = temp("run");
-        let f = d.join("chiedi.sh");
-        fs::write(&f, "printf 'Nome? '\nread n\necho \"Ciao $n\"\nprintf 'Altro? '\nread m\necho \"Fine $m\"\n").unwrap();
+        let script = |name: &str, sh: &str, bat: &str| {
+            let (ext, body) = if cfg!(windows) { ("bat", bat) } else { ("sh", sh) };
+            let f = d.join(format!("{name}.{ext}"));
+            fs::write(&f, body).unwrap();
+            f
+        };
+        let f = script(
+            "chiedi",
+            "printf 'Nome? '\nread n\necho \"Ciao $n\"\nprintf 'Altro? '\nread m\necho \"Fine $m\"\n",
+            "@echo off\r\nset /p n=Nome? \r\necho Ciao %n%\r\nset /p m=Altro? \r\necho Fine %m%\r\n",
+        );
         let s = call(
             &pr,
             "run_start",
@@ -1285,8 +1293,11 @@ mod tests {
             "dopo la fine non si scrive"
         );
         // un programma che non finisce si ferma con Stop
-        let g = d.join("infinito.sh");
-        fs::write(&g, "while true; do sleep 1; done\n").unwrap();
+        let g = script(
+            "infinito",
+            "while true; do sleep 1; done\n",
+            "@echo off\r\n:a\r\nping -n 2 127.0.0.1 >nul\r\ngoto a\r\n",
+        );
         let s = call(
             &pr,
             "run_start",
@@ -1403,7 +1414,6 @@ mod tests {
         let _ = fs::remove_dir_all(&d);
     }
 
-    #[cfg(unix)]
     #[test]
     fn terminal_is_a_real_pseudo_terminal_and_follows_the_panel_size() {
         let pr = Procs::new();
@@ -1416,14 +1426,19 @@ mod tests {
         .unwrap();
         assert_eq!(j.get("pty").and_then(|v| v.as_bool()), Some(true));
         let id = num(&j, "id").to_string();
-        call(&pr, "proc_input", &[("id", &id), ("text", "test -t 1 && echo TERM_$TERM; stty size\n")]).unwrap();
+        call(&pr, "proc_input", &[("id", &id), ("text", if cfg!(windows) { "echo TERM_%TERM%\nmode con\n" } else { "test -t 1 && echo TERM_$TERM; stty size\n" })]).unwrap();
         let (mut f, mut o) = (0, String::new());
-        collect(&pr, &id, &mut f, &mut o, |o| o.contains("20 90"));
-        assert!(o.contains("TERM_xterm-256color") && o.contains("20 90"), "{o}");
+        // «mode con» scrive righe e colonne su due righe, nella lingua di Windows
+        let (prima, dopo): (&[&str], &[&str]) =
+            if cfg!(windows) { (&[" 20", " 90"], &[" 15", " 70"]) } else { (&["20 90"], &["15 70"]) };
+        let has = |o: &str, w: &[&str]| w.iter().all(|x| o.contains(x));
+        collect(&pr, &id, &mut f, &mut o, |o| has(o, prima));
+        assert!(o.contains("TERM_xterm-256color") && has(&o, prima), "{o}");
+        o.clear();
         call(&pr, "proc_resize", &[("id", &id), ("cols", "70"), ("rows", "15")]).unwrap();
-        call(&pr, "proc_input", &[("id", &id), ("text", "stty size\n")]).unwrap();
-        collect(&pr, &id, &mut f, &mut o, |o| o.contains("15 70"));
-        assert!(o.contains("15 70"), "{o}");
+        call(&pr, "proc_input", &[("id", &id), ("text", if cfg!(windows) { "mode con\n" } else { "stty size\n" })]).unwrap();
+        collect(&pr, &id, &mut f, &mut o, |o| has(o, dopo));
+        assert!(has(&o, dopo), "{o}");
         assert!(call(&pr, "proc_resize", &[("id", &id), ("cols", "x"), ("rows", "1")]).is_err());
         pr.kill_all();
         let _ = fs::remove_dir_all(&d);
@@ -1488,17 +1503,21 @@ mod tests {
         let _ = fs::remove_dir_all(&d);
     }
 
-    #[cfg(unix)]
     #[test]
     fn tasks_run_exactly_the_configured_command_and_never_a_shell_chain() {
+        // un programma vero che ripete i suoi argomenti: su Windows «echo» esiste solo dentro cmd
+        let Some(py) = ["python3", "python"].iter().find(|n| klyvcode_run::find_working(n).is_some()) else {
+            return;
+        };
         let pr = Procs::new();
         let d = temp("task");
+        let cmd = format!("{py} -c 'import sys; print(*sys.argv[1:])' ciao; touch iniettato.txt & echo x > iniettato.txt");
         let s = call(
             &pr,
             "task_start",
             &[
                 ("dir", d.to_str().unwrap()),
-                ("cmd", "echo ciao; touch iniettato.txt"),
+                ("cmd", &cmd),
                 ("confirm", "1"),
                 ("name", "Prova"),
             ],
@@ -1508,11 +1527,11 @@ mod tests {
             .get("label")
             .and_then(|l| l.as_str())
             .unwrap()
-            .starts_with("Prova: echo"));
+            .starts_with("Prova: python"));
         let id = num(&s, "id").to_string();
         let (mut f, mut o) = (0, String::new());
         let j = collect(&pr, &id, &mut f, &mut o, |_| false);
-        assert!(o.contains("ciao; touch iniettato.txt"), "{o}");
+        assert!(o.contains("ciao; touch iniettato.txt & echo x > iniettato.txt"), "{o}");
         assert!(
             !d.join("iniettato.txt").exists(),
             "`;` non deve concatenare comandi"

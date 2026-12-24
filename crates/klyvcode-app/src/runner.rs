@@ -495,10 +495,22 @@ pub fn prepare(file: &str, confirm: bool) -> Result<Prepared, String> {
             if !confirm {
                 return Err(format!("serve la tua conferma per eseguire «{label}»"));
             }
-            let mut args: Vec<String> = pre.iter().map(|a| a.to_string()).collect();
-            args.push(file.to_string());
+            // un file batch si avvia direttamente (Rust applica le regole di cmd.exe): con «cmd /c file»
+            // un nome come «a&b.bat» verrebbe spezzato e «b.bat» eseguito come altro comando
+            let (program, args) = if short == "cmd" {
+                // «%NOME%» nel percorso verrebbe sostituito da cmd.exe e non si può proteggere
+                if file.matches('%').count() > 1 {
+                    crate::procs::batch_args_ok(&[file.to_string()])?;
+                }
+                let abs = std::path::absolute(path).map_err(|e| e.to_string())?;
+                (abs.to_string_lossy().into_owned(), vec![])
+            } else {
+                let mut args: Vec<String> = pre.iter().map(|a| a.to_string()).collect();
+                args.push(file.to_string());
+                (exe.to_string_lossy().into_owned(), args)
+            };
             Ok(Prepared {
-                program: exe.to_string_lossy().into_owned(),
+                program,
                 args,
                 cwd,
                 label,
@@ -1160,7 +1172,18 @@ pub fn run_file(file: &str, confirm: bool, input: &str, secs: u64) -> Result<Str
 #[cfg(test)]
 mod tests {
 
-    #[cfg(unix)]
+    /// Apre una cartella per cambiarne la data (Windows chiede permessi e opzioni esplicite).
+    fn open_dir(d: &std::path::Path) -> std::fs::File {
+        #[cfg(windows)]
+        {
+            use std::os::windows::fs::OpenOptionsExt;
+            // FILE_WRITE_ATTRIBUTES, FILE_FLAG_BACKUP_SEMANTICS
+            std::fs::OpenOptions::new().access_mode(0x100).custom_flags(0x0200_0000).open(d).unwrap()
+        }
+        #[cfg(not(windows))]
+        std::fs::File::open(d).unwrap()
+    }
+
     #[test]
     fn stale_temp_dirs_of_other_sessions_are_cleaned_but_recent_and_own_are_kept() {
         let base = std::env::temp_dir();
@@ -1171,12 +1194,10 @@ mod tests {
             std::fs::create_dir_all(d.join("x")).unwrap();
         }
         let two_hours_ago = std::time::SystemTime::now() - std::time::Duration::from_secs(7200);
-        std::fs::File::open(&old)
-            .unwrap()
+        open_dir(&old)
             .set_modified(two_hours_ago)
             .unwrap();
-        std::fs::File::open(&mine)
-            .unwrap()
+        open_dir(&mine)
             .set_modified(two_hours_ago)
             .unwrap();
         assert!(cleanup_stale_temp() >= 1);
@@ -1207,37 +1228,81 @@ mod tests {
         }
     }
 
+    /// Script per la shell del sistema (`.sh` o `.bat`), oppure `None` se la shell non c'è.
+    fn script(d: &Path, name: &str, sh: &str, bat: &str) -> Option<PathBuf> {
+        let (tool, ext, body) = if cfg!(windows) { ("cmd", "bat", bat) } else { ("bash", "sh", sh) };
+        find_working(tool)?;
+        let f = d.join(format!("{name}.{ext}"));
+        fs::write(&f, body).unwrap();
+        Some(f)
+    }
+
+    /// Programma finto avviabile: script `sh` eseguibile o file `.cmd`.
+    fn fake_tool(d: &Path, name: &str, sh: &str, cmd: &str) -> PathBuf {
+        if cfg!(windows) {
+            let f = d.join(format!("{name}.cmd"));
+            fs::write(&f, cmd.replace('\n', "\r\n")).unwrap();
+            return f;
+        }
+        let f = d.join(name);
+        fs::write(&f, sh).unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(&f, fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        f
+    }
+
     #[test]
     fn nothing_runs_without_confirmation() {
-        if cfg!(unix) {
-            let d = temp("conf");
-            let f = d.join("x.sh");
-            fs::write(&f, "echo non-deve-partire > partito.txt\n").unwrap();
+        let d = temp("conf");
+        let body = "echo non-deve-partire > partito.txt\n";
+        if let Some(f) = script(&d, "x", body, body) {
             let e = run_file(f.to_str().unwrap(), false, "", 30).unwrap_err();
             assert!(e.contains("conferma"));
             assert!(!d.join("partito.txt").exists());
-            fs::remove_dir_all(&d).unwrap();
         }
+        fs::remove_dir_all(&d).unwrap();
+    }
+
+    /// Un nome di file non deve mai diventare un secondo comando per cmd.exe.
+    #[cfg(windows)]
+    #[test]
+    fn batch_files_with_special_names_run_only_themselves() {
+        let d = temp("bat & nomi");
+        for name in ["normale.bat", "a&b.bat", "con spazi & e.cmd", "50% fatto.bat", "x^(1)!.bat"] {
+            let f = d.join(name);
+            fs::write(&f, "@echo partito-giusto\r\n").unwrap();
+            let out = run_file(f.to_str().unwrap(), true, "", 30).unwrap();
+            assert!(out.contains("partito-giusto"), "{name}: {out}");
+        }
+        let f = d.join("100%PATH%.bat");
+        fs::write(&f, "@echo x\r\n").unwrap();
+        assert!(run_file(f.to_str().unwrap(), true, "", 30).unwrap_err().contains("Rinomina il file"));
+        fs::write(d.join("spia.bat"), "@echo x> eseguito.txt\r\n").unwrap();
+        let f = d.join("a&spia.bat");
+        fs::write(&f, "@echo partito-giusto\r\n").unwrap();
+        run_file(f.to_str().unwrap(), true, "", 30).unwrap();
+        assert!(!d.join("eseguito.txt").exists());
+        fs::remove_dir_all(&d).unwrap();
     }
 
     #[test]
     fn runs_a_script_and_reports_output_and_exit_codes() {
-        if cfg!(unix) && find_working("bash").is_some() {
-            let d = temp("sh");
-            let ok = d.join("ok.sh");
-            fs::write(&ok, "echo ciao dal file\npwd\n").unwrap();
+        let d = temp("sh");
+        if let Some(ok) = script(&d, "ok", "echo ciao dal file\npwd\n", "@echo ciao dal file\r\n@cd\r\n") {
             let out = run_file(ok.to_str().unwrap(), true, "", 30).unwrap();
             assert!(out.contains("ciao dal file") && out.contains("terminato correttamente"));
             assert!(
                 out.contains(d.file_name().unwrap().to_str().unwrap()),
                 "la cartella di lavoro è quella del file"
             );
-            let bad = d.join("bad.sh");
-            fs::write(&bad, "echo errore >&2\nexit 3\n").unwrap();
+            let bad = script(&d, "bad", "echo errore >&2\nexit 3\n", "@echo errore 1>&2\r\n@exit /b 3\r\n").unwrap();
             let e = run_file(bad.to_str().unwrap(), true, "", 30).unwrap_err();
             assert!(e.contains("errore") && e.contains("codice 3"));
-            fs::remove_dir_all(&d).unwrap();
         }
+        fs::remove_dir_all(&d).unwrap();
     }
 
     #[test]
@@ -1284,15 +1349,13 @@ mod tests {
             assert!(e.contains("EOF"), "{e}");
             fs::remove_dir_all(&d).unwrap();
         }
-        if cfg!(unix) && find_working("bash").is_some() {
-            let d = temp("to");
-            let f = d.join("s.sh");
-            fs::write(&f, "sleep 30\n").unwrap();
+        let d = temp("to");
+        if let Some(f) = script(&d, "s", "sleep 30\n", "@ping -n 30 127.0.0.1 >nul\r\n") {
             let t = std::time::Instant::now();
             let e = run_file(f.to_str().unwrap(), true, "", 0).unwrap_err(); // 0 -> minimo 5 s
             assert!(e.contains("più di 5 secondi") && t.elapsed() < Duration::from_secs(15));
-            fs::remove_dir_all(&d).unwrap();
         }
+        fs::remove_dir_all(&d).unwrap();
         assert!(run_file("/x.py", true, &"a".repeat(MAX_INPUT + 1), 30)
             .unwrap_err()
             .contains("troppo grande"));
@@ -1329,18 +1392,19 @@ mod tests {
         assert!(c.max_output <= 256 * 1024);
     }
 
-    #[cfg(unix)]
     fn fake_dotnet(dir: &Path, build_ok: bool) -> PathBuf {
-        use std::os::unix::fs::PermissionsExt;
-        let f = dir.join("dotnet");
-        let body = if build_ok {
-            "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then echo 8.0.100; exit 0; fi\nif [ \"$1\" = \"build\" ]; then grep -q 'cartella con spazi' programma.csproj || exit 3; mkdir -p \"$5\"; echo dll > \"$5/programma.dll\"; exit 0; fi\necho \"eseguito $1\"\n"
+        let (sh, cmd) = if build_ok {
+            (
+                "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then echo 8.0.100; exit 0; fi\nif [ \"$1\" = \"build\" ]; then grep -q 'cartella con spazi' programma.csproj || exit 3; mkdir -p \"$5\"; echo dll > \"$5/programma.dll\"; exit 0; fi\necho \"eseguito $1\"\n",
+                "@echo off\nif \"%~1\"==\"--version\" goto ver\nif \"%~1\"==\"build\" goto build\necho eseguito %1\nexit /b 0\n:ver\necho 8.0.100\nexit /b 0\n:build\nfindstr /c:\"cartella con spazi\" programma.csproj >nul || exit /b 3\nmkdir \"%~5\"\necho dll> \"%~5\\programma.dll\"\nexit /b 0\n",
+            )
         } else {
-            "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then echo 8.0.100; exit 0; fi\necho \"clessio.cs(3,5): error CS1002: ; expected\"; exit 1\n"
+            (
+                "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then echo 8.0.100; exit 0; fi\necho \"clessio.cs(3,5): error CS1002: ; expected\"; exit 1\n",
+                "@echo off\nif \"%~1\"==\"--version\" goto ver\necho clessio.cs(3,5): error CS1002: ; expected\nexit /b 1\n:ver\necho 8.0.100\n",
+            )
         };
-        fs::write(&f, body).unwrap();
-        fs::set_permissions(&f, fs::Permissions::from_mode(0o755)).unwrap();
-        f
+        fake_tool(dir, "dotnet", sh, cmd)
     }
 
     #[test]
@@ -1452,7 +1516,6 @@ mod tests {
             .contains("conferma"));
     }
 
-    #[cfg(unix)]
     #[test]
     fn csharp_builds_in_a_temp_project_from_a_folder_with_spaces_and_cleans_up() {
         let d = temp("cs sp");
@@ -1491,7 +1554,6 @@ mod tests {
         let _ = fs::remove_dir_all(&d);
     }
 
-    #[cfg(unix)]
     #[test]
     fn csharp_compile_errors_are_shown_and_temp_dir_is_removed() {
         let d = temp("cs err");
@@ -1611,19 +1673,21 @@ mod tests {
         let _ = fs::remove_dir_all(&d);
     }
 
-    #[cfg(unix)]
     #[test]
     fn generic_build_compiles_in_temp_dir_runs_and_reports_errors() {
-        use std::os::unix::fs::PermissionsExt;
         let d = temp("build");
         let dir = d.join("con spazi");
         fs::create_dir_all(&dir).unwrap();
         let src = dir.join("p.pas");
         fs::write(&src, "ok").unwrap();
         // compilatore finto: «fpc SRC -FE.. -o<out>» crea l'eseguibile; fallisce se il sorgente contiene "rotto"
-        let fc = d.join("fpc");
-        fs::write(&fc, "#!/bin/sh\ngrep -q rotto \"$1\" && { echo \"p.pas(1,1) Error: Syntax\"; exit 1; }\nfor a in \"$@\"; do case $a in -o*) o=${a#-o};; esac; done\nprintf '#!/bin/sh\\necho ciao pascal\\n' > \"$o\"; chmod +x \"$o\"\n").unwrap();
-        fs::set_permissions(&fc, fs::Permissions::from_mode(0o755)).unwrap();
+        // (su Windows il «programma» creato è una copia di hostname.exe)
+        let fc = fake_tool(
+            &d,
+            "fpc",
+            "#!/bin/sh\ngrep -q rotto \"$1\" && { echo \"p.pas(1,1) Error: Syntax\"; exit 1; }\nfor a in \"$@\"; do case $a in -o*) o=${a#-o};; esac; done\nprintf '#!/bin/sh\\necho ciao pascal\\n' > \"$o\"; chmod +x \"$o\"\n",
+            "@echo off\nfindstr rotto \"%~1\" >nul && goto err\nset \"o=%~4\"\ncopy /y \"%SystemRoot%\\System32\\hostname.exe\" \"%o:~2%\" >nul\nexit /b %errorlevel%\n:err\necho p.pas(1,1) Error: Syntax\nexit /b 1\n",
+        );
         let args: &[&str] = &["{src}", "-FE{dir}", "-FU{dir}", "-o{out}"];
         let p = plan_build(
             "fpc",
@@ -1637,7 +1701,11 @@ mod tests {
         )
         .unwrap();
         let o = run(&p.program, &[], &cfg(&p.cwd, 10, None)).unwrap();
-        assert!(o.stdout.contains("ciao pascal"));
+        if cfg!(windows) {
+            assert!(o.exit_code == Some(0) && !o.stdout.trim().is_empty(), "{o:?}");
+        } else {
+            assert!(o.stdout.contains("ciao pascal"));
+        }
         assert!(
             fs::read_dir(&dir).unwrap().count() == 1,
             "nessun file generato accanto al sorgente"

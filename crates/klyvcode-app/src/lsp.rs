@@ -1298,7 +1298,7 @@ fn query_with(spec: &'static Spec, p: &Params) -> Res {
     Ok(Reply { text })
 }
 
-#[cfg(all(test, unix))]
+#[cfg(test)]
 mod tests {
     use super::*;
     use std::fs;
@@ -1426,10 +1426,27 @@ mod tests {
     }
 }
 
-#[cfg(all(test, unix))]
+#[cfg(test)]
 mod fake_server_tests {
     use super::*;
     use std::fs;
+
+    /// Server finto avviabile: script `sh` eseguibile o file `.cmd`.
+    fn fake_server(d: &Path, name: &str, sh: &str, cmd: &str) -> std::path::PathBuf {
+        if cfg!(windows) {
+            let f = d.join(format!("{name}.cmd"));
+            fs::write(&f, format!("@echo off\r\n{cmd}\r\n")).unwrap();
+            return f;
+        }
+        let f = d.join(name);
+        fs::write(&f, format!("#!/bin/sh\n{sh}\n")).unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(&f, fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        f
+    }
 
     const FAKE: &str = r#"#!/usr/bin/env python3
 import sys, json
@@ -1576,19 +1593,14 @@ while True:
     #[test]
     fn a_server_that_fails_at_start_reports_its_own_message_and_how_to_install() {
         let _g = test_lock();
-        if klyvcode_run::find_working("sh").is_none() {
-            return;
-        }
         let d = std::env::temp_dir().join(format!("lc_badlsp_{}", std::process::id()));
         fs::create_dir_all(&d).unwrap();
-        let script = d.join("bad-lsp.sh");
-        fs::write(
-            &script,
-            "#!/bin/sh\necho \"error: Unknown binary 'bad-lsp'\" >&2\nexit 1\n",
-        )
-        .unwrap();
-        use std::os::unix::fs::PermissionsExt;
-        fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).unwrap();
+        let script = fake_server(
+            &d,
+            "bad-lsp",
+            "echo \"error: Unknown binary 'bad-lsp'\" >&2\nexit 1",
+            "echo error: Unknown binary 'bad-lsp' 1>&2\r\nexit /b 1",
+        );
         let spec: &'static Spec = Box::leak(Box::new(Spec {
             exts: &["bd"],
             name: "bad-lsp",
@@ -1627,10 +1639,13 @@ while True:
         }
         let d = std::env::temp_dir().join(format!("lc_fakelsp_{}", std::process::id()));
         fs::create_dir_all(&d).unwrap();
-        let script = d.join("fake-lsp.py");
-        fs::write(&script, FAKE).unwrap();
-        use std::os::unix::fs::PermissionsExt;
-        fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).unwrap();
+        fs::write(d.join("fake-lsp.py"), FAKE).unwrap();
+        let script = fake_server(
+            &d,
+            "fake-lsp",
+            "exec python3 \"$(dirname \"$0\")/fake-lsp.py\" \"$@\"",
+            "python3 \"%~dp0fake-lsp.py\" %*",
+        );
         let reply = d.join("risposta.json");
         let spec: &'static Spec = Box::leak(Box::new(Spec {
             exts: &["fk"],

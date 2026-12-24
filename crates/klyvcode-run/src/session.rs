@@ -403,9 +403,14 @@ impl Drop for Session {
     }
 }
 
-#[cfg(all(test, unix))]
+#[cfg(test)]
 mod tests {
     use super::*;
+
+    fn sh(unix: &str, win: &str, cfg: &SessionConfig) -> Session {
+        let (p, a) = crate::test_shell(unix, win);
+        Session::spawn(p, &a, cfg).unwrap()
+    }
 
     fn wait_done(s: &Session) -> Poll {
         let t = Instant::now();
@@ -422,6 +427,8 @@ mod tests {
         p.chunks.iter().map(|c| c.text.as_str()).collect()
     }
 
+    // su Windows c'è conpty_session_runs_cmd_interactively_and_ends
+    #[cfg(unix)]
     #[test]
     fn pty_session_is_a_real_terminal_with_size_input_and_resize() {
         let s = Session::spawn_pty(
@@ -463,9 +470,10 @@ mod tests {
 
     #[test]
     fn stopping_a_pty_session_ends_the_whole_process_group() {
+        let (p, a) = crate::test_shell("sleep 30 & sleep 30", "ping -n 30 127.0.0.1");
         let s = Session::spawn_pty(
-            "sh",
-            &["-c", "sleep 30 & sleep 30"],
+            p,
+            &a,
             &SessionConfig::default(),
             80,
             24,
@@ -481,15 +489,11 @@ mod tests {
     fn input_reaches_the_running_process_and_output_streams_back() {
         // Il programma chiede un nome, risponde, poi chiede un secondo valore: l'input
         // arriva DOPO l'avvio, mentre il processo è vivo.
-        let s = Session::spawn(
-            "sh",
-            &[
-                "-c",
-                "printf 'Nome? '; read n; echo \"Ciao $n\"; read m; echo \"Hai scritto $m\"",
-            ],
+        let s = sh(
+            "printf 'Nome? '; read n; echo \"Ciao $n\"; read m; echo \"Hai scritto $m\"",
+            "set /p n=Nome? & echo Ciao !n!& set /p m=& echo Hai scritto !m!",
             &SessionConfig::default(),
-        )
-        .unwrap();
+        );
         let t = Instant::now();
         while !text(&s.poll(0)).contains("Nome?") && t.elapsed() < Duration::from_secs(5) {
             thread::sleep(Duration::from_millis(10));
@@ -514,12 +518,11 @@ mod tests {
 
     #[test]
     fn poll_is_incremental_and_marks_stderr() {
-        let s = Session::spawn(
-            "sh",
-            &["-c", "echo uno; echo due >&2"],
+        let s = sh(
+            "echo uno; echo due >&2",
+            "echo uno& echo due>&2",
             &SessionConfig::default(),
-        )
-        .unwrap();
+        );
         let p = wait_done(&s);
         assert!(p.chunks.iter().any(|c| !c.err && c.text.contains("uno")));
         assert!(p.chunks.iter().any(|c| c.err && c.text.contains("due")));
@@ -533,8 +536,15 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         let marker = d.join("figlio-vivo");
-        let script = format!("(sleep 1; echo vivo > '{}') & wait", marker.display());
-        let s = Session::spawn("sh", &["-c", &script], &SessionConfig::default()).unwrap();
+        let cfg = SessionConfig {
+            cwd: Some(d.clone()),
+            ..Default::default()
+        };
+        let s = sh(
+            "(sleep 1; echo vivo > figlio-vivo) & wait",
+            "(ping -n 2 127.0.0.1 >nul & echo vivo>figlio-vivo) | ping -n 30 127.0.0.1",
+            &cfg,
+        );
         thread::sleep(Duration::from_millis(200));
         s.stop();
         let p = wait_done(&s);
@@ -553,18 +563,18 @@ mod tests {
             timeout: Some(Duration::from_millis(300)),
             ..Default::default()
         };
-        let s = Session::spawn("sh", &["-c", "sleep 20"], &cfg).unwrap();
+        let s = sh("sleep 20", "ping -n 20 127.0.0.1", &cfg);
         let p = wait_done(&s);
         assert!(!p.running && p.timed_out);
     }
 
     #[test]
     fn closing_stdin_gives_end_of_input_and_write_after_exit_fails() {
-        let s = Session::spawn("cat", &[], &SessionConfig::default()).unwrap();
+        let s = sh("cat", "findstr ^^", &SessionConfig::default());
         s.write(b"ciao\n").unwrap();
         s.close_stdin();
         let p = wait_done(&s);
-        assert_eq!(text(&p), "ciao\n");
+        assert_eq!(text(&p).replace("\r\n", "\n"), "ciao\n");
         assert_eq!(p.exit_code, Some(0));
         assert!(s.write(b"x").is_err());
     }
@@ -581,18 +591,21 @@ mod tests {
 
     #[test]
     fn old_output_is_dropped_beyond_the_limit_and_reported() {
-        let s = Session::spawn(
-            "sh",
-            &["-c", "yes abcdefghij | head -c 6000000"],
-            &SessionConfig::default(),
-        )
-        .unwrap();
+        let d = std::env::temp_dir().join(format!("lc_sess_big_{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("grande.txt"), "abcdefghij\n".repeat(550_000)).unwrap();
+        let cfg = SessionConfig {
+            cwd: Some(d.clone()),
+            ..Default::default()
+        };
+        let s = sh("cat grande.txt", "type grande.txt", &cfg);
         let p = wait_done(&s);
         let from_start = s.poll(0);
         assert!(from_start.truncated, "i primi pezzi sono stati scartati");
         let kept: usize = from_start.chunks.iter().map(|c| c.text.len()).sum();
         assert!(kept <= MAX_KEPT + 8192, "{kept}");
         assert!(!p.running);
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]
@@ -602,7 +615,11 @@ mod tests {
             clear_env: true,
             ..Default::default()
         };
-        let s = Session::spawn("sh", &["-c", "echo ${LC_SESS_SECRET:-vuoto}"], &cfg).unwrap();
+        let s = sh(
+            "echo ${LC_SESS_SECRET:-vuoto}",
+            "if defined LC_SESS_SECRET (echo pieno) else (echo vuoto)",
+            &cfg,
+        );
         assert_eq!(text(&wait_done(&s)).trim(), "vuoto");
     }
 }
