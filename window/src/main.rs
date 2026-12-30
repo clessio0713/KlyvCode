@@ -13,10 +13,11 @@ use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
-use tao::dpi::LogicalSize;
-use tao::event::{Event, WindowEvent};
+use klyvcode_app::store::WindowPlace;
+use tao::dpi::{LogicalSize, PhysicalPosition, PhysicalSize};
+use tao::event::{Event, StartCause, WindowEvent};
 use tao::event_loop::{ControlFlow, EventLoop};
-use tao::window::{Icon, WindowBuilder};
+use tao::window::{Icon, Window, WindowBuilder};
 use wry::WebViewBuilder;
 
 /// Icona 128x128 in pixel RGBA grezzi (generata da assets/logo-icon.png).
@@ -37,6 +38,18 @@ fn open_default_browser(url: &str) {
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn();
+}
+
+/// Grandezza e posizione attuali. Ingrandita: si tengono le misure di prima, per quando si riduce.
+fn place(window: &Window, last: Option<WindowPlace>) -> Option<WindowPlace> {
+    if window.is_minimized() {
+        return last;
+    }
+    if window.is_maximized() {
+        return last.map(|l| WindowPlace { max: true, ..l });
+    }
+    let (pos, size) = (window.outer_position().ok()?, window.inner_size());
+    Some(WindowPlace { x: pos.x, y: pos.y, w: size.width, h: size.height, max: false })
 }
 
 fn wait_until(flag: &AtomicBool) {
@@ -89,11 +102,24 @@ fn main() {
     }
     let event_loop = EventLoop::new();
     let icon = Icon::from_rgba(ICON_RGBA.to_vec(), ICON_SIZE, ICON_SIZE).ok();
-    let window = match WindowBuilder::new()
+    let mut builder = WindowBuilder::new()
         .with_title(&klyvcode_app::version::title())
         .with_window_icon(icon)
-        .with_inner_size(LogicalSize::new(1280.0, 800.0))
-        .build(&event_loop)
+        .with_inner_size(LogicalSize::new(1280.0, 800.0));
+    // grandezza e posizione dell'ultima volta
+    let saved = WindowPlace::load();
+    if let Some(p) = saved {
+        let screens: Vec<_> = event_loop
+            .available_monitors()
+            .map(|m| (m.position().x, m.position().y, m.size().width, m.size().height))
+            .collect();
+        let (pos, w, h) = p.fit(&screens);
+        builder = builder.with_inner_size(PhysicalSize::new(w, h)).with_maximized(p.max);
+        if let Some((x, y)) = pos {
+            builder = builder.with_position(PhysicalPosition::new(x, y));
+        }
+    }
+    let window = match builder.build(&event_loop)
     {
         Ok(w) => w,
         Err(_) => {
@@ -112,6 +138,7 @@ fn main() {
         }
     };
 
+    let (mut stored, mut seen) = (saved, saved);
     event_loop.run(move |event, _, control_flow| {
         // La finestra e la pagina devono restare vive finché il programma gira.
         let _keep = (&window, &webview);
@@ -127,11 +154,19 @@ fn main() {
         }
         // Ogni 300 ms si controlla se il server si è fermato (pulsante «Esci»).
         *control_flow = ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(300));
-        if let Event::WindowEvent {
-            event: WindowEvent::CloseRequested,
-            ..
-        } = event
-        {
+        let closing = matches!(event, Event::WindowEvent { event: WindowEvent::CloseRequested, .. });
+        // si salva quando la finestra sta ferma (non durante il trascinamento) e alla chiusura
+        if closing || matches!(event, Event::NewEvents(StartCause::ResumeTimeReached { .. })) {
+            let now = place(&window, seen);
+            if now != stored && (closing || now == seen) {
+                if let Some(p) = now {
+                    p.save();
+                }
+                stored = now;
+            }
+            seen = now;
+        }
+        if closing {
             app.request_quit();
             klyvcode_app::instance::unregister();
             *control_flow = ControlFlow::Exit;

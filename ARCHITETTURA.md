@@ -606,3 +606,8 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 - `guard::real_path`: percorso completo senza nomi abbreviati (`RUNNER~1`) né prefisso `\\?\`; lo usano i debugger, la copertura di Node.js e l'avvio di PHP e npm. Con il percorso abbreviato i breakpoint non scattavano, con `\\?\` «php -S» rispondeva 500.
 - Debug su Windows: jdb si collega con `SocketAttach` (`-attach` lì significa memoria condivisa); i comandi di gdb stanno in file `-x` (alcuni gdb.exe MinGW perdono le virgolette); Rust per MSVC viene rifiutato con una spiegazione, perché gdb non legge i PDB.
 - Convertitore Java: la verifica chiede un JDK 11 o più recente (`verify::javac_major`).
+
+## v.0.2.31: grandezza della finestra
+
+- `store::WindowPlace`: grandezza, posizione e stato ingrandito della finestra in `finestra.txt` (cartella delle impostazioni). La finestra nativa salva quando sta ferma e alla chiusura; `fit` la adatta agli schermi collegati (se finirebbe fuori, resta la grandezza ma non la posizione).
+- `klyvcode-ide` (Edge, Chrome o Chromium in modalità app) indica `--window-size` solo al primo avvio: poi la grandezza la ricorda il profilo del browser.

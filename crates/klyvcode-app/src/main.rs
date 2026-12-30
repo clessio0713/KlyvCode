@@ -12,14 +12,18 @@ use std::time::Duration;
 
 /// Argomenti per aprire `url` come finestra di programma. Profilo separato:
 /// la finestra è un processo a sé e non si fonde con le schede del browser.
-fn app_args(url: &str, profile: &str) -> Vec<String> {
-    vec![
+/// La grandezza si indica solo la prima volta (`first`): poi il browser ricorda quella scelta.
+fn app_args(url: &str, profile: &str, first: bool) -> Vec<String> {
+    let mut a = vec![
         format!("--app={url}"),
         format!("--user-data-dir={profile}"),
-        "--window-size=1280,800".into(),
         "--no-first-run".into(),
         "--no-default-browser-check".into(),
-    ]
+    ];
+    if first {
+        a.push("--window-size=1280,800".into());
+    }
+    a
 }
 
 fn app_browser() -> Option<std::path::PathBuf> {
@@ -57,7 +61,7 @@ fn open_app_window(url: &str) -> bool {
         .map(|d| d.join("finestra"))
         .unwrap_or_else(|| std::env::temp_dir().join("klyvcode-finestra"));
     let mut cmd = Command::new(exe);
-    cmd.args(app_args(url, &profile.to_string_lossy()))
+    cmd.args(app_args(url, &profile.to_string_lossy(), !profile.exists()))
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null());
@@ -132,7 +136,10 @@ mod tests {
 
     #[test]
     fn app_window_args_use_app_mode_and_separate_profile() {
-        let a = app_args("http://127.0.0.1:1/?t=x", "/tmp/p");
+        // dopo la prima volta la grandezza la ricorda il browser
+        let later = app_args("http://127.0.0.1:1/?t=x", "/tmp/p", false);
+        assert!(!later.iter().any(|x| x.starts_with("--window-size")), "{later:?}");
+        let a = app_args("http://127.0.0.1:1/?t=x", "/tmp/p", true);
         assert!(a.contains(&"--app=http://127.0.0.1:1/?t=x".to_string()));
         assert!(a.contains(&"--user-data-dir=/tmp/p".to_string()));
     }

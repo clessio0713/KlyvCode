@@ -165,6 +165,73 @@ fn tree_sizes(root: &Path) -> Result<std::collections::BTreeMap<PathBuf, u64>, S
     Ok(out)
 }
 
+/// Posto della finestra in pixel dello schermo: `x y larghezza altezza` da non ingrandita, più
+/// `max` se era ingrandita a tutto schermo.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct WindowPlace {
+    pub x: i32,
+    pub y: i32,
+    pub w: u32,
+    pub h: u32,
+    pub max: bool,
+}
+
+impl WindowPlace {
+    fn parse(s: &str) -> Option<Self> {
+        let mut f = s.split_whitespace();
+        let p = WindowPlace {
+            x: f.next()?.parse().ok()?,
+            y: f.next()?.parse().ok()?,
+            w: f.next()?.parse().ok()?,
+            h: f.next()?.parse().ok()?,
+            max: f.next()? == "1",
+        };
+        (p.w > 0 && p.h > 0).then_some(p)
+    }
+
+    pub fn load() -> Option<Self> {
+        Self::parse(&fs::read_to_string(dir()?.join("finestra.txt")).ok()?)
+    }
+
+    pub fn save(&self) {
+        if let Some(d) = dir() {
+            let t = format!("{} {} {} {} {}\n", self.x, self.y, self.w, self.h, u8::from(self.max));
+            let _ = write_atomic(&d.join("finestra.txt"), t.as_bytes());
+        }
+    }
+
+    /// Adatta il posto agli schermi collegati adesso (`x, y, larghezza, altezza`): la finestra non
+    /// supera lo schermo più grande e, se finirebbe fuori (schermo staccato), la posizione è `None`.
+    pub fn fit(&self, screens: &[(i32, i32, u32, u32)]) -> (Option<(i32, i32)>, u32, u32) {
+        let top = |v: fn(&(i32, i32, u32, u32)) -> u32| screens.iter().map(v).max().unwrap_or(u32::MAX).max(480);
+        let (w, h) = (self.w.clamp(480, top(|s| s.2)), self.h.clamp(320, top(|s| s.3)));
+        // la barra del titolo deve restare raggiungibile
+        let reachable = screens.iter().any(|&(sx, sy, sw, sh)| {
+            let (x, y, w) = (i64::from(self.x), i64::from(self.y), i64::from(w));
+            let (sx, sy, sw, sh) = (i64::from(sx), i64::from(sy), i64::from(sw), i64::from(sh));
+            x + w > sx + 100 && x < sx + sw - 100 && y > sy - 20 && y < sy + sh - 50
+        });
+        (reachable.then_some((self.x, self.y)), w, h)
+    }
+}
+
+#[test]
+fn window_place_is_read_back_and_fits_the_connected_screens() {
+    let p = WindowPlace { x: -8, y: 40, w: 1500, h: 900, max: true };
+    assert_eq!(WindowPlace::parse("-8 40 1500 900 1\n"), Some(p));
+    for bad in ["", "1 2 3", "a b c d 1", "0 0 0 0 0", "0 0 -5 10 0"] {
+        assert_eq!(WindowPlace::parse(bad), None, "{bad}");
+    }
+    let one = [(0, 0, 1920, 1080)];
+    assert_eq!(p.fit(&one), (Some((-8, 40)), 1500, 900));
+    // secondo schermo staccato: resta la grandezza, non la posizione
+    let far = WindowPlace { x: 2500, ..p };
+    assert_eq!(far.fit(&one), (None, 1500, 900));
+    assert_eq!(far.fit(&[(0, 0, 1920, 1080), (1920, 0, 1920, 1080)]), (Some((2500, 40)), 1500, 900));
+    assert_eq!(p.fit(&[(0, 0, 1280, 720)]), (Some((-8, 40)), 1280, 720));
+    assert_eq!(WindowPlace { w: 10, h: 10, ..p }.fit(&one), (Some((-8, 40)), 480, 320));
+}
+
 /// Scrittura atomica (file temporaneo + rinomina), creando le cartelle.
 pub fn write_atomic(path: &Path, data: &[u8]) -> Result<(), String> {
     if let Some(p) = path.parent() {
