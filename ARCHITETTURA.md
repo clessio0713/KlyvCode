@@ -610,4 +610,4 @@ Test: `tests_js/strumenti.test.js` (eseguito con Node.js dal test Rust `develope
 ## v.0.2.31: grandezza della finestra
 
 - `store::WindowPlace`: grandezza, posizione e stato ingrandito della finestra in `finestra.txt` (cartella delle impostazioni). La finestra nativa salva quando sta ferma e alla chiusura; `fit` la adatta agli schermi collegati (se finirebbe fuori, resta la grandezza ma non la posizione).
-- `klyvcode-ide` (Edge, Chrome o Chromium in modalità app) indica `--window-size` solo al primo avvio: poi la grandezza la ricorda il profilo del browser.
+- `klyvcode-ide` (Edge, Chrome o Chromium in modalità app) riceve la grandezza dalla pagina (`win_place`, file `finestra-browser.txt`) e la passa con `--window-size` oppure `--start-maximized` all'avvio dopo: il browser da solo non la ricorda.

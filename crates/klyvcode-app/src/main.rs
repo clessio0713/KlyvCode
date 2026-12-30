@@ -7,22 +7,27 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 use klyvcode_app::server;
+use klyvcode_app::store::WindowPlace;
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
 /// Argomenti per aprire `url` come finestra di programma. Profilo separato:
 /// la finestra è un processo a sé e non si fonde con le schede del browser.
-/// La grandezza si indica solo la prima volta (`first`): poi il browser ricorda quella scelta.
-fn app_args(url: &str, profile: &str, first: bool) -> Vec<String> {
+/// `place`: la grandezza dell'ultima volta (il browser da solo non la ricorda).
+fn app_args(url: &str, profile: &str, place: Option<WindowPlace>) -> Vec<String> {
+    let (_, w, h) = place.map_or((None, 1280, 800), |p| p.fit(&[]));
     let mut a = vec![
         format!("--app={url}"),
         format!("--user-data-dir={profile}"),
         "--no-first-run".into(),
         "--no-default-browser-check".into(),
     ];
-    if first {
-        a.push("--window-size=1280,800".into());
-    }
+    // insieme, la misura prevale e la finestra non si apre ingrandita
+    a.push(if place.is_some_and(|p| p.max) {
+        "--start-maximized".into()
+    } else {
+        format!("--window-size={w},{h}")
+    });
     a
 }
 
@@ -61,7 +66,7 @@ fn open_app_window(url: &str) -> bool {
         .map(|d| d.join("finestra"))
         .unwrap_or_else(|| std::env::temp_dir().join("klyvcode-finestra"));
     let mut cmd = Command::new(exe);
-    cmd.args(app_args(url, &profile.to_string_lossy(), !profile.exists()))
+    cmd.args(app_args(url, &profile.to_string_lossy(), WindowPlace::load(WindowPlace::BROWSER)))
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null());
@@ -136,10 +141,13 @@ mod tests {
 
     #[test]
     fn app_window_args_use_app_mode_and_separate_profile() {
-        // dopo la prima volta la grandezza la ricorda il browser
-        let later = app_args("http://127.0.0.1:1/?t=x", "/tmp/p", false);
-        assert!(!later.iter().any(|x| x.starts_with("--window-size")), "{later:?}");
-        let a = app_args("http://127.0.0.1:1/?t=x", "/tmp/p", true);
+        let last = WindowPlace { x: 0, y: 0, w: 1000, h: 700, max: true };
+        let b = app_args("http://127.0.0.1:1/?t=x", "/tmp/p", Some(last));
+        assert!(b.contains(&"--start-maximized".to_string()) && !b.iter().any(|x| x.starts_with("--window-size")));
+        let c = app_args("http://127.0.0.1:1/?t=x", "/tmp/p", Some(WindowPlace { max: false, ..last }));
+        assert!(c.contains(&"--window-size=1000,700".to_string()));
+        let a = app_args("http://127.0.0.1:1/?t=x", "/tmp/p", None);
+        assert!(a.contains(&"--window-size=1280,800".to_string()) && !a.contains(&"--start-maximized".to_string()));
         assert!(a.contains(&"--app=http://127.0.0.1:1/?t=x".to_string()));
         assert!(a.contains(&"--user-data-dir=/tmp/p".to_string()));
     }

@@ -177,7 +177,11 @@ pub struct WindowPlace {
 }
 
 impl WindowPlace {
-    fn parse(s: &str) -> Option<Self> {
+    /// La finestra nativa e quella di Edge/Chrome hanno misure in unità diverse: un file ciascuna.
+    pub const NATIVE: &'static str = "finestra.txt";
+    pub const BROWSER: &'static str = "finestra-browser.txt";
+
+    pub fn parse(s: &str) -> Option<Self> {
         let mut f = s.split_whitespace();
         let p = WindowPlace {
             x: f.next()?.parse().ok()?,
@@ -189,14 +193,14 @@ impl WindowPlace {
         (p.w > 0 && p.h > 0).then_some(p)
     }
 
-    pub fn load() -> Option<Self> {
-        Self::parse(&fs::read_to_string(dir()?.join("finestra.txt")).ok()?)
+    pub fn load(file: &str) -> Option<Self> {
+        Self::parse(&fs::read_to_string(dir()?.join(file)).ok()?)
     }
 
-    pub fn save(&self) {
+    pub fn save(&self, file: &str) {
         if let Some(d) = dir() {
             let t = format!("{} {} {} {} {}\n", self.x, self.y, self.w, self.h, u8::from(self.max));
-            let _ = write_atomic(&d.join("finestra.txt"), t.as_bytes());
+            let _ = write_atomic(&d.join(file), t.as_bytes());
         }
     }
 

@@ -365,6 +365,15 @@ $("tinp").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); send
 $("gut").onclick = (e) => { const t = curTab(); if (!t || e.target.classList.contains("fold")) return; const y = e.clientY - $("gut").getBoundingClientRect().top + $("gut").scrollTop - E.padT; const row = Math.max(0, Math.min(Math.floor(y / E.lh), (t.vmap ? t.vmap.length : t.text.split("\n").length) - 1)); toggleBp(t.vmap ? t.vmap[row] : row + 1); };
 $("gut").onwheel = (e) => { const a = edTa(); if (a) a.scrollTop += e.deltaY; };
 window.addEventListener("resize", () => { measure(); syncScroll(); });
+/* grandezza da usare in Edge e Chrome, che da soli non la ricordano (la finestra nativa salva anche la sua, con la posizione) */
+let winTimer = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(winTimer);
+  winTimer = setTimeout(() => {
+    const max = outerWidth >= screen.availWidth && outerHeight >= screen.availHeight ? 1 : 0;
+    api("win_place", {v: [screenX, screenY, outerWidth, outerHeight, max].map(Math.round).join(" ")}).catch(() => {});
+  }, 400);
+});
 /* chiusura senza domande (es. per lasciare lavorare l'installatore dell'aggiornamento) */
 async function quitNow(msg) { await flushProfiles(); alive = false; try { await api("quit"); } catch (e) { /* già chiuso */ } document.body.textContent = msg || "KlyvCode è stato chiuso."; }
 $("quit").onclick = async () => {

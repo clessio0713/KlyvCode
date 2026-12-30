@@ -107,7 +107,7 @@ fn main() {
         .with_window_icon(icon)
         .with_inner_size(LogicalSize::new(1280.0, 800.0));
     // grandezza e posizione dell'ultima volta
-    let saved = WindowPlace::load();
+    let saved = WindowPlace::load(WindowPlace::NATIVE);
     if let Some(p) = saved {
         let screens: Vec<_> = event_loop
             .available_monitors()
@@ -160,7 +160,7 @@ fn main() {
             let now = place(&window, seen);
             if now != stored && (closing || now == seen) {
                 if let Some(p) = now {
-                    p.save();
+                    p.save(WindowPlace::NATIVE);
                 }
                 stored = now;
             }

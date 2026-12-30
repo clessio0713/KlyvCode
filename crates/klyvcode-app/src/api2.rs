@@ -85,6 +85,7 @@ pub fn handle(name: &str, p: &Params) -> Option<Res> {
         })(),
         "cfg_get" => cfg_get(p),
         "cfg_set" => cfg_set(p),
+        "win_place" => win_place(p),
         "proj_get" => proj_get(p),
         "proj_set" => proj_set(p),
         "cat_list" => cat_list(),
@@ -1294,9 +1295,36 @@ fn ext_list() -> Res {
     ))
 }
 
+/// Grandezza da usare in Edge o Chrome, mandata dalla pagina (la finestra nativa ha anche un file suo).
+fn win_place(p: &Params) -> Res {
+    use crate::store::WindowPlace;
+    let mut w = WindowPlace::parse(arg(p, "v")?).ok_or("misure della finestra non valide")?;
+    if w.max {
+        // ingrandita: si tengono le misure di prima, per quando si riduce
+        if let Some(old) = WindowPlace::load(WindowPlace::BROWSER) {
+            w = WindowPlace { max: true, ..old };
+        }
+    }
+    w.save(WindowPlace::BROWSER);
+    Ok(Reply { text: String::new() })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn browser_window_size_is_saved_and_kept_when_maximized() {
+        use crate::store::WindowPlace;
+        let (_g, d) = sandbox("winplace");
+        assert!(call("win_place", &[("v", "rotto")]).is_err());
+        call("win_place", &[("v", "10 20 1000 700 0")]).unwrap();
+        call("win_place", &[("v", "0 0 1920 1040 1")]).unwrap();
+        let w = WindowPlace::load(WindowPlace::BROWSER).unwrap();
+        assert_eq!((w.w, w.h, w.max), (1000, 700, true));
+        assert!(WindowPlace::load(WindowPlace::NATIVE).is_none());
+        let _ = fs::remove_dir_all(&d);
+    }
 
     /// Cartella delle impostazioni di prova, pulita a ogni test; i test sono seriali.
     fn sandbox(tag: &str) -> (std::sync::MutexGuard<'static, ()>, PathBuf) {
